@@ -703,7 +703,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_Protest_in_Chechnya }
 		prerequisite = { focus = RAS_Retreat_from_baltics}
 
-		cost = 45
+		cost = 35
 
 		ai_will_do = {
 			factor = 100
@@ -735,11 +735,95 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_hold_elections_in_rsfsr
+		icon = GFX_RAS_New_Union_Treaty
+		x = 14
+		y = 8
+		prerequisite = { focus = RAS_novo_ogarevo_process }
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+			if = { 
+				limit = {
+					has_country_flag = Coup_Happened
+				}
+				has_completed_focus = RAS_after_of_the_gkhp
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			add_stability = 0.03
+			hidden_effect = {
+				country_event = {
+					id = soviet_union.18
+					days = 2
+				}
+			}
+
+		}
+	}
+
+	focus = {
+		id = RAS_dissolution_of_the_warsaw_pact
+		icon = GFX_RAS_New_Union_Treaty
+		x = 16
+		y = 8
+		prerequisite = { focus = RAS_novo_ogarevo_process }
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+			if = { 
+				limit = {
+					has_country_flag = Coup_Happened
+				}
+				has_completed_focus = RAS_after_of_the_gkhp
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			add_stability = 0.03
+			add_war_support = -0.05
+
+		}
+	}
+
+	focus = {
 		id = RAS_treaty_of_union
 		icon = GFX_RAS_New_Union_Treaty
 		x = 15
-		y = 8
-		prerequisite = { focus = RAS_novo_ogarevo_process }
+		y = 10
+		prerequisite = { focus = RAS_hold_elections_in_rsfsr }
+		prerequisite = { focus = RAS_dissolution_of_the_warsaw_pact }
 
 		cost = 35
 
@@ -776,7 +860,7 @@ focus_tree = {
 		id = RAS_end_of_the_ussr
 		icon = GFX_RAS_end_of_the_Ussr
 		x = 15
-		y = 9
+		y = 10
 		prerequisite = { focus = RAS_treaty_of_union }
 
 		cost = 30
