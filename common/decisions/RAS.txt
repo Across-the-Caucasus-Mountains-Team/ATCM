@@ -1808,9 +1808,9 @@ RAS_first_chechen_war_decision = {
 		}
 		available = {
 			controls_state = 111
-			controls_province = 17402
-			controls_province = 17404
-			controls_province = 17510
+			controls_province = 15579
+			controls_province = 15581
+			controls_province = 15751
 			controls_province = 79
 			controls_province = 10551
 			controls_province = 8086
@@ -1820,7 +1820,7 @@ RAS_first_chechen_war_decision = {
 			load_oob = RAS_VDV_IL76_grozny_airport
 		}
 		ai_will_do = { factor = 20 }
-		highlight_states = { highlight_provinces = { 10569 17402 17404 17510 } }
+		highlight_states = { highlight_provinces = { 10569 15579 15581 15751 } }
 	}
 
 	RAS_airborne_mountain_operation = {
