@@ -460,7 +460,7 @@ country_event = {
 	}
 }
 
-#Hijacking of the Tu-154 aircraft
+#Pavlov money reform
 country_event = {
 	id = soviet_union.17
 	title = soviet_union.17.t
@@ -475,5 +475,27 @@ country_event = {
 
 	option = {
 		name = soviet_union.17.a
+	}
+}
+
+#Eltsion won in RSFSR Elections
+country_event = {
+	id = soviet_union.18
+	title = soviet_union.18.t
+	desc = soviet_union.18.d
+	picture = GFX_Report_event_eltsin_won_elections_1991_rsfsr
+
+	is_triggered_only = yes
+
+	immediate = {
+	
+	}
+
+	option = {
+		name = soviet_union.18.a
+		add_popularity = {
+			ideology = liberalism
+			popularity = 0.02
+		}
 	}
 }
