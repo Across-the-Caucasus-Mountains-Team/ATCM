@@ -19,62 +19,62 @@ division_template = {
 
 units = {
 
-	division = {	
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1
-		}
-		location = 7680
-		division_template = "Ghosts-of-the-Mountains"
-		start_experience_factor = 0.5
-	}
-
-	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
-		location = 1735
-		division_template = "Ghosts-of-the-Mountains"
-		start_experience_factor = 0.5
-	}
-
-	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
-		location = 449
-		division_template = "Ghosts-of-the-Mountains"
-		start_experience_factor = 0.5
-	}
-
-	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
 		}
 		location = 98
 		division_template = "Ghosts-of-the-Mountains"
 		start_experience_factor = 0.5
 	}
 
-	division = {	
+	division = {
 		division_name = {
 			is_name_ordered = yes
-			name_order = 4
+			name_order = 2
 		}
-		location = 4995
+		location = 4127
 		division_template = "Ghosts-of-the-Mountains"
 		start_experience_factor = 0.5
 	}
 
-	division = {	
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 6995
+		division_template = "Ghosts-of-the-Mountains"
+		start_experience_factor = 0.5
+	}
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 4
 		}
-		location = 2956
+		location = 449
+		division_template = "Ghosts-of-the-Mountains"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 1735
+		division_template = "Ghosts-of-the-Mountains"
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 7680
 		division_template = "Ghosts-of-the-Mountains"
 		start_experience_factor = 0.5
 	}
