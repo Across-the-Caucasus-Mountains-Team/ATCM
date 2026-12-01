@@ -1991,13 +1991,13 @@ completion_reward = {
 					level = 3
 					province = {
 						id = 10609
-						id = 17367
-						id = 17366
+						id = 15515
+						id = 15514
 						id = 8281
-						id = 17370
+						id = 15520
 						id = 10593
 						id = 10581
-						id = 17368
+						id = 15516
 					}
 					instant_build = yes
 				}
@@ -2012,14 +2012,12 @@ completion_reward = {
 						id = 5484
 						id = 10633
 						id = 6901
-						id = 10612
-						id = 17371
+						id = 15521
 						id = 8731
 						id = 10596
 						id = 4807
 						id = 10560
 						id = 8086
-						id = 10569
 						id = 10551
 						id = 79
 						id = 10556
@@ -2028,6 +2026,26 @@ completion_reward = {
 						id = 4141
 						id = 10601
 						id = 2422
+					}
+					instant_build = yes
+				}
+			}
+			110 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 10612
+					}
+					instant_build = yes
+				}
+			}
+			111 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					province = {
+						id = 10569
 					}
 					instant_build = yes
 				}
@@ -5207,7 +5225,7 @@ completion_reward = {
 				}
 				add_building_construction = {
 					type = bunker
-					province = 17476
+					province = 15694
 					level = 2
 					instant_build = yes
 				}

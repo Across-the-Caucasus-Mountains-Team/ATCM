@@ -1047,7 +1047,7 @@ country_event = {
 	trigger = { RAS_grozny_airborne_operation_active = yes has_country_flag = RAS_airport_landing_pending }
 	immediate = {
 		clr_country_flag = RAS_airport_landing_pending
-		set_province_controller = 17402
+		set_province_controller = 15579
 		set_province_controller = 10569
 		load_oob = RAS_VDV_landing_in_grozny
 		set_country_flag = RAS_airport_hold_pending
