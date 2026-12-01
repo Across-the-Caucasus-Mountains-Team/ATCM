@@ -1262,3 +1262,21 @@ country_event = {
 		}
 	}
 }
+
+
+#Chechnya wants recognition
+country_event = {
+	id = Georgia.59
+	title = Georgia.59.t
+	desc = Georgia.59.d
+	picture = GFX_Report_event_SAK_Zviad_Speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = Georgia.59.a
+	}
+	option = {
+		name = Georgia.59.b
+	}	
+}

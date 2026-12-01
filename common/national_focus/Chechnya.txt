@@ -3949,6 +3949,7 @@ completion_reward = {
 		completion_reward = {
 			add_war_support = 0.05
 			add_popularity = {ideology = Islam popularity = 0.05}
+            custom_effect_tooltip = 25_CHE_tt
 		}
 	}
 
@@ -4396,6 +4397,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			custom_effect_tooltip = 27_CHE_tt
 			RAS = {
 				add_war_support = -0.05
 				add_stability = -0.025
@@ -5139,15 +5141,15 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-		set_technology = {
-			jet_fighter1 = 1
-			CAS1 = 1
-			CAS2 = 1
-			popup = no
-		}
+			set_technology = {
+				jet_fighter1 = 1
+				CAS1 = 1
+				CAS2 = 1
+				popup = no
+			}
 
-	country_event = {
-		id = chechnya.68
+	        country_event = {
+		        id = chechnya.68
 				hours = 1
 			}
 		}
@@ -7044,6 +7046,7 @@ completion_reward = {
 		completion_reward = {
 			add_political_power = 50
 			add_stability = -0.1
+
 		}
 	}
 
