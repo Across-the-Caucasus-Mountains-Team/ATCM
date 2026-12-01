@@ -7686,6 +7686,39 @@ completion_reward = {
 	}
 
 	focus = {
+		id = CHE_new_criminal_code
+		icon = GFX_goal_unknown
+		x = 2
+		y = 1
+		prerequisite = { focus = CHE_after_first_chechen_war }
+		relative_position_id = CHE_after_first_chechen_war
+
+		cost = 15
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
 		id = CHE_support_the_secular_line
 		icon = GFX_goal_unknown
 		x = 1
@@ -7797,7 +7830,7 @@ completion_reward = {
 	focus = {
 		id = CHE_victory_of_mashadov
 		icon = GFX_goal_unknown
-		x = 3
+		x = 0
 		y = 1
 		prerequisite = { focus = CHE_hold_new_elections}
 		relative_position_id = CHE_hold_new_elections
@@ -7811,13 +7844,13 @@ completion_reward = {
             always = no
 		}
 
-		offset = {
-			x = -3
-			y = 0
-			trigger = {
-				has_completed_focus = CHE_victory_of_mashadov
-			}
-		}
+		#offset = {
+			#x = -3
+			#y = 0
+			#trigger = {
+			#	has_completed_focus = CHE_victory_of_mashadov
+			#}
+		#}
 
 		bypass = {
 
@@ -7949,6 +7982,72 @@ completion_reward = {
 		prerequisite = { focus = CHE_unite_yesterday_enemies}
 		relative_position_id = CHE_victory_of_mashadov
 		mutually_exclusive = { focus = CHE_fulfill_their_demands }
+		cost = 15
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			add_stability = 0.5
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = CHE_trips_abroad
+		icon = GFX_goal_unknown
+		x = 1
+		y = 3
+		prerequisite = { focus = CHE_fulfill_their_demands focus = CHE_fight_with_them}
+		relative_position_id = CHE_victory_of_mashadov
+		cost = 15
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			add_stability = 0.5
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = CHE_wahhabism_outlawed
+		icon = GFX_goal_unknown
+		x = 1
+		y = 4
+		prerequisite = { focus = CHE_trips_abroad }
+		relative_position_id = CHE_victory_of_mashadov
 		cost = 15
 
 		ai_will_do = {
