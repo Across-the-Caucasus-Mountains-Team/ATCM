@@ -244,7 +244,7 @@ CHE_first_chechen_war_decision = {
 			}
 			add_equipment_to_stockpile = {
 				type = modern_tank_equipment_1
-				amount = 16
+				amount = 12
 			}
 			add_equipment_to_stockpile = {
 				type = grenade_launcher_equipment_0
@@ -260,7 +260,7 @@ CHE_first_chechen_war_decision = {
 			}
 			add_equipment_to_stockpile = {
 				type = ifv_0_equipment
-				amount = 24
+				amount = 16
 			}
 			add_equipment_to_stockpile = {
 				type = manpads_equipment
@@ -272,7 +272,7 @@ CHE_first_chechen_war_decision = {
 			}
 			add_equipment_to_stockpile = { 
 				type = support_equipment 
-				amount = 75
+				amount = 100
 			}
 		}
 
@@ -303,19 +303,22 @@ CHE_first_chechen_war_decision = {
 			random_list = {
 				10 = {
 					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_1 
+						type = modern_tank_equipment_3 
+						producer = RAS 
 						amount = 15
 					}
 				}
 				10 = {
 					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_1 
+						type = modern_tank_equipment_3 
+						producer = RAS 
 						amount = 8
 					}
 				}
 				10 = {
 					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_1 
+						type = modern_tank_equipment_3 
+						producer = RAS 
 						amount = 5
 					}
 				}
@@ -346,11 +349,31 @@ CHE_first_chechen_war_decision = {
 		}
 
 		complete_effect = {
-			add_equipment_to_stockpile = { 
-				type = ifv_1_equipment
-				amount = 3
+			random_list = {
+				10 = {
+					add_equipment_to_stockpile = { 
+						type = ifv_3_equipment 
+						producer = RAS 
+						amount = 30
+					}
+				}
+				10 = {
+					add_equipment_to_stockpile = { 
+						type = ifv_3_equipment 
+						producer = RAS 
+						amount = 22
+					}
+				}
+				10 = {
+					add_equipment_to_stockpile = { 
+						type = ifv_3_equipment 
+						producer = RAS 
+						amount = 12
+					}
+				}
 			}
 		}
+	}
 
 		ai_will_do = {
 			factor = 50		
@@ -517,36 +540,46 @@ CHE_first_chechen_war_decision = {
 			random_list = {
 				10 = {
 					add_equipment_to_stockpile = { 
+						type = bulletproof_vests_equipment_1 
+						amount = 100
+					}
+					add_equipment_to_stockpile = { 
+						type = uniform_equipment_1 
+						amount = 250
+					}
+				}
+				10 = {
+					add_equipment_to_stockpile = { 
 						type = infantry_equipment_1 
 						amount = 150
 					}
 				}
-				10 = {
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment_1 
-						amount = 250
+				5 = {
+					add_equipment_to_stockpile = {
+						type = support_equipment_1 
+						amount = 30
 					}
 				}
 				5 = {
 					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_1 
-						amount = 1
+						type = manpads_equipment_0 
+						amount = 8
 					}
 				}
-				10 = {
+				5 = {
 					add_equipment_to_stockpile = { 
-						type = atgm_equipment 
-						amount = 10
+						type = atgm_equipment_0
+						amount = 8
 					}
 				}
 				10 = {
-					add_manpower = 150
+					add_manpower = 100
 				}
 				10 = {
-					custom_effect_tooltip = cash_balance_plus_5_tt
+					custom_effect_tooltip = cash_balance_plus_10_tt
 					add_to_variable = {
 						var = cash
-						value = 5
+						value = 10
 					}
 				}
 			}
@@ -659,7 +692,7 @@ CHE_general_staff_decision = {
 				if = {
 					limit = {
 					    21 = {
-						    resistance > 90
+						    resistance > 75
 					    }
 					}
 					country_event = { id = chechnya.77 hours = 1 }
@@ -678,7 +711,7 @@ CHE_general_staff_decision = {
 		is_good = yes
 		selectable_mission = no
 		fire_only_once = yes
-		days_mission_timeout = 45
+		days_mission_timeout = 50
 		cancel_trigger = { has_global_flag = AfterFirstChechenWar }
 		
 		available = {
@@ -719,8 +752,6 @@ CHE_general_staff_decision = {
 			highlight_color_before_active = 2
 		}
 	}
-
-
 
 }
 
@@ -1025,7 +1056,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		complete_effect = {
-			add_stability = -0.025
+			add_stability = -0.01
 			add_manpower = -5
 			subtract_from_variable = {
 				var = CHE_power_of_opposition_value
@@ -1129,14 +1160,14 @@ CHE_stability_of_republic_decision = {
 							var = CHE_power_of_opposition_value
 							value = 2.5
 						}
-						add_stability = -0.025
+						add_stability = -0.01
 					}
 					5 = {
 						add_to_variable = {
 							var = CHE_power_of_opposition_value
 							value = 3.5
 						}
-						add_stability = -0.035
+						add_stability = -0.025
 					}
 					10 = {
 						add_to_variable = {
@@ -1181,7 +1212,7 @@ CHE_stability_of_republic_decision = {
 		days_remove = 50
 		complete_effect = {
 			subtract_from_variable = { var = cash value = 10 }
-			army_experience = 20
+			army_experience = 25
 			add_timed_idea = { idea = CHE_Military_Training days = 50 }
 		}
 		cancel_trigger = { has_capitulated = yes }

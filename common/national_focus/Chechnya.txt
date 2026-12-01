@@ -2880,7 +2880,7 @@ completion_reward = {
 		relative_position_id = CHE_The_Battle_is_in_here
 		prerequisite = { focus = CHE_General_Staff_of_Chechnya }
 
-		cost = 5
+		cost = 2
 
 		ai_will_do = {
 			factor = 100
@@ -3074,7 +3074,7 @@ completion_reward = {
 
 		available = {
 			OR = {
-				has_completed_focus = CHE_State_of_Emergency
+				has_completed_focus = CHE_inside_remaining_lands
 				date > 1995.08.09
 			}
 		}
@@ -3166,7 +3166,7 @@ completion_reward = {
 		y = 3
 		relative_position_id = CHE_Operations
 		prerequisite = { focus = CHE_disrupte_Supplies }
-		prerequisite = { focus = CHE_State_of_Emergency }
+		prerequisite = { focus = CHE_inside_remaining_lands }
 
 		cost = 10
 
@@ -3244,7 +3244,7 @@ completion_reward = {
 		y = 3
 		relative_position_id = CHE_Operations
 		prerequisite = { focus = CHE_disrupte_Supplies }
-		prerequisite = { focus = CHE_State_of_Emergency }
+		prerequisite = { focus = CHE_inside_remaining_lands }
 
 		cost = 1
 
@@ -3571,7 +3571,7 @@ completion_reward = {
 		relative_position_id = CHE_Aftermath_of_First_wave
 		prerequisite = { focus = CHE_Aftermath_of_First_wave }
 
-		cost = 5
+		cost = 7
 
 		ai_will_do = {
 			factor = 100
@@ -3607,7 +3607,7 @@ completion_reward = {
 		relative_position_id = CHE_Aftermath_of_First_wave
 		prerequisite = { focus = CHE_Hold_The_Line }
 
-		cost = 20
+		cost = 15
 
 		ai_will_do = {
 			factor = 100
@@ -3630,7 +3630,7 @@ completion_reward = {
 		completion_reward = {
 			add_timed_idea = {
 				idea = CHE_hold_the_line_idea
-				days = 10
+				days = 15
 			}
 		}
 	}
@@ -3654,7 +3654,7 @@ completion_reward = {
 		}
 
 		available = {
-			has_completed_focus = CHE_State_of_Emergency
+			has_completed_focus = CHE_inside_remaining_lands
 		}
 
 		bypass = {
@@ -3895,11 +3895,11 @@ completion_reward = {
 	focus = {
 		id = CHE_inside_remaining_lands
 		icon = GFX_CHE_inside_remaining_lands
-		x = 4
-		y = 1
-		relative_position_id = CHE_Aftermath_of_First_wave
-		prerequisite = { focus = CHE_Aftermath_of_First_wave }
-
+		x = 0
+		y = 2
+		relative_position_id = CHE_State_of_Emergency
+		prerequisite = { focus = CHE_For_Chechnya focus = CHE_For_God }
+		prerequisite = { focus = CHE_For_Dudayev }
 		cost = 2
 
 		ai_will_do = {
@@ -3939,8 +3939,8 @@ completion_reward = {
 		icon = GFX_CHE_For_God
 		x = -2
 		y = 1
-		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_inside_remaining_lands }
+		relative_position_id = CHE_State_of_Emergency
+		prerequisite = { focus = CHE_State_of_Emergency }
 
 		cost = 2
 
@@ -3976,8 +3976,8 @@ completion_reward = {
 		icon = GFX_CHE_for_Dudayev
 		x = 0
 		y = 1
-		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_inside_remaining_lands }
+		relative_position_id = CHE_State_of_Emergency
+		prerequisite = { focus = CHE_State_of_Emergency }
 
 		cost = 2
 
@@ -4008,11 +4008,10 @@ completion_reward = {
 	focus = {
 		id = CHE_State_of_Emergency
 		icon = GFX_CHE_State_of_emergency
-		x = 0
-		y = 2
-		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_For_Chechnya focus = CHE_For_God }
-		prerequisite = { focus = CHE_For_Dudayev }
+		x = 4
+		y = 1
+		relative_position_id = CHE_Aftermath_of_First_wave
+		prerequisite = { focus = CHE_Aftermath_of_First_wave }
 
 		cost = 1
 
@@ -4045,9 +4044,9 @@ completion_reward = {
 		id = CHE_death_or_freedom
 		icon = GFX_CHE_Death_or_freedom
 		x = -1
-		y = 3
+		y = 1
 		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_State_of_Emergency }
+		prerequisite = { focus = CHE_inside_remaining_lands }
 
 		cost = 9
 
@@ -4081,9 +4080,9 @@ completion_reward = {
 		id = CHE_fight_back_disloyal_elements
 		icon = GFX_CHE_fight_back_disloyal_elements
 		x = 3
-		y = 3
+		y = 1
 		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_State_of_Emergency }
+		prerequisite = { focus = CHE_inside_remaining_lands }
 
 		cost = 15
 
@@ -4166,9 +4165,9 @@ completion_reward = {
 		id = CHE_homeland_above_all
 		icon = GFX_CHE_homeland_above_all
 		x = 1
-		y = 3
+		y = 1
 		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_State_of_Emergency }
+		prerequisite = { focus = CHE_inside_remaining_lands }
 
 		cost = 10
 
@@ -4201,7 +4200,7 @@ completion_reward = {
 		id = CHE_select_new_leader
 		icon = GFX_CHE_select_new_leader
 		x = 1
-		y = 4
+		y = 2
 		relative_position_id = CHE_inside_remaining_lands
 		prerequisite = { focus = CHE_homeland_above_all }
 
@@ -4281,8 +4280,8 @@ completion_reward = {
 		icon = GFX_CHE_for_Chechnya
 		x = 2
 		y = 1
-		relative_position_id = CHE_inside_remaining_lands
-		prerequisite = { focus = CHE_inside_remaining_lands }
+		relative_position_id = CHE_State_of_Emergency
+		prerequisite = { focus = CHE_State_of_Emergency }
 
 		cost = 2
 
