@@ -2,15 +2,15 @@ state={
 	id=27
 	name="STATE_27"
 	provinces={
-		506 5054 6043 10740 10753 10761 10771 
+		506 5054 6043 10740 10753 10761 10771
 	}
-	
-	
+
+
 	history={
 		owner = SAK
-		add_core_of = ABK
+
 		1996.1.1 = {
-			owner = ABK 
+			owner = ABK
 			add_core_of = ABK
 		}
 		victory_points = { 10771 30 }
@@ -27,6 +27,10 @@ state={
 		}
 		start_resistance = yes
 		set_resistance = 45
+
+		add_core_of = ABK
+
+		add_core_of = SAK
 	}
 	buildings_max_level_factor=1.000
 	manpower=157200

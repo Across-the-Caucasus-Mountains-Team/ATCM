@@ -1,9 +1,7 @@
 state={
 	id=80
 	name="STATE_80"
-	provinces={
-		3872 5423 5961 8670 8956 12011 12041 12081 12093 12106 
-	}
+	provinces = { 2952 3872 5423 5961 8670 8956 12011 12041 12081 12093 12106 }
 	resources = {
 		oil = 25
 	}
@@ -11,10 +9,10 @@ state={
 		add_extra_state_shared_building_slots = 3
 	owner = AZR
 	add_core_of = AZR
-	victory_points = { 3872 50 }
-	victory_points = { 5423 2 }
-	victory_points = { 8670 2 }
-	victory_points = { 12081 2 }
+
+
+
+
 				buildings = {
 			infrastructure = 5
 			industrial_complex = 5
@@ -27,9 +25,21 @@ state={
 				naval_base = 5
 				}
 		}
+
+		victory_points = { 3872 40 }
+		victory_points = { 5423 2 }
+		victory_points = { 8670 2 }
+		victory_points = { 12081 1 }
+		victory_points = { 5961 2 }
+		victory_points = { 12093 3 }
+		victory_points = { 12011 1 }
+		victory_points = { 8956 1 }
+		victory_points = { 12106 1 }
+		victory_points = { 12041 1 }
+		victory_points = { 2952 2 }
 	}
 	buildings_max_level_factor=1.000
-        manpower=1547300
-        state_category = megalopolis
+		manpower=1547300
+		state_category = megalopolis
 		local_supplies=0.2
 }

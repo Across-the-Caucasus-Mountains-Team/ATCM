@@ -2,16 +2,22 @@ state={
 	id=74
 	name="STATE_74"
 	provinces={
-		1132 
+		1132
 	}
 	history={
 	owner = ARM
 	add_core_of = ARM
-	
+
 		buildings = {
 			infrastructure = 1
-		}}
+		}
+		1996.1.1 = { controller = AZR }
+
+
+
+		victory_points = { 1132 1 }
+	}
 	buildings_max_level_factor=1.000
-        manpower=2800
-        state_category = town
+		manpower=2800
+		state_category = town
 }

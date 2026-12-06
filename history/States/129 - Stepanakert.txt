@@ -2,7 +2,7 @@ state={
 	id=129
 	name="STATE_129"
 	provinces={
-		1712 7372 12571 12588 
+		1712 7372 12571 12588
 	}
 	history={
 	owner = ARS
@@ -12,8 +12,13 @@ state={
 		buildings = {
 		infrastructure = 3
 		industrial_complex = 1
-		arms_factory = 1		air_base = 1
+		arms_factory = 1
+
 	}
+
+
+
+		victory_points = { 12571 20 }
 	}
 	manpower=56900
 	buildings_max_level_factor=1.000

@@ -1,24 +1,22 @@
 state={
 	id=48
 	name="STATE_48"
-	provinces={
-		2649 4518 5650 5711 7668 8377 11353 11357 11370 
-	}
+	provinces = { 2153 2649 4518 5650 5711 7668 8377 11353 11357 11370 }
 	resources = {
 		oil = 15
 	}
-	
-	
+
+
 	history={
 	owner = SAK
 	add_core_of = SAK
-	victory_points = { 5711 50 }
-	victory_points = { 7668 2 }
-	victory_points = { 5650 2 }
-	victory_points = { 8377 2 }
-	victory_points = { 11357 2 }
-	victory_points = { 11370 2 }
-	victory_points = { 11353 2 }
+
+
+
+
+
+
+
 				buildings = {
 			infrastructure = 5
 			industrial_complex = 5
@@ -26,6 +24,17 @@ state={
 			fuel_silo = 1
 			air_base = 4
 		}
+
+		victory_points = { 5711 42 }
+		victory_points = { 7668 2 }
+		victory_points = { 5650 2 }
+		victory_points = { 8377 2 }
+		victory_points = { 11357 2 }
+		victory_points = { 11370 2 }
+		victory_points = { 11353 3 }
+		victory_points = { 4518 2 }
+		victory_points = { 2649 2 }
+		victory_points = { 2153 3 }
 	}
 	manpower=1283000
 	buildings_max_level_factor=1.000
