@@ -13640,11 +13640,11 @@
 13639;238;246;89;land;true;plains;1
 13640;226;235;203;land;true;desert;1
 13641;9;45;11;sea;false;ocean;0
-13642;20;20;48;land;true;industrial;1
+13642;20;20;48;sea;false;ocean;0
 13643;3;55;4;sea;false;ocean;0
 13644;50;21;19;sea;false;ocean;0
 13645;39;36;18;sea;true;ocean;0
-13646;40;7;0;land;true;industrial;1
+13646;40;7;0;sea;false;ocean;0
 13647;17;67;7;sea;false;ocean;0
 13648;17;45;20;sea;true;ocean;0
 13649;22;23;52;sea;false;ocean;0
@@ -13652,7 +13652,7 @@
 13651;25;26;6;sea;false;ocean;0
 13652;5;66;23;sea;false;ocean;0
 13653;79;11;7;sea;false;ocean;0
-13654;24;43;18;land;true;urban;1
+13654;24;43;18;sea;false;ocean;0
 13655;46;15;33;sea;false;ocean;0
 13656;36;4;35;sea;false;ocean;0
 13657;10;0;58;sea;false;ocean;0
@@ -13716,7 +13716,7 @@
 13715;44;17;17;sea;false;ocean;0
 13716;6;30;48;sea;false;ocean;0
 13717;6;11;66;sea;false;ocean;0
-13718;4;15;62;land;false;plains;1
+13718;4;15;62;sea;true;ocean;0
 13719;38;11;8;sea;false;ocean;0
 13720;0;10;56;sea;false;ocean;0
 13721;17;47;8;sea;true;ocean;0
@@ -15782,3 +15782,7 @@
 15781;46;157;67;land;false;forest;1
 15782;101;193;181;land;false;plains;1
 15783;47;89;113;land;false;plains;1
+15784;242;71;181;land;true;industrial;1
+15785;241;105;63;land;true;industrial;1
+15786;244;168;41;land;true;urban;1
+15787;232;46;99;land;false;plains;1
