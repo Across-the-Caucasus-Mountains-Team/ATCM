@@ -6,6 +6,14 @@
 ### search_filters = {FOCUS_FILTER_MANPOWER}
 ### search_filters = {FOCUS_FILTER_ANNEXATION}
 
+### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+
 focus_tree = {
 	id = Russian_Federation_focus
 	
@@ -21,83 +29,9 @@ focus_tree = {
 	default = no
 
 	focus = {
-		id = RAS_second_presidency_of_eltsin
-		icon = GFX_RAS_Yeltsin_presidency
-		x = 8
-		y = 0
-
-		cost = 5
-
-		ai_will_do = {
-			base = 5
-			factor = 100
-		}
-
-		available = {
-		
-		}
-
-		bypass = {
-
-		}
-
-		allow_branch = {
-			has_country_flag = Eltsin_victory_1996_elections
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		complete_tooltip = {
-
-		}
-
-		completion_reward = {
-			add_stability = 0.05
-		}
-	}
-
-	focus = {
-		id = RAS_form_a_new_government
-		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_second_presidency_of_eltsin }
-		x = 0
-		y = 1
-		relative_position_id = RAS_second_presidency_of_eltsin
-
-		cost = 25
-
-		ai_will_do = {
-			base = 5
-			factor = 100
-		}
-
-		available = {
-		
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		complete_tooltip = {
-
-		}
-
-		completion_reward = {
-		   add_political_power = 25
-		}
-	}
-
-	focus = {
 		id = RAS_lessons_of_the_first_chechen_war
 		icon = GFX_focus_generic_modernize_industry
-		x = 14
+		x = 18
 		y = 0
 
 		cost = 25
@@ -315,88 +249,17 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = RAS_sign_peace_agreement_with_chechnya
-		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_second_presidency_of_eltsin }
-		x = 0
-		y = 2
-		relative_position_id = RAS_second_presidency_of_eltsin
 
-		cost = 25
 
-		ai_will_do = {
-			base = 5
-			factor = 100
-		}
 
-		available = {
-		
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		complete_tooltip = {
-
-		}
-
-		completion_reward = {
-			add_stability = 0.05
-			add_political_power = 35
-			add_war_support = -0.075
-		}
-	}
-
-	focus = {
-		id = RAS_continue_economic_reforms
-		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_sign_peace_agreement_with_chechnya }
-		x = -2
-		y = 1
-		relative_position_id = RAS_sign_peace_agreement_with_chechnya
-
-		cost = 25
-
-		ai_will_do = {
-			base = 5
-			factor = 100
-		}
-
-		available = {
-		
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		complete_tooltip = {
-
-		}
-
-		completion_reward = {
-			add_stability = 0.025
-			add_political_power = 25
-		}
-	}
 
 	focus = {
 		id = RAS_series_of_military_reforms
 		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_sign_peace_agreement_with_chechnya }
-		x = 2
+		prerequisite = { focus = RAS_strengthening_vertical_of_power }
+		x = -5
 		y = 1
-		relative_position_id = RAS_sign_peace_agreement_with_chechnya
+		relative_position_id = RAS_strengthening_vertical_of_power
 
 		cost = 25
 
@@ -433,9 +296,9 @@ focus_tree = {
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_continue_economic_reforms }
 		prerequisite = { focus = RAS_series_of_military_reforms }
-		x = 0
+		x = -5
 		y = 2
-		relative_position_id = RAS_sign_peace_agreement_with_chechnya
+		relative_position_id = RAS_strengthening_vertical_of_power
 
 		cost = 25
 
@@ -487,8 +350,14 @@ focus_tree = {
 		}
 
 		allow_branch = {
-			NOT = {
-				has_country_flag = Eltsin_victory_1996_elections
+			OR = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = SHOW
+				}
+				NOT = {
+					has_country_flag = Eltsin_victory_1996_elections
+				}
 			}
 		}
 
@@ -521,7 +390,7 @@ focus_tree = {
 		id = RAS_failed_blitz
 		icon = GFX_RAS_failed_blitz
 		prerequisite = { focus = RAS_blitz_chechnya }
-		x = 24
+		x = 27
 		y = 9
 
 		cost = 15
@@ -2288,8 +2157,14 @@ focus_tree = {
 				}
 			}
 			has_completed_focus = RAS_black_october
-			NOT = {
-				has_country_flag = Eltsin_victory_1996_elections
+			OR = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = SHOW
+				}
+				NOT = {
+					has_country_flag = Eltsin_victory_1996_elections
+				}
 			}
 		}
 
@@ -2462,8 +2337,14 @@ focus_tree = {
 					has_completed_focus = RAS_parliamentary_resistance
 				}
 			}
-			NOT = {
-				has_country_flag = Eltsin_victory_1996_elections
+			OR = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = SHOW
+				}
+				NOT = {
+					has_country_flag = Eltsin_victory_1996_elections
+				}
 			}
 			has_completed_focus = RAS_black_october
 		}
@@ -2587,8 +2468,14 @@ focus_tree = {
 
 		allow_branch = {
 			has_completed_focus = RAS_supporty_eltcin
-			NOT = {
-				has_country_flag = Eltsin_victory_1996_elections
+			OR = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = SHOW
+				}
+				NOT = {
+					has_country_flag = Eltsin_victory_1996_elections
+				}
 			}
 		}
 
@@ -2633,8 +2520,14 @@ focus_tree = {
 
 		allow_branch = {
 			has_completed_focus = RAS_new_elections
-			NOT = {
-				has_country_flag = Eltsin_victory_1996_elections
+			OR = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = SHOW
+				}
+				NOT = {
+					has_country_flag = Eltsin_victory_1996_elections
+				}
 			}
 		}
 
@@ -2677,8 +2570,14 @@ focus_tree = {
 
 		allow_branch = {
 			has_completed_focus = RAS_new_elections
-			NOT = {
-				has_country_flag = Eltsin_victory_1996_elections
+			OR = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = SHOW
+				}
+				NOT = {
+					has_country_flag = Eltsin_victory_1996_elections
+				}
 			}
 		}
 
@@ -2876,10 +2775,6 @@ focus_tree = {
 			factor = 100
 		}
 
-		available = {
-			always = no
-		}
-
 		bypass = {
 
 		}
@@ -2894,6 +2789,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_stability = 0.05
+			set_country_flag = Eltsin_victory_1996_elections
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
@@ -2901,7 +2797,7 @@ focus_tree = {
 	focus = {
 		id = RAS_new_forgein_politic
 		icon = GFX_RAS_new_forigne_policy
-		x = 23
+		x = 26
 		y = 0
 
 		cost = 25
@@ -4463,5 +4359,1576 @@ focus_tree = {
 	
 		}
 	}
+
+	# After Yeltsin's 1996 election victory
+	# Economic reforms
+	focus = {
+		id = RAS_economic_reform_1997
+		icon = GFX_goal_unknown
+		x = -1
+		y = 8
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_vpk_reform
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_economic_reform_1997 }
+		x = -6
+		y = 1
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_uralvagonzavod_reform
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_vpk_reform }
+		x = -6
+		y = 2
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_kurganmashzavod
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_uralvagonzavod_reform }
+		x = -6
+		y = 3
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_ak_105
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_kurganmashzavod }
+		x = -8
+		y = 4
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_kalashnikov_concern_reform
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_kurganmashzavod }
+		x = -4
+		y = 4
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_new_equipment
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_kalashnikov_concern_reform }
+		prerequisite = { focus = RAS_ak_105 }
+		x = -6
+		y = 5
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_concessions_to_oligarchs
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_economic_reform_1997 }
+		x = 0
+		y = 1
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_oligopoly_of_oligarchs
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_concessions_to_oligarchs }
+		mutually_exclusive = { focus = RAS_open_oligarchy }
+		x = -2
+		y = 2
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_open_oligarchy
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_concessions_to_oligarchs }
+		mutually_exclusive = { focus = RAS_oligopoly_of_oligarchs }
+		x = 2
+		y = 2
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_rosneft_company
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_open_oligarchy focus = RAS_oligopoly_of_oligarchs }
+		x = -2
+		y = 3
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_economic_liberalization
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_open_oligarchy focus = RAS_oligopoly_of_oligarchs }
+		x = 0
+		y = 3
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_gazprom_company
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_open_oligarchy focus = RAS_oligopoly_of_oligarchs }
+		x = 2
+		y = 3
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_market_economy
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_economic_liberalization }
+		prerequisite = { focus = RAS_rosneft_company }
+		prerequisite = { focus = RAS_gazprom_company }
+		x = 0
+		y = 4
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_investments_in_cis
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_economic_reform_1997 }
+		x = 6
+		y = 1
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_donbas_coal
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_investments_in_cis }
+		x = 6
+		y = 2
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_bulba
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_donbas_coal }
+		x = 6
+		y = 3
+		relative_position_id = RAS_economic_reform_1997
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	# Khasavyurt Agreements and domestic policy
+	focus = {
+		id = RAS_khasavyurt_agreements
+		icon = GFX_goal_unknown
+		x = 11
+		y = 0
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_shameful_defeat
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_khasavyurt_agreements }
+		x = 0
+		y = 1
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_strengthening_vertical_of_power
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_shameful_defeat }
+		x = 0
+		y = 2
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_police_reform
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_strengthening_vertical_of_power }
+		x = -2
+		y = 3
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_fight_against_drug_trafficking_afghanistan
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_police_reform }
+		x = -2
+		y = 4
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_media_law_1996
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_strengthening_vertical_of_power }
+		x = 0
+		y = 3
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_pressure_on_ntv_media_group
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_media_law_1996 }
+		x = 0
+		y = 4
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_pension_reform_1997
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_pressure_on_ntv_media_group }
+		x = 0
+		y = 5
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_support_russian_orthodox_church
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_pension_reform_1997 }
+		x = 2
+		y = 6
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_increase_social_benefits
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_pension_reform_1997 }
+		x = -2
+		y = 6
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_preparation_for_elections
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_support_russian_orthodox_church }
+		prerequisite = { focus = RAS_increase_social_benefits }
+		x = 0
+		y = 7
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_learn_from_budyonnovsk
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_strengthening_vertical_of_power }
+		x = 2
+		y = 3
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_creation_unified_counter_terrorism_center
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_learn_from_budyonnovsk }
+		x = 2
+		y = 4
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_yeltsin_successor
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_preparation_for_elections }
+		x = 0
+		y = 8
+		relative_position_id = RAS_khasavyurt_agreements
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	# Relations with Chechnya
+	focus = {
+		id = RAS_chechnya_still_hostile_state
+		icon = GFX_goal_unknown
+		x = 18
+		y = 4
+
+		cost = 25
+		prerequisite = { focus = RAS_optimization_of_expenses_in_the_armed_forces }
+		prerequisite = { focus = RAS_optimization_of_expenses_in_the_aviation }
+		prerequisite = { focus = RAS_optimization_of_expenses_in_the_navy_fleet }
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_special_operations_in_chechnya
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_chechnya_still_hostile_state }
+		x = -2
+		y = 1
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_weapon_supplies_to_separatists
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_chechnya_still_hostile_state }
+		x = 2
+		y = 1
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_support_chechen_opposition_postwar
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_chechnya_still_hostile_state }
+		prerequisite = { focus = RAS_weapon_supplies_to_separatists }
+		prerequisite = { focus = RAS_special_operations_in_chechnya }
+		x = 0
+		y = 2
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_learn_from_mistakes
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_support_chechen_opposition_postwar }
+		x = 0
+		y = 3
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_deploy_aviation
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_learn_from_mistakes }
+		x = -2
+		y = 4
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_organize_supplies
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_learn_from_mistakes }
+		x = 2
+		y = 4
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
+
+	focus = {
+		id = RAS_russian_spetsnaz_attack
+		icon = GFX_goal_unknown
+		prerequisite = { focus = RAS_deploy_aviation }
+		prerequisite = { focus = RAS_organize_supplies }
+		x = 0
+		y = 5
+		relative_position_id = RAS_chechnya_still_hostile_state
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+
+		}
+
+		allow_branch = {
+			has_country_flag = Eltsin_victory_1996_elections
+		}
+	}
 }
+
 
