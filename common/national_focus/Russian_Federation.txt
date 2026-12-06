@@ -6,14 +6,6 @@
 ### search_filters = {FOCUS_FILTER_MANPOWER}
 ### search_filters = {FOCUS_FILTER_ANNEXATION}
 
-### search_filters = {FOCUS_FILTER_POLITICAL}
-### search_filters = {FOCUS_FILTER_RESEARCH}
-### search_filters = {FOCUS_FILTER_INDUSTRY}
-### search_filters = {FOCUS_FILTER_STABILITY}
-### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
-### search_filters = {FOCUS_FILTER_MANPOWER}
-### search_filters = {FOCUS_FILTER_ANNEXATION}
-
 focus_tree = {
 	id = Russian_Federation_focus
 	
@@ -2833,7 +2825,6 @@ focus_tree = {
 		id = RAS_intervantions
 		icon = GFX_RAS_Intervantion
 		prerequisite = { focus = RAS_return_influence_on_postsoviet_area }
-		prerequisite = { focus = RAS_sign_snv }
 		relative_position_id = RAS_new_forgein_politic
 		x = 0
 		y = 2
@@ -2868,10 +2859,47 @@ focus_tree = {
 	}
 
 	focus = {
-		id = RAS_sign_snv
+		id = RAS_relationship_with_the_west
 		icon = GFX_RAS_sing_the_snv_two
 		prerequisite = { focus = RAS_new_forgein_politic }
 		relative_position_id = RAS_new_forgein_politic
+		x = 7
+		y = 1
+
+		cost = 5
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.01
+		}
+	}
+
+	focus = {
+		id = RAS_sign_snv
+		icon = GFX_RAS_sing_the_snv_two
+		prerequisite = { focus = RAS_relationship_with_the_west }
+		relative_position_id = RAS_relationship_with_the_west
 		x = -1
 		y = 1
 
@@ -2910,11 +2938,161 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_nuclear_disarmament_of_Ukraine
+		icon = GFX_RAS_sing_the_snv_two
+		prerequisite = { focus = RAS_sign_snv }
+		relative_position_id = RAS_relationship_with_the_west
+		x = -1
+		y = 2
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}	
+
+	focus = {
+		id = RAS_join_to_mvf
+		icon = GFX_RAS_sing_the_snv_two
+		prerequisite = { focus = RAS_relationship_with_the_west }
+		relative_position_id = RAS_relationship_with_the_west
+		x = 2
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 35
+			custom_effect_tooltip = 21_RAS_tt
+			custom_effect_tooltip = cash_balance_plus_250_tt
+			add_to_variable = {
+				var = cash
+				value = 250
+			}
+		}
+	}
+
+	focus = {
+		id = RAS_participation_in_the_g7
+		icon = GFX_RAS_sing_the_snv_two
+		prerequisite = { focus = RAS_join_to_mvf }
+		relative_position_id = RAS_relationship_with_the_west
+		x = 1
+		y = 2
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 35
+		}
+	}	
+
+	focus = {
+		id = RAS_join_to_europe_council
+		icon = GFX_RAS_sing_the_snv_two
+		prerequisite = { focus = RAS_join_to_mvf }
+		relative_position_id = RAS_relationship_with_the_west
+		x = 3
+		y = 2
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_political_power = 35
+		}
+	}	
+
+	focus = {
 		id = RAS_return_influence_on_postsoviet_area
 		icon = GFX_RAS_Influence_on_post_soviet_lands
 		prerequisite = { focus = RAS_new_forgein_politic }
 		relative_position_id = RAS_new_forgein_politic
-		x = 1
+		x = 0
 		y = 1
 
 		cost = 20
@@ -2975,6 +3153,8 @@ focus_tree = {
 					var = RAS_ARS_influence_value
 					value = 35
 				}
+                news_event = news.42
+
 			}
 		}
 	}
@@ -5047,7 +5227,7 @@ focus_tree = {
 
 	# Khasavyurt Agreements and domestic policy
 	focus = {
-		id = RAS_khasavyurt_agreements
+		id = RAS_second_presidency_of_eltsin
 		icon = GFX_goal_unknown
 		x = 11
 		y = 0
@@ -5085,12 +5265,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = RAS_shameful_defeat
+		id = RAS_form_new_government
 		icon = GFX_goal_unknown
-		prerequisite = { focus = RAS_khasavyurt_agreements }
+		prerequisite = { focus = RAS_second_presidency_of_eltsin }
 		x = 0
 		y = 1
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5127,10 +5307,10 @@ focus_tree = {
 	focus = {
 		id = RAS_strengthening_vertical_of_power
 		icon = GFX_goal_unknown
-		prerequisite = { focus = RAS_shameful_defeat }
+		prerequisite = { focus = RAS_form_new_government }
 		x = 0
 		y = 2
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5170,7 +5350,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_strengthening_vertical_of_power }
 		x = -2
 		y = 3
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5210,7 +5390,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_police_reform }
 		x = -2
 		y = 4
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5250,7 +5430,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_strengthening_vertical_of_power }
 		x = 0
 		y = 3
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5290,7 +5470,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_media_law_1996 }
 		x = 0
 		y = 4
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5330,7 +5510,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_pressure_on_ntv_media_group }
 		x = 0
 		y = 5
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5370,7 +5550,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_pension_reform_1997 }
 		x = 2
 		y = 6
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5410,7 +5590,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_pension_reform_1997 }
 		x = -2
 		y = 6
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5451,7 +5631,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_increase_social_benefits }
 		x = 0
 		y = 7
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5491,7 +5671,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_strengthening_vertical_of_power }
 		x = 2
 		y = 3
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5531,7 +5711,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_learn_from_budyonnovsk }
 		x = 2
 		y = 4
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 
@@ -5571,7 +5751,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_preparation_for_elections }
 		x = 0
 		y = 8
-		relative_position_id = RAS_khasavyurt_agreements
+		relative_position_id = RAS_second_presidency_of_eltsin
 
 		cost = 25
 

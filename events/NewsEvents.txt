@@ -806,3 +806,32 @@ news_event = {
 	trigger = { RAS = { has_country_flag = RAS_khankala_transport_shot_down } }
 	option = { name = news.41.a }
 }
+
+
+#Creation of CSTO
+news_event = {
+	id = news.42
+	title = news.42.t
+	desc = news.42.d
+	picture = GFX_news_event_sign_snv_2
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = news.42.a
+		trigger = { tag = RAS }
+	}
+	option = {
+		name = news.42.b
+		trigger = { tag = CHE }
+	}
+
+	option = {
+		name = news.42.c
+		trigger = {
+		NOT = { OR = { tag = RAS tag = CHE } }
+		}
+	}
+}
