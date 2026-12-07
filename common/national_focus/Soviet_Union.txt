@@ -16,7 +16,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_seventieth_years_of_the_union
-		icon = GFX_RAS_Seventh_years_of_the_Union
+		icon = GFX_RAS_Seventh_years_of_the_Union 
 		x = 15
 		y = 0
 
@@ -47,7 +47,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_continue_perestroika
-		icon = GFX_RAS_continue_perestroika
+		icon = GFX_RAS_continue_perestroika 
 		x = 15
 		y = 1
 		prerequisite = { focus = RAS_seventieth_years_of_the_union }
@@ -121,6 +121,10 @@ focus_tree = {
 				popularity = 0.1
 			}
 			hidden_effect = {
+				every_subject_country = {
+					country_event = { id = soviet_union.19 }
+				}
+
 				country_event = {
 					id = soviet_union.4
 					days = 155

@@ -499,3 +499,30 @@ country_event = {
 		}
 	}
 }
+
+#Referendum in soviet countries
+country_event = {
+	id = soviet_union.19
+	title = soviet_union.19.t
+	desc = soviet_union.19.d
+	picture = GFX_Report_event_SOV_Referendum
+
+	is_triggered_only = yes
+
+	immediate = {
+	
+	}
+    #yes
+	option = {
+		name = soviet_union.19.a
+		add_popularity = {
+			ideology = communism
+			popularity = 0.01
+		}
+	}
+    #no
+	option = {
+		name = soviet_union.19.a
+		add_political_power = 25
+	}	
+}
