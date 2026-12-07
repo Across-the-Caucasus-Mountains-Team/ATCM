@@ -1,15 +1,13 @@
 state={
 	id=15
 	name="STATE_15"
-	provinces={
-		564 901 993 1010 1914 1966 2036 3268 3929 4160 4203 4326 4455 5138 5368 5379 5415 5580 6375 6384 6568 7123 7264 7308 7410 7459 7502 7567 7960 8110 8227 8918 9083 9129 9186 9287 9352 9387 10395 10411 10419 10424 10433 10436 10445 10452 10454 10458 10462 10477 10478 10495 10502 10511 10537 
-	}
-	
-	
+	provinces = { 564 901 993 1010 1914 1966 2036 3268 3929 4160 4203 4326 4455 4716 5003 5138 5368 5379 5415 5580 5585 5730 5826 6006 6109 6135 6329 6370 6375 6384 6441 6568 6941 7123 7264 7308 7410 7459 7502 7567 7581 7593 7960 8110 8227 8639 8693 8702 8728 8918 9083 9129 9186 9287 9352 9387 10395 10411 10419 10424 10433 10436 10445 10452 10454 10458 10462 10477 10478 10495 10502 10511 }
+
+
 	history={
 	owner = RAS
 	add_core_of = RAS
-	victory_points = { 7410 40 }
+	victory_points = { 7410 21 }
 				buildings = {
 			infrastructure = 4
 			industrial_complex = 2
@@ -19,6 +17,25 @@ state={
 				naval_base = 2
 				}
 		}
+
+		victory_points = { 4716 1 }
+		victory_points = { 5003 1 }
+		victory_points = { 5585 1 }
+		victory_points = { 5730 1 }
+		victory_points = { 5826 1 }
+		victory_points = { 6006 1 }
+		victory_points = { 6109 1 }
+		victory_points = { 6135 1 }
+		victory_points = { 6329 1 }
+		victory_points = { 6370 1 }
+		victory_points = { 6441 1 }
+		victory_points = { 6941 1 }
+		victory_points = { 7581 1 }
+		victory_points = { 7593 2 }
+		victory_points = { 8639 1 }
+		victory_points = { 8693 1 }
+		victory_points = { 8702 1 }
+		victory_points = { 8728 1 }
 	}
 	manpower=350000
 	buildings_max_level_factor=1.000

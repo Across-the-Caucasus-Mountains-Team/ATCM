@@ -364,7 +364,7 @@
 363;243;212;213;land;false;hills;1
 364;222;221;202;land;false;hills;1
 365;59;211;250;land;false;plains;1
-366;195;231;224;land;false;hills;1
+366;195;231;224;land;false;urban;1
 367;191;143;182;land;false;mountain;1
 368;22;253;240;land;false;hills;1
 369;244;216;121;land;false;desert;1
@@ -808,7 +808,7 @@
 807;155;184;201;land;false;plains;1
 808;227;93;206;land;false;mountain;1
 809;242;211;232;land;false;desert;1
-810;171;133;232;land;true;plains;1
+810;171;133;232;land;false;forest;1
 811;171;218;209;land;false;mountain;1
 812;248;206;221;land;false;hills;1
 813;115;220;185;land;false;hills;1
@@ -1550,7 +1550,7 @@
 1549;184;169;186;land;false;plains;1
 1550;240;182;86;land;false;desert;1
 1551;216;198;102;land;false;mountain;1
-1552;170;154;242;land;false;hills;1
+1552;170;154;242;land;false;forest;1
 1553;103;177;254;land;false;mountain;1
 1554;245;213;188;land;false;hills;1
 1555;66;194;247;land;false;plains;1
@@ -1867,7 +1867,7 @@
 1866;222;179;182;land;false;hills;1
 1867;212;205;165;land;false;forest;1
 1868;234;233;36;land;false;mountain;1
-1869;104;224;242;land;false;hills;1
+1869;104;224;242;land;false;forest;1
 1870;130;244;161;land;false;hills;1
 1871;205;243;84;land;false;plains;1
 1872;244;209;170;land;false;hills;1
@@ -2196,7 +2196,7 @@
 2195;181;235;176;land;false;hills;1
 2196;145;169;218;land;false;plains;1
 2197;172;172;164;land;false;mountain;1
-2198;105;242;210;land;true;forest;1
+2198;105;242;210;land;false;urban;1
 2199;246;73;238;land;false;mountain;1
 2200;239;227;55;land;false;mountain;1
 2201;244;116;161;land;false;hills;1
@@ -2206,7 +2206,7 @@
 2205;246;47;240;land;false;mountain;1
 2206;251;193;113;land;false;mountain;1
 2207;221;245;200;land;false;plains;1
-2208;228;210;205;land;false;hills;1
+2208;228;210;205;land;true;urban;1
 2209;217;138;182;land;false;hills;1
 2210;244;197;229;land;true;plains;1
 2211;245;233;35;land;false;desert;1
@@ -2799,7 +2799,7 @@
 2798;190;117;213;land;false;mountain;1
 2799;164;145;204;land;false;hills;1
 2800;116;216;234;land;false;mountain;1
-2801;124;173;242;land;false;mountain;1
+2801;124;173;242;land;true;urban;1
 2802;205;243;82;land;false;forest;1
 2803;231;125;200;land;false;mountain;1
 2804;244;64;216;land;false;mountain;1
@@ -3222,7 +3222,7 @@
 3221;225;134;235;land;false;mountain;1
 3222;203;213;220;land;false;hills;1
 3223;226;218;66;land;false;hills;1
-3224;103;229;200;land;false;mountain;1
+3224;103;229;200;land;true;urban;1
 3225;145;248;155;land;false;plains;1
 3226;237;236;159;land;false;hills;1
 3227;238;191;154;land;false;plains;1
@@ -3741,7 +3741,7 @@
 3740;144;151;247;land;false;hills;1
 3741;171;233;226;land;false;mountain;1
 3742;153;150;213;land;false;mountain;1
-3743;210;147;218;land;false;mountain;1
+3743;210;147;218;land;false;forest;1
 3744;123;158;253;land;false;hills;1
 3745;184;182;234;land;false;plains;1
 3746;215;120;251;land;false;hills;1
@@ -3756,7 +3756,7 @@
 3755;230;223;150;land;false;hills;1
 3756;226;190;138;land;false;hills;1
 3757;140;251;246;land;false;hills;1
-3758;190;122;219;land;true;urban;1
+3758;190;122;219;land;false;urban;1
 3759;168;208;126;land;false;mountain;1
 3760;221;90;197;land;false;plains;1
 3761;190;91;251;land;false;mountain;1
@@ -3835,7 +3835,7 @@
 3834;200;75;244;land;true;desert;1
 3835;235;200;81;land;false;mountain;1
 3836;237;213;217;land;false;hills;1
-3837;153;250;139;land;true;plains;1
+3837;153;250;139;land;true;urban;1
 3838;253;131;159;land;false;hills;1
 3839;205;206;179;land;false;hills;1
 3840;227;201;82;land;false;hills;1
@@ -4039,7 +4039,7 @@
 4038;243;231;36;land;false;mountain;1
 4039;246;74;228;land;true;plains;1
 4040;205;230;211;land;false;forest;1
-4041;228;222;122;land;true;marsh;1
+4041;228;222;122;land;true;urban;1
 4042;223;249;154;land;false;plains;1
 4043;185;221;154;land;false;forest;1
 4044;235;247;101;land;false;mountain;1
@@ -4344,7 +4344,7 @@
 4343;208;191;117;land;false;plains;1
 4344;152;207;247;land;false;mountain;1
 4345;212;150;234;land;false;mountain;1
-4346;234;251;89;land;true;forest;1
+4346;234;251;89;land;true;urban;1
 4347;229;251;243;land;false;plains;1
 4348;159;196;150;land;false;plains;1
 4349;218;94;241;land;false;plains;1
@@ -4553,7 +4553,7 @@
 4552;186;82;247;land;false;hills;1
 4553;239;212;128;land;false;desert;1
 4554;162;225;170;land;false;village;1
-4555;222;222;78;land;true;plains;1
+4555;222;222;78;land;false;forest;1
 4556;182;154;223;land;false;desert;1
 4557;190;141;199;land;false;mountain;1
 4558;181;135;233;land;false;plains;1
@@ -4714,7 +4714,7 @@
 4713;197;202;253;land;false;plains;1
 4714;243;240;21;land;false;plains;1
 4715;221;83;203;land;false;plains;1
-4716;213;128;206;land;false;mountain;1
+4716;213;128;206;land;false;forest;1
 4717;218;238;120;land;false;plains;1
 4718;243;153;251;land;false;plains;1
 4719;219;227;163;land;false;mountain;1
@@ -5001,7 +5001,7 @@
 5000;221;161;151;land;false;plains;1
 5001;231;72;241;land;false;mountain;1
 5002;120;216;247;land;false;hills;1
-5003;66;248;206;land;false;mountain;1
+5003;66;248;206;land;false;forest;1
 5004;98;243;191;land;false;forest;1
 5005;238;232;208;land;false;hills;1
 5006;144;225;249;land;false;plains;1
@@ -5583,7 +5583,7 @@
 5582;133;240;148;land;false;plains;1
 5583;65;252;248;land;false;mountain;1
 5584;208;150;203;land;false;mountain;1
-5585;236;105;172;land;true;plains;1
+5585;236;105;172;land;true;forest;1
 5586;171;215;188;land;false;hills;1
 5587;176;174;241;land;false;mountain;1
 5588;235;96;195;land;false;mountain;1
@@ -5728,7 +5728,7 @@
 5727;91;238;177;land;false;mountain;1
 5728;213;171;153;land;false;hills;1
 5729;223;67;248;land;false;plains;1
-5730;155;103;249;land;false;mountain;1
+5730;155;103;249;land;false;forest;1
 5731;244;241;136;land;false;urban;1
 5732;208;208;159;land;false;forest;1
 5733;242;243;136;land;false;plains;1
@@ -5824,7 +5824,7 @@
 5823;158;220;160;land;false;plains;1
 5824;239;69;251;land;false;desert;1
 5825;195;206;149;land;false;plains;1
-5826;222;186;139;land;false;hills;1
+5826;222;186;139;land;true;forest;1
 5827;222;216;214;land;false;plains;1
 5828;251;56;254;land;false;mountain;1
 5829;222;149;150;land;false;plains;1
@@ -6004,7 +6004,7 @@
 6003;116;243;180;land;false;hills;1
 6004;124;223;251;land;false;hills;1
 6005;129;210;225;land;false;hills;1
-6006;205;146;225;land;false;hills;1
+6006;205;146;225;land;true;forest;1
 6007;218;190;210;land;false;hills;1
 6008;207;86;209;land;false;hills;1
 6009;246;178;123;land;false;plains;1
@@ -6107,7 +6107,7 @@
 6106;228;209;223;land;false;plains;1
 6107;149;196;232;land;false;mountain;1
 6108;186;220;192;land;false;hills;1
-6109;146;231;164;land;true;plains;1
+6109;146;231;164;land;true;urban;1
 6110;142;249;190;land;false;mountain;1
 6111;156;142;240;land;false;hills;1
 6112;248;136;134;land;false;mountain;1
@@ -6133,7 +6133,7 @@
 6132;245;210;153;land;false;mountain;1
 6133;246;107;224;land;false;mountain;1
 6134;171;196;175;land;false;forest;1
-6135;177;241;118;land;true;plains;1
+6135;177;241;118;land;true;forest;1
 6136;210;113;184;land;false;hills;1
 6137;202;250;207;land;false;mountain;1
 6138;137;230;143;land;false;hills;1
@@ -6327,7 +6327,7 @@
 6326;168;225;220;land;false;plains;1
 6327;88;227;241;land;false;plains;1
 6328;144;202;172;land;false;plains;1
-6329;242;215;98;land;false;plains;1
+6329;242;215;98;land;true;forest;1
 6330;187;139;179;land;false;hills;1
 6331;227;217;147;land;false;mountain;1
 6332;210;132;186;land;false;mountain;1
@@ -6368,7 +6368,7 @@
 6367;90;214;253;land;false;mountain;1
 6368;21;233;252;land;false;mountain;1
 6369;246;231;169;land;true;forest;1
-6370;247;220;191;land;false;mountain;1
+6370;247;220;191;land;true;forest;1
 6371;246;241;181;land;false;plains;1
 6372;198;229;155;land;false;mountain;1
 6373;201;219;200;land;false;hills;1
@@ -6382,7 +6382,7 @@
 6381;128;246;158;land;false;plains;1
 6382;71;216;240;land;false;hills;1
 6383;253;225;134;land;true;forest;1
-6384;90;168;250;land;true;forest;1
+6384;90;168;250;land;false;forest;1
 6385;220;247;67;land;false;desert;1
 6386;97;226;252;land;false;plains;1
 6387;240;165;174;land;false;mountain;1
@@ -6439,7 +6439,7 @@
 6438;235;207;226;land;false;plains;1
 6439;110;230;186;land;false;plains;1
 6440;237;145;178;land;false;mountain;1
-6441;117;192;207;land;false;mountain;1
+6441;117;192;207;land;true;forest;1
 6442;227;86;196;land;false;plains;1
 6443;253;33;254;land;false;hills;1
 6444;234;209;236;land;false;hills;1
@@ -6566,7 +6566,7 @@
 6565;251;170;186;land;false;forest;1
 6566;169;161;220;land;false;hills;1
 6567;232;172;107;land;false;plains;1
-6568;229;178;173;land;true;forest;1
+6568;229;178;173;land;false;forest;1
 6569;125;230;153;land;false;plains;1
 6570;228;241;78;land;false;plains;1
 6571;155;150;216;land;false;hills;1
@@ -6939,7 +6939,7 @@
 6938;159;245;159;land;false;hills;1
 6939;216;202;230;land;false;mountain;1
 6940;167;196;186;land;false;forest;1
-6941;91;253;235;land;true;plains;1
+6941;91;253;235;land;true;forest;1
 6942;131;137;251;land;false;forest;1
 6943;238;205;113;land;false;plains;1
 6944;236;250;129;land;false;hills;1
@@ -7313,7 +7313,7 @@
 7312;238;238;54;land;false;hills;1
 7313;247;107;250;land;false;mountain;1
 7314;253;144;229;land;false;forest;1
-7315;202;212;206;land;true;urban;1
+7315;202;212;206;land;false;urban;1
 7316;150;207;218;land;false;plains;1
 7317;216;191;115;land;false;hills;1
 7318;151;226;211;land;false;mountain;1
@@ -7579,7 +7579,7 @@
 7578;147;156;229;land;false;hills;1
 7579;245;83;181;land;false;hills;1
 7580;229;232;158;land;false;forest;1
-7581;96;253;206;land;true;plains;1
+7581;96;253;206;land;false;forest;1
 7582;209;200;178;land;false;mountain;1
 7583;199;195;183;land;false;desert;1
 7584;250;178;209;land;false;plains;1
@@ -7591,7 +7591,7 @@
 7590;236;149;201;land;false;mountain;1
 7591;88;208;224;land;false;mountain;1
 7592;203;212;134;land;false;mountain;1
-7593;147;249;240;land;true;plains;1
+7593;147;249;240;land;false;plains;1
 7594;200;115;225;land;false;forest;1
 7595;222;213;94;land;false;plains;1
 7596;131;233;235;land;false;mountain;1
@@ -8637,7 +8637,7 @@
 8636;211;78;217;land;false;forest;1
 8637;68;226;232;land;false;hills;1
 8638;253;254;0;land;false;mountain;1
-8639;167;204;175;land;false;hills;1
+8639;167;204;175;land;false;forest;1
 8640;58;243;242;land;false;mountain;1
 8641;242;64;212;land;false;plains;1
 8642;159;223;119;land;false;mountain;1
@@ -8691,7 +8691,7 @@
 8690;238;113;214;land;false;plains;1
 8691;136;213;169;land;false;mountain;1
 8692;188;246;132;land;false;hills;1
-8693;226;206;145;land;false;hills;1
+8693;226;206;145;land;false;forest;1
 8694;70;212;219;land;false;hills;1
 8695;150;210;160;land;false;plains;1
 8696;152;199;188;land;false;hills;1
@@ -8700,7 +8700,7 @@
 8699;243;171;162;land;false;hills;1
 8700;230;85;244;land;false;mountain;1
 8701;239;52;221;land;false;hills;1
-8702;223;200;234;land;false;hills;1
+8702;223;200;234;land;false;forest;1
 8703;216;254;185;land;false;hills;1
 8704;189;95;249;land;true;desert;1
 8705;80;223;248;land;false;plains;1
@@ -8726,7 +8726,7 @@
 8725;148;201;174;land;false;forest;1
 8726;228;193;113;land;false;mountain;1
 8727;210;210;215;land;false;hills;1
-8728;228;65;231;land;true;marsh;1
+8728;228;65;231;land;false;forest;1
 8729;241;135;143;land;true;desert;1
 8730;167;166;224;land;false;mountain;1
 8731;236;228;240;land;false;forest;1
@@ -8749,7 +8749,7 @@
 8748;228;87;219;land;false;forest;1
 8749;179;191;155;land;false;hills;1
 8750;122;238;188;land;false;mountain;1
-8751;235;121;163;land;false;mountain;1
+8751;235;121;163;land;false;urban;1
 8752;170;248;127;land;false;hills;1
 8753;235;147;221;land;false;forest;1
 8754;177;164;177;land;false;forest;1
@@ -8857,7 +8857,7 @@
 8856;252;158;190;land;false;mountain;1
 8857;80;235;229;land;false;plains;1
 8858;180;205;254;land;false;plains;1
-8859;116;209;205;land;true;marsh;1
+8859;116;209;205;land;false;urban;1
 8860;180;216;167;land;false;hills;1
 8861;242;135;165;land;false;hills;1
 8862;250;162;141;land;false;mountain;1
@@ -8881,7 +8881,7 @@
 8880;252;204;238;land;false;mountain;1
 8881;146;249;212;land;false;hills;1
 8882;168;199;222;land;false;mountain;1
-8883;81;242;226;land;true;forest;1
+8883;81;242;226;land;false;urban;1
 8884;247;241;247;land;false;plains;1
 8885;180;192;197;land;false;forest;1
 8886;98;196;228;land;false;plains;1
@@ -9084,7 +9084,7 @@
 9083;135;143;247;land;false;forest;1
 9084;203;251;151;land;true;forest;1
 9085;191;179;239;land;false;mountain;1
-9086;125;190;192;land;true;forest;1
+9086;125;190;192;land;false;urban;1
 9087;166;135;202;land;false;plains;1
 9088;244;71;248;land;false;hills;1
 9089;32;224;245;land;false;hills;1
@@ -9117,7 +9117,7 @@
 9116;224;125;225;land;false;forest;1
 9117;189;116;203;land;false;forest;1
 9118;251;144;174;land;false;hills;1
-9119;241;229;79;land;true;forest;1
+9119;241;229;79;land;false;urban;1
 9120;232;254;145;land;false;mountain;1
 9121;82;180;248;land;false;mountain;1
 9122;241;76;240;land;false;mountain;1
@@ -9180,7 +9180,7 @@
 9179;234;231;105;land;false;mountain;1
 9180;233;221;202;land;false;plains;1
 9181;169;214;165;land;false;mountain;1
-9182;159;120;232;land;true;plains;1
+9182;159;120;232;land;false;urban;1
 9183;183;216;244;land;false;urban;1
 9184;254;139;115;land;false;plains;1
 9185;125;210;246;land;false;hills;1
@@ -9215,7 +9215,7 @@
 9214;156;191;227;land;false;mountain;1
 9215;221;173;242;land;false;hills;1
 9216;233;230;71;land;false;mountain;1
-9217;220;238;99;land;true;forest;1
+9217;220;238;99;land;false;urban;1
 9218;156;223;139;land;false;forest;1
 9219;43;238;243;land;false;hills;1
 9220;215;161;184;land;false;forest;1
@@ -9298,7 +9298,7 @@
 9297;153;162;228;land;false;plains;1
 9298;213;247;96;land;false;hills;1
 9299;152;133;221;land;false;mountain;1
-9300;179;214;158;land;false;hills;1
+9300;179;214;158;land;false;urban;1
 9301;166;95;243;land;false;hills;1
 9302;178;222;167;land;false;hills;1
 9303;30;247;225;land;false;plains;1
@@ -9333,7 +9333,7 @@
 9332;133;162;218;land;false;forest;1
 9333;77;219;249;land;false;mountain;1
 9334;220;91;247;land;false;mountain;1
-9335;224;196;168;land;true;marsh;1
+9335;224;196;168;land;false;plains;1
 9336;114;214;173;land;false;mountain;1
 9337;177;101;228;land;false;mountain;1
 9338;231;81;196;land;true;forest;1
@@ -9465,7 +9465,7 @@
 9464;197;252;83;land;false;plains;1
 9465;87;231;190;land;false;plains;1
 9466;166;243;144;land;false;plains;1
-9467;244;117;167;land;true;forest;1
+9467;244;117;167;land;false;urban;1
 9468;172;213;154;land;false;hills;1
 9469;253;162;243;land;false;hills;1
 9470;161;175;175;land;false;hills;1
@@ -9526,7 +9526,7 @@
 9525;200;177;204;land;false;plains;1
 9526;202;243;158;land;false;urban;1
 9527;115;245;148;land;true;desert;1
-9528;159;99;252;land;true;plains;1
+9528;159;99;252;land;false;urban;1
 9529;226;238;203;land;false;hills;1
 9530;198;130;186;land;false;mountain;1
 9531;254;199;52;land;false;mountain;1
@@ -9836,7 +9836,7 @@
 9835;149;243;174;land;false;urban;1
 9836;187;164;157;land;false;forest;1
 9837;195;147;252;land;false;plains;1
-9838;153;248;150;land;true;plains;1
+9838;153;248;150;land;false;hills;1
 9839;137;241;207;land;true;forest;1
 9840;119;229;182;land;false;forest;1
 9841;242;199;119;land;false;forest;1
@@ -9904,7 +9904,7 @@
 9903;190;184;208;land;false;plains;1
 9904;91;222;218;land;false;plains;1
 9905;193;185;161;land;false;forest;1
-9906;231;226;92;land;true;plains;1
+9906;231;226;92;land;false;hills;1
 9907;222;192;181;land;false;plains;1
 9908;254;104;239;land;false;plains;1
 9909;207;200;200;land;false;forest;1
@@ -9953,7 +9953,7 @@
 9952;226;140;159;land;false;plains;1
 9953;208;244;135;land;false;forest;1
 9954;144;214;180;land;false;plains;1
-9955;247;76;222;land;true;forest;1
+9955;247;76;222;land;false;plains;1
 9956;218;113;245;land;false;forest;1
 9957;188;165;217;land;true;desert;1
 9958;236;237;37;land;false;forest;1
@@ -10535,7 +10535,7 @@
 10534;204;201;99;land;false;forest;1
 10535;212;173;219;land;false;hills;1
 10536;249;156;249;land;false;plains;1
-10537;223;86;228;land;true;forest;1
+10537;223;86;228;land;false;urban;1
 10538;89;191;226;land;false;plains;1
 10539;193;148;168;land;false;mountain;1
 10540;100;227;217;land;false;plains;1
@@ -10789,7 +10789,7 @@
 10788;231;114;156;land;false;forest;1
 10789;154;204;234;land;false;forest;1
 10790;176;197;146;land;false;forest;1
-10791;234;194;245;land;true;forest;1
+10791;234;194;245;land;false;urban;1
 10792;176;177;233;land;false;forest;1
 10793;227;36;252;land;false;forest;1
 10794;232;193;138;land;false;mountain;1
@@ -10805,7 +10805,7 @@
 10804;160;244;200;land;false;forest;1
 10805;212;218;209;land;false;forest;1
 10806;220;202;193;land;false;mountain;1
-10807;234;164;138;land;false;forest;1
+10807;234;164;138;land;true;forest;1
 10808;253;134;118;land;false;forest;1
 10809;234;98;181;land;false;forest;1
 10810;102;225;183;land;false;hills;1
@@ -10893,8 +10893,8 @@
 10892;164;207;132;land;false;hills;1
 10893;154;251;144;land;false;hills;1
 10894;252;241;129;land;false;mountain;1
-10895;187;238;156;land;true;forest;1
-10896;240;143;234;land;false;forest;1
+10895;187;238;156;land;false;urban;1
+10896;240;143;234;land;true;forest;1
 10897;242;250;220;land;false;mountain;1
 10898;238;195;110;land;false;forest;1
 10899;151;240;149;land;false;hills;1
@@ -10979,7 +10979,7 @@
 10978;170;254;84;land;false;hills;1
 10979;251;117;205;land;false;hills;1
 10980;227;245;33;land;false;forest;1
-10981;152;225;237;land;true;forest;1
+10981;152;225;237;land;false;urban;1
 10982;143;150;242;land;false;hills;1
 10983;128;222;157;land;false;forest;1
 10984;201;103;235;land;false;hills;1
@@ -11047,7 +11047,7 @@
 11046;200;237;99;land;false;plains;1
 11047;235;198;219;land;false;mountain;1
 11048;194;230;86;land;false;mountain;1
-11049;225;226;178;land;false;forest;1
+11049;225;226;178;land;true;forest;1
 11050;194;229;215;land;false;plains;1
 11051;179;178;240;land;false;mountain;1
 11052;114;225;166;land;false;forest;1
@@ -11056,7 +11056,7 @@
 11055;236;212;185;land;false;forest;1
 11056;217;219;148;land;false;plains;1
 11057;242;151;235;land;false;mountain;1
-11058;245;51;217;land;true;forest;1
+11058;245;51;217;land;true;urban;1
 11059;175;93;247;land;false;hills;1
 11060;218;164;202;land;false;mountain;1
 11061;179;237;128;land;false;plains;1
@@ -11241,7 +11241,7 @@
 11240;203;215;165;land;false;mountain;1
 11241;248;209;238;land;false;plains;1
 11242;214;216;100;land;false;mountain;1
-11243;151;215;204;land;true;forest;1
+11243;151;215;204;land;false;urban;1
 11244;233;92;206;land;false;hills;1
 11245;103;169;242;land;false;hills;1
 11246;239;129;198;land;false;forest;1
@@ -11276,7 +11276,7 @@
 11275;206;194;237;land;false;urban;1
 11276;176;238;97;land;false;hills;1
 11277;187;179;156;land;false;hills;1
-11278;117;254;170;land;true;plains;1
+11278;117;254;170;land;false;urban;1
 11279;200;241;236;land;false;hills;1
 11280;199;139;176;land;false;hills;1
 11281;180;240;225;land;false;hills;1
@@ -11318,12 +11318,12 @@
 11317;173;197;234;land;false;hills;1
 11318;205;155;217;land;false;hills;1
 11319;217;214;130;land;false;jungle;1
-11320;231;178;251;land;false;plains;1
+11320;231;178;251;land;true;plains;1
 11321;83;244;199;land;false;hills;1
 11322;183;231;181;land;false;hills;1
 11323;172;161;212;land;false;hills;1
 11324;247;184;160;land;false;hills;1
-11325;216;200;172;land;true;plains;1
+11325;216;200;172;land;false;urban;1
 11326;234;197;126;land;false;mountain;1
 11327;238;174;217;land;false;plains;1
 11328;250;176;138;land;false;hills;1
@@ -11640,7 +11640,7 @@
 11639;243;188;121;land;false;hills;1
 11640;222;254;64;land;false;hills;1
 11641;215;154;150;land;false;hills;1
-11642;225;253;60;land;false;plains;1
+11642;225;253;60;land;true;urban;1
 11643;205;231;197;land;false;mountain;1
 11644;245;120;165;land;false;forest;1
 11645;189;236;235;land;false;mountain;1
@@ -11681,7 +11681,7 @@
 11680;211;68;230;land;false;forest;1
 11681;194;123;234;land;false;mountain;1
 11682;160;199;252;land;false;urban;1
-11683;221;245;148;land;false;plains;1
+11683;221;245;148;land;true;urban;1
 11684;229;150;213;land;false;hills;1
 11685;235;72;203;land;false;plains;1
 11686;237;125;229;land;false;forest;1
@@ -11712,7 +11712,7 @@
 11711;186;240;136;land;false;hills;1
 11712;190;177;203;land;false;plains;1
 11713;241;217;191;land;false;forest;1
-11714;238;230;90;land;true;plains;1
+11714;238;230;90;land;false;urban;1
 11715;199;245;78;land;false;mountain;1
 11716;237;97;245;land;false;plains;1
 11717;189;125;205;land;false;urban;1
@@ -11906,7 +11906,7 @@
 11905;144;215;185;land;false;hills;1
 11906;163;222;148;land;false;hills;1
 11907;213;72;239;land;true;plains;1
-11908;191;241;204;land;true;plains;1
+11908;191;241;204;land;false;urban;1
 11909;175;205;123;land;false;mountain;1
 11910;215;188;186;land;false;urban;1
 11911;159;209;229;land;true;plains;1
@@ -11936,7 +11936,7 @@
 11935;108;226;188;land;false;plains;1
 11936;197;212;92;land;false;hills;1
 11937;71;192;245;land;false;hills;1
-11938;212;213;102;land;false;mountain;1
+11938;212;213;102;land;true;urban;1
 11939;213;240;240;land;false;plains;1
 11940;236;126;165;land;false;mountain;1
 11941;162;197;167;land;false;mountain;1
@@ -12003,7 +12003,7 @@
 12002;254;209;249;land;false;hills;1
 12003;62;243;242;land;false;plains;1
 12004;202;183;177;land;false;plains;1
-12005;218;250;227;land;false;mountain;1
+12005;218;250;227;land;true;urban;1
 12006;213;251;163;land;false;plains;1
 12007;117;212;222;land;false;plains;1
 12008;166;191;242;land;false;plains;1
@@ -12077,9 +12077,9 @@
 12076;223;234;162;land;false;hills;1
 12077;229;235;228;land;false;plains;1
 12078;185;88;231;land;false;mountain;1
-12079;229;210;71;land;true;plains;1
+12079;229;210;71;land;false;hills;1
 12080;142;251;155;land;false;mountain;1
-12081;252;131;155;land;true;urban;1
+12081;252;131;155;land;false;urban;1
 12082;241;254;242;land;false;mountain;1
 12083;207;165;200;land;false;mountain;1
 12084;242;239;238;land;false;mountain;1
@@ -12244,7 +12244,7 @@
 12243;133;254;164;land;false;mountain;1
 12244;203;236;217;land;false;plains;1
 12245;177;203;225;land;false;plains;1
-12246;188;234;203;land;false;mountain;1
+12246;188;234;203;land;false;hills;1
 12247;248;138;140;land;false;hills;1
 12248;234;243;121;land;false;mountain;1
 12249;214;212;189;land;false;urban;1
@@ -12718,7 +12718,7 @@
 12717;252;152;176;land;false;plains;1
 12718;66;227;234;land;false;mountain;1
 12719;236;215;99;land;false;hills;1
-12720;180;196;209;land;true;plains;1
+12720;180;196;209;land;false;hills;1
 12721;244;18;249;land;false;hills;1
 12722;192;251;162;land;false;plains;1
 12723;184;130;233;land;false;hills;1
@@ -13018,7 +13018,7 @@
 13017;239;188;129;land;false;hills;1
 13018;252;141;123;land;false;hills;1
 13019;249;249;237;land;false;hills;1
-13020;250;254;229;land;true;marsh;1
+13020;250;254;229;land;false;hills;1
 13021;250;142;127;land;false;hills;1
 13022;232;181;206;land;false;mountain;1
 13023;244;179;155;land;false;marsh;1
@@ -13156,7 +13156,7 @@
 13155;77;202;232;land;false;plains;1
 13156;185;177;150;land;false;mountain;1
 13157;159;240;176;land;false;hills;1
-13158;241;224;127;land;true;marsh;1
+13158;241;224;127;land;false;hills;1
 13159;136;251;167;land;false;mountain;1
 13160;234;245;161;land;false;hills;1
 13161;102;239;243;land;false;hills;1
@@ -13235,7 +13235,7 @@
 13234;172;102;233;land;false;hills;1
 13235;84;242;220;land;false;mountain;1
 13236;235;149;148;land;false;mountain;1
-13237;251;207;82;land;true;marsh;1
+13237;251;207;82;land;false;plains;1
 13238;128;189;199;land;false;hills;1
 13239;247;127;207;land;false;mountain;1
 13240;241;215;240;land;false;hills;1
@@ -13246,7 +13246,7 @@
 13245;177;186;213;land;false;mountain;1
 13246;208;225;68;land;false;hills;1
 13247;143;244;201;land;false;mountain;1
-13248;214;95;223;land;false;mountain;1
+13248;214;95;223;land;false;hills;1
 13249;89;234;192;land;false;mountain;1
 13250;68;240;193;land;false;plains;1
 13251;245;193;120;land;false;hills;1
@@ -13286,7 +13286,7 @@
 13285;163;182;221;land;false;mountain;1
 13286;159;195;157;land;false;hills;1
 13287;229;238;145;land;false;mountain;1
-13288;185;234;141;land;false;mountain;1
+13288;185;234;141;land;false;hills;1
 13289;111;225;197;land;false;mountain;1
 13290;129;227;157;land;false;mountain;1
 13291;252;229;225;land;false;mountain;1
@@ -13299,14 +13299,14 @@
 13298;228;195;143;land;false;mountain;1
 13299;91;234;223;land;false;hills;1
 13300;207;183;209;land;true;marsh;1
-13301;140;139;222;land;true;marsh;1
+13301;140;139;222;land;false;hills;1
 13302;133;202;186;land;false;mountain;1
 13303;109;210;213;land;false;mountain;1
 13304;142;191;248;land;false;hills;1
 13305;175;231;206;land;false;mountain;1
 13306;248;178;233;land;false;mountain;1
 13307;224;111;205;land;false;mountain;1
-13308;233;178;182;land;false;mountain;1
+13308;233;178;182;land;false;urban;1
 13309;244;129;192;land;false;mountain;1
 13310;209;212;199;land;false;hills;1
 13311;248;191;207;land;false;hills;1
@@ -13361,7 +13361,7 @@
 13360;186;185;166;land;false;mountain;1
 13361;123;148;254;land;false;mountain;1
 13362;210;157;190;land;false;hills;1
-13363;189;187;164;land;true;urban;1
+13363;189;187;164;land;false;urban;1
 13364;242;133;189;land;false;mountain;1
 13365;169;214;214;land;false;plains;1
 13366;149;226;216;land;false;hills;1
@@ -13392,7 +13392,7 @@
 13391;177;153;189;land;false;mountain;1
 13392;178;218;211;land;false;mountain;1
 13393;214;174;115;land;false;mountain;1
-13394;177;188;196;land;true;marsh;1
+13394;177;188;196;land;false;urban;1
 13395;248;224;212;land;false;mountain;1
 13396;147;235;163;land;false;mountain;1
 13397;98;213;200;land;false;mountain;1
@@ -13409,7 +13409,7 @@
 13408;227;233;200;land;false;plains;1
 13409;189;254;104;land;false;hills;1
 13410;204;240;104;land;false;mountain;1
-13411;222;240;217;land;true;plains;1
+13411;222;240;217;land;false;urban;1
 13412;195;203;128;land;false;mountain;1
 13413;129;235;143;land;false;mountain;1
 13414;215;217;175;land;false;mountain;1
@@ -15521,7 +15521,7 @@
 15520;221;79;51;land;false;urban;1
 15521;180;221;104;land;false;plains;1
 15522;35;38;81;lake;false;lakes;0
-15523;7;38;29;land;true;plains;1
+15523;7;38;29;land;false;plains;1
 15524;5;13;57;sea;false;ocean;0
 15525;4;1;21;land;true;plains;1
 15526;18;2;3;sea;false;ocean;0
@@ -15534,7 +15534,7 @@
 15533;8;37;35;sea;false;ocean;0
 15534;13;63;10;sea;false;ocean;0
 15535;33;38;1;sea;false;ocean;0
-15536;23;38;18;land;true;plains;1
+15536;23;38;18;land;false;plains;1
 15537;24;28;5;sea;false;ocean;0
 15538;84;58;15;land;true;plains;1
 15539;37;1;32;land;false;mountain;1

@@ -8,12 +8,12 @@ division_template = {
 		infantry = { x = 0 y = 1 }
         infantry = { x = 1 y = 0 }
 	}
-	
+
 	support = {
 		mortar = { x = 0 y = 0 }
 		ags_platoon = { x = 0 y = 1 }
 	}
-}	
+}
 
 division_template = {
 	name = "militia-divizion"
@@ -25,11 +25,11 @@ division_template = {
 		militia = { x = 0 y = 1 }
 		militia = { x = 0 y = 2 }
 	}
-	
+
 	support = {
 	}
-}	
-	
+}
+
 division_template = {
 	name = "Gory-pekhota-divizion"
 	#Note: precursor to Gebirgs-Divisions
@@ -78,7 +78,7 @@ division_template = {
 
 units = {
 
-	division = {	
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1
@@ -87,8 +87,8 @@ units = {
 		division_template = "pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 2
@@ -97,8 +97,8 @@ units = {
 		division_template = "pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 3
@@ -107,18 +107,18 @@ units = {
 		division_template = "pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 4
 		}
-		location = 10791
+		location = 1757
 		division_template = "pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 5
@@ -127,8 +127,8 @@ units = {
 		division_template = "pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 6
@@ -137,8 +137,8 @@ units = {
 		division_template = "pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1
@@ -147,8 +147,8 @@ units = {
 		division_template = "militia-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 2
@@ -157,8 +157,8 @@ units = {
 		division_template = "militia-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 3
@@ -167,8 +167,8 @@ units = {
 		division_template = "militia-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 4
@@ -177,8 +177,8 @@ units = {
 		division_template = "militia-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 5
@@ -187,8 +187,8 @@ units = {
 		division_template = "militia-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 6
@@ -197,8 +197,8 @@ units = {
 		division_template = "militia-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1
@@ -207,8 +207,8 @@ units = {
 		division_template = "Artilleron-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 2
@@ -217,8 +217,8 @@ units = {
 		division_template = "Artilleron-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 3
@@ -227,18 +227,18 @@ units = {
 		division_template = "Artilleron-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 4
 		}
-		location = 9217
+		location = 10807
 		division_template = "Artilleron-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 5
@@ -247,8 +247,8 @@ units = {
 		division_template = "Artilleron-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1
@@ -257,8 +257,8 @@ units = {
 		division_template = "Gory-pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 2
@@ -267,8 +267,8 @@ units = {
 		division_template = "Gory-pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 3
@@ -277,8 +277,8 @@ units = {
 		division_template = "Gory-pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 4
@@ -287,8 +287,8 @@ units = {
 		division_template = "Gory-pekhota-divizion"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 1
@@ -297,8 +297,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 2
@@ -307,8 +307,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 3
@@ -317,8 +317,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 4
@@ -327,8 +327,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 5
@@ -337,8 +337,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 6
@@ -347,8 +347,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 7
@@ -357,8 +357,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 8
@@ -367,8 +367,8 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-	
-	division = {	
+
+	division = {
 		division_name = {
 			is_name_ordered = yes
 			name_order = 9
@@ -377,4 +377,4 @@ units = {
 		division_template = "Volunteers"
 		start_experience_factor = 0.7
 	}
-}	
+}

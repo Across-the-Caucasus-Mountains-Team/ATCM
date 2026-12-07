@@ -1,23 +1,21 @@
 state={
 	id=121
 	name="STATE_121"
-	provinces={
-		15230 15017 15259 15523 15528 15529 15530 15532 15536 15542 15544 15545 15548 15549 15551 15552 15555 15557 15560 
+	provinces = { 15017 15049 15230 15259 15523 15528 15529 15530 15532 15536 15538 15540 15541 15542 15544 15545 15548 15549 15551 15552 15555 15557 15560 }
+	resources = {
+		steel = 500
+		aluminium = 500
+		rubber = 1000
+		tungsten = 1000
+		chromium = 1000
+		coal = 1000
 	}
-	resources = { 
-		steel = 500 
-		aluminium = 500 
-		rubber = 1000 
-		tungsten = 1000 
-		chromium = 1000 
-		coal = 1000 
-	} 
 	history={
 	owner = WAL
 	add_core_of = WAL
 	}
 	impassable = yes
-	manpower=1
+	manpower = 2
 	buildings_max_level_factor=1.000
 	state_category=town
 	local_supplies=0.000

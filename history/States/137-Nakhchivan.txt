@@ -1,0 +1,29 @@
+state = {
+	id = 137
+	name = "STATE_137"
+	provinces = { 4048 5642 8482 12079 12246 12720 13020 13125 13158 13237 13248 13288 13301 }
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			arms_factory = 1
+			air_base = 2
+		}
+		victory_points = { 8482 15 }
+		victory_points = { 12079 1 }
+		victory_points = { 12246 1 }
+		victory_points = { 12720 1 }
+		victory_points = { 13020 1 }
+		victory_points = { 13158 1 }
+		victory_points = { 13237 2 }
+		victory_points = { 13248 1 }
+		victory_points = { 13288 1 }
+		victory_points = { 13301 1 }
+	}
+	manpower = 60000
+	buildings_max_level_factor = 1.000
+	state_category = town
+	local_supplies = 0.2
+}
