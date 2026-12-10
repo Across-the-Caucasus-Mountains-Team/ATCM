@@ -1,13 +1,13 @@
 state={
 	id=15
 	name="STATE_15"
-	provinces = { 1010 1966 3929 4203 4716 5379 5580 5585 5730 5826 6109 6135 6329 6370 6941 7308 7410 7567 7593 8639 8702 9287 9387 10395 10424 10436 10452 10458 10478 10495 }
+	provinces = { 15712 5826 15713 1010 15714 1966 8702 15715 3929 15716 4203 6109 15717 15718 15719 5379 15720 5580 7593 5585 6370 15721 15722 7308 7410 15723 15724 7567 15725 15726 15727 6941 6329 15728 4716 9287 15729 9387 10395 15730 5730 10424 15731 10436 15732 10452 15733 10458 15734 15735 10478 10495 6135 8639 15736 }
 
 
 	history={
 	owner = RAS
 	add_core_of = RAS
-	victory_points = { 7410 35 }
+	victory_points = { 7410 40 }
 				buildings = {
 			infrastructure = 4
 			industrial_complex = 2
@@ -17,19 +17,6 @@ state={
 				naval_base = 2
 				}
 		}
-
-		victory_points = { 4716 3 }
-		victory_points = { 5585 3 }
-		victory_points = { 5730 5 }
-		victory_points = { 5826 4 }
-		victory_points = { 6109 3 }
-		victory_points = { 6135 4 }
-		victory_points = { 6329 5 }
-		victory_points = { 6370 3 }
-		victory_points = { 6941 5 }
-		victory_points = { 7593 4 }
-		victory_points = { 8639 2 }
-		victory_points = { 8702 3 }
 	}
 	manpower=350000
 	buildings_max_level_factor=1.000
