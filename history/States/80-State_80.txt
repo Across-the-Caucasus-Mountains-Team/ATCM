@@ -1,7 +1,7 @@
 state={
 	id=80
 	name="STATE_80"
-	provinces = { 2952 3872 5423 5961 8670 8956 10537 10791 10895 10981 11058 11243 11278 11325 11642 11683 11714 11908 11938 12005 12011 12041 12081 12093 12106 }
+	provinces = { 2952 3872 5423 5961 8670 8956 10981 11058 11325 11683 11938 12005 12041 12081 12093 12106 }
 	resources = {
 		oil = 25
 	}
@@ -21,37 +21,28 @@ state={
 			synthetic_refinery = 3
 			fuel_silo = 3
 			air_base = 4
-			3872 = {
+			12093 = {
 				naval_base = 5
 				}
 		}
 
-		victory_points = { 3872 26 }
-		victory_points = { 5423 2 }
-		victory_points = { 8670 2 }
-		victory_points = { 12081 1 }
-		victory_points = { 5961 2 }
-		victory_points = { 12093 3 }
-		victory_points = { 12011 1 }
-		victory_points = { 8956 1 }
-		victory_points = { 12106 1 }
-		victory_points = { 12041 1 }
-		victory_points = { 2952 2 }
+		victory_points = { 3872 50 }
+		victory_points = { 5423 4 }
+		victory_points = { 8670 4 }
+		victory_points = { 12081 5 }
+		victory_points = { 5961 5 }
+		victory_points = { 12093 5 }
+		victory_points = { 8956 4 }
+		victory_points = { 12106 4 }
+		victory_points = { 12041 5 }
+		victory_points = { 2952 4 }
 
-		victory_points = { 10537 1 }
-		victory_points = { 10791 1 }
-		victory_points = { 10895 1 }
-		victory_points = { 10981 1 }
-		victory_points = { 11058 1 }
-		victory_points = { 11243 1 }
-		victory_points = { 11278 1 }
-		victory_points = { 11325 1 }
-		victory_points = { 11642 1 }
-		victory_points = { 11683 1 }
-		victory_points = { 11714 1 }
-		victory_points = { 11908 1 }
-		victory_points = { 11938 1 }
-		victory_points = { 12005 1 }
+		victory_points = { 10981 3 }
+		victory_points = { 11058 4 }
+		victory_points = { 11325 4 }
+		victory_points = { 11683 4 }
+		victory_points = { 11938 3 }
+		victory_points = { 12005 4 }
 	}
 	buildings_max_level_factor=1.000
 		manpower=1547300

@@ -1,7 +1,7 @@
 state = {
 	id = 122
 	name = "STATE_122"
-	provinces = { 366 810 1552 1869 2198 2208 2801 3224 3300 3743 3758 3837 4041 4285 4346 4555 5928 7315 8919 9876 9932 }
+	provinces = { 366 810 1869 2198 2208 3224 3743 3837 4041 4285 4346 7315 }
 	history = {
 		owner = RAS
 		add_core_of = RAS
@@ -11,21 +11,18 @@ state = {
 			arms_factory = 1
 			2208 = { naval_base = 3 }
 		}
-		victory_points = { 7315 16 }
-		victory_points = { 366 1 }
-		victory_points = { 810 1 }
-		victory_points = { 1552 1 }
-		victory_points = { 1869 1 }
-		victory_points = { 2198 1 }
-		victory_points = { 2208 1 }
-		victory_points = { 2801 1 }
-		victory_points = { 3224 1 }
-		victory_points = { 3743 1 }
-		victory_points = { 3837 1 }
-		victory_points = { 4041 1 }
-		victory_points = { 4285 1 }
-		victory_points = { 4346 1 }
-		victory_points = { 4555 1 }
+		victory_points = { 7315 25 }
+		victory_points = { 366 3 }
+		victory_points = { 810 5 }
+		victory_points = { 1869 8 }
+		victory_points = { 2198 4 }
+		victory_points = { 2208 5 }
+		victory_points = { 3224 3 }
+		victory_points = { 3743 3 }
+		victory_points = { 3837 5 }
+		victory_points = { 4041 3 }
+		victory_points = { 4285 2 }
+		victory_points = { 4346 5 }
 	}
 	manpower = 185000
 	buildings_max_level_factor = 1.000

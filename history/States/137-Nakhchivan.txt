@@ -1,7 +1,7 @@
 state = {
 	id = 137
 	name = "STATE_137"
-	provinces = { 4048 5642 8482 12079 12246 12720 13020 13125 13158 13237 13248 13288 13301 }
+	provinces = { 8482 12079 12720 13158 13237 }
 	history = {
 		owner = AZR
 		add_core_of = AZR
@@ -11,16 +11,11 @@ state = {
 			arms_factory = 1
 			air_base = 2
 		}
-		victory_points = { 8482 15 }
-		victory_points = { 12079 1 }
-		victory_points = { 12246 1 }
-		victory_points = { 12720 1 }
-		victory_points = { 13020 1 }
-		victory_points = { 13158 1 }
-		victory_points = { 13237 2 }
-		victory_points = { 13248 1 }
-		victory_points = { 13288 1 }
-		victory_points = { 13301 1 }
+		victory_points = { 8482 20 }
+		victory_points = { 12079 3 }
+		victory_points = { 12720 3 }
+		victory_points = { 13158 4 }
+		victory_points = { 13237 3 }
 	}
 	manpower = 60000
 	buildings_max_level_factor = 1.000

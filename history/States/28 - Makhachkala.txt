@@ -1,7 +1,7 @@
 state={
 	id=28
 	name="STATE_28"
-	provinces = { 10776 15784 15785 15786 }
+	provinces = { 10776 1914 1552 1082 }
 
 
 	history={
@@ -19,13 +19,13 @@ state={
 			air_base = 3
 
 
-			15785 = { naval_base = 4 }
+			1552 = { naval_base = 4 }
 		}
 
 		victory_points = { 10776 45 }
-		victory_points = { 15784 5 }
-		victory_points = { 15785 6 }
-		victory_points = { 15786 4 }
+		victory_points = { 1914 5 }
+		victory_points = { 1552 6 }
+		victory_points = { 1082 4 }
 	}
 	buildings_max_level_factor=1.000
 	manpower=330000
