@@ -11,7 +11,7 @@ CHE_first_chechen_war_decision = {
 
 		#Fail trigger
 		available = {
-			RAS = { 
+			RAS = {
 				controls_state = 21
 				controls_state = 20
 			}
@@ -50,10 +50,10 @@ CHE_first_chechen_war_decision = {
 		fire_only_once = yes
 		days_mission_timeout = 20
 		cancel_trigger = { has_global_flag = AfterFirstChechenWar }
-		
+
 		#Fail trigger
 		available = {
-			RAS = { 
+			RAS = {
 				controls_province = 10670
 			}
 		}
@@ -73,7 +73,7 @@ CHE_first_chechen_war_decision = {
 			add_manpower = 350
 		}
 
-		highlight_states = { 
+		highlight_states = {
 			highlight_provinces = { 10670 }
 		}
 	}
@@ -109,7 +109,7 @@ CHE_first_chechen_war_decision = {
 			add_manpower = 250
 		}
 
-		highlight_states = { 
+		highlight_states = {
 			highlight_provinces = { 7335 }
 		}
 	}
@@ -122,10 +122,10 @@ CHE_first_chechen_war_decision = {
 		fire_only_once = yes
 		days_mission_timeout = 20
 		cancel_trigger = { has_global_flag = AfterFirstChechenWar }
-		
+
 		#Fail trigger
 		available = {
-			RAS = { 
+			RAS = {
 				controls_province = 5606
 			}
 		}
@@ -145,7 +145,7 @@ CHE_first_chechen_war_decision = {
 			add_manpower = 150
 		}
 
-		highlight_states = { 
+		highlight_states = {
 			highlight_provinces = { 5606 }
 		}
 	}
@@ -158,10 +158,10 @@ CHE_first_chechen_war_decision = {
 		fire_only_once = yes
 		days_mission_timeout = 20
 		cancel_trigger = { has_global_flag = AfterFirstChechenWar }
-		
+
 		#Fail trigger
 		available = {
-			RAS = { 
+			RAS = {
 				controls_province = 6744
 			}
 		}
@@ -181,7 +181,7 @@ CHE_first_chechen_war_decision = {
 			add_manpower = 150
 		}
 
-		highlight_states = { 
+		highlight_states = {
 			highlight_provinces = { 6744 }
 		}
 	}
@@ -197,7 +197,7 @@ CHE_first_chechen_war_decision = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -208,7 +208,7 @@ CHE_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -218,12 +218,12 @@ CHE_first_chechen_war_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -238,7 +238,7 @@ CHE_first_chechen_war_decision = {
 				type = uniform_equipment_0
 				amount = 2500
 			}
-			add_equipment_to_stockpile = { 
+			add_equipment_to_stockpile = {
 				type = bulletproof_vests_equipment_0
 				amount = 2000
 			}
@@ -270,14 +270,14 @@ CHE_first_chechen_war_decision = {
 				type = mortar_equipment
 				amount = 60
 			}
-			add_equipment_to_stockpile = { 
-				type = support_equipment 
+			add_equipment_to_stockpile = {
+				type = support_equipment
 				amount = 100
 			}
 		}
 
 		ai_will_do = {
-			factor = 40		
+			factor = 40
 		}
 	}
 
@@ -287,12 +287,12 @@ CHE_first_chechen_war_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -302,23 +302,23 @@ CHE_first_chechen_war_decision = {
 		complete_effect = {
 			random_list = {
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_3 
-						producer = RAS 
+					add_equipment_to_stockpile = {
+						type = modern_tank_equipment_3
+						producer = RAS
 						amount = 15
 					}
 				}
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_3 
-						producer = RAS 
+					add_equipment_to_stockpile = {
+						type = modern_tank_equipment_3
+						producer = RAS
 						amount = 8
 					}
 				}
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = modern_tank_equipment_3 
-						producer = RAS 
+					add_equipment_to_stockpile = {
+						type = modern_tank_equipment_3
+						producer = RAS
 						amount = 5
 					}
 				}
@@ -326,7 +326,7 @@ CHE_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -336,12 +336,12 @@ CHE_first_chechen_war_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -351,32 +351,31 @@ CHE_first_chechen_war_decision = {
 		complete_effect = {
 			random_list = {
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = ifv_3_equipment 
-						producer = RAS 
+					add_equipment_to_stockpile = {
+						type = ifv_3_equipment
+						producer = RAS
 						amount = 30
 					}
 				}
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = ifv_3_equipment 
-						producer = RAS 
+					add_equipment_to_stockpile = {
+						type = ifv_3_equipment
+						producer = RAS
 						amount = 22
 					}
 				}
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = ifv_3_equipment 
-						producer = RAS 
+					add_equipment_to_stockpile = {
+						type = ifv_3_equipment
+						producer = RAS
 						amount = 12
 					}
 				}
 			}
 		}
-	}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -386,8 +385,8 @@ CHE_first_chechen_war_decision = {
 
 		cost = 35
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			RAS = {
 				controls_state = 21
@@ -396,7 +395,7 @@ CHE_first_chechen_war_decision = {
 				controls_state = 20
 			}
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -410,14 +409,14 @@ CHE_first_chechen_war_decision = {
 			20 = {
                 add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
 			}
-			add_equipment_to_stockpile = { 
+			add_equipment_to_stockpile = {
 				type = infantry_equipment_2
 				amount = 350
-			}			
+			}
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 
 	}
@@ -428,8 +427,8 @@ CHE_first_chechen_war_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			RAS = {
 				controls_state = 21
@@ -438,7 +437,7 @@ CHE_first_chechen_war_decision = {
 				controls_state = 20
 			}
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -457,7 +456,7 @@ CHE_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 
 		highlight_states = {
@@ -476,14 +475,14 @@ CHE_first_chechen_war_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			RAS = {
 				controls_state = 11
 			}
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -498,7 +497,7 @@ CHE_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 
 		highlight_states = {
@@ -515,59 +514,59 @@ CHE_first_chechen_war_decision = {
 		allowed = {
 			original_tag = CHE
 		}
-		
+
 		available = {
-			OR = { 
+			OR = {
 				NOT = {
-					has_global_flag = FirstChechenWar 
+					has_global_flag = FirstChechenWar
 				}
 			}
 		}
-		
+
 		selectable_mission = no
-		
+
 		activation = {
 			always = no
 		}
-		
+
 		days_mission_timeout = 30
 		cancel_trigger = { has_global_flag = AfterFirstChechenWar }
 		fire_only_once = no
 		is_good = yes
-		
+
 		timeout_effect = {
 			activate_mission = CHE_monthly_weapon_supplies
 			random_list = {
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = bulletproof_vests_equipment_1 
+					add_equipment_to_stockpile = {
+						type = bulletproof_vests_equipment_1
 						amount = 100
 					}
-					add_equipment_to_stockpile = { 
-						type = uniform_equipment_1 
+					add_equipment_to_stockpile = {
+						type = uniform_equipment_1
 						amount = 250
 					}
 				}
 				10 = {
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment_1 
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
 						amount = 150
 					}
 				}
 				5 = {
 					add_equipment_to_stockpile = {
-						type = support_equipment_1 
+						type = support_equipment_1
 						amount = 30
 					}
 				}
 				5 = {
-					add_equipment_to_stockpile = { 
-						type = manpads_equipment_0 
+					add_equipment_to_stockpile = {
+						type = manpads_equipment_0
 						amount = 8
 					}
 				}
 				5 = {
-					add_equipment_to_stockpile = { 
+					add_equipment_to_stockpile = {
 						type = atgm_equipment_0
 						amount = 8
 					}
@@ -584,7 +583,7 @@ CHE_first_chechen_war_decision = {
 				}
 			}
 		}
-		
+
 		complete_effect = {
 
 		}
@@ -596,11 +595,11 @@ CHE_first_chechen_war_decision = {
 
 		cost = 35
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -621,7 +620,7 @@ CHE_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 40		
+			factor = 40
 		}
 	}
 
@@ -631,12 +630,12 @@ CHE_first_chechen_war_decision = {
 
 		cost = 150
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -652,7 +651,7 @@ CHE_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 }
@@ -665,13 +664,13 @@ CHE_general_staff_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 			has_completed_focus = CHE_start_operation_of_jihad
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -683,8 +682,8 @@ CHE_general_staff_decision = {
 				idea = CHE_operation_jihad_idea
 				days = 90
 			}
-			add_equipment_to_stockpile = { 
-				type = infantry_equipment_1 
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
 				amount = 500
 			}
 			activate_mission = CHE_return_Grozny
@@ -701,7 +700,7 @@ CHE_general_staff_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -713,9 +712,9 @@ CHE_general_staff_decision = {
 		fire_only_once = yes
 		days_mission_timeout = 50
 		cancel_trigger = { has_global_flag = AfterFirstChechenWar }
-		
+
 		available = {
-			NOT = { 
+			NOT = {
 				21 = {
 					is_fully_controlled_by = RAS
 				}
@@ -763,13 +762,13 @@ CHE_operations_outside_of_chechnya_decision = {
 
 		cost = 35
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 			has_completed_focus = CHE_preapare_operation_in_budenovsk
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -779,14 +778,14 @@ CHE_operations_outside_of_chechnya_decision = {
 		complete_effect = {
 			country_event = chechnya.55
 			add_manpower = -160
-			add_equipment_to_stockpile = { 
-				type = infantry_equipment_1 
-				amount = -160 
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = -160
 			}
 		}
 
 		ai_will_do = {
-			factor = 150		
+			factor = 150
 		}
 	}
 
@@ -796,13 +795,13 @@ CHE_operations_outside_of_chechnya_decision = {
 
 		cost = 35
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
 			date > 1995.10.12
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_global_flag = FirstChechenWar
@@ -812,17 +811,17 @@ CHE_operations_outside_of_chechnya_decision = {
 		complete_effect = {
 			country_event = chechnya.61
 			add_manpower = -240
-			add_equipment_to_stockpile = { 
-				type = infantry_equipment_1 
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
 				amount = -240
 			}
 		}
 
 		ai_will_do = {
-			factor = 150		
+			factor = 150
 		}
 	}
-	
+
 }
 
 CHE_peace_negotiations_first_chechen_war_decision = {
@@ -999,8 +998,8 @@ CHE_stability_of_republic_decision = {
 
 		cost = 50
 		fire_only_once = no
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			check_variable = {
 				var = CHE_power_of_opposition_value
@@ -1008,7 +1007,7 @@ CHE_stability_of_republic_decision = {
 				compare = greater_than_or_equals
 			}
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_build_secular_state
@@ -1027,7 +1026,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -1037,8 +1036,8 @@ CHE_stability_of_republic_decision = {
 
 		cost = 25
 		fire_only_once = no
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			check_variable = {
 				var = CHE_power_of_opposition_value
@@ -1046,7 +1045,7 @@ CHE_stability_of_republic_decision = {
 				compare = greater_than_or_equals
 			}
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_build_secular_state
@@ -1066,7 +1065,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -1076,8 +1075,8 @@ CHE_stability_of_republic_decision = {
 
 		cost = 75
 		fire_only_once = no
-		
-		available = {		
+
+		available = {
 			tag = CHE
 			check_variable = {
 				var = CHE_power_of_opposition_value
@@ -1085,7 +1084,7 @@ CHE_stability_of_republic_decision = {
 				compare = greater_than_or_equals
 			}
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_build_secular_state
@@ -1108,7 +1107,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -1117,18 +1116,18 @@ CHE_stability_of_republic_decision = {
 		allowed = {
 			original_tag = CHE
 		}
-		
+
 		available = {
-			OR = { 
+			OR = {
 				NOT = {
 					has_country_flag = CHE_dudayev_dicatorship
 				}
-				has_country_flag = CHEChechenOppositionUprising		
+				has_country_flag = CHEChechenOppositionUprising
 			}
 		}
-		
+
 		selectable_mission = no
-		
+
 		activation = {
 			always = no
 			NOT = {
@@ -1139,11 +1138,11 @@ CHE_stability_of_republic_decision = {
 				}
 			}
 		}
-		
+
 		days_mission_timeout = 7
 		fire_only_once = no
 		is_good = no
-		
+
 		timeout_effect = {
 			activate_mission = CHE_weekly_power_of_opposition_value
 			custom_effect_tooltip = add_CHE_opposition_power_to_var_tt
@@ -1189,7 +1188,7 @@ CHE_stability_of_republic_decision = {
 				max = 100
 			}
 		}
-		
+
 		complete_effect = {
 
 		}
@@ -1229,11 +1228,11 @@ CHE_stability_of_republic_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_russian_threat
@@ -1248,7 +1247,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 
 		highlight_states = {
@@ -1267,11 +1266,11 @@ CHE_stability_of_republic_decision = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_idea = CHE_drug_shortage_crisis_idea
@@ -1291,7 +1290,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -1301,11 +1300,11 @@ CHE_stability_of_republic_decision = {
 
 		cost = 125
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_idea = CHE_drug_shortage_crisis_idea_2
@@ -1321,7 +1320,7 @@ CHE_stability_of_republic_decision = {
 		}
 
 		ai_will_do = {
-			factor = 50		
+			factor = 50
 		}
 	}
 
@@ -1405,6 +1404,7 @@ CHE_islamic_republic_stability_decision = {
 					has_full_control_of_state = 90
 					has_full_control_of_state = 96
 					has_full_control_of_state = 98
+					has_full_control_of_state = 137
 					has_full_control_of_state = 104
 					has_full_control_of_state = 129
 				}
@@ -1452,6 +1452,7 @@ CHE_islamic_republic_stability_decision = {
 				add_state_claim = 90
 				add_state_claim = 96
 				add_state_claim = 98
+				add_state_claim = 137
 				add_state_claim = 104
 				add_state_claim = 110
 				add_state_claim = 111
@@ -1509,7 +1510,7 @@ CHE_islamic_republic_stability_decision = {
 		icon = generic_political_discourse
 		cost = 25
 		state_target = yes
-		targets = { 6 8 9 10 11 12 13 16 17 20 21 22 28 34 44 45 47 49 53 58 64 68 75 76 79 80 81 82 83 90 96 98 104 110 111 120 123 124 125 126 127 128 129 130 131 132 133 134 }
+		targets = { 6 8 9 10 11 12 13 16 17 20 21 22 28 34 44 45 47 49 53 58 64 68 75 76 79 80 81 82 83 90 96 98 137 104 110 111 120 123 124 125 126 127 128 129 130 131 132 133 134 }
 		allowed = { original_tag = CHE }
 		visible = { has_country_flag = CHE_caucasian_caliphate_proclaimed }
 		target_trigger = {
@@ -1605,6 +1606,7 @@ CHE_islamic_republic_stability_decision = {
 				90 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				96 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				98 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				137 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				104 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				129 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 			}
@@ -1641,7 +1643,9 @@ CHE_islamic_republic_stability_decision = {
 			owns_state = 96
 			has_full_control_of_state = 96
 			owns_state = 98
+			owns_state = 137
 			has_full_control_of_state = 98
+			has_full_control_of_state = 137
 			owns_state = 104
 			has_full_control_of_state = 104
 			owns_state = 129
@@ -1664,6 +1668,7 @@ CHE_islamic_republic_stability_decision = {
 			90 = { add_core_of = ROOT }
 			96 = { add_core_of = ROOT }
 			98 = { add_core_of = ROOT }
+			137 = { add_core_of = ROOT }
 			104 = { add_core_of = ROOT }
 			129 = { add_core_of = ROOT }
 		}
@@ -1738,11 +1743,11 @@ CHE_ingushetian_uprising = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_foreign_islamic_volunteers
@@ -1763,7 +1768,7 @@ CHE_ingushetian_uprising = {
 		}
 
 		ai_will_do = {
-			factor = 40		
+			factor = 40
 		}
 	}
 
@@ -1773,11 +1778,11 @@ CHE_ingushetian_uprising = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_investments_of_islamic_countries
@@ -1802,7 +1807,7 @@ CHE_ingushetian_uprising = {
 		}
 
 		ai_will_do = {
-			factor = 40		
+			factor = 40
 		}
 	}
 
@@ -1812,11 +1817,11 @@ CHE_ingushetian_uprising = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_build_islamic_state
@@ -1831,9 +1836,9 @@ CHE_ingushetian_uprising = {
 		}
 
 		ai_will_do = {
-			factor = 40		
+			factor = 40
 		}
-	}	
+	}
 
 
 	CHE_replace_muftii = {
@@ -1842,11 +1847,11 @@ CHE_ingushetian_uprising = {
 
 		cost = 75
 		fire_only_once = yes
-		
-		available = {		
+
+		available = {
 			tag = CHE
 		}
-		
+
 		visible = {
 			tag = CHE
 			has_completed_focus = CHE_fight_with_moderate
@@ -1862,7 +1867,7 @@ CHE_ingushetian_uprising = {
 		}
 
 		ai_will_do = {
-			factor = 40		
+			factor = 40
 		}
 	}
 }

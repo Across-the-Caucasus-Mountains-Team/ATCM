@@ -1,20 +1,18 @@
 state={
 	id=33
 	name="STATE_33"
-	provinces={
-		33 370 545 1217 1979 2370 2399 2792 2820 3177 3586 3668 3719 3925 4309 4385 4452 4979 5443 5967 6111 6132 6471 6543 6798 7024 7648 8786 10897 10969 10970 10979 10989 11009 11071 11076 11083 11095 11135 
-	}
-	
-	
+	provinces = { 33 370 545 1217 1979 2370 2399 2792 2820 3177 3586 3668 3719 3925 4309 4385 4452 4979 5443 5967 6111 6132 6471 6543 6798 7024 7648 8786 10897 10969 10970 10979 10989 11009 11071 11076 11083 11095 11135 13308 13363 }
+
+
 	history={
 	owner = SAK
-	add_core_of = OST
+
 		1996.1.1 = {
-			owner = OST 
+			owner = OST
 			add_core_of = OST
 		}
 	victory_points = { 3719 25 }
-	victory_points = { 545 40 }
+	victory_points = { 545 15 }
 	victory_points = { 11076 2 }
 	victory_points = { 4385 5 }
 	victory_points = { 6543 5 }
@@ -26,12 +24,19 @@ state={
 	victory_points = { 10897 2 }
 	victory_points = { 5967 2 }
 	victory_points = { 370 2 }
-	    	    buildings = {
-	    	infrastructure = 2
-	    	industrial_complex = 1
-	    }
+				buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
 		start_resistance = yes
 		set_resistance = 65
+
+		add_core_of = OST
+
+
+
+		victory_points = { 13308 3 }
+		victory_points = { 13363 3 }
 	}
 	manpower=75800
 	buildings_max_level_factor=1.000
