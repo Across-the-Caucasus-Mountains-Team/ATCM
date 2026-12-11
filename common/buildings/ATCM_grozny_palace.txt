@@ -1,0 +1,24 @@
+buildings = {
+	atcm_grozny_palace = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0
+		icon_frame = 22
+		value = 0
+		is_buildable = no
+		disable_grow_animation = yes
+		only_display_if_exists = yes
+		always_shown = yes
+		drawn_at_distance = yes
+		spawn_point = atcm_grozny_palace_spawn
+		level_cap = { province_max = 1 }
+	}
+}
+
+spawn_points = {
+	atcm_grozny_palace_spawn = {
+		type = province
+		max = 1
+		disable_auto_nudging = yes
+	}
+}

@@ -1,0 +1,19 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_bm21_mesh"
+		file = "gfx/models/units/atcm_bm21/atcm_bm21.mesh"
+		animation = { id = "idle" type = "ATCM_bm21_idle_animation" }
+		animation = { id = "move" type = "ATCM_bm21_move_animation" }
+		animation = { id = "attack" type = "ATCM_bm21_attack_animation" }
+		animation = { id = "training" type = "ATCM_bm21_training_animation" }
+		animation = { id = "death" type = "ATCM_bm21_death_animation" }
+		meshsettings = {
+			name = "ATCM_BM21Shape"
+			index = 0
+			texture_diffuse = "atcm_bm21_diffuse.dds"
+			texture_normal = "atcm_bm21_normal.dds"
+			texture_specular = "atcm_bm21_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}
