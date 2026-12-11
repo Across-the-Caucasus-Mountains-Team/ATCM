@@ -1,36 +1,8 @@
 CHE_vol_init_effect = {
 	if = {
-		limit = { NOT = { has_variable = CHE_fv_org } }
-		set_variable = { CHE_fv_org = 0.02 }
-	}
-	if = {
-		limit = { NOT = { has_variable = CHE_fv_mp } }
-		set_variable = { CHE_fv_mp = 5 }
-	}
-	if = {
-		limit = { NOT = { has_variable = CHE_fv_pp } }
-		set_variable = { CHE_fv_pp = -0.02 }
-	}
-	if = {
-		limit = { NOT = { has_variable = CHE_fv_plan } }
-		set_variable = { CHE_fv_plan = 0.05 }
-	}
-	if = {
 		limit = { NOT = { has_variable = CHE_unso_men } }
 		set_variable = { CHE_unso_men = 0 }
 	}
-	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = CHE_foreign_volunteers_dm } } }
-		add_dynamic_modifier = { modifier = CHE_foreign_volunteers_dm }
-	}
-}
-
-CHE_vol_boost_effect = {
-	CHE_vol_init_effect = yes
-	add_to_variable = { CHE_fv_org = 0.02 }
-	add_to_variable = { CHE_fv_mp = 5 }
-	add_to_variable = { CHE_fv_pp = -0.02 }
-	add_to_variable = { CHE_fv_plan = 0.05 }
 }
 
 CHE_vol_templates_effect = {
@@ -121,14 +93,6 @@ CHE_vol_templates_effect = {
 			}
 		}
 		division_template = {
-			name = "Белые колготки"
-			template_counter = 116
-			is_locked = yes
-			regiments = {
-				white_stockings = { x = 0 y = 0 }
-			}
-		}
-		division_template = {
 			name = "Корпус УНСО: пехота"
 			template_counter = 113
 			regiments = {
@@ -178,9 +142,5 @@ CHE_vol_templates_effect = {
 			}
 		}
 		set_country_flag = CHE_vol_tpl_v23
-		set_division_template_lock = {
-			division_template = "Белые колготки"
-			is_locked = yes
-		}
 	}
 }

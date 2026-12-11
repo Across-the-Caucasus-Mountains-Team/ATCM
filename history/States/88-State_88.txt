@@ -1,9 +1,7 @@
 state={
 	id=88
 	name="STATE_88"
-	provinces={
-		1082 2140 4737 5250 5607 9526 12224 12249 
-	}
+	provinces = { 2140 4737 5250 5607 8751 8859 9086 9182 9335 9526 9528 9838 9955 12249 }
 	resources = {
 		aluminium = 15
 	}
@@ -11,11 +9,11 @@ state={
 	owner = ARM
 	add_core_of = ARM
 	victory_points = { 12249 50 }
-	victory_points = { 5607 2 }
-	victory_points = { 9526 2 }
-	victory_points = { 2140 2 }
-	victory_points = { 5250 2 }
-	victory_points = { 4737 2 }
+	victory_points = { 5607 4 }
+	victory_points = { 9526 4 }
+	victory_points = { 2140 3 }
+	victory_points = { 5250 4 }
+	victory_points = { 4737 4 }
 	    	    buildings = {
 	    	infrastructure = 5
 	    	industrial_complex = 5
@@ -23,6 +21,15 @@ state={
 	    	fuel_silo = 1
 	    	air_base = 4
 	    }
+
+		victory_points = { 8751 4 }
+		victory_points = { 8859 3 }
+		victory_points = { 9086 3 }
+		victory_points = { 9182 3 }
+		victory_points = { 9335 3 }
+		victory_points = { 9528 3 }
+		victory_points = { 9838 3 }
+		victory_points = { 9955 4 }
 	}
 	manpower=1251600
 	buildings_max_level_factor=1.000

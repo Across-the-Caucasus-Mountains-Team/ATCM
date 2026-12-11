@@ -1,0 +1,19 @@
+state = {
+	id = 135
+	name = "STATE_135"
+	provinces = { 12635 }
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		add_core_of = ARM
+		add_core_of = ARS
+		victory_points = { 12635 5 }
+		buildings = {
+			infrastructure = 2
+		}
+		1996.1.1 = { controller = ARS }
+	}
+	manpower = 17000
+	state_category = town
+	buildings_max_level_factor = 1.0
+}
