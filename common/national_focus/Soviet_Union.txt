@@ -155,6 +155,10 @@ focus_tree = {
 		
 		}
 
+		allow_branch = {
+			has_country_flag = hidden
+		}
+
 		bypass = {
 
 		}
@@ -287,7 +291,7 @@ focus_tree = {
 	focus = {
 		id = RAS_Problems_in_the_west
 		icon = GFX_RAS_problems_in_the_west
-		x = 10
+		x = 11
 		y = 3
 		prerequisite = { focus = RAS_hold_a_referendum }
 
@@ -319,8 +323,8 @@ focus_tree = {
 
 	focus = {
 		id = RAS_Slavic_Unrest
-		icon = GFX_RAS_Slavic_unrest
-		x = 9
+		icon = GFX_RAS_Slavic_unrest 
+		x = 10
 		y = 4
 		prerequisite = { focus = RAS_Problems_in_the_west }
 
@@ -351,8 +355,8 @@ focus_tree = {
 
 	focus = {
 		id = RAS_Rise_of_rukh_in_ukraine
-		icon = GFX_RAS_rise_of_Rukh
-		x = 9
+		icon = GFX_RAS_rise_of_Rukh 
+		x = 10
 		y = 6
 		prerequisite = { focus = RAS_Slavic_Unrest }
 
@@ -383,8 +387,8 @@ focus_tree = {
 
 	focus = {
 		id = RAS_Clashes_in_baltics
-		icon = GFX_RAS_Clashes
-		x = 11
+		icon = GFX_RAS_Clashes 
+		x = 12
 		y = 4
 		prerequisite = { focus = RAS_Problems_in_the_west }
 
@@ -416,8 +420,8 @@ focus_tree = {
 
 	focus = {
 		id = RAS_Recognize_Baltic_independence
-		icon = GFX_RAS_recognize_their_independence
-		x = 12
+		icon = GFX_RAS_recognize_their_independence 
+		x = 13
 		y = 5
 		prerequisite = { focus = RAS_Clashes_in_baltics }
 
@@ -452,7 +456,7 @@ focus_tree = {
 	focus = {
 		id = RAS_Retreat_from_baltics
 		icon = GFX_RAS_Retreat_from_baltics
-		x = 11
+		x = 12
 		y = 6
 		prerequisite = { focus = RAS_Clashes_in_baltics }
 
@@ -492,7 +496,7 @@ focus_tree = {
 	focus = {
 		id = RAS_problems_in_the_south
 		icon = GFX_RAS_problems_in_the_south
-		x = 20
+		x = 19
 		y = 3
 		prerequisite = { focus = RAS_hold_a_referendum }
 
@@ -525,7 +529,7 @@ focus_tree = {
 	focus = {
 		id = RAS_Karabakh_issue
 		icon = GFX_RAS_Karabakh_issue
-		x = 21
+		x = 20
 		y = 4
 		prerequisite = { focus = RAS_problems_in_the_south }
 
@@ -558,7 +562,7 @@ focus_tree = {
 	focus = {
 		id = RAS_Protest_in_Chechnya
 		icon = GFX_RAS_Chechen_protest
-		x = 21
+		x = 20
 		y = 6
 		prerequisite = { focus = RAS_Karabakh_issue }
 
@@ -589,8 +593,8 @@ focus_tree = {
 
 	focus = {
 		id = RAS_Clashes_in_south_ossetia
-		icon = GFX_RAS_SO
-		x = 19
+		icon = GFX_RAS_SO 
+		x = 18
 		y = 4
 		prerequisite = { focus = RAS_problems_in_the_south }
 
@@ -623,7 +627,7 @@ focus_tree = {
 	focus = {
 		id = RAS_Secret_aid_to_ossetians
 		icon = GFX_RAS_SO
-		x = 18
+		x = 17
 		y = 5
 		prerequisite = { focus = RAS_Clashes_in_south_ossetia }
 
@@ -669,7 +673,7 @@ focus_tree = {
 	focus = {
 		id = RAS_Rise_of_RTFR_in_Georgia
 		icon = GFX_RAS_RIP_Communist_Georgia
-		x = 19
+		x = 18
 		y = 6
 		prerequisite = { focus = RAS_Clashes_in_south_ossetia }
 
