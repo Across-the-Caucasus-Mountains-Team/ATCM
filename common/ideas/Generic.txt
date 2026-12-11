@@ -1,5 +1,19 @@
 ideas = {
 
+	hidden_ideas = {
+		ATCM_multiplayer_balance_idea = {
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				modifier_army_sub_unit_category_all_armor_speed_factor = -0.5
+				modifier_army_sub_unit_category_mobile_and_mobile_combat_sup_speed_factor = -0.5
+				modifier_army_sub_unit_rocket_artillery_brigade_speed_factor = -0.5
+			}
+		}
+	}
+
 	country = {
 
 		GEN_AI_buff_idea = {
