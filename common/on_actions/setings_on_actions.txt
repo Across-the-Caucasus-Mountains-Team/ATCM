@@ -1,6 +1,14 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = ATCM_multiplayer option = ATCM_MULTIPLAYER_BALANCED }
+				}
+				every_country = { add_ideas = ATCM_multiplayer_balance_idea }
+				CHE = { add_manpower = 2500 }
+				RAS = { add_war_support = 0.2 }
+			}
 
 			if = {
 				limit = {
@@ -42,6 +50,42 @@ on_actions = {
 				}
 
 				set_global_flag = WALL_annex
+			}
+		}
+	}
+
+	on_release_as_free = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = ATCM_multiplayer option = ATCM_MULTIPLAYER_BALANCED } }
+				add_ideas = ATCM_multiplayer_balance_idea
+			}
+		}
+	}
+
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = ATCM_multiplayer option = ATCM_MULTIPLAYER_BALANCED } }
+				add_ideas = ATCM_multiplayer_balance_idea
+			}
+		}
+	}
+
+	on_liberate = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = ATCM_multiplayer option = ATCM_MULTIPLAYER_BALANCED } }
+				add_ideas = ATCM_multiplayer_balance_idea
+			}
+		}
+	}
+
+	on_puppet = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = ATCM_multiplayer option = ATCM_MULTIPLAYER_BALANCED } }
+				add_ideas = ATCM_multiplayer_balance_idea
 			}
 		}
 	}

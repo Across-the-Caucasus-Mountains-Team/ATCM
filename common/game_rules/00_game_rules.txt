@@ -22,6 +22,25 @@ wal = {
 		allow_achievements = yes
 	}
 }
+ATCM_multiplayer = {
+	name = "ATCM_MULTIPLAYER"
+	group = "RULE_MOD_SETTINGS"
+
+	default = {
+		name = "ATCM_MULTIPLAYER_DEFAULT"
+		text = "ATCM_MULTIPLAYER_DEFAULT"
+		desc = "ATCM_MULTIPLAYER_DEFAULT_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_MULTIPLAYER_BALANCED"
+		text = "ATCM_MULTIPLAYER_BALANCED"
+		desc = "ATCM_MULTIPLAYER_BALANCED_DESC"
+		allow_achievements = yes
+	}
+}
+
 allow_wargoals = {
 	name = "RULE_ALLOW_WARGOALS"
 	group = "RULE_GROUP_GENERAL_FOREIGN_POLICY"
