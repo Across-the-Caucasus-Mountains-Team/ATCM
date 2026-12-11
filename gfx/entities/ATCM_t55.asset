@@ -22,18 +22,24 @@ entity = {
 	}
 	state = {
 		name = "attack"
-		animation = "idle"
-		event = { time = 0 node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
+		animation = "fire"
+		looping = no
+		next_state = "attack"
+		event = { time = 0.5 trigger_once = yes keep_particle = no node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
 	}
 	state = {
 		name = "defend"
-		animation = "idle"
-		event = { time = 0 node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
+		animation = "fire"
+		looping = no
+		next_state = "defend"
+		event = { time = 0.5 trigger_once = yes keep_particle = no node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
 	}
 	state = {
 		name = "support_attack"
-		animation = "idle"
-		event = { time = 0 node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
+		animation = "fire"
+		looping = no
+		next_state = "support_attack"
+		event = { time = 0.5 trigger_once = yes keep_particle = no node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
 	}
 	state = { name = "training" animation = "idle" }
 }

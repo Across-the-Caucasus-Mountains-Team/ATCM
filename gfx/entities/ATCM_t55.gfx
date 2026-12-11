@@ -4,6 +4,7 @@ objectTypes = {
 		file = "gfx/models/units/atcm_t55/atcm_t55.mesh"
 		animation = { id = "idle" type = "ATCM_t55_idle_animation" }
 		animation = { id = "move" type = "ATCM_t55_move_animation" }
+		animation = { id = "fire" type = "ATCM_t55_fire_animation" }
 		meshsettings = {
 			name = "ATCM_T55Shape"
 			index = 0
