@@ -1,0 +1,120 @@
+add_namespace = atcm_il76
+
+country_event = {
+	id = atcm_il76.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7601
+		destroy_entity = 7603
+		destroy_entity = 7604
+	}
+}
+
+country_event = {
+	id = atcm_il76.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { destroy_entity = 7602 }
+	option = { name = OK }
+}
+
+# The two entry points are visual only. Keep the anchors within render range
+# throughout a zoom change (the map camera tops out at 3000).
+country_event = {
+	id = atcm_il76.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_global_flag = ATCM_grozny_drop_on_map }
+			ATCM_clear_old_grozny_drop = yes
+		}
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7660 province = 10569 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		create_entity = { entity = ATCM_grozny_il76_left_entity id = 7661 province = 10569 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		create_entity = { entity = ATCM_grozny_il76_right_entity id = 7662 province = 10569 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7660 animation = "fly" }
+		set_entity_animation = { id = 7661 animation = "fly" }
+		set_entity_animation = { id = 7662 animation = "fly" }
+		log = "[ATCM] Grozny: started Il-76 parachute drop"
+		country_event = { id = atcm_il76.8 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_global_flag = ATCM_grozny_landing_on_map }
+			ATCM_clear_old_grozny_landing = yes
+		}
+		create_entity = { entity = ATCM_grozny_il76_arrival_entity id = 7663 province = 10569 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7663 animation = "land" }
+		log = "[ATCM] Grozny: started Il-76 runway landing"
+		# Two different decisions can request a landing. An older cleanup must
+		# leave the newer aircraft alone while its clip is playing.
+		clr_global_flag = ATCM_grozny_recent_arrival
+		set_global_flag = { flag = ATCM_grozny_recent_arrival days = 13 }
+		country_event = { id = atcm_il76.9 days = 14 }
+	}
+	option = { name = OK }
+}
+
+# Cleanup for saves made with the earlier single formation object.
+country_event = {
+	id = atcm_il76.5
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { destroy_entity = 7605 }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_entity_animation = { id = 7611 animation = "idle" }
+		set_entity_animation = { id = 7612 animation = "idle" }
+		set_entity_animation = { id = 7613 animation = "idle" }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7611
+		destroy_entity = 7612
+		destroy_entity = 7613
+	}
+	option = { name = OK }
+}
+
+# The render states hide the geometry at the end of each clip. These delayed
+# events only discard its map handles.
+country_event = {
+	id = atcm_il76.8
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7660
+		destroy_entity = 7661
+		destroy_entity = 7662
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.9
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = ATCM_grozny_recent_arrival } }
+	immediate = { destroy_entity = 7663 }
+	option = { name = OK }
+}

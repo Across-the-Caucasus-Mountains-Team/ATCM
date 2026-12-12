@@ -26,3 +26,124 @@ entity = {
 	pdxmesh = "ATCM_tu95_mesh"
 	scale = 0.404
 }
+
+entity = {
+	name = "ATCM_il76_entity"
+	pdxmesh = "ATCM_il76_mesh"
+	default_state = "idle"
+	scale = 0.46
+	state = {
+		name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
+	}
+	state = {
+		name = "supply" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "supply_drop_particle" keep_particle = yes }
+	}
+	state = {
+		name = "crash" animation = "idle"
+		event = { time = 0 node = "engine1" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2" particle = "explosion_particle" keep_particle = yes }
+	}
+}
+
+entity = {
+	name = "ATCM_il76_overflight_entity"
+	pdxmesh = "ATCM_il76_mesh"
+	default_state = "overflight"
+	scale = 1.0
+	state = { name = "overflight" animation = "overflight" looping = no next_state = "hidden" animation_blend_time = 0 }
+	state = { name = "hidden" animation = "hidden" looping = yes animation_blend_time = 0 }
+}
+
+entity = {
+	name = "ATCM_il76_landing_entity"
+	pdxmesh = "empty_mesh"
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "landing" }
+	state = { name = "hidden" }
+}
+
+# Existing saves may still contain map objects with an explicit drop_* state.
+entity = {
+	name = "ATCM_il76_drop_lead_entity"
+	pdxmesh = "empty_mesh"
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "drop_lead" }
+	state = { name = "hidden" }
+}
+entity = {
+	name = "ATCM_il76_drop_left_entity"
+	pdxmesh = "empty_mesh"
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "drop_left" }
+	state = { name = "hidden" }
+}
+entity = {
+	name = "ATCM_il76_drop_right_entity"
+	pdxmesh = "empty_mesh"
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "drop_right" }
+	state = { name = "hidden" }
+}
+entity = {
+	name = "ATCM_grozny_airdrop_entity"
+	pdxmesh = "empty_mesh"
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "finished" }
+}
+
+# Saved marker names from the attachment-based version.
+entity = {
+	name = "ATCM_grozny_lead_marker_entity"
+	pdxmesh = "empty_mesh"
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "launch" }
+}
+entity = { clone = "ATCM_grozny_lead_marker_entity" name = "ATCM_grozny_left_marker_entity" }
+entity = { clone = "ATCM_grozny_lead_marker_entity" name = "ATCM_grozny_right_marker_entity" }
+
+# The map holds the airport anchor. Movement and visibility of the plane,
+# jumpers and canopies are sampled together by the renderer.
+entity = {
+	name = "ATCM_grozny_il76_lead_entity"
+	pdxmesh = "ATCM_il76_drop_mesh"
+	default_state = "fly"
+	cull_radius = 180
+	scale = 1.0
+	state = { name = "idle" animation = "hidden" animation_blend_time = 0 }
+	state = { name = "fly" animation = "drop_lead" state_time = 17 looping = no next_state = "idle" animation_blend_time = 0 }
+}
+entity = {
+	name = "ATCM_grozny_il76_left_entity"
+	pdxmesh = "ATCM_il76_drop_mesh"
+	default_state = "fly"
+	cull_radius = 180
+	scale = 1.0
+	state = { name = "idle" animation = "hidden" animation_blend_time = 0 }
+	state = { name = "fly" animation = "drop_left" state_time = 17 looping = no next_state = "idle" animation_blend_time = 0 }
+}
+entity = {
+	name = "ATCM_grozny_il76_right_entity"
+	pdxmesh = "ATCM_il76_drop_mesh"
+	default_state = "fly"
+	cull_radius = 180
+	scale = 1.0
+	state = { name = "idle" animation = "hidden" animation_blend_time = 0 }
+	state = { name = "fly" animation = "drop_right" state_time = 17 looping = no next_state = "idle" animation_blend_time = 0 }
+}
+entity = {
+	name = "ATCM_grozny_il76_arrival_entity"
+	pdxmesh = "ATCM_il76_mesh"
+	default_state = "land"
+	cull_radius = 180
+	scale = 1.0
+	state = { name = "idle" animation = "hidden" animation_blend_time = 0 }
+	state = { name = "land" animation = "landing" state_time = 7.79 looping = no next_state = "idle" animation_blend_time = 0 }
+}

@@ -1,0 +1,31 @@
+# Static map objects in saves from the hourly version of the two scenes.
+ATCM_clear_old_grozny_drop = {
+	clr_global_flag = ATCM_grozny_drop_on_map
+	destroy_entity = 7620
+	destroy_entity = 7621
+	destroy_entity = 7622
+	destroy_entity = 7630
+	destroy_entity = 7631
+	destroy_entity = 7632
+	destroy_entity = 7633
+	destroy_entity = 7634
+	destroy_entity = 7635
+	destroy_entity = 7636
+	destroy_entity = 7637
+	destroy_entity = 7638
+	destroy_entity = 7640
+	destroy_entity = 7641
+	destroy_entity = 7642
+	destroy_entity = 7643
+	destroy_entity = 7644
+	destroy_entity = 7645
+	destroy_entity = 7646
+	destroy_entity = 7647
+	destroy_entity = 7648
+}
+
+ATCM_clear_old_grozny_landing = {
+	clr_global_flag = ATCM_grozny_landing_on_map
+	destroy_entity = 7650
+	destroy_entity = 7651
+}

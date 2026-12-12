@@ -1,0 +1,53 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_grozny_airframe_mesh"
+		file = "gfx/models/units/atcm_il76/atcm_grozny_airframe.mesh"
+		meshsettings = {
+			name = "ATCM_grozny_airframeShape"
+			index = 0
+			texture_diffuse = "atcm_il76_diffuse.dds"
+			texture_normal = "atcm_il76_normal.dds"
+			texture_specular = "atcm_il76_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_grozny_jumper_mesh"
+		file = "gfx/models/units/atcm_il76/atcm_grozny_jumper.mesh"
+		meshsettings = {
+			name = "ATCM_grozny_jumperShape"
+			index = 0
+			texture_diffuse = "atcm_il76_chute_diffuse.dds"
+			texture_normal = "atcm_il76_chute_normal.dds"
+			texture_specular = "atcm_il76_chute_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_grozny_canopy_mesh"
+		file = "gfx/models/units/atcm_il76/atcm_grozny_canopy.mesh"
+		meshsettings = {
+			name = "ATCM_grozny_canopyShape"
+			index = 0
+			texture_diffuse = "atcm_il76_chute_diffuse.dds"
+			texture_normal = "atcm_il76_chute_normal.dds"
+			texture_specular = "atcm_il76_chute_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_grozny_gear_mesh"
+		file = "gfx/models/units/atcm_il76/atcm_grozny_gear.mesh"
+		meshsettings = {
+			name = "ATCM_grozny_gearShape"
+			index = 0
+			texture_diffuse = "atcm_il76_diffuse.dds"
+			texture_normal = "atcm_il76_normal.dds"
+			texture_specular = "atcm_il76_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

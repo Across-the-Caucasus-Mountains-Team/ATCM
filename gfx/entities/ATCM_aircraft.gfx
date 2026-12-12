@@ -40,4 +40,46 @@ objectTypes = {
 			shader = "PdxMeshAdvanced"
 		}
 	}
+
+	pdxmesh = {
+		name = "ATCM_il76_mesh"
+		file = "gfx/models/units/atcm_il76/atcm_il76.mesh"
+		animation = { id = "idle" type = "ATCM_il76_idle_animation" }
+		animation = { id = "overflight" type = "ATCM_il76_overflight_animation" }
+		animation = { id = "landing" type = "ATCM_il76_landing_animation" }
+		animation = { id = "hidden" type = "ATCM_il76_hidden_animation" }
+		meshsettings = {
+			name = "ATCM_Il76Shape"
+			index = 0
+			texture_diffuse = "atcm_il76_diffuse.dds"
+			texture_normal = "atcm_il76_normal.dds"
+			texture_specular = "atcm_il76_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_il76_drop_mesh"
+		file = "gfx/models/units/atcm_il76/atcm_il76_drop.mesh"
+		animation = { id = "drop_lead" type = "ATCM_il76_drop_lead_animation" }
+		animation = { id = "drop_left" type = "ATCM_il76_drop_left_animation" }
+		animation = { id = "drop_right" type = "ATCM_il76_drop_right_animation" }
+		animation = { id = "hidden" type = "ATCM_il76_drop_hidden_animation" }
+		meshsettings = {
+			name = "ATCM_Il76DropShape"
+			index = 0
+			texture_diffuse = "atcm_il76_diffuse.dds"
+			texture_normal = "atcm_il76_normal.dds"
+			texture_specular = "atcm_il76_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_Il76DropShape"
+			index = 1
+			texture_diffuse = "atcm_il76_chute_diffuse.dds"
+			texture_normal = "atcm_il76_chute_normal.dds"
+			texture_specular = "atcm_il76_chute_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
 }
