@@ -1,0 +1,16 @@
+entity = {
+	name = "ATCM_su24_scene_entity"
+	pdxmesh = "ATCM_su24_scene_mesh"
+	default_state = "idle"
+	cull_radius = 180
+	state = { name = "idle" animation = "hidden" animation_blend_time = 0 }
+	state = {
+		name = "flyby"
+		animation = "flyby"
+		animation_blend_time = 0
+		state_time = 9
+		looping = no
+		next_state = "idle"
+		event = { time = 3.5 node = "car_fx" particle = "ATCM_su24_carburst_particle" }
+	}
+}

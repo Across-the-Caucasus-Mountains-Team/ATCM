@@ -284,6 +284,10 @@ country_event = {
 		hidden_effect = {
 			retire_character = CHE_Dzhokhar_Dudaev
 			set_global_flag = Dudayev_is_dead
+			if = {
+				limit = { is_ai = yes }
+				country_event = atcm_su24_scene.1
+			}
 			news_event = {
 				id = news.20
 				days = 2
@@ -293,6 +297,16 @@ country_event = {
 
 	option = {
 		name = chechnya.13.a
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				country_event = atcm_su24_scene.1
+			}
+			goto_province = 2960
+			RAS = {
+				goto_province = 2960
+			}
+		}
 		add_popularity = {ideology = nationalism Popularity = -0.10}
 		add_stability = -0.15
 		add_war_support = -0.10

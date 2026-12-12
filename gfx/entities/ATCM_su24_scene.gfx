@@ -1,0 +1,21 @@
+objectTypes = {
+	pdxparticle = {
+		name = "ATCM_su24_carburst_particle"
+		type = "atcm_su24_carburst_file"
+		scale = 1
+	}
+	pdxmesh = {
+		name = "ATCM_su24_scene_mesh"
+		file = "gfx/models/units/atcm_su24_scene/atcm_su24_scene.mesh"
+		animation = { id = "flyby" type = "ATCM_su24_scene_flyby_animation" }
+		animation = { id = "hidden" type = "ATCM_su24_scene_hidden_animation" }
+		meshsettings = {
+			name = "ATCM_Su24SceneShape"
+			index = 0
+			texture_diffuse = "atcm_su24_scene_diffuse.dds"
+			texture_normal = "atcm_su24_scene_normal.dds"
+			texture_specular = "atcm_su24_scene_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

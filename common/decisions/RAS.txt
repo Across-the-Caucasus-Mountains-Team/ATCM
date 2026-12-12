@@ -1923,6 +1923,7 @@ RAS_special_services_decision = {
 	}
 
 	RAS_liquidation_of_dudayev = {
+		highlight_states = { highlight_provinces = { 2960 } }
 
 		icon = GFX_decision_generic_soldie
 		cost = 75

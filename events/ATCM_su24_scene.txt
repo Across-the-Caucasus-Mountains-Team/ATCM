@@ -1,0 +1,38 @@
+add_namespace = atcm_su24_scene
+
+country_event = {
+	id = atcm_su24_scene.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_global_flag = Dudayev_is_dead
+				NOT = { has_global_flag = ATCM_su24_scene_played }
+			}
+			set_global_flag = ATCM_su24_scene_played
+			create_entity = {
+				entity = ATCM_su24_scene_entity
+				id = 7670
+				# Level patch of in-game mountain terrain in province 2960, state 130.
+				x = 2413.0
+				y = 1875.5
+				scale = 0.72
+				rotation = 1.5708
+				min_zoom = 4000
+			}
+			set_entity_animation = { id = 7670 animation = "flyby" }
+			# The render state hides the scene after nine seconds at every game speed.
+			country_event = { id = atcm_su24_scene.2 days = 14 }
+		}
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_su24_scene.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { destroy_entity = 7670 }
+	option = { name = OK }
+}

@@ -67,7 +67,7 @@ technologies = {
 	}
 
 	strategic_airlifter = {
-
+ 
 		enable_equipments = {
 			transport_plane_equipment_3
 		}
@@ -565,36 +565,6 @@ technologies = {
 		is_special_project_tech = yes		
 		ai_will_do = {
 			factor = 1
-		}
-	}
-
-	supersonic_fighter1 = {
-		allow_branch = {
-			has_dlc = "Gotterdammerung"		
-		}
-
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_air_supersonic_jet
-			}
-		}
-		enable_equipments = {
-			supersonic_fighter_equipment_1
-		}
-
-		research_cost = 2
-		start_year = 1950
-
-		categories = {
-			light_air
-			jet_technology
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes		
-		ai_will_do = {
-			factor = 0
 		}
 	}
 

@@ -1,0 +1,136 @@
+particle = {
+	name = "atcm_su24_carburst_file"
+	subsystem = {
+		name = "light"
+		max_amount = 1
+		emitter_type = "point"
+		billboard = yes
+		local_space = yes
+		texture = { file = "gfx/particles/glow.dds" x = 1 y = 1 shader = "ParticleAdditive" }
+		color = { x = 255 y = 224 z = 158 alpha = 245,flash_out }
+		position = { x = 0 y = 0.25 z = 0 }
+		start = 0
+		duration = 0.10
+		emission = 22
+		life = 0.23
+		velocity = 0
+		size = 5.2
+	}
+	subsystem = {
+		name = "dust"
+		max_amount = 18
+		sort = "depth"
+		emitter_type = "sphere"
+		sphere_emitter_radius = { 0.55 0.17 }
+		sphere_emitter_yaw = { 0 180 }
+		sphere_emitter_pitch = { 0 10 }
+		billboard = yes
+		local_space = yes
+		texture = { file = "gfx/particles/cloud_7.dds" x = 1 y = 1 shader = "ParticleAlphaBlend" }
+		color = { x = 155 y = 142 z = 119 alpha = 118,soft_out }
+		position = { x = 0 y = -0.54 z = 0 }
+		start = 0.04
+		duration = 0.23
+		emission = 70
+		velocity_pitch = { 4 4 }
+		velocity_yaw = { 0 180 }
+		velocity = { 1.65 0.45 }
+		life = { 1.35 0.24 }
+		size = { 1.8,grow 0.22 }
+		rotation = { 0 180 }
+	}
+	subsystem = {
+		name = "soot"
+		max_amount = 28
+		sort = "depth"
+		emitter_type = "sphere"
+		sphere_emitter_radius = { 0.34 0.18 }
+		sphere_emitter_yaw = { 0 180 }
+		sphere_emitter_pitch = { 0 75 }
+		billboard = yes
+		local_space = yes
+		texture = { file = "gfx/particles/cloud_7.dds" x = 1 y = 1 shader = "ParticleAlphaBlend" }
+		color = { x = 103,smoke_tone y = 99,smoke_tone z = 95,smoke_tone alpha = 185,soft_out }
+		position = { x = 0.15 y = 0.34 z = 0 }
+		start = 0.18
+		duration = 1.65
+		emission = 15
+		velocity_pitch = { 68 13 }
+		velocity_yaw = { 25 36 }
+		velocity = { 1.43 0.38 }
+		life = { 3.1 0.35 }
+		size = { 3.1,grow 0.42 }
+		rotation = { 0 180 }
+	}
+	subsystem = {
+		name = "flame"
+		max_amount = 14
+		sort = "depth"
+		emitter_type = "sphere"
+		sphere_emitter_radius = { 0.43 0.20 }
+		sphere_emitter_yaw = { 0 180 }
+		sphere_emitter_pitch = { 0 80 }
+		billboard = yes
+		local_space = yes
+		texture = { file = "gfx/particles/fire03_des.dds" x = 1 y = 1 shader = "ParticleAdditive" }
+		color = { x = 255 y = 192,cool z = 104,cool alpha = 245,soft_out }
+		position = { x = 0.14 y = 0.12 z = 0 }
+		start = 0
+		duration = 0.39
+		emission = 34
+		velocity_pitch = { 52 28 }
+		velocity_yaw = { 0 180 }
+		velocity = { 1.50 0.55 }
+		life = { 0.82 0.22 }
+		size = { 2.4,grow 0.34 }
+		rotation = { 0 180 }
+	}
+	subsystem = {
+		name = "embers"
+		max_amount = 14
+		emitter_type = "point"
+		billboard = yes
+		local_space = yes
+		texture = { file = "gfx/particles/glow.dds" x = 1 y = 1 shader = "ParticleAdditive" }
+		color = { x = 255 y = 147 z = 53 alpha = 235,flash_out }
+		position = { x = 0 y = 0.4 z = 0 }
+		start = 0.08
+		duration = 0.25
+		emission = 49
+		velocity_pitch = { 45 32 }
+		velocity_yaw = { 0 180 }
+		velocity = { 3.6 1.6 }
+		life = { 0.67 0.18 }
+		size = { 0.14 0.06 }
+	}
+	animation = {
+		name = "grow"
+		start = 0 duration = 1 repeat = no minValue = 0 maxValue = 1
+		curve = { 0 0.23 0.22 0.61 0.62 0.88 1 1 }
+		op = "MUL" time = "life"
+	}
+	animation = {
+		name = "soft_out"
+		start = 0 duration = 1 repeat = no minValue = 0 maxValue = 1
+		curve = { 0 0.02 0.12 1 0.43 0.82 0.78 0.33 1 0 }
+		op = "MUL" time = "life"
+	}
+	animation = {
+		name = "flash_out"
+		start = 0 duration = 1 repeat = no minValue = 0 maxValue = 1
+		curve = { 0 1 0.14 0.96 0.56 0.36 1 0 }
+		op = "MUL" time = "life"
+	}
+	animation = {
+		name = "cool"
+		start = 0 duration = 1 repeat = no minValue = 0 maxValue = 1
+		curve = { 0 1 0.34 0.85 1 0.33 }
+		op = "MUL" time = "life"
+	}
+	animation = {
+		name = "smoke_tone"
+		start = 0 duration = 1 repeat = no minValue = 0 maxValue = 1
+		curve = { 0 0.46 0.34 0.65 1 1 }
+		op = "MUL" time = "life"
+	}
+}
