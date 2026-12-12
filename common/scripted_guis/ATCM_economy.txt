@@ -201,94 +201,19 @@ scripted_gui = {
 				clr_country_flag = economy_decisions_tab_on
 			}
 			invest_civil_industry_button_click = {
-				if = {
-					limit = {
-						check_variable = { var = cash value = 2500 compare = greater_than_or_equals }
-						NOT = {
-							has_idea = GEN_invest_into_factories_idea
-						}
-					}
-					subtract_from_variable = {
-						var = cash
-						value = 2500
-					}
-					add_timed_idea = {
-						idea = GEN_invest_into_factories_idea
-						days = 90
-					}
-				}
+				ATCM_invest_factories = yes
 			}
 			invest_infrastructure_button_click = {
-				if = {
-					limit = {
-						check_variable = { var = cash value = 1500 compare = greater_than_or_equals }
-						NOT = {
-							has_idea = GEN_invest_into_infrastructure_idea
-						}
-					}
-					subtract_from_variable = {
-						var = cash
-						value = 1500
-					}
-					add_timed_idea = {
-						idea = GEN_invest_into_infrastructure_idea
-						days = 90
-					}
-				}
+				ATCM_invest_infrastructure = yes
 			}
 			invest_ports_button_click = {
-				if = {
-					limit = {
-						check_variable = { var = cash value = 1500 compare = greater_than_or_equals }
-						NOT = {
-							has_idea = GEN_invest_into_ports_idea
-						}
-					}
-					subtract_from_variable = {
-						var = cash
-						value = 1500
-					}
-					add_timed_idea = {
-						idea = GEN_invest_into_ports_idea
-						days = 90
-					}
-				}
+				ATCM_invest_ports = yes
 			}
 			invest_education_button_click = {
-				if = {
-					limit = {
-						check_variable = { var = cash value = 2000 compare = greater_than_or_equals }
-						NOT = {
-							has_idea = GEN_invest_into_education_idea
-						}
-					}
-					subtract_from_variable = {
-						var = cash
-						value = 2000
-					}
-					add_timed_idea = {
-						idea = GEN_invest_into_education_idea
-						days = 90
-					}
-				}
+				ATCM_invest_education = yes
 			}
 			invest_millitray_factories_button_click = {
-				if = {
-					limit = {
-						check_variable = { var = cash value = 3000 compare = greater_than_or_equals }
-						NOT = {
-							has_idea = GEN_invest_into_millitary_factories_idea
-						}
-					}
-					subtract_from_variable = {
-						var = cash
-						value = 3000
-					}
-					add_timed_idea = {
-						idea = GEN_invest_into_millitary_factories_idea
-						days = 90
-					}
-				}
+				ATCM_invest_military_factories = yes
 			}
 			
 		}

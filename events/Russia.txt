@@ -1191,3 +1191,24 @@ country_event = {
 	option = { name = russia.53.a }
 }
 
+country_event = {
+	id = russia.54
+	title = russia.54.t
+	desc = russia.54.d
+	picture = GFX_Report_event_RAS_martial_law
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS }
+	option = { name = russia.54.a }
+}
+
+country_event = {
+	id = russia.55
+	title = russia.55.t
+	desc = russia.55.d
+	picture = GFX_Report_event_chechen_and_russian_soldier
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS }
+	option = { name = russia.55.a }
+}

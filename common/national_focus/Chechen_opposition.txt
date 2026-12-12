@@ -239,6 +239,11 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 25
+			if = {
+				limit = { country_exists = CHE 134 = { is_owned_by = CHE } }
+				transfer_state = 134
+				CHE = { country_event = { id = chechnya.99 hours = 1 } }
+			}
 			load_oob = CHI_argun_forces
 		}
 	}

@@ -663,6 +663,7 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		country_event = { id = chechnya.97 hours = 1 }
 		hidden_effect = {
 			RAS = {
 				country_event = {
@@ -692,6 +693,8 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		set_country_flag = CHE_1991_emergency_lifted
+		country_event = { id = chechnya.98 }
 		news_event = {
 			id = news.27
 			hours = 4
@@ -2500,4 +2503,77 @@ country_event = {
 	fire_only_once = yes
 	trigger = { tag = CHE RAS = { has_country_flag = RAS_khankala_transport_shot_down } }
 	option = { name = chechnya.96.a }
+}
+
+country_event = {
+	id = chechnya.97
+	title = chechnya.97.t
+	desc = chechnya.97.d
+	picture = GFX_Report_event_RAS_martial_law
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CHE
+		country_exists = RAS
+		110 = { is_owned_by = CHE }
+		NOT = { has_war_with = RAS }
+		NOT = { has_country_flag = CHE_1991_emergency_lifted }
+	}
+	immediate = {
+		set_country_flag = CHE_khankala_emergency_active
+		RAS = {
+			transfer_state = 110
+			division_template = {
+				name = "Khankala MVD 1991"
+				regiments = {
+					special_forces_infantry = { x = 0 y = 0 }
+					special_forces_infantry = { x = 0 y = 1 }
+					special_forces_infantry = { x = 0 y = 2 }
+				}
+				is_locked = yes
+			}
+		}
+		110 = {
+			create_unit = {
+				owner = RAS
+				prioritize_location = 10612
+				division = "name = \"Спецназ МВД в Ханкале\" division_template = \"Khankala MVD 1991\" start_manpower_factor = 1.0 start_experience_factor = 0.5 start_equipment_factor = 0.0"
+			}
+		}
+		RAS = { country_event = { id = russia.54 hours = 1 } }
+	}
+	option = { name = chechnya.97.a }
+}
+
+country_event = {
+	id = chechnya.98
+	title = chechnya.98.t
+	desc = chechnya.98.d
+	picture = GFX_Report_event_chechen_and_russian_soldier
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = CHE has_country_flag = CHE_khankala_emergency_active }
+	immediate = {
+		if = {
+			limit = { 110 = { is_owned_by = RAS } }
+			transfer_state = 110
+		}
+		RAS = {
+			delete_unit_template_and_units = { division_template = "Khankala MVD 1991" disband = yes }
+			country_event = { id = russia.55 hours = 1 }
+		}
+		clr_country_flag = CHE_khankala_emergency_active
+	}
+	option = { name = chechnya.98.a }
+}
+
+country_event = {
+	id = chechnya.99
+	title = chechnya.99.t
+	desc = chechnya.99.d
+	picture = GFX_Report_event_opposition_takes_region
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = CHE country_exists = CHI 134 = { is_owned_by = CHI } }
+	option = { name = chechnya.99.a }
 }
