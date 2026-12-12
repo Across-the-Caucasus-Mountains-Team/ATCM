@@ -33,6 +33,39 @@ on_actions = {
 			if = {
 				limit = {
 					tag = RAS
+					has_war_with = CHE
+					has_completed_focus = RAS_blitz_chechnya
+					NOT = { has_completed_focus = RAS_failed_blitz }
+					NOT = { has_active_mission = RAS_failed_blitzkrieg_decision }
+					OR = {
+						has_global_flag = Fail_Blitz_First_ChechenWar
+						AND = {
+							has_global_flag = { flag = FirstChechenWar days > 34 }
+							CHE = {
+								OR = {
+									controls_state = 20
+									controls_state = 21
+									controls_state = 11
+									controls_state = 128
+									controls_state = 16
+									controls_state = 126
+									controls_state = 125
+									controls_state = 124
+									controls_state = 127
+									controls_state = 131
+									controls_state = 133
+									controls_state = 134
+								}
+							}
+						}
+					}
+				}
+				country_event = { id = russia.6 }
+			}
+
+			if = {
+				limit = {
+					tag = RAS
 					has_country_flag = RAS_airborne_operation_started
 					NOT = { has_country_flag = RAS_airborne_operation_finished }
 					NOT = { has_war_with = CHE }

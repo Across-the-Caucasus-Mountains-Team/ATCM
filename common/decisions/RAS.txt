@@ -682,21 +682,20 @@ RAS_first_chechen_war_decision = {
 		
 		#Fail trigger
 		available = {
-			CHE = { 
-				NOT = {
-					controls_state = 20
-					controls_state = 21
-					controls_state = 11
-					controls_state = 128
-					controls_state = 16
-					controls_state = 126
-					controls_state = 125
-					controls_state = 124
-					controls_state = 127
-					controls_state = 131
-					controls_state = 133
-					controls_state = 134
-				}
+			has_war_with = CHE
+			CHE = {
+				NOT = { controls_state = 20 }
+				NOT = { controls_state = 21 }
+				NOT = { controls_state = 11 }
+				NOT = { controls_state = 128 }
+				NOT = { controls_state = 16 }
+				NOT = { controls_state = 126 }
+				NOT = { controls_state = 125 }
+				NOT = { controls_state = 124 }
+				NOT = { controls_state = 127 }
+				NOT = { controls_state = 131 }
+				NOT = { controls_state = 133 }
+				NOT = { controls_state = 134 }
 			}
 		}
 
