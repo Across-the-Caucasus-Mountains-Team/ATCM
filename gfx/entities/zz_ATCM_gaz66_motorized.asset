@@ -1,5 +1,5 @@
 entity = {
-	name = "ATCM_gaz66_entity"
+	name = "ATCM_gaz66_vehicle_entity"
 	pdxmesh = "ATCM_gaz66_mesh"
 	scale = 0.74
 	get_state_from_parent = yes
@@ -31,6 +31,21 @@ entity = {
 
 # The vanilla motorized frame scales the parked vehicle to 70% and stows the infantry on the march.
 entity = {
+	clone = "ATCM_line_infantry_entity"
+	name = "ATCM_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "ATCM_gaz66_dismount_entity" }
+}
+
+entity = {
 	clone = "RAS_infantry_entity"
 	name = "ATCM_gaz66_russian_dismount_entity"
 	scale = 0.60
@@ -48,7 +63,7 @@ entity = {
 	clone = "motorized_entity"
 	name = "RAS_ATCM_gaz66_entity"
 	pdxmesh = "motorized_frame_mesh"
-	attach = { name = "vehicle" vehicle = "ATCM_gaz66_entity" }
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
 	attach = { name = "infantry" infantry = "ATCM_gaz66_russian_dismount_entity" }
 }
 
@@ -56,6 +71,124 @@ entity = {
 	clone = "motorized_entity"
 	name = "CHE_ATCM_gaz66_entity"
 	pdxmesh = "motorized_frame_mesh"
-	attach = { name = "vehicle" vehicle = "ATCM_gaz66_entity" }
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
 	attach = { name = "infantry" infantry = "ATCM_gaz66_chechen_dismount_entity" }
 }
+
+entity = {
+	clone = "SAK_infantry_entity"
+	name = "SAK_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "SAK_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "SAK_gaz66_dismount_entity" }
+}
+
+entity = {
+	clone = "ABK_infantry_entity"
+	name = "ABK_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "ABK_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "ABK_gaz66_dismount_entity" }
+}
+
+entity = {
+	clone = "OST_infantry_entity"
+	name = "OST_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "OST_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "OST_gaz66_dismount_entity" }
+}
+
+entity = {
+	clone = "ARM_infantry_entity"
+	name = "ARM_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "ARM_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "ARM_gaz66_dismount_entity" }
+}
+
+entity = {
+	clone = "AZR_infantry_entity"
+	name = "AZR_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "AZR_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "AZR_gaz66_dismount_entity" }
+}
+
+entity = {
+	clone = "ARS_infantry_entity"
+	name = "ARS_gaz66_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "ARS_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_vehicle_entity" }
+	attach = { name = "infantry" infantry = "ARS_gaz66_dismount_entity" }
+}
+
+entity = { clone = "ATCM_gaz66_entity" name = "TUR_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "PER_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "KAZ_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "TKM_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "GOM_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "ADJ_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "DAG_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "CHI_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "WAL_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "ING_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "ADY_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "KLM_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "KBK_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "KCC_ATCM_gaz66_entity" }
+entity = { clone = "ATCM_gaz66_entity" name = "ISC_ATCM_gaz66_entity" }
+
+entity = { clone = "SAK_ATCM_gaz66_entity" name = "SOV_SAK_ATCM_gaz66_entity" }
+entity = { clone = "ARM_ATCM_gaz66_entity" name = "SOV_ARM_ATCM_gaz66_entity" }
+entity = { clone = "AZR_ATCM_gaz66_entity" name = "SOV_AZR_ATCM_gaz66_entity" }
+entity = { clone = "ARS_ATCM_gaz66_entity" name = "SOV_ARS_ATCM_gaz66_entity" }
+entity = { clone = "RAS_ATCM_gaz66_entity" name = "SOV_RAS_ATCM_gaz66_entity" }
+entity = { clone = "CHE_ATCM_gaz66_entity" name = "SOV_CHE_ATCM_gaz66_entity" }
+entity = { clone = "CHE_ATCM_gaz66_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_gaz66_entity" }
+entity = { clone = "CHE_ATCM_gaz66_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_gaz66_entity" }
+entity = { clone = "DAG_ATCM_gaz66_entity" name = "DAG_1991_ATCM_gaz66_entity" }
+entity = { clone = "DAG_ATCM_gaz66_entity" name = "DAG_1994_ATCM_gaz66_entity" }
+entity = { clone = "DAG_ATCM_gaz66_entity" name = "DAG_communism_ATCM_gaz66_entity" }

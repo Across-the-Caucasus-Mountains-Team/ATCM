@@ -50,16 +50,16 @@ entity = { clone = "CHE_ATCM_special_infantry_entity" name = "CHE_CAUCASIAN_CALI
 entity = { clone = "CHE_ATCM_special_infantry_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_special_infantry_3_entity" }
 entity = { clone = "CHE_ATCM_special_infantry_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_special_infantry_3_entity_snow" }
 
-entity = { clone = "infantry_entity" name = "ATCM_special_infantry_entity" }
-entity = { clone = "infantry_entity" name = "ATCM_special_infantry_entity_snow" }
-entity = { clone = "infantry_2_entity" name = "ATCM_special_infantry_2_entity" }
-entity = { clone = "infantry_2_entity" name = "ATCM_special_infantry_2_entity_snow" }
-entity = { clone = "infantry_3_entity" name = "ATCM_special_infantry_3_entity" }
-entity = { clone = "infantry_3_entity" name = "ATCM_special_infantry_3_entity_snow" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_special_infantry_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_special_infantry_entity_snow" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_special_infantry_2_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_special_infantry_2_entity_snow" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_special_infantry_3_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_special_infantry_3_entity_snow" }
 
-entity = { clone = "asian_gfx_infantry_entity" name = "asian_gfx_ATCM_special_infantry_entity" }
-entity = { clone = "asian_gfx_infantry_entity" name = "asian_gfx_ATCM_special_infantry_entity_snow" }
-entity = { clone = "asian_gfx_infantry_2_entity" name = "asian_gfx_ATCM_special_infantry_2_entity" }
-entity = { clone = "asian_gfx_infantry_2_entity" name = "asian_gfx_ATCM_special_infantry_2_entity_snow" }
-entity = { clone = "asian_gfx_infantry_3_entity" name = "asian_gfx_ATCM_special_infantry_3_entity" }
-entity = { clone = "asian_gfx_infantry_3_entity" name = "asian_gfx_ATCM_special_infantry_3_entity_snow" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_entity_snow" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_2_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_2_entity_snow" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_3_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_3_entity_snow" }

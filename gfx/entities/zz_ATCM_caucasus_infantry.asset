@@ -1,0 +1,122 @@
+entity = {
+	clone = "RAS_infantry_entity"
+	name = "AZR_infantry_entity"
+	pdxmesh = "AZR_infantry_mesh"
+}
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_2_entity" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_2_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_2_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_3_entity" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_3_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_infantry_3_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_entity" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_2_entity" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_2_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_2_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_3_entity" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_3_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "AZR_ATCM_militia_3_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_entity" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_2_entity" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_2_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_2_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_3_entity" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_3_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_infantry_3_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_entity" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_2_entity" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_2_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_2_entity_desert" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_3_entity" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_3_entity_snow" }
+entity = { clone = "AZR_infantry_entity" name = "SOV_AZR_ATCM_militia_3_entity_desert" }
+
+entity = {
+	clone = "RAS_infantry_entity"
+	name = "ARM_infantry_entity"
+	pdxmesh = "ARM_infantry_mesh"
+}
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_2_entity" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_2_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_2_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_3_entity" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_3_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_infantry_3_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_entity" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_2_entity" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_2_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_2_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_3_entity" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_3_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "ARM_ATCM_militia_3_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_entity" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_2_entity" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_2_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_2_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_3_entity" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_3_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_infantry_3_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_entity" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_2_entity" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_2_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_2_entity_desert" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_3_entity" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_3_entity_snow" }
+entity = { clone = "ARM_infantry_entity" name = "SOV_ARM_ATCM_militia_3_entity_desert" }
+
+entity = {
+	clone = "RAS_infantry_entity"
+	name = "ARS_infantry_entity"
+	pdxmesh = "ARS_infantry_mesh"
+}
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_2_entity" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_2_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_2_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_3_entity" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_3_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_infantry_3_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_entity" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_2_entity" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_2_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_2_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_3_entity" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_3_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "ARS_ATCM_militia_3_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_entity" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_2_entity" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_2_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_2_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_3_entity" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_3_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_infantry_3_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_entity" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_2_entity" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_2_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_2_entity_desert" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_3_entity" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_3_entity_snow" }
+entity = { clone = "ARS_infantry_entity" name = "SOV_ARS_ATCM_militia_3_entity_desert" }

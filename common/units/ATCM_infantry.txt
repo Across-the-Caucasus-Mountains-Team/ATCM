@@ -2,7 +2,7 @@ sub_units = {
 
 	infantry = {
 		abbreviation = "INF"
-		sprite = infantry
+		sprite = ATCM_line_infantry
 		map_icon_category = infantry
 		priority = 600
 		ai_priority = 200
@@ -70,7 +70,7 @@ sub_units = {
 	
 	marine = {
 		abbreviation = "MRN"
-		sprite = infantry
+		sprite = ATCM_line_infantry
 		map_icon_category = infantry
 		special_forces = yes
 		marines = yes
@@ -148,7 +148,7 @@ sub_units = {
 
 	marine_commando  = {
 		abbreviation = "MRC"
-		sprite = infantry
+		sprite = ATCM_line_infantry
 		map_icon_category = infantry
 		special_forces = yes
 		marines = yes
@@ -202,7 +202,7 @@ sub_units = {
 
 	mountaineers = {
 		abbreviation = "MTN"
-		sprite = infantry
+		sprite = ATCM_line_infantry
 		map_icon_category = infantry
 		special_forces = yes
 		mountaineers = yes
@@ -284,7 +284,7 @@ sub_units = {
 
 	light_paratrooper = {
 		abbreviation = "LPAR"
-		sprite = infantry
+		sprite = ATCM_line_infantry
 		map_icon_category = infantry
 		special_forces = yes
 		priority = 2
@@ -732,7 +732,7 @@ sub_units = {
 	
 	
 	fake_intel_unit = {
-		sprite = infantry
+		sprite = ATCM_line_infantry
 		map_icon_category = infantry
 		priority = 0
 		ai_priority = 0

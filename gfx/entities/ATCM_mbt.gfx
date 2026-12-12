@@ -1,0 +1,73 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_t72_mesh"
+		file = "gfx/models/units/atcm_mbt/atcm_t72.mesh"
+		animation = { id = "idle" type = "ATCM_t72_idle_animation" }
+		animation = { id = "move" type = "ATCM_t72_move_animation" }
+		animation = { id = "fire" type = "ATCM_t72_fire_animation" }
+		meshsettings = {
+			name = "ATCM_T72Shape"
+			index = 0
+			texture_diffuse = "atcm_t72_diffuse.dds"
+			texture_normal = "atcm_t72_normal.dds"
+			texture_specular = "atcm_t72_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_T72Shape"
+			index = 1
+			texture_diffuse = "atcm_mbt_tracks_diffuse.dds"
+			texture_normal = "atcm_mbt_tracks_normal.dds"
+			texture_specular = "atcm_mbt_tracks_specular.dds"
+			shader = "PdxMeshAdvancedAnim"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_t80_mesh"
+		file = "gfx/models/units/atcm_mbt/atcm_t80.mesh"
+		animation = { id = "idle" type = "ATCM_t80_idle_animation" }
+		animation = { id = "move" type = "ATCM_t80_move_animation" }
+		animation = { id = "fire" type = "ATCM_t80_fire_animation" }
+		meshsettings = {
+			name = "ATCM_T80Shape"
+			index = 0
+			texture_diffuse = "atcm_t80_diffuse.dds"
+			texture_normal = "atcm_t80_normal.dds"
+			texture_specular = "atcm_t80_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_T80Shape"
+			index = 1
+			texture_diffuse = "atcm_mbt_tracks_diffuse.dds"
+			texture_normal = "atcm_mbt_tracks_normal.dds"
+			texture_specular = "atcm_mbt_tracks_specular.dds"
+			shader = "PdxMeshAdvancedAnim"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_t90_mesh"
+		file = "gfx/models/units/atcm_mbt/atcm_t90.mesh"
+		animation = { id = "idle" type = "ATCM_t90_idle_animation" }
+		animation = { id = "move" type = "ATCM_t90_move_animation" }
+		animation = { id = "fire" type = "ATCM_t90_fire_animation" }
+		meshsettings = {
+			name = "ATCM_T90Shape"
+			index = 0
+			texture_diffuse = "atcm_t90_diffuse.dds"
+			texture_normal = "atcm_t90_normal.dds"
+			texture_specular = "atcm_t90_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_T90Shape"
+			index = 1
+			texture_diffuse = "atcm_mbt_tracks_diffuse.dds"
+			texture_normal = "atcm_mbt_tracks_normal.dds"
+			texture_specular = "atcm_mbt_tracks_specular.dds"
+			shader = "PdxMeshAdvancedAnim"
+		}
+	}
+}

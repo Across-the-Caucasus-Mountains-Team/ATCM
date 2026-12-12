@@ -1,0 +1,25 @@
+entity = {
+	clone = "ATCM_t55_entity"
+	name = "ATCM_t72_entity"
+	pdxmesh = "ATCM_t72_mesh"
+	scale = 0.50
+}
+
+entity = {
+	clone = "ATCM_t55_entity"
+	name = "ATCM_t80_entity"
+	pdxmesh = "ATCM_t80_mesh"
+	scale = 0.50
+}
+
+entity = {
+	clone = "ATCM_t55_entity"
+	name = "ATCM_t90_entity"
+	pdxmesh = "ATCM_t90_mesh"
+	scale = 0.50
+}
+
+# The modern_armor battalion uses ATCM_t55 as its base sprite.
+entity = { clone = "ATCM_t72_entity" name = "ATCM_t55_2_entity" }
+entity = { clone = "ATCM_t80_entity" name = "ATCM_t55_3_entity" }
+entity = { clone = "ATCM_t90_entity" name = "ATCM_t55_4_entity" }

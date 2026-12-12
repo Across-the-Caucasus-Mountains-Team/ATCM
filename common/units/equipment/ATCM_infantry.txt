@@ -34,6 +34,7 @@ equipments = {
 		visual_level = 0
 	}
 
+	# All AK upgrades share the country's standard infantry model on the map.
 	infantry_equipment_1 = {
 		year = 1960
 
@@ -56,7 +57,7 @@ equipments = {
 		archetype = infantry_equipment
 		parent = infantry_equipment_1
 		priority = 10
-		visual_level = 2
+		visual_level = 1
 
 		defense = 22
 		breakthrough = 2
@@ -75,7 +76,7 @@ equipments = {
 		archetype = infantry_equipment
 		parent = infantry_equipment_2
 		priority = 10
-		visual_level = 3
+		visual_level = 1
 
 		defense = 25
 		breakthrough = 3
@@ -94,7 +95,7 @@ equipments = {
 		archetype = infantry_equipment
 		parent = infantry_equipment_3
 		priority = 10
-		visual_level = 4
+		visual_level = 1
 
 		defense = 27
 		breakthrough = 4

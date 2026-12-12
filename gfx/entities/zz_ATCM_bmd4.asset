@@ -69,6 +69,6 @@ entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "SOV_RAS_ATCM_airbo
 entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "SOV_RAS_ATCM_airborne_vehicle_3_entity" }
 
 # Countries without a BMD model use their infantry appearance.
-entity = { clone = "infantry_entity" name = "ATCM_airborne_vehicle_entity" }
-entity = { clone = "asian_gfx_infantry_entity" name = "asian_gfx_ATCM_airborne_vehicle_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "ATCM_airborne_vehicle_entity" }
+entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_airborne_vehicle_entity" }
 entity = { clone = "CHE_infantry_entity" name = "CHE_ATCM_airborne_vehicle_entity" }
