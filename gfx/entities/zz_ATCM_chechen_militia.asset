@@ -1,0 +1,116 @@
+# Chechen regular infantry variants and militia models.
+entity = { clone = "CHE_infantry_entity" name = "CHE_infantry_entity_snow" }
+entity = { clone = "CHE_infantry_entity" name = "CHE_infantry_2_entity" }
+entity = { clone = "CHE_infantry_entity" name = "CHE_infantry_2_entity_snow" }
+entity = { clone = "CHE_infantry_entity" name = "CHE_infantry_3_entity" }
+entity = { clone = "CHE_infantry_entity" name = "CHE_infantry_3_entity_snow" }
+
+entity = {
+	clone = "CHE_infantry_entity"
+	name = "CHE_militia_entity"
+	pdxmesh = "CHE_militia_mesh"
+}
+entity = { clone = "CHE_militia_entity" name = "CHE_militia_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_militia_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_militia_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_militia_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_militia_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "CHE_irregular_infantry_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_irregular_infantry_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_irregular_infantry_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_irregular_infantry_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_irregular_infantry_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_irregular_infantry_3_entity_snow" }
+
+entity = { clone = "CHE_infantry_entity" name = "SOV_CHE_infantry_entity" }
+entity = { clone = "CHE_infantry_entity" name = "SOV_CHE_infantry_entity_snow" }
+entity = { clone = "CHE_infantry_entity" name = "SOV_CHE_infantry_2_entity" }
+entity = { clone = "CHE_infantry_entity" name = "SOV_CHE_infantry_2_entity_snow" }
+entity = { clone = "CHE_infantry_entity" name = "SOV_CHE_infantry_3_entity" }
+entity = { clone = "CHE_infantry_entity" name = "SOV_CHE_infantry_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_militia_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_militia_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_militia_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_militia_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_militia_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_militia_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_irregular_infantry_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_irregular_infantry_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_irregular_infantry_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_irregular_infantry_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_irregular_infantry_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_irregular_infantry_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "CHE_ATCM_militia_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_ATCM_militia_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_ATCM_militia_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_ATCM_militia_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_ATCM_militia_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_ATCM_militia_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_ATCM_militia_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_ATCM_militia_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_ATCM_militia_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_ATCM_militia_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "SOV_CHE_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_militia_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_militia_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_militia_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_militia_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_militia_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_militia_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_militia_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_militia_2_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_militia_2_entity_snow" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_militia_3_entity" }
+entity = { clone = "CHE_militia_entity" name = "CHE_CAUCASIAN_CALIPHATE_EMIRATE_ATCM_militia_3_entity_snow" }
+
+# Other countries retain their infantry model for the shared militia sprite.
+entity = { clone = "infantry_entity" name = "ATCM_militia_entity" }
+entity = { clone = "infantry_entity" name = "ATCM_militia_entity_snow" }
+entity = { clone = "infantry_2_entity" name = "ATCM_militia_2_entity" }
+entity = { clone = "infantry_2_entity" name = "ATCM_militia_2_entity_snow" }
+entity = { clone = "infantry_3_entity" name = "ATCM_militia_3_entity" }
+entity = { clone = "infantry_3_entity" name = "ATCM_militia_3_entity_snow" }
+
+entity = { clone = "asian_gfx_infantry_entity" name = "asian_gfx_ATCM_militia_entity" }
+entity = { clone = "asian_gfx_infantry_entity" name = "asian_gfx_ATCM_militia_entity_snow" }
+entity = { clone = "asian_gfx_infantry_2_entity" name = "asian_gfx_ATCM_militia_2_entity" }
+entity = { clone = "asian_gfx_infantry_2_entity" name = "asian_gfx_ATCM_militia_2_entity_snow" }
+entity = { clone = "asian_gfx_infantry_3_entity" name = "asian_gfx_ATCM_militia_3_entity" }
+entity = { clone = "asian_gfx_infantry_3_entity" name = "asian_gfx_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "RAS_infantry_entity" name = "RAS_ATCM_militia_entity" }
+entity = { clone = "RAS_infantry_entity" name = "RAS_ATCM_militia_entity_snow" }
+entity = { clone = "RAS_infantry_entity" name = "RAS_ATCM_militia_2_entity" }
+entity = { clone = "RAS_infantry_entity" name = "RAS_ATCM_militia_2_entity_snow" }
+entity = { clone = "RAS_infantry_entity" name = "RAS_ATCM_militia_3_entity" }
+entity = { clone = "RAS_infantry_entity" name = "RAS_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "RAS_infantry_entity" name = "SOV_RAS_ATCM_militia_entity" }
+entity = { clone = "RAS_infantry_entity" name = "SOV_RAS_ATCM_militia_entity_snow" }
+entity = { clone = "RAS_infantry_entity" name = "SOV_RAS_ATCM_militia_2_entity" }
+entity = { clone = "RAS_infantry_entity" name = "SOV_RAS_ATCM_militia_2_entity_snow" }
+entity = { clone = "RAS_infantry_entity" name = "SOV_RAS_ATCM_militia_3_entity" }
+entity = { clone = "RAS_infantry_entity" name = "SOV_RAS_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "PER_infantry_entity" name = "PER_ATCM_militia_entity" }
+entity = { clone = "PER_infantry_entity" name = "PER_ATCM_militia_entity_snow" }
+entity = { clone = "PER_infantry_2_entity" name = "PER_ATCM_militia_2_entity" }
+entity = { clone = "PER_infantry_2_entity" name = "PER_ATCM_militia_2_entity_snow" }
+entity = { clone = "PER_infantry_3_entity" name = "PER_ATCM_militia_3_entity" }
+entity = { clone = "PER_infantry_3_entity" name = "PER_ATCM_militia_3_entity_snow" }
+
+entity = { clone = "TUR_infantry_entity" name = "TUR_ATCM_militia_entity" }
+entity = { clone = "TUR_infantry_entity" name = "TUR_ATCM_militia_entity_snow" }
+entity = { clone = "TUR_infantry_entity" name = "TUR_ATCM_militia_2_entity" }
+entity = { clone = "TUR_infantry_entity" name = "TUR_ATCM_militia_2_entity_snow" }
+entity = { clone = "TUR_infantry_entity" name = "TUR_ATCM_militia_3_entity" }
+entity = { clone = "TUR_infantry_entity" name = "TUR_ATCM_militia_3_entity_snow" }

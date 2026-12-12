@@ -1,5 +1,6 @@
 division_template = {
 	name = "Policia"
+	override_model = CHE_militia_entity
 
 	division_names_group = CHE_pol_01
 
@@ -15,6 +16,7 @@ division_template = {
 
 division_template = {
 	name = "Volunteers"
+	override_model = CHE_militia_entity
 
 	division_names_group = CHE_vol_01
 

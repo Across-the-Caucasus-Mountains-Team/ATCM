@@ -1,0 +1,43 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_mig29_mesh"
+		file = "gfx/models/units/atcm_mig29/atcm_mig29.mesh"
+		animation = { id = "idle" type = "ATCM_mig29_idle_animation" }
+		meshsettings = {
+			name = "ATCM_MiG29Shape"
+			index = 0
+			texture_diffuse = "atcm_mig29_diffuse.dds"
+			texture_normal = "atcm_mig29_normal.dds"
+			texture_specular = "atcm_mig29_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_su25_mesh"
+		file = "gfx/models/units/atcm_su25/atcm_su25.mesh"
+		animation = { id = "idle" type = "ATCM_su25_idle_animation" }
+		meshsettings = {
+			name = "ATCM_Su25Shape"
+			index = 0
+			texture_diffuse = "atcm_su25_diffuse.dds"
+			texture_normal = "atcm_su25_normal.dds"
+			texture_specular = "atcm_su25_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_tu95_mesh"
+		file = "gfx/models/units/atcm_tu95/atcm_tu95.mesh"
+		animation = { id = "idle" type = "ATCM_tu95_idle_animation" }
+		meshsettings = {
+			name = "ATCM_Tu95Shape"
+			index = 0
+			texture_diffuse = "atcm_tu95_diffuse.dds"
+			texture_normal = "atcm_tu95_normal.dds"
+			texture_specular = "atcm_tu95_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

@@ -1,0 +1,30 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_bmd4_mesh"
+		file = "gfx/models/units/atcm_bmd4/atcm_bmd4.mesh"
+		animation = { id = "idle" type = "ATCM_bmd4_idle_animation" }
+		animation = { id = "move" type = "ATCM_bmd4_move_animation" }
+		animation = { id = "retreat" type = "ATCM_bmd4_retreat_animation" }
+		animation = { id = "attack" type = "ATCM_bmd4_attack_animation" }
+		animation = { id = "defend" type = "ATCM_bmd4_defend_animation" }
+		animation = { id = "support_attack" type = "ATCM_bmd4_support_attack_animation" }
+		animation = { id = "training" type = "ATCM_bmd4_training_animation" }
+		animation = { id = "death" type = "ATCM_bmd4_death_animation" }
+		meshsettings = {
+			name = "ATCM_BMD4Shape"
+			index = 0
+			texture_diffuse = "atcm_bmd4_diffuse.dds"
+			texture_normal = "atcm_bmd4_normal.dds"
+			texture_specular = "atcm_bmd4_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_BMD4Shape"
+			index = 1
+			texture_diffuse = "atcm_bmd4_tracks_diffuse.dds"
+			texture_normal = "atcm_bmd4_tracks_normal.dds"
+			texture_specular = "atcm_bmd4_tracks_specular.dds"
+			shader = "PdxMeshAdvancedAnim"
+		}
+	}
+}

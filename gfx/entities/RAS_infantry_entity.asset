@@ -2,11 +2,83 @@ entity = {
 	name = "RAS_infantry_entity"
 	pdxmesh = "RAS_infantry_mesh"
 	default_state = "idle"
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.2 animation_speed = 1.0 looping = no next_state = "attack" chance = 4 }
-	state = { name = "attack"			animation = "charge_rifle" 					animation_blend_time = 0.18  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
-	state = { name = "attack"			animation = "charge_rifle_shoot" 			animation_blend_time = 0.18  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
-	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
-	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = {
+		name = "attack"
+		animation = "attack"
+		animation_blend_time = 0.2
+		animation_speed = 1.0
+		looping = no
+		next_state = "attack"
+		chance = 4
+		event = { time = 0.4278 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.4278 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.5595 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.5595 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.6911 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.6911 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.6785 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.6785 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.8101 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.8101 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.9418 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.9418 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+	}
+	state = { name = "attack"			animation = "charge_rifle" 					animation_blend_time = 0.18  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 }
+	state = {
+		name = "attack"
+		animation = "charge_rifle_shoot"
+		animation_blend_time = 0.18
+		animation_speed = 1.0
+		looping = no
+		next_state = "attack"
+		chance = 1
+		event = { time = 0.7572 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.7572 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.8889 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.8889 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.0206 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.0206 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+	}
+	state = {
+		name = "defend"
+		animation = "attack"
+		animation_blend_time = 0.3
+		animation_speed = 1.0
+		looping = no
+		next_state = "defend"
+		event = { time = 0.4278 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.4278 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.5595 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.5595 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.6911 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.6911 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.6785 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.6785 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.8101 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.8101 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.9418 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.9418 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+	}
+	state = {
+		name = "support_attack"
+		animation = "support_attack"
+		animation_blend_time = 0.3
+		animation_speed = 1.0
+		looping = no
+		next_state = "support_attack"
+		event = { time = 0.4937 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.4937 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.6253 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.6253 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0.7570 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 0.7570 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.7114 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.7114 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.8430 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.8430 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1.9747 node = "ak74_muzzle" particle = "atcm_ak74_flash_particle" keep_particle = no light = "muzzle_flash" trigger_once = yes sound = { soundeffect = "atcm_ak74_report" } }
+		event = { time = 1.9747 node = "ak74_cartridge" particle = "rifle_cartridge_particle" keep_particle = no trigger_once = yes }
+	}
 	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.18 animation_speed = 1.0 chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "infantry_move_animation" } }
 	}

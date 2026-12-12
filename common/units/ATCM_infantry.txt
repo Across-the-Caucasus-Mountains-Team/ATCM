@@ -362,7 +362,7 @@ sub_units = {
 
 	paratrooper = {
 		abbreviation = "PAR"
-		sprite = infantry
+		sprite = "ATCM_airborne_vehicle"
 		map_icon_category = infantry
 		special_forces = yes
 		priority = 2
@@ -441,7 +441,7 @@ sub_units = {
 
 	motorized = {
 		abbreviation = "MOT"
-		sprite = motorized
+		sprite = "ATCM_gaz66"
 		map_icon_category = infantry
 		priority = 599
 		ai_priority = 200
@@ -513,7 +513,7 @@ sub_units = {
 
 	militia = {
 		abbreviation = "MIL"
-		sprite = infantry
+		sprite = ATCM_militia
 		map_icon_category = infantry
 		priority = 600
 		ai_priority = 200
@@ -582,7 +582,7 @@ sub_units = {
 
 	irregular_infantry = {
 		abbreviation = "IRR"
-		sprite = infantry
+		sprite = ATCM_militia
 		map_icon_category = infantry
 
 		priority = 400
@@ -767,7 +767,7 @@ sub_units = {
 
 	special_forces_infantry = {
 		abbreviation = "SFI"
-		sprite = infantry
+		sprite = "ATCM_special_infantry"
 		map_icon_category = infantry
 		priority = 600
 		ai_priority = 200

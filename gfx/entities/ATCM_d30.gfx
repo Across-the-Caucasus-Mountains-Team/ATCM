@@ -1,0 +1,17 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_d30_mesh"
+		file = "gfx/models/units/atcm_d30/atcm_d30.mesh"
+		animation = { id = "idle" type = "ATCM_d30_idle_animation" }
+		animation = { id = "move" type = "ATCM_d30_move_animation" }
+		animation = { id = "attack" type = "ATCM_d30_attack_animation" }
+		meshsettings = {
+			name = "ATCM_D30Shape"
+			index = 0
+			texture_diffuse = "atcm_d30_diffuse.dds"
+			texture_normal = "atcm_d30_normal.dds"
+			texture_specular = "atcm_d30_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

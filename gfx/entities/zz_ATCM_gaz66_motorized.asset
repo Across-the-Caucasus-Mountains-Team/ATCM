@@ -1,0 +1,61 @@
+entity = {
+	name = "ATCM_gaz66_entity"
+	pdxmesh = "ATCM_gaz66_mesh"
+	scale = 0.74
+	get_state_from_parent = yes
+	default_state = "idle"
+
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.18 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.18 }
+	state = { name = "attack" animation = "idle" animation_blend_time = 0.18 }
+	state = { name = "support_attack" animation = "idle" animation_blend_time = 0.18 }
+	state = { name = "defend" animation = "idle" animation_blend_time = 0.18 }
+	state = { name = "death" animation = "death" looping = no }
+	state = {
+		name = "move"
+		animation = "move"
+		animation_blend_time = 0.18
+		event = { time = 0 node = "dust_left" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { time = 0 node = "dust_right" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "motorized_unit_move_animation" } }
+	}
+	state = {
+		name = "retreat"
+		animation = "move"
+		animation_blend_time = 0.18
+		event = { time = 0 node = "dust_left" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { time = 0 node = "dust_right" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "motorized_unit_move_animation" } }
+	}
+}
+
+# The vanilla motorized frame scales the parked vehicle to 70% and stows the infantry on the march.
+entity = {
+	clone = "RAS_infantry_entity"
+	name = "ATCM_gaz66_russian_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "CHE_infantry_entity"
+	name = "ATCM_gaz66_chechen_dismount_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "RAS_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_entity" }
+	attach = { name = "infantry" infantry = "ATCM_gaz66_russian_dismount_entity" }
+}
+
+entity = {
+	clone = "motorized_entity"
+	name = "CHE_ATCM_gaz66_entity"
+	pdxmesh = "motorized_frame_mesh"
+	attach = { name = "vehicle" vehicle = "ATCM_gaz66_entity" }
+	attach = { name = "infantry" infantry = "ATCM_gaz66_chechen_dismount_entity" }
+}

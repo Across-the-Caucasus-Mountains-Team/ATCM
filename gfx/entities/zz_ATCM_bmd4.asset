@@ -1,0 +1,74 @@
+entity = {
+	name = "RAS_ATCM_airborne_vehicle_entity"
+	pdxmesh = "ATCM_bmd4_mesh"
+	scale = 0.624
+	game_data = { texture_anim_speed = 0.19 }
+	default_state = "idle"
+	state = {
+		name = "idle"
+		animation = "idle"
+		animation_blend_time = 0.18
+	}
+	state = {
+		name = "move"
+		animation = "move"
+		animation_blend_time = 0.18
+		event = { time = 0 node = "dust_left" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { time = 0 node = "dust_right" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "motorized_unit_move_animation" } }
+	}
+	state = {
+		name = "retreat"
+		animation = "retreat"
+		animation_blend_time = 0.18
+		event = { time = 0 node = "dust_left" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { time = 0 node = "dust_right" particle = "tank_moving_tracks_particle" trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "motorized_unit_move_animation" } }
+	}
+	state = {
+		name = "attack"
+		animation = "attack"
+		animation_blend_time = 0.18
+		looping = no
+		next_state = "attack"
+		event = { time = 0.75 trigger_once = yes keep_particle = no node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
+	}
+	state = {
+		name = "defend"
+		animation = "defend"
+		animation_blend_time = 0.18
+		looping = no
+		next_state = "defend"
+		event = { time = 0.75 trigger_once = yes keep_particle = no node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
+	}
+	state = {
+		name = "support_attack"
+		animation = "support_attack"
+		animation_blend_time = 0.18
+		looping = no
+		next_state = "support_attack"
+		event = { time = 0.75 trigger_once = yes keep_particle = no node = "barrel" particle = "light_tank_attack_barrel_particle" sound = { soundeffect = "medium_armour_fire" } }
+	}
+	state = {
+		name = "training"
+		animation = "training"
+		animation_blend_time = 0.18
+	}
+	state = {
+		name = "death"
+		animation = "death"
+		animation_blend_time = 0.18
+		looping = no
+	}
+}
+
+entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "RAS_ATCM_airborne_vehicle_2_entity" }
+entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "RAS_ATCM_airborne_vehicle_3_entity" }
+entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "SOV_RAS_ATCM_airborne_vehicle_entity" }
+entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "SOV_RAS_ATCM_airborne_vehicle_2_entity" }
+entity = { clone = "RAS_ATCM_airborne_vehicle_entity" name = "SOV_RAS_ATCM_airborne_vehicle_3_entity" }
+
+# Countries without a BMD model use their infantry appearance.
+entity = { clone = "infantry_entity" name = "ATCM_airborne_vehicle_entity" }
+entity = { clone = "asian_gfx_infantry_entity" name = "asian_gfx_ATCM_airborne_vehicle_entity" }
+entity = { clone = "CHE_infantry_entity" name = "CHE_ATCM_airborne_vehicle_entity" }

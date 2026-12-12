@@ -1,0 +1,28 @@
+entity = {
+	clone = "jet_plane_entity"
+	name = "ATCM_mig29_entity"
+	pdxmesh = "ATCM_mig29_mesh"
+	scale = 0.50
+}
+
+entity = {
+	clone = "jet_plane_entity"
+	name = "ATCM_su25_entity"
+	pdxmesh = "ATCM_su25_mesh"
+	scale = 0.50
+}
+
+# Country-specific equipment models from No Compromise, No Surrender and Graveyard of Empires.
+entity = { clone = "ATCM_mig29_entity" name = "CHI_fighter_equipment_0_entity" version = 1 }
+entity = { clone = "ATCM_mig29_entity" name = "CHI_fighter_equipment_1_entity" version = 1 }
+entity = { clone = "ATCM_mig29_entity" name = "CHI_fighter_equipment_2_entity" version = 1 }
+entity = { clone = "ATCM_su25_entity" name = "CHI_CAS_equipment_1_entity" version = 1 }
+entity = { clone = "ATCM_su25_entity" name = "CHI_CAS_equipment_2_entity" version = 1 }
+entity = { clone = "ATCM_mig29_entity" name = "PER_fighter_equipment_0_entity" version = 1 }
+
+entity = {
+	clone = "medium_plane_entity"
+	name = "ATCM_tu95_entity"
+	pdxmesh = "ATCM_tu95_mesh"
+	scale = 0.404
+}

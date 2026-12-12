@@ -108,6 +108,7 @@ division_template = {
 
 division_template = {
 	name = "Gornostrelkoviy-batalyon"
+	override_model = RAS_mountaineers_entity
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mnt_01
 
@@ -160,6 +161,7 @@ division_template = {
 
 division_template = {
 	name = "Marine-Divizia"
+	override_model = RAS_marine_entity
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mar_01
 
@@ -176,6 +178,7 @@ division_template = {
 
 division_template = {
 	name = "VDV"
+	override_model = RAS_ATCM_airborne_vehicle_entity
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Par_01
 

@@ -1,0 +1,26 @@
+category = {
+    name = "Battle"
+    soundeffects = { atcm_ak74_report }
+}
+
+sound = {
+    name = "atcm_ak74_report_01"
+    file = "animations/atcm_ak74_report_01.wav"
+}
+sound = {
+    name = "atcm_ak74_report_02"
+    file = "animations/atcm_ak74_report_02.wav"
+}
+
+soundeffect = {
+    name = "atcm_ak74_report"
+    falloff = "falloff_100"
+    sounds = {
+        sound = atcm_ak74_report_01
+        sound = atcm_ak74_report_02
+    }
+    max_audible = 12
+    max_audible_behaviour = fail
+    is3d = yes
+    volume = 0.31
+}

@@ -1,0 +1,115 @@
+objectTypes = {
+	pdxmesh = {
+		name = "RAS_airborne_mesh"
+		file = "gfx/models/units/atcm_ras_infantry_branches/RAS_airborne.mesh"
+		scale = 1.0
+
+		# Custom AK-74 poses use the vanilla infantry skeleton.
+		animation = { id = "idle"			type = "atcm_ak74_idle_animation" }
+		animation = { id = "attack"			type = "atcm_ak74_attack_animation" }
+		animation = { id = "support_attack"	type = "atcm_ak74_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "atcm_ak74_charge_rifle_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "atcm_ak74_charge_rifle_shoot_animation" }
+		animation = { id = "move"			type = "atcm_ak74_move_animation" }
+		animation = { id = "retreat"		type = "atcm_ak74_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "atcm_ak74_long_idle01_animation" }
+		animation = { id = "long_idle02"	type = "atcm_ak74_long_idle02_animation" }
+		animation = { id = "long_idle03"	type = "atcm_ak74_long_idle03_animation" }
+		animation = { id = "long_idle04"	type = "atcm_ak74_long_idle04_animation" }
+		animation = { id = "long_idle05"	type = "atcm_ak74_long_idle05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "atcm_ak74_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "atcm_ak74_aim_exercise_animation" }
+
+
+		meshsettings = {
+			name = "RAS_airborneShape"
+			index = 0
+			texture_diffuse = "RAS_airborne_diffuse.dds"
+			texture_normal = "RAS_airborne_normal.dds"
+			texture_specular = "RAS_airborne_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "RAS_marine_mesh"
+		file = "gfx/models/units/atcm_ras_infantry_branches/RAS_marine.mesh"
+		scale = 1.0
+
+		# Custom AK-74 poses use the vanilla infantry skeleton.
+		animation = { id = "idle"			type = "atcm_ak74_idle_animation" }
+		animation = { id = "attack"			type = "atcm_ak74_attack_animation" }
+		animation = { id = "support_attack"	type = "atcm_ak74_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "atcm_ak74_charge_rifle_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "atcm_ak74_charge_rifle_shoot_animation" }
+		animation = { id = "move"			type = "atcm_ak74_move_animation" }
+		animation = { id = "retreat"		type = "atcm_ak74_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "atcm_ak74_long_idle01_animation" }
+		animation = { id = "long_idle02"	type = "atcm_ak74_long_idle02_animation" }
+		animation = { id = "long_idle03"	type = "atcm_ak74_long_idle03_animation" }
+		animation = { id = "long_idle04"	type = "atcm_ak74_long_idle04_animation" }
+		animation = { id = "long_idle05"	type = "atcm_ak74_long_idle05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "atcm_ak74_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "atcm_ak74_aim_exercise_animation" }
+
+
+		meshsettings = {
+			name = "RAS_marineShape"
+			index = 0
+			texture_diffuse = "RAS_marine_diffuse.dds"
+			texture_normal = "RAS_marine_normal.dds"
+			texture_specular = "RAS_marine_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "RAS_mountain_mesh"
+		file = "gfx/models/units/atcm_ras_infantry_branches/RAS_mountain.mesh"
+		scale = 1.0
+
+		# Custom AK-74 poses use the vanilla infantry skeleton.
+		animation = { id = "idle"			type = "atcm_ak74_idle_animation" }
+		animation = { id = "attack"			type = "atcm_ak74_attack_animation" }
+		animation = { id = "support_attack"	type = "atcm_ak74_support_attack_animation" }
+		animation = { id = "charge_rifle"	type = "atcm_ak74_charge_rifle_animation" }
+		animation = { id = "charge_rifle_shoot"	type = "atcm_ak74_charge_rifle_shoot_animation" }
+		animation = { id = "move"			type = "atcm_ak74_move_animation" }
+		animation = { id = "retreat"		type = "atcm_ak74_retreat_animation" }
+		animation = { id = "death"			type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "long_idle01"	type = "atcm_ak74_long_idle01_animation" }
+		animation = { id = "long_idle02"	type = "atcm_ak74_long_idle02_animation" }
+		animation = { id = "long_idle03"	type = "atcm_ak74_long_idle03_animation" }
+		animation = { id = "long_idle04"	type = "atcm_ak74_long_idle04_animation" }
+		animation = { id = "long_idle05"	type = "atcm_ak74_long_idle05_animation" }
+		animation = { id = "cavalry_idle"	type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move"	type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		animation = { id = "training"		type = "GER_infantry_idle_training_animation" }
+		animation = { id = "jumping_jacks"	type = "GER_infantry_jumping_jacks_animation" }
+		animation = { id = "pushup"			type = "GER_infantry_pushup_animation" }
+		animation = { id = "guard_rifle"	type = "atcm_ak74_guard_rifle_animation" }
+		animation = { id = "aim_exercise"	type = "atcm_ak74_aim_exercise_animation" }
+
+
+		meshsettings = {
+			name = "RAS_mountainShape"
+			index = 0
+			texture_diffuse = "RAS_mountain_diffuse.dds"
+			texture_normal = "RAS_mountain_normal.dds"
+			texture_specular = "RAS_mountain_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

@@ -1,7 +1,7 @@
 sub_units = {
 
 	fighter = {
-		sprite = light_plane
+		sprite = ATCM_mig29
 		priority = 1
 		active = yes
 		type = fighter
@@ -11,7 +11,7 @@ sub_units = {
 		mega_carrier_air_wing_size = 10
 	}
 	cv_fighter = {
-		sprite = light_plane
+		sprite = ATCM_mig29
 		priority = 1
 		active = yes
 		type = fighter
@@ -23,7 +23,7 @@ sub_units = {
 	}
 
 	cas = {
-		sprite = light_plane
+		sprite = ATCM_su25
 		priority = 2
 		active = yes
 		type = cas
@@ -33,7 +33,7 @@ sub_units = {
 		mega_carrier_air_wing_size = 10
 	}
 	cv_cas = {
-		sprite = light_plane
+		sprite = ATCM_su25
 		priority = 2
 		active = yes
 		type = cas
@@ -77,7 +77,7 @@ sub_units = {
 	}
 
 	tac_bomber = {
-		sprite = medium_plane
+		sprite = ATCM_tu95
 		priority = 4
 		active = yes
 		type = tactical_bomber
@@ -88,7 +88,7 @@ sub_units = {
 	}
 
 	heavy_fighter = {
-		sprite = medium_plane
+		sprite = ATCM_mig29
 		priority = 1
 		active = yes
 		type = heavy_fighter
@@ -121,7 +121,7 @@ sub_units = {
 	}
 
 	jet_fighter = {
-		sprite = jet_plane
+		sprite = ATCM_mig29
 		priority = 1
 		active = yes
 		type = fighter
@@ -132,7 +132,7 @@ sub_units = {
 	}
 
 	jet_tac_bomber = {
-		sprite = medium_plane
+		sprite = ATCM_tu95
 		priority = 4
 		active = yes
 		type = tactical_bomber

@@ -1,0 +1,17 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_gaz66_mesh"
+		file = "gfx/models/units/atcm_gaz66/atcm_gaz66.mesh"
+		animation = { id = "idle" type = "ATCM_gaz66_idle_animation" }
+		animation = { id = "move" type = "ATCM_gaz66_move_animation" }
+		animation = { id = "death" type = "ATCM_gaz66_death_animation" }
+		meshsettings = {
+			name = "ATCM_GAZ66Shape"
+			index = 0
+			texture_diffuse = "atcm_gaz66_diffuse.dds"
+			texture_normal = "atcm_gaz66_normal.dds"
+			texture_specular = "atcm_gaz66_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

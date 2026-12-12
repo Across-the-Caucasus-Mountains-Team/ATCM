@@ -1,0 +1,67 @@
+entity = {
+	name = "ATCM_d30_gun_entity"
+	pdxmesh = "ATCM_d30_mesh"
+	scale = 0.80
+	get_state_from_parent = yes
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.24 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.24 }
+	state = { name = "death" animation = "idle" animation_blend_time = 0.24 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.4 }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.4 }
+	state = {
+		name = "attack"
+		animation = "attack"
+		animation_blend_time = 0.24
+		looping = no
+		next_state = "attack"
+		event = { time = 0.54 node = "muzzle" particle = "light_tank_attack_barrel_particle" keep_particle = no trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } }
+	}
+	state = {
+		name = "support_attack"
+		animation = "attack"
+		animation_blend_time = 0.24
+		looping = no
+		next_state = "support_attack"
+		event = { time = 0.54 node = "muzzle" particle = "light_tank_attack_barrel_particle" keep_particle = no trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } }
+	}
+	state = {
+		name = "defend"
+		animation = "attack"
+		animation_blend_time = 0.24
+		looping = no
+		next_state = "defend"
+		event = { time = 0.54 node = "muzzle" particle = "light_tank_attack_barrel_particle" keep_particle = no trigger_once = yes sound = { soundeffect = "artillery_unit_fire_01" } }
+	}
+}
+
+entity = {
+	clone = "infantry_entity"
+	name = "ATCM_d30_crew_entity"
+	scale = 0.60
+	get_state_from_parent = yes
+}
+
+entity = {
+	clone = "artillery_entity"
+	name = "ATCM_d30_entity"
+	pdxmesh = "frame_artillery_mesh"
+	attach = { name = "artillery" artillery = "ATCM_d30_gun_entity" }
+	attach = { name = "infantry" infantry = "ATCM_d30_crew_entity" }
+}
+
+entity = {
+	clone = "artillery_entity"
+	name = "RAS_ATCM_d30_entity"
+	pdxmesh = "frame_artillery_mesh"
+	attach = { name = "artillery" artillery = "ATCM_d30_gun_entity" }
+	attach = { name = "infantry" infantry = "ATCM_gaz66_russian_dismount_entity" }
+}
+
+entity = {
+	clone = "artillery_entity"
+	name = "CHE_ATCM_d30_entity"
+	pdxmesh = "frame_artillery_mesh"
+	attach = { name = "artillery" artillery = "ATCM_d30_gun_entity" }
+	attach = { name = "infantry" infantry = "ATCM_gaz66_chechen_dismount_entity" }
+}
