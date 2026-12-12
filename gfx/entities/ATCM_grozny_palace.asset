@@ -1,0 +1,12 @@
+entity = {
+	name = "building_atcm_grozny_palace_spawn"
+	pdxmesh = "building_landmark_spawn"
+	default_state = "idle"
+	state = { name = "idle" }
+}
+
+entity = {
+	name = "building_atcm_grozny_palace"
+	pdxmesh = "ATCM_grozny_palace_mesh"
+	scale = 0.16
+}

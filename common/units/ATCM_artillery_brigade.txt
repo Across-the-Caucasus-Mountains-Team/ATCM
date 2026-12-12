@@ -40,7 +40,7 @@ sub_units = {
 	mot_artillery_brigade = {
 
 		abbreviation = "MART"
-		sprite = artillery
+		sprite = "ATCM_bm21"
 		map_icon_category = infantry
 		priority = 1198
 		ai_priority = 100
@@ -119,7 +119,7 @@ sub_units = {
 	motorized_rocket_brigade = {
 
 		abbreviation = "MRKT"
-		sprite = motorized
+		sprite = "ATCM_bm21"
 		map_icon_category = infantry
 		priority = 1199
 		ai_priority = 100

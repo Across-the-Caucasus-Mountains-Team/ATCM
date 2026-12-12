@@ -1,0 +1,14 @@
+objectTypes = {
+    pdxmesh = {
+        name = "ATCM_AK74_mesh"
+        file = "gfx/models/units/atcm_ak74/atcm_ak74.mesh"
+        meshsettings = {
+            name = "ATCM_AK74Shape"
+            index = 0
+            texture_diffuse = "atcm_ak74_diffuse.dds"
+            texture_normal = "atcm_ak74_normal.dds"
+            texture_specular = "atcm_ak74_specular.dds"
+            shader = "PdxMeshAdvanced"
+        }
+    }
+}

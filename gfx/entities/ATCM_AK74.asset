@@ -1,0 +1,31 @@
+entity = {
+    name = "ATCM_AK74_carried_entity"
+    pdxmesh = "ATCM_AK74_mesh"
+}
+entity = {
+    name = "ATCM_AK74_held_entity"
+    pdxmesh = "ATCM_AK74_mesh"
+    get_state_from_parent = yes
+    default_state = "idle"
+    state = { name = "idle" }
+    state = { name = "move" }
+    state = {
+        name = "attack"
+        event = { time = 1.15 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = no light = "muzzle_flash" sound = { soundeffect = infantry_rifle_attack } }
+        event = { time = 1.15 node = "cartridge" particle = "rifle_cartridge_particle" keep_particle = no }
+    }
+    state = {
+        name = "defend"
+        event = { time = 0 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = no light = "muzzle_flash" sound = { soundeffect = infantry_rifle_attack } }
+        event = { time = 0 node = "cartridge" particle = "rifle_cartridge_particle" keep_particle = no }
+        event = { time = 1.015 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = no light = "muzzle_flash" sound = { soundeffect = infantry_rifle_attack } }
+        event = { time = 1.015 node = "cartridge" particle = "rifle_cartridge_particle" keep_particle = no }
+    }
+    state = {
+        name = "support_attack"
+        event = { time = 0 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = no light = "muzzle_flash" sound = { soundeffect = infantry_rifle_attack } }
+        event = { time = 0 node = "cartridge" particle = "rifle_cartridge_particle" keep_particle = no }
+        event = { time = 1.015 node = "muzzle" particle = "rifle_muzzle_particle" keep_particle = no light = "muzzle_flash" sound = { soundeffect = infantry_rifle_attack } }
+        event = { time = 1.015 node = "cartridge" particle = "rifle_cartridge_particle" keep_particle = no }
+    }
+}
