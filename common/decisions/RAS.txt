@@ -757,6 +757,7 @@ RAS_first_chechen_war_decision = {
 			clr_country_flag = RAS_airport_reinforcements_unlocked
 			set_country_flag = RAS_airport_second_wave_sent
 			load_oob = RAS_VDV_landing_in_grozny_2
+			hidden_effect = { country_event = { id = atcm_il76.4 } }
 		}
 		ai_will_do = { factor = 20 }
 		highlight_states = { highlight_state_targets = { state = 111 } }
@@ -1803,8 +1804,8 @@ RAS_first_chechen_war_decision = {
 		ai_hint_pp_cost = 25
 		visible = {
 			RAS_grozny_airborne_operation_active = yes
-			has_country_flag = RAS_airport_second_wave_sent
-		}
+            has_country_flag = RAS_airport_second_wave_sent
+		}  
 		available = {
 			controls_state = 111
 			controls_province = 15579
@@ -1817,6 +1818,9 @@ RAS_first_chechen_war_decision = {
 		complete_effect = {
 			add_command_power = -25
 			load_oob = RAS_VDV_IL76_grozny_airport
+			hidden_effect = {
+				country_event = { id = atcm_il76.4 }
+			}
 		}
 		ai_will_do = { factor = 20 }
 		highlight_states = { highlight_provinces = { 10569 15579 15581 8918 } }

@@ -1,0 +1,740 @@
+# Queued events in saves from the hourly animation.
+add_namespace = atcm_grozny_airlift
+
+country_event = {
+	id = atcm_grozny_airlift.100
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.101
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.102
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.103
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.104
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.105
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.106
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.107
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.108
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.109
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.110
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.111
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.112
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.113
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.114
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.115
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.116
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.117
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.118
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.119
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.120
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.121
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.122
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.123
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.124
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.125
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.126
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.127
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.128
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.129
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.130
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.131
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.132
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.133
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.134
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.135
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.136
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.137
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.138
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.139
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.140
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.141
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.142
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.143
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.144
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.145
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.146
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.147
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.148
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.149
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.150
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.151
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.152
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.153
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.154
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { country_event = { id = atcm_il76.3 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.155
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_drop_on_map }
+	immediate = { ATCM_clear_old_grozny_drop = yes }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.200
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.201
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.202
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.203
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.204
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.205
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.206
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.207
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.208
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.209
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.210
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.211
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.212
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.213
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.214
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.215
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.216
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.217
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.218
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.219
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.220
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.221
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.222
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.223
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.224
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { country_event = { id = atcm_il76.4 } }
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_grozny_airlift.225
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_global_flag = ATCM_grozny_landing_on_map }
+	immediate = { ATCM_clear_old_grozny_landing = yes }
+	option = { name = OK }
+}

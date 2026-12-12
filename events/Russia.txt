@@ -1056,6 +1056,7 @@ country_event = {
 		set_province_controller = 15579
 		set_province_controller = 10569
 		load_oob = RAS_VDV_landing_in_grozny
+		country_event = { id = atcm_il76.3 }
 		set_country_flag = RAS_airport_hold_pending
 		country_event = { id = russia.47 hours = 6 }
 	}
