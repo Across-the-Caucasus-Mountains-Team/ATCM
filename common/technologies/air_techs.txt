@@ -15,7 +15,7 @@ technologies = {
 		start_year = 1933
 		folder = {
 			name = air_techs_folder
-			position = { x = 1 y = 2 }
+			position = { x = 0 y = 0 }
 		}
 
 		categories = {
@@ -48,7 +48,7 @@ technologies = {
 		start_year = 1940
 		folder = {
 			name = air_techs_folder
-			position = { x = 1 y = 6 }
+			position = { x = 0 y = 2 }
 		}
 
 		categories = {
@@ -76,7 +76,7 @@ technologies = {
 		start_year = 1948
 		folder = {
 			name = air_techs_folder
-			position = { x = 1 y = 12 }
+			position = { x = 0 y = 4 }
 		}
 
 		categories = {
@@ -111,16 +111,12 @@ technologies = {
 			leads_to_tech = CAS1
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = naval_bomber1
-			research_cost_coeff = 1
-		}
 
 		research_cost = 2
 		start_year = 1933
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 2 }
+			position = { x = 2 y = 0 }
 		}
 
 		categories = {
@@ -199,7 +195,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 4 }
+			position = { x = 2 y = 2 }
 		}
 
 		categories = {
@@ -306,7 +302,7 @@ technologies = {
 		start_year = 1940
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 6 }
+			position = { x = 2 y = 4 }
 		}
 
 		categories = {
@@ -411,7 +407,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 8 }
+			position = { x = 2 y = 6 }
 		}
 
 		categories = {
@@ -519,7 +515,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 12 }
+			position = { x = 2 y = 8 }
 		}
 
 		categories = {
@@ -556,7 +552,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 14 }
+			position = { x = 2 y = 10 }
 		}
 
 		categories = {
@@ -618,7 +614,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = -4 y = 4 }
+			position = { x = -2 y = 2 }
 		}
 
 		sub_technologies = {
@@ -696,7 +692,7 @@ technologies = {
 	}
 
 	CAS2 = {
-
+ 
 		enable_equipments = {
 			CAS_equipment_2
 		}
@@ -711,7 +707,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = -4 y = 6 }
+			position = { x = -2 y = 4 }
 		}
 
 		sub_technologies = {
@@ -809,7 +805,7 @@ technologies = {
 		start_year = 1995
 		folder = {
 			name = air_techs_folder
-			position = { x = -4 y = 8 }
+			position = { x = -2 y = 6 }
 		}
 
 		sub_technologies = {
@@ -883,242 +879,12 @@ technologies = {
 		}
 	}
 
-	naval_bomber1 = {
-
-		enable_equipments = {
-			nav_bomber_equipment_1
-		}
-
-		path = {
-			leads_to_tech = naval_bomber2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1936
-		folder = {
-			name = air_techs_folder
-			position = { x = 4 y = 4 }
-		}
-
-		sub_technologies = {
-			cv_naval_bomber1
-		}
-
-		categories = {
-			naval_air
-			naval_bomber
-			air_equipment
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
-	cv_naval_bomber1 = {
-
-		enable_equipments = {
-			cv_nav_bomber_equipment_1
-		}
-
-		research_cost = 1.0
-		start_year = 1936
-
-		categories = {
-			naval_air
-			air_equipment
-			mio_cat_all_naval_bomber_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 0
-				OR = {
-					has_tech = naval_bomber2
-					is_researching_technology = naval_bomber2
-				}
-			}
-			modifier = {
-				factor = 2
-				has_navy_size = { type = carrier size > 0 }
-			}
-			modifier = {
-				factor = 0
-				has_navy_size = { type = carrier size < 1 }
-			}
-		}
-	}
-
-	naval_bomber2 = {
-
-		enable_equipments = {
-			nav_bomber_equipment_2
-		}
-
-		path = {
-			leads_to_tech = naval_bomber3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1940
-		folder = {
-			name = air_techs_folder
-			position = { x = 4 y = 6 }
-		}
-
-		sub_technologies = {
-			cv_naval_bomber2
-		}
-
-		categories = {
-			naval_air
-			air_equipment
-			naval_bomber
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1.5
-			modifier = {
-				has_deployed_air_force_size = {
-					size > 500
-					type = naval_bomber
-				}
-				factor = 1.5
-			}
-		}
-	}
-
-	cv_naval_bomber2 = {
-
-		enable_equipments = {
-			cv_nav_bomber_equipment_2
-		}
-
-		research_cost = 1.0
-		start_year = 1940
-
-		categories = {
-			naval_air
-			air_equipment
-			mio_cat_all_naval_bomber_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 5
-
-		modifier = {
-				factor = 0
-				OR = {
-					has_tech = naval_bomber3
-					is_researching_technology = naval_bomber3
-				}
-			}
-			modifier = {
-				factor = 2
-				has_navy_size = { type = carrier size > 0 }
-			}
-			modifier = {
-				factor = 0
-				has_navy_size = { type = carrier size < 1 }
-			}
-		}
-	}
-
-	naval_bomber3 = {
-
-		enable_equipments = {
-			nav_bomber_equipment_3
-		}
-
-		path = {
-			leads_to_tech = jet_fighter1
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1944
-		folder = {
-			name = air_techs_folder
-			position = { x = 4 y = 8 }
-		}
-
-		sub_technologies = {
-			cv_naval_bomber3
-		}
-
-		categories = {
-			naval_air
-			naval_bomber
-			air_equipment
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1.5
-			modifier = {
-				has_deployed_air_force_size = {
-					size > 500
-					type = naval_bomber
-				}
-				factor = 1.5
-			}
-		}
-	}
-
-	cv_naval_bomber3 = {
-
-		enable_equipments = {
-			cv_nav_bomber_equipment_3
-		}
-
-		research_cost = 1.0
-		start_year = 1944
-
-		categories = {
-			naval_air
-			air_equipment
-			mio_cat_all_naval_bomber_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_navy_size = { type = carrier size > 0 }
-			}
-			modifier = {
-				factor = 0
-				has_navy_size = { type = carrier size < 1 }
-			}
-		}
-	}
-
 	early_bomber = {
 
 		enable_equipments = {
 			tac_bomber_equipment_0
 		}
 
-		path = {
-			leads_to_tech = heavy_fighter1
-			research_cost_coeff = 1
-		}
 		path = {
 			leads_to_tech = tactical_bomber1
 			research_cost_coeff = 1
@@ -1128,7 +894,7 @@ technologies = {
 		start_year = 1933
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 2 }
+			position = { x = 0 y = 0 }
 		}
 
 		categories = {
@@ -1141,187 +907,6 @@ technologies = {
 
 		ai_will_do = {
 			factor = 1
-		}
-	}
-
-	heavy_fighter1 = {
-
-		enable_equipments = {
-			heavy_fighter_equipment_1
-		}
-		path = {
-			leads_to_tech = heavy_fighter2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1936
-		folder = {
-			name = air_techs_folder
-			position = { x = -2 y = 4 }
-		}
-
-		categories = {
-			medium_air
-			air_equipment
-			cat_heavy_fighter
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
-	heavy_fighter2 = {
-
-		enable_equipments = {
-			heavy_fighter_equipment_2
-		}
-
-		path = {
-			leads_to_tech = heavy_fighter3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1940
-		folder = {
-			name = air_techs_folder
-			position = { x = -2 y = 6 }
-		}
-
-		categories = {
-			medium_air
-			air_equipment
-			cat_heavy_fighter
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
-	heavy_fighter3 = {
-
-		enable_equipments = {
-			heavy_fighter_equipment_3
-		}
-
-
-
-
-
-
-		research_cost = 2
-		start_year = 1944
-		folder = {
-			name = air_techs_folder
-			position = { x = -2 y = 8 }
-		}
-
-		categories = {
-			medium_air
-			air_equipment
-			cat_heavy_fighter
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
-	scout_plane1 = {
-
-		enable_equipments = {
-			scout_plane_equipment_1
-		}
-
-		path = {
-			leads_to_tech = scout_plane2
-			research_cost_coeff = 1
-		}
-		allow_branch = { has_dlc = "La Resistance" }
-		research_cost = 2
-		start_year = 1936
-		folder = {
-			name = air_techs_folder
-			position = { x = 10 y = 4 }
-		}
-
-		categories = {
-			medium_air
-			air_equipment
-			cat_scout_plane
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				is_major = yes
-				factor = 2
-			}
-			modifier = {
-				has_war = yes
-				factor = 1.5
-			}
-			modifier = {
-				has_tech = fighter1
-				has_tech = tactical_bomber1
-				has_tech = CAS1
-				factor = 3
-			}
-			modifier = {
-				factor = 4
-				original_tag = RAS
-			}
-		}
-	}
-
-	scout_plane2 = {
-
-		enable_equipments = {
-			scout_plane_equipment_2
-		}
-
-		research_cost = 2
-		start_year = 1940
-		folder = {
-			name = air_techs_folder
-			position = { x = 10 y = 6 }
-		}
-
-		categories = {
-			medium_air
-			air_equipment
-			cat_scout_plane
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				is_major = yes
-				factor = 2
-			}
-			modifier = {
-				has_war = yes
-				factor = 1.5
-			}
-			modifier = {
-				has_tech = fighter2
-				has_tech = tactical_bomber2
-				has_tech = CAS2
-				factor = 3
-			}
 		}
 	}
 
@@ -1341,7 +926,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 4 }
+			position = { x = 0 y = 2 }
 		}
 
 		categories = {
@@ -1406,6 +991,21 @@ technologies = {
 					localization_key = SP_UNLOCK_PROJECT
 					PROJECT = sp_air_bouncing_bomb	
 				}
+				if = {
+					limit = { NOT = { has_dlc = "By Blood Alone" } }
+					custom_effect_tooltip = {
+						localization_key = SP_UNLOCK_PROJECT
+						PROJECT = sp_air_earthshaker_bomb
+					}
+					custom_effect_tooltip = {
+						localization_key = SP_UNLOCK_PROJECT
+						PROJECT = sp_air_intercontinental_bomber
+					}
+					custom_effect_tooltip = {
+						localization_key = SP_UNLOCK_PROJECT
+						PROJECT = sp_air_mothership_aircraft
+					}
+				}
 			}
 		}
 
@@ -1413,7 +1013,7 @@ technologies = {
 		start_year = 1940
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 6 }
+			position = { x = 0 y = 4 }
 		}
 
 		categories = {
@@ -1459,16 +1059,11 @@ technologies = {
 			tac_bomber_equipment_3
 		}
 
-		path = {
-			leads_to_tech = jet_tactical_bomber1
-			research_cost_coeff = 1
-		}
-
 		research_cost = 2
 		start_year = 1944
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 8 }
+			position = { x = 0 y = 6 }
 		}
 
 		categories = {
@@ -1502,255 +1097,7 @@ technologies = {
 		}
 	}
 
-	jet_tactical_bomber1 = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_jet_engine
-			}
-		}
-		on_research_complete = {
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_air_axial_jet_engine	
-			}
-		}
-		enable_equipments = {
-			jet_tac_bomber_equipment_1
-		}
-
-		path = {
-			leads_to_tech = jet_tactical_bomber2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1945
-
-		folder = {
-			name = air_techs_folder
-			position = { x = 2 y = 12 }
-		}
-
-		categories = {
-			medium_air
-			jet_technology
-			tactical_bomber
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				is_major = yes
-				factor = 4
-			}
-		}
-	}
-
-	jet_tactical_bomber2 = {
-
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			}
-		}
-
-		enable_equipments = {
-			jet_tac_bomber_equipment_2
-		}
-
-		research_cost = 2
-		start_year = 1950
-		folder = {
-			name = air_techs_folder
-			position = { x = 2 y = 14 }
-		}
-
-		categories = {
-			medium_air
-			jet_technology
-			tactical_bomber
-			mio_cat_all_medium_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
-
-	strategic_bomber1 = {
-
-		enable_equipments = {
-			strat_bomber_equipment_1
-		}
-		path = {
-			leads_to_tech = strategic_bomber2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1936
-		folder = {
-			name = air_techs_folder
-			position = { x = 0 y = 4 }
-		}
-
-		categories = {
-			heavy_air
-			air_equipment
-			cat_strategic_bomber
-			mio_cat_all_heavy_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 5
-				tag = RAS
-			}
-		}
-	}
-
-	strategic_bomber2 = {
-
-		enable_equipments = {
-			strat_bomber_equipment_2
-
-		}
-		on_research_complete = {
-			if = {
-				limit = { has_dlc = "Gotterdammerung"}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_intercontinental_bomber	
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_mothership_aircraft	
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_bouncing_bomb	
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_earthshaker_bomb	
-				}
-			}
-		}
-
-		path = {
-			leads_to_tech = strategic_bomber3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1940
-		folder = {
-			name = air_techs_folder
-			position = { x = 0 y = 6 }
-		}
-
-		categories = {
-			heavy_air
-			air_equipment
-			cat_strategic_bomber
-			mio_cat_all_heavy_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 5
-				tag = RAS
-			}
-		}
-	}
-
-	strategic_bomber3 = {
-
-		enable_equipments = {
-			strat_bomber_equipment_3
-
-		}
-
-		path = {
-			leads_to_tech = jet_strategic_bomber1
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1944
-		folder = {
-			name = air_techs_folder
-			position = { x = 0 y = 8 }
-		}
-
-		categories = {
-			heavy_air
-			air_equipment
-			cat_strategic_bomber
-			mio_cat_all_heavy_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 5
-				tag = RAS
-			}
-		}
-	}
-
-	jet_strategic_bomber1 = {
-
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			}
-		}
-
-		enable_equipments = {
-			jet_strat_bomber_equipment_1
-		}
-
-		research_cost = 2
-		start_year = 1950
-
-		folder = {
-			name = air_techs_folder
-			position = { x = 0 y = 14 }
-		}
-
-		categories = {
-			heavy_air
-			jet_technology
-			cat_strategic_bomber
-			mio_cat_all_heavy_aircraft_and_modules
-		}
-		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_deployed_air_force_size = {
-					size > 500
-					type = strategic_bomber
-				}
-				factor = 4.5
-			}
-		}
-	}
 
 	recon_uav1 = {
 		enable_equipments = { uav_equipment_1 }
@@ -1759,7 +1106,7 @@ technologies = {
 		start_year = 1995
 		folder = {
 			name = air_techs_folder
-			position = { x = 12 y = 8 }
+			position = { x = 0 y = 0 }
 		}
 		categories = {
 			air_equipment

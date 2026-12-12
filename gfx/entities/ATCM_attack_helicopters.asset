@@ -1,0 +1,26 @@
+entity = {
+	name = "ATCM_mi8_entity"
+	pdxmesh = "ATCM_mi8_mesh"
+	scale = 0.48
+	default_state = "idle"
+	state = { name = "idle" animation = "rotors" looping = yes }
+	state = { name = "fire" animation = "rotors" looping = yes }
+	state = { name = "bomb" animation = "rotors" looping = yes }
+	state = { name = "firebomb" animation = "rotors" looping = yes }
+	state = {
+		name = "crash" animation = "rotors"
+		event = { time = 0 node = "engine1" particle = "explosion_particle" trigger_once = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = {
+		name = "explode" animation = "rotors"
+		event = { time = 0 particle = "vehicle_explode_effect" trigger_once = yes }
+	}
+}
+
+entity = {
+	clone = "ATCM_mi8_entity"
+	name = "ATCM_mi24_entity"
+	pdxmesh = "ATCM_mi24_mesh"
+}
+entity = { clone = "ATCM_mi8_entity" name = "atcm_attack_helicopter_equipment_1_entity" }
+entity = { clone = "ATCM_mi24_entity" name = "atcm_attack_helicopter_equipment_2_entity" }

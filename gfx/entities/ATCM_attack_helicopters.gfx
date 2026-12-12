@@ -1,0 +1,29 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_mi8_mesh"
+		file = "gfx/models/units/atcm_mi8/atcm_mi8.mesh"
+		animation = { id = "rotors" type = "ATCM_mi8_rotors_animation" }
+		meshsettings = {
+			name = "ATCM_Mi8Shape"
+			index = 0
+			texture_diffuse = "atcm_mi8_diffuse.dds"
+			texture_normal = "atcm_mi8_normal.dds"
+			texture_specular = "atcm_mi8_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "ATCM_mi24_mesh"
+		file = "gfx/models/units/atcm_mi24/atcm_mi24.mesh"
+		animation = { id = "rotors" type = "ATCM_mi24_rotors_animation" }
+		meshsettings = {
+			name = "ATCM_Mi24Shape"
+			index = 0
+			texture_diffuse = "atcm_mi24_diffuse.dds"
+			texture_normal = "atcm_mi24_normal.dds"
+			texture_specular = "atcm_mi24_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}

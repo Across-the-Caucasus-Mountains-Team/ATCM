@@ -32,6 +32,16 @@ sub_units = {
 		land_air_wing_size = 100
 		mega_carrier_air_wing_size = 10
 	}
+	atcm_attack_helicopter = {
+		sprite = ATCM_mi8
+		priority = 2
+		active = no
+		type = cas
+		need = { atcm_attack_helicopter_equipment = 1 }
+		categories = { category_cas }
+		land_air_wing_size = 24
+	}
+
 	cv_cas = {
 		sprite = ATCM_su25
 		priority = 2

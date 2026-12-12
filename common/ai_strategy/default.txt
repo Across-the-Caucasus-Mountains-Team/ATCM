@@ -778,42 +778,6 @@ put_garrisons_on_high_prio = {
 	}
 }
 
-default_spyplanes_production = {
-	enable = {
-		has_tech = scout_plane1
-		is_major = yes
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = unit_ratio
-		id = scout_plane
-		value = -99
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = scout_plane
-		value = -99
-	}
-	ai_strategy = {
-		type = equipment_production_min_factories
-		id = scout_plane
-		value = 1
-	}
-}
-
-minors_dont_spy = {
-	enable = {
-		has_tech = scout_plane1
-		is_major = no
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = unit_ratio
-		id = scout_plane
-		value = -10
-	}
-}
-
 default_build_a_nl_facility = {
 	enable = {
 		has_tech = atomic_research
@@ -853,7 +817,6 @@ default_build_an_air_facility = {
 		OR = {
 			has_tech = fighter1
 			has_tech = tactical_bomber1
-			has_tech = strategic_bomber1
 		}
 		air_facility < 1
 	}

@@ -1,0 +1,23 @@
+technologies = {
+	atcm_mi8_gunship = {
+		enable_equipments = { atcm_attack_helicopter_equipment_1 }
+		enable_subunits = { atcm_attack_helicopter }
+		path = { leads_to_tech = atcm_mi24 research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 1968
+		folder = { name = air_techs_folder position = { x = 0 y = 0 } }
+		categories = { air_equipment cas_bomber }
+		special_project_specialization = { specialization_air }
+		ai_will_do = { factor = 1 }
+	}
+
+	atcm_mi24 = {
+		enable_equipments = { atcm_attack_helicopter_equipment_2 }
+		research_cost = 2
+		start_year = 1976
+		folder = { name = air_techs_folder position = { x = 0 y = 2 } }
+		categories = { air_equipment cas_bomber }
+		special_project_specialization = { specialization_air }
+		ai_will_do = { factor = 1 }
+	}
+}

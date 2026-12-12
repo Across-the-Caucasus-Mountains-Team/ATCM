@@ -1949,12 +1949,12 @@ spriteTypes = {
 
 	SpriteType = {
 		name = "GFX_transport_plane_equipment_medium"
-		texturefile = "gfx/interface/technologies/transport_plane_equipment.dds"
+		texturefile = "gfx/interface/technologies/atcm_il76m.png"
 	}	
 	
 	SpriteType = {
 		name = "GFX_early_bomber_medium"
-		texturefile = "gfx/interface/technologies/early_bomber.dds"
+		texturefile = "gfx/interface/technologies/atcm_tu22.png"
 	}		
 	
 	SpriteType = {
@@ -2039,17 +2039,17 @@ spriteTypes = {
 	
 	SpriteType = {
 		name = "GFX_tactical_bomber3_medium"
-		texturefile = "gfx/interface/technologies/tactical_bomber3.dds"
+		texturefile = "gfx/interface/technologies/atcm_tu160.png"
 	}
 	
 	SpriteType = {
 		name = "GFX_tactical_bomber2_medium"
-		texturefile = "gfx/interface/technologies/tactical_bomber2.dds"
+		texturefile = "gfx/interface/technologies/atcm_tu95ms.png"
 	}	
 	
 	SpriteType = {
 		name = "GFX_tactical_bomber1_medium"
-		texturefile = "gfx/interface/technologies/su24.png"
+		texturefile = "gfx/interface/technologies/atcm_tu22m3.png"
 	}	
 
 	SpriteType = {
@@ -2079,12 +2079,12 @@ spriteTypes = {
 	
 	SpriteType = {
 		name = "GFX_jet_tactical_bomber2_medium"
-		texturefile = "gfx/interface/technologies/jet_tactical_bomber2.dds"
+		texturefile = "gfx/interface/technologies/atcm_tu160.png"
 	}	
 	
 	SpriteType = {
 		name = "GFX_jet_tactical_bomber1_medium"
-		texturefile = "gfx/interface/technologies/jet_tactical_bomber1.dds"
+		texturefile = "gfx/interface/technologies/atcm_tu22m3.png"
 	}	
 	
 	SpriteType = {
@@ -2983,8 +2983,28 @@ spriteTypes = {
 	}
 
 	SpriteType = {
+		name = "GFX_tac_bomber_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/atcm_tu22.png"
+	}
+	SpriteType = {
+		name = "GFX_tac_bomber_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/atcm_tu95ms.png"
+	}
+	SpriteType = {
+		name = "GFX_tac_bomber_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/atcm_tu160.png"
+	}
+	SpriteType = {
+		name = "GFX_jet_tac_bomber_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/atcm_tu22m3.png"
+	}
+	SpriteType = {
+		name = "GFX_jet_tac_bomber_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/atcm_tu160.png"
+	}
+	SpriteType = {
 		name = "GFX_tac_bomber_equipment_1_medium"
-		texturefile = "gfx/interface/technologies/su24.png"
+		texturefile = "gfx/interface/technologies/atcm_tu22m3.png"
 	}
 	SpriteType = {
 		name = "GFX_CAS_equipment_1_medium"
@@ -3256,27 +3276,27 @@ spriteTypes = {
 
 	SpriteType = {
 		name = "GFX_transport_plane_equipment_1_medium"
-		texturefile = "gfx/interface/technologies/generic_transport_plane_equipment_1.dds"
+		texturefile = "gfx/interface/technologies/atcm_an22.png"
 	}
 	SpriteType = {
 		name = "GFX_early_transport_plane_medium"
-		texturefile = "gfx/interface/technologies/generic_transport_plane_equipment_1.dds"
+		texturefile = "gfx/interface/technologies/atcm_an22.png"
 	}
 	SpriteType = {
 		name = "GFX_transport_plane_equipment_2_medium"
-		texturefile = "gfx/interface/technologies/generic_transport_plane_equipment_2.dds"
+		texturefile = "gfx/interface/technologies/atcm_il76m.png"
 	}
 	SpriteType = {
 		name = "GFX_improved_transport_plane_medium"
-		texturefile = "gfx/interface/technologies/generic_transport_plane_equipment_2.dds"
+		texturefile = "gfx/interface/technologies/atcm_il76m.png"
 	}
 	SpriteType = {
 		name = "GFX_transport_plane_equipment_3_medium"
-		texturefile = "gfx/interface/technologies/generic_transport_plane_equipment_3.dds"
+		texturefile = "gfx/interface/technologies/atcm_an72.png"
 	}
 	SpriteType = {
 		name = "GFX_strategic_airlifter_medium"
-		texturefile = "gfx/interface/technologies/generic_transport_plane_equipment_3.dds"
+		texturefile = "gfx/interface/technologies/atcm_an72.png"
 	}
 
 ## SPECIAL PROJECTS EQUIPMENT ICONS - AIRCRAFT ##
