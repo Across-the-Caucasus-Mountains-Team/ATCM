@@ -951,3 +951,17 @@ if_we_can_build_nuclear_missiles_we_want_nuclear_missiles = {
 		value = 1
 	}
 }
+
+ATCM_SOV_avoid_ossetian_front_early_1991 = {
+	allowed = { original_tag = RAS }
+	enable = {
+		is_ai = yes
+		NOT = { has_global_flag = USSR_Colapsed }
+		date < 1991.6.1
+		NOT = { has_war_with = OST }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = ignore id = OST value = 200 }
+	ai_strategy = { type = front_unit_request tag = OST value = -100 }
+	ai_strategy = { type = front_control tag = OST ratio = 0 }
+}

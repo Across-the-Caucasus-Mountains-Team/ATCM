@@ -3410,7 +3410,6 @@ completion_reward = {
 		}
 
 		available = {
-			has_global_flag = Dudayev_is_dead
 
 		}
 
@@ -3427,13 +3426,13 @@ completion_reward = {
 		completion_reward = {
 			army_experience = 25
 			126 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			128 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			131 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 		}
 	}
@@ -3453,7 +3452,6 @@ completion_reward = {
 		}
 
 		available = {
-			has_global_flag = Dudayev_is_dead
 
 		}
 
@@ -3470,16 +3468,20 @@ completion_reward = {
 		completion_reward = {
 			army_experience = 25
 			21 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			20 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			16 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			133 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
+			}
+			hidden_effect = {
+				111 = { add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 } }
+				110 = { add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 } }
 			}
 		}
 	}
@@ -3908,7 +3910,7 @@ completion_reward = {
 		cost = 2
 
 		ai_will_do = {
-			factor = 100
+			factor = 102
 		}
 
 		available = {
@@ -5268,6 +5270,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			add_to_variable = { CHE_wcaf_equipment_capture_factor = 0.1 }
 			add_to_variable = { CHE_wcaf_resistance_growth_on_our_occupied_states = 0.1 }
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.02 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0025 }
@@ -6640,6 +6643,15 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			132 = {
+				add_building_construction = {
+					type = supply_node
+					province = 10792
+					level = 1
+					instant_build = yes
+				}
+			}
+			build_railway = { level = 1 path = { 10883 4266 10909 2964 } }
 			125 = {
 				add_building_construction = {
 					type = infrastructure

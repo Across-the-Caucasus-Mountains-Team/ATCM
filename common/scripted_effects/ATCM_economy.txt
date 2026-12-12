@@ -122,3 +122,137 @@ ATCM_economy_setup = {
 	round_variable = policing_expense
 	add_to_variable = { expense = var:policing_expense }
 }
+
+ATCM_invest_factories = {
+	if = {
+		limit = {
+			check_variable = { var = cash value = 2500 compare = greater_than_or_equals }
+			NOT = {
+				has_idea = GEN_invest_into_factories_idea
+			}
+		}
+		subtract_from_variable = {
+			var = cash
+			value = 2500
+		}
+		add_timed_idea = {
+			idea = GEN_invest_into_factories_idea
+			days = 90
+		}
+	}
+}
+
+ATCM_invest_infrastructure = {
+	if = {
+		limit = {
+			check_variable = { var = cash value = 1500 compare = greater_than_or_equals }
+			NOT = {
+				has_idea = GEN_invest_into_infrastructure_idea
+			}
+		}
+		subtract_from_variable = {
+			var = cash
+			value = 1500
+		}
+		add_timed_idea = {
+			idea = GEN_invest_into_infrastructure_idea
+			days = 90
+		}
+	}
+}
+
+ATCM_invest_ports = {
+	if = {
+		limit = {
+			check_variable = { var = cash value = 1500 compare = greater_than_or_equals }
+			NOT = {
+				has_idea = GEN_invest_into_ports_idea
+			}
+		}
+		subtract_from_variable = {
+			var = cash
+			value = 1500
+		}
+		add_timed_idea = {
+			idea = GEN_invest_into_ports_idea
+			days = 90
+		}
+	}
+}
+
+ATCM_invest_education = {
+	if = {
+		limit = {
+			check_variable = { var = cash value = 2000 compare = greater_than_or_equals }
+			NOT = {
+				has_idea = GEN_invest_into_education_idea
+			}
+		}
+		subtract_from_variable = {
+			var = cash
+			value = 2000
+		}
+		add_timed_idea = {
+			idea = GEN_invest_into_education_idea
+			days = 90
+		}
+	}
+}
+
+ATCM_invest_military_factories = {
+	if = {
+		limit = {
+			check_variable = { var = cash value = 3000 compare = greater_than_or_equals }
+			NOT = {
+				has_idea = GEN_invest_into_millitary_factories_idea
+			}
+		}
+		subtract_from_variable = {
+			var = cash
+			value = 3000
+		}
+		add_timed_idea = {
+			idea = GEN_invest_into_millitary_factories_idea
+			days = 90
+		}
+	}
+}
+
+ATCM_ai_investments = {
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { tag = WAL }
+			check_variable = { var = cash value = 1500 compare = greater_than_or_equals }
+		}
+		random_list = {
+			25 = {
+				modifier = { factor = 0 NOT = { check_variable = { var = cash value = 2500 compare = greater_than_or_equals } } }
+				modifier = { factor = 0 has_idea = GEN_invest_into_factories_idea }
+				ATCM_invest_factories = yes
+			}
+			20 = {
+				modifier = { factor = 0 NOT = { check_variable = { var = cash value = 1500 compare = greater_than_or_equals } } }
+				modifier = { factor = 0 has_idea = GEN_invest_into_infrastructure_idea }
+				ATCM_invest_infrastructure = yes
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { check_variable = { var = cash value = 1500 compare = greater_than_or_equals } } }
+				modifier = { factor = 0 has_idea = GEN_invest_into_ports_idea }
+				modifier = { factor = 0 NOT = { any_owned_state = { is_coastal = yes } } }
+				ATCM_invest_ports = yes
+			}
+			30 = {
+				modifier = { factor = 0 NOT = { check_variable = { var = cash value = 2000 compare = greater_than_or_equals } } }
+				modifier = { factor = 0 has_idea = GEN_invest_into_education_idea }
+				ATCM_invest_education = yes
+			}
+			25 = {
+				modifier = { factor = 0 NOT = { check_variable = { var = cash value = 3000 compare = greater_than_or_equals } } }
+				modifier = { factor = 0 has_idea = GEN_invest_into_millitary_factories_idea }
+				ATCM_invest_military_factories = yes
+			}
+			1 = { }
+		}
+	}
+}
