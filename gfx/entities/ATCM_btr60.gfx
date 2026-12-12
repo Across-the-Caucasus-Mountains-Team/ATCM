@@ -1,0 +1,30 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_btr60_mesh"
+		file = "gfx/models/units/atcm_btr60/atcm_btr60.mesh"
+		animation = { id = "idle" type = "ATCM_btr60_idle_animation" }
+		animation = { id = "move" type = "ATCM_btr60_move_animation" }
+		animation = { id = "retreat" type = "ATCM_btr60_retreat_animation" }
+		animation = { id = "attack" type = "ATCM_btr60_attack_animation" }
+		animation = { id = "defend" type = "ATCM_btr60_defend_animation" }
+		animation = { id = "support_attack" type = "ATCM_btr60_support_attack_animation" }
+		animation = { id = "training" type = "ATCM_btr60_training_animation" }
+		animation = { id = "death" type = "ATCM_btr60_death_animation" }
+		meshsettings = {
+			name = "ATCM_BTR60Shape"
+			index = 0
+			texture_diffuse = "atcm_btr60_diffuse.dds"
+			texture_normal = "atcm_btr60_normal.dds"
+			texture_specular = "atcm_btr60_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_BTR60Shape"
+			index = 1
+			texture_diffuse = "atcm_btr60_diffuse.dds"
+			texture_normal = "atcm_btr60_normal.dds"
+			texture_specular = "atcm_btr60_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}
