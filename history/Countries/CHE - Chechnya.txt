@@ -101,6 +101,9 @@ set_variable = { CHE_wcaf_army_org_factor = -0.5 }
 set_variable = { CHE_wcaf_army_speed_factor = -0.25 }
 set_variable = { CHE_wcaf_war_stability_factor = -0.4 }
 set_variable = { CHE_wcaf_army_org_regain = -0.25 }
+set_variable = { CHE_wcaf_out_of_supply_factor = 0 }
+set_variable = { CHE_wcaf_resistance_growth_on_our_occupied_states = 0 }
+set_variable = { CHE_wcaf_experience_gain_army = 0 }
 
 recruit_character = CHE_Duko_Zavgayev
 recruit_character = CHE_Dzhokhar_Dudaev

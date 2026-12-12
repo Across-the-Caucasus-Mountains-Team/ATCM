@@ -2177,7 +2177,7 @@ completion_reward = {
 		relative_position_id = CHE_call_for_help
 		prerequisite = { focus = CHE_call_for_help }
 
-		cost = 10
+		cost = 7
 
 		ai_will_do = {
 			factor = 100
@@ -3246,7 +3246,7 @@ completion_reward = {
 		prerequisite = { focus = CHE_disrupte_Supplies }
 		prerequisite = { focus = CHE_inside_remaining_lands }
 
-		cost = 1
+		cost = 7
 
 		ai_will_do = {
 			factor = 100
@@ -3344,8 +3344,12 @@ completion_reward = {
 
 		completion_reward = {
 			army_experience = 25
+			8 = {
+				remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+			}
 			13 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 60 }
 			}
 		}
 	}
@@ -3385,7 +3389,8 @@ completion_reward = {
 		completion_reward = {
 			army_experience = 25
 			17 = {
-				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 20 }
+				remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 60 }
 			}
 		}
 	}
@@ -3630,7 +3635,7 @@ completion_reward = {
 		completion_reward = {
 			add_timed_idea = {
 				idea = CHE_hold_the_line_idea
-				days = 15
+				days = 21
 			}
 		}
 	}
@@ -3646,7 +3651,7 @@ completion_reward = {
 		cost = 15
 
 		ai_will_do = {
-			base = -1
+			base = 1
 			modifier = {
 				factor = 3
 				date > 1996.01.05
@@ -3696,7 +3701,7 @@ completion_reward = {
 		cost = 10
 
 		ai_will_do = {
-			base = -1
+			base = 1
 			modifier = {
 				factor = 3
 				date > 1996.01.05
@@ -3737,7 +3742,7 @@ completion_reward = {
 		cost = 10
 
 		ai_will_do = {
-			base = -1
+			base = 1
 			modifier = {
 				factor = 3
 				date > 1996.01.05
@@ -3779,7 +3784,7 @@ completion_reward = {
 		cost = 15
 
 		ai_will_do = {
-			base = -1
+			base = 1
 			modifier = {
 				factor = 3
 				date > 1996.01.05
@@ -3821,7 +3826,7 @@ completion_reward = {
 		cost = 10
 
 		ai_will_do = {
-			base = -1
+			base = 1
 			modifier = {
 				factor = 3
 				date > 1996.01.05
@@ -3861,7 +3866,7 @@ completion_reward = {
 		cost = 25
 
 		ai_will_do = {
-			base = -1
+			base = 1
 			modifier = {
 				factor = 3
 				date > 1996.01.05
@@ -4471,10 +4476,10 @@ completion_reward = {
 		relative_position_id = CHE_The_Battle_is_in_here
 		prerequisite = { focus = CHE_Information_war }
 
-		cost = 20
+		cost = 15
 
 		ai_will_do = {
-			factor = 100
+			factor = 98
 		}
 
 		available = {
@@ -4513,7 +4518,7 @@ completion_reward = {
 		cost = 10
 
 		ai_will_do = {
-			factor = 100
+			factor = 98
 		}
 
 		available = {
@@ -5097,9 +5102,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 		}
 
 		bypass = {
@@ -5252,9 +5254,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 			has_army_experience > 25
 		}
 
@@ -5269,6 +5268,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			add_to_variable = { CHE_wcaf_resistance_growth_on_our_occupied_states = 0.1 }
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.02 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0025 }
 			add_to_variable = { CHE_wcaf_army_attack_factor = 0.03 }
@@ -5297,9 +5297,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 		}
 
 		bypass = {
@@ -5313,6 +5310,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.1 }
 			army_experience = 25
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.1 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0025 }
@@ -5342,9 +5340,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 		}
 
 		bypass = {
@@ -5358,6 +5353,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.1 }
 			army_experience = 25
 			add_to_variable = { CHE_wcaf_army_attack_factor = 0.03 }
 			add_to_variable = { CHE_wcaf_army_defence_factor = 0.02 }
@@ -5383,9 +5379,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 			has_army_experience > 25
 		}
 
@@ -5433,9 +5426,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 		}
 
 		bypass = {
@@ -5652,6 +5642,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			add_to_variable = { CHE_wcaf_experience_gain_army = 0.05 }
 			custom_effect_tooltip = 3_CHE_tt
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.08 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0005 }
@@ -5795,9 +5786,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 			has_army_experience > 100
 		}
 
@@ -5834,9 +5822,6 @@ completion_reward = {
 		}
 
 		available = {
-			NOT = {
-				has_global_flag = FirstChechenWar
-			}
 			has_army_experience > 175
 		}
 

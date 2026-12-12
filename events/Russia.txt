@@ -144,7 +144,19 @@ country_event = {
 	picture = GFX_Report_event_RAS_failed_blitz
 
 	is_triggered_only = yes
-	trigger = { has_war_with = CHE }
+	trigger = {
+		has_war_with = CHE
+		NOT = { has_completed_focus = RAS_failed_blitz }
+	}
+
+	immediate = {
+		set_global_flag = Fail_Blitz_First_ChechenWar
+		complete_national_focus = {
+			focus = RAS_failed_blitz
+			use_side_message = yes
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
 
 	option = {
 		name = russia.6.a
@@ -156,12 +168,6 @@ country_event = {
 				popularity = -0.05
 			}
 			custom_effect_tooltip = 6_RAS_tt
-			mark_focus_tree_layout_dirty = yes
-			set_global_flag = Fail_Blitz_First_ChechenWar
-			complete_national_focus = {
-				focus = RAS_failed_blitz
-				use_side_message = yes
-			}
 		    add_to_variable = { RAS_war_fatigue_stability_factor = -0.015 }
 		    add_to_variable = { RAS_war_fatigue_war_support_factor = -0.05 }
 		    add_to_variable = { RAS_war_fatigue_political_power_factor = -0.05 }
