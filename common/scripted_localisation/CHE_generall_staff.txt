@@ -598,6 +598,28 @@ defined_text = {
 }
 
 defined_text = {
+	name = CHE_get_hq_target
+
+	text = {
+		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 10609 } }
+		localization_key = "CHE_hq_grozny"
+	}
+	text = {
+		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 2481 } }
+		localization_key = "CHE_hq_shatoy"
+	}
+	text = {
+		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 8617 } }
+		localization_key = "CHE_hq_itum_kali"
+	}
+	text = {
+		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 5622 } }
+		localization_key = "CHE_hq_vedeno"
+	}
+	text = { localization_key = "CHE_hq_no_site" }
+}
+
+defined_text = {
 	name = general_staff_leader_name
 
 	text = {

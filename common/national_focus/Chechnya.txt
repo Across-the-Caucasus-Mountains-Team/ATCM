@@ -6026,7 +6026,7 @@ completion_reward = {
 		prerequisite = { focus = CHE_hold_raids_on_soviet_millitary_bases }
 		relative_position_id = CHE_build_secular_state
 
-		cost = 5
+		cost = 7
 
 		ai_will_do = {
 			factor = 100
@@ -6531,8 +6531,8 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			add_political_power = 15
-			add_war_support = 0.05
+			add_political_power = 25
+			add_war_support = 0.03
 			add_stability = 0.03
 			add_to_variable = {
 				var = CHE_legitimacy_of_dudayev_value
@@ -7337,7 +7337,7 @@ completion_reward = {
 		relative_position_id = CHE_centralize_power
 		prerequisite = { focus = CHE_centralize_power focus = CHE_establish_the_guard_of_allah }
 
-		cost = 15
+		cost = 7
 
 		ai_will_do = {
 			factor = 100
@@ -7376,7 +7376,7 @@ completion_reward = {
 		relative_position_id = CHE_centralize_power
 		prerequisite = { focus = CHE_crackdown_The_opposition }
 
-		cost = 25
+		cost = 14
 
 		ai_will_do = {
 			factor = 100
@@ -7432,7 +7432,7 @@ completion_reward = {
 		relative_position_id = CHE_centralize_power
 		prerequisite = { focus = CHE_crackdown_The_opposition}
 
-		cost = 25
+		cost = 14
 
 		ai_will_do = {
 			factor = 100
@@ -7489,7 +7489,7 @@ completion_reward = {
 		prerequisite = { focus = CHE_silent_liquidations}
 		prerequisite = { focus = CHE_raids_on_the_opposition}
 
-		cost = 30
+		cost = 21
 
 		ai_will_do = {
 			factor = 100
@@ -7552,7 +7552,6 @@ completion_reward = {
 
 		completion_reward = {
 			add_stability = 0.05
-			add_war_support = 0.05
 		}
 	}
 

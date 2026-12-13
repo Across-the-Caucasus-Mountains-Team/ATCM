@@ -78,6 +78,34 @@ guiTypes = {
 			pdx_tooltip = "[CAT_OPENING]"
 		}
 
+		iconType = {
+			name = "CHE_hq_map_key"
+			spriteType = "GFX_idea_CHE_General_staff_of_chechnya"
+			position = { x = 1017 y = 274 }
+			scale = 0.8
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "CHE_hq_map_location"
+			text = "CHE_hq_location_label"
+			font = "hoi_18mbs"
+			position = { x = 1073 y = 277 }
+			maxWidth = 350
+			maxHeight = 22
+			pdx_tooltip = "CHE_hq_location_tt"
+		}
+
+		instantTextBoxType = {
+			name = "CHE_hq_map_destination"
+			text = "CHE_hq_destination_label"
+			font = "hoi_16mbs"
+			position = { x = 1073 y = 302 }
+			maxWidth = 350
+			maxHeight = 20
+			pdx_tooltip = "CHE_hq_move_tt"
+		}
+
 		instantTextBoxType = {
 			name = "CHE_region_selected"
 			text = "[get_state_name]"
@@ -318,6 +346,38 @@ guiTypes = {
 			oversound = ui_menu_over
 			multiline = yes
 			scale = 0.55
+		}
+
+		iconType = {
+			name = "CHE_hq_marker_grozny"
+			spriteType = "GFX_idea_CHE_General_staff_of_chechnya"
+			position = { x = 476 y = 407 }
+			scale = 0.6
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "CHE_hq_marker_shatoy"
+			spriteType = "GFX_idea_CHE_General_staff_of_chechnya"
+			position = { x = 379 y = 603 }
+			scale = 0.6
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "CHE_hq_marker_itum_kali"
+			spriteType = "GFX_idea_CHE_General_staff_of_chechnya"
+			position = { x = 422 y = 726 }
+			scale = 0.6
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "CHE_hq_marker_vedeno"
+			spriteType = "GFX_idea_CHE_General_staff_of_chechnya"
+			position = { x = 501 y = 576 }
+			scale = 0.6
+			alwaystransparent = yes
 		}
 
     }

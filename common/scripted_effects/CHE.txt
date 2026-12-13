@@ -76,40 +76,82 @@ CHE_hide_hq_site = {
 }
 
 CHE_sync_hq_map = {
-	set_temp_variable = { CHE_hq_target = 0 }
+	set_temp_variable = { CHE_hq_map_province = 0 }
 	if = {
 		limit = {
-			has_global_flag = FirstChechenWar
-			has_completed_focus = CHE_General_Staff_of_Chechnya
+			CHE_hq_operational = yes
 			CHE_hq_still_held = yes
 		}
-		set_temp_variable = { CHE_hq_target = var:CHE_hq_province }
+		set_temp_variable = { CHE_hq_map_province = var:CHE_hq_province }
 	}
 	if = {
-		limit = { check_variable = { CHE_hq_target = 10609 } }
+		limit = { check_variable = { CHE_hq_map_province = 10609 } }
 		21 = { CHE_show_hq_site = yes }
 	}
 	else = { 21 = { CHE_hide_hq_site = yes } }
 	if = {
-		limit = { check_variable = { CHE_hq_target = 2481 } }
+		limit = { check_variable = { CHE_hq_map_province = 2481 } }
 		130 = { CHE_show_hq_site = yes }
 	}
 	else = { 130 = { CHE_hide_hq_site = yes } }
 	if = {
-		limit = { check_variable = { CHE_hq_target = 8617 } }
+		limit = { check_variable = { CHE_hq_map_province = 8617 } }
 		125 = { CHE_show_hq_site = yes }
 	}
 	else = { 125 = { CHE_hide_hq_site = yes } }
 	if = {
-		limit = { check_variable = { CHE_hq_target = 5622 } }
+		limit = { check_variable = { CHE_hq_map_province = 5622 } }
 		127 = { CHE_show_hq_site = yes }
 	}
 	else = { 127 = { CHE_hide_hq_site = yes } }
 }
 
+# Keep the four location bonuses mutually exclusive without re-adding them each day.
+CHE_update_hq_bonus_effect = {
+	if = {
+		limit = {
+			CHE_hq_operational = yes
+			has_variable = CHE_hq_province
+			check_variable = { CHE_hq_province = $PROVINCE$ }
+		}
+		if = {
+			limit = { NOT = { has_idea = $BONUS$ } }
+			add_ideas = $BONUS$
+		}
+	}
+	else_if = {
+		limit = { has_idea = $BONUS$ }
+		remove_ideas = $BONUS$
+	}
+}
+
 CHE_refresh_hq_effect = {
+	# Check both endpoints before choosing a fallback, even if it is the intended destination.
+	if = {
+		limit = {
+			has_variable = CHE_hq_target
+			OR = {
+				NOT = { CHE_hq_transfer_valid = yes }
+				NOT = { has_active_mission = CHE_hq_relocation }
+			}
+		}
+		clear_variable = CHE_hq_target
+		if = {
+			limit = { has_active_mission = CHE_hq_relocation }
+			remove_mission = CHE_hq_relocation
+		}
+	}
 	if = {
 		limit = { NOT = { CHE_hq_still_held = yes } }
+		# Initial placement and recovery from having no HQ are free.
+		if = {
+			limit = { has_variable = CHE_hq_province CHE_hq_operational = yes }
+			if = {
+				limit = { has_idea = CHE_hq_disorganized_command }
+				remove_ideas = CHE_hq_disorganized_command
+			}
+			add_timed_idea = { idea = CHE_hq_disorganized_command days = 7 }
+		}
 		if = {
 			limit = { CHE_hq_in_grozny = yes }
 			set_variable = { CHE_hq_province = 10609 }
@@ -132,6 +174,39 @@ CHE_refresh_hq_effect = {
 		}
 	}
 	CHE_sync_hq_map = yes
+	CHE_update_hq_bonus_effect = { PROVINCE = 10609 BONUS = CHE_hq_bonus_grozny }
+	CHE_update_hq_bonus_effect = { PROVINCE = 2481 BONUS = CHE_hq_bonus_shatoy }
+	CHE_update_hq_bonus_effect = { PROVINCE = 8617 BONUS = CHE_hq_bonus_itum_kali }
+	CHE_update_hq_bonus_effect = { PROVINCE = 5622 BONUS = CHE_hq_bonus_vedeno }
+}
+
+CHE_begin_hq_move_effect = {
+	CHE_refresh_hq_effect = yes
+	if = {
+		limit = {
+			CHE_hq_can_move = yes
+			CHE_hq_still_held = yes
+			controls_province = $PROVINCE$
+			NOT = { check_variable = { CHE_hq_province = $PROVINCE$ } }
+		}
+		set_variable = { CHE_hq_target = $PROVINCE$ }
+		activate_mission = CHE_hq_relocation
+	}
+}
+
+CHE_end_hq_effect = {
+	clear_variable = CHE_hq_target
+	clear_variable = CHE_hq_province
+	clear_variable = CHE_show_general_staff
+	CHE_sync_hq_map = yes
+	remove_mission = CHE_hq_relocation
+	remove_ideas = {
+		CHE_hq_bonus_grozny
+		CHE_hq_bonus_shatoy
+		CHE_hq_bonus_itum_kali
+		CHE_hq_bonus_vedeno
+		CHE_hq_disorganized_command
+	}
 }
 
 CHE_azerbaijan_victory_effect = {

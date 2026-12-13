@@ -627,6 +627,35 @@ CHE_hq_still_held = {
 	}
 }
 
+CHE_hq_operational = {
+	has_global_flag = FirstChechenWar
+	OR = {
+		has_completed_focus = CHE_General_Staff_of_Chechnya
+		has_idea = CHE_general_staff
+	}
+}
+
+CHE_hq_can_move = {
+	CHE_hq_operational = yes
+	custom_trigger_tooltip = {
+		tooltip = CHE_hq_not_moving_tt
+		NOT = { has_variable = CHE_hq_target }
+		NOT = { has_active_mission = CHE_hq_relocation }
+	}
+}
+
+CHE_hq_transfer_valid = {
+	CHE_hq_operational = yes
+	CHE_hq_still_held = yes
+	has_variable = CHE_hq_target
+	OR = {
+		AND = { check_variable = { CHE_hq_target = 10609 } controls_province = 10609 }
+		AND = { check_variable = { CHE_hq_target = 2481 } controls_province = 2481 }
+		AND = { check_variable = { CHE_hq_target = 8617 } controls_province = 8617 }
+		AND = { check_variable = { CHE_hq_target = 5622 } controls_province = 5622 }
+	}
+}
+
 # Resolve the current city even if a province changed hands before the daily update.
 CHE_hq_in_grozny = {
 	controls_province = 10609

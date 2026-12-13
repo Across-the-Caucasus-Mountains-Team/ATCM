@@ -658,21 +658,44 @@ CHE_first_chechen_war_decision = {
 
 CHE_general_staff_decision = {
 
+	CHE_hq_relocation = {
+		icon = generic_soldier
+		allowed = { original_tag = CHE }
+		selectable_mission = no
+		fire_only_once = no
+		is_good = yes
+		activation = { always = no }
+		available = { always = no }
+		days_mission_timeout = 7
+		cancel_trigger = { NOT = { CHE_hq_transfer_valid = yes } }
+		cancel_effect = {
+			hidden_effect = {
+				clear_variable = CHE_hq_target
+				if = { limit = { has_global_flag = FirstChechenWar } CHE_refresh_hq_effect = yes }
+			}
+		}
+		timeout_effect = {
+			custom_effect_tooltip = CHE_hq_arrival_tt
+			hidden_effect = {
+				if = {
+					limit = { CHE_hq_transfer_valid = yes }
+					set_variable = { CHE_hq_province = var:CHE_hq_target }
+				}
+				clear_variable = CHE_hq_target
+				if = { limit = { has_global_flag = FirstChechenWar } CHE_refresh_hq_effect = yes }
+			}
+		}
+	}
+
 	CHE_move_hq_to_grozny = {
 		icon = generic_soldier
 		cost = 0
 		fire_only_once = no
 		visible = { tag = CHE NOT = { CHE_hq_in_grozny = yes } }
-		available = { controls_province = 10609 }
+		available = { controls_province = 10609 CHE_hq_can_move = yes }
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = {
-				if = {
-					limit = { controls_province = 10609 }
-					set_variable = { CHE_hq_province = 10609 }
-					CHE_sync_hq_map = yes
-				}
-			}
+			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 10609 } }
 		}
 		highlight_states = { highlight_provinces = { 10609 } }
 		ai_will_do = { factor = 0 }
@@ -683,16 +706,10 @@ CHE_general_staff_decision = {
 		cost = 0
 		fire_only_once = no
 		visible = { tag = CHE NOT = { CHE_hq_in_shatoy = yes } }
-		available = { controls_province = 2481 }
+		available = { controls_province = 2481 CHE_hq_can_move = yes }
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = {
-				if = {
-					limit = { controls_province = 2481 }
-					set_variable = { CHE_hq_province = 2481 }
-					CHE_sync_hq_map = yes
-				}
-			}
+			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 2481 } }
 		}
 		highlight_states = { highlight_provinces = { 2481 } }
 		ai_will_do = { factor = 0 }
@@ -703,16 +720,10 @@ CHE_general_staff_decision = {
 		cost = 0
 		fire_only_once = no
 		visible = { tag = CHE NOT = { CHE_hq_in_itum_kali = yes } }
-		available = { controls_province = 8617 }
+		available = { controls_province = 8617 CHE_hq_can_move = yes }
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = {
-				if = {
-					limit = { controls_province = 8617 }
-					set_variable = { CHE_hq_province = 8617 }
-					CHE_sync_hq_map = yes
-				}
-			}
+			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 8617 } }
 		}
 		highlight_states = { highlight_provinces = { 8617 } }
 		ai_will_do = { factor = 0 }
@@ -723,16 +734,10 @@ CHE_general_staff_decision = {
 		cost = 0
 		fire_only_once = no
 		visible = { tag = CHE NOT = { CHE_hq_in_vedeno = yes } }
-		available = { controls_province = 5622 }
+		available = { controls_province = 5622 CHE_hq_can_move = yes }
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = {
-				if = {
-					limit = { controls_province = 5622 }
-					set_variable = { CHE_hq_province = 5622 }
-					CHE_sync_hq_map = yes
-				}
-			}
+			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 5622 } }
 		}
 		highlight_states = { highlight_provinces = { 5622 } }
 		ai_will_do = { factor = 0 }

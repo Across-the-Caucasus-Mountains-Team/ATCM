@@ -383,6 +383,55 @@ ideas = {
 			}
 		}
 
+		CHE_hq_bonus_grozny = {
+			allowed = { original_tag = CHE }
+			removal_cost = -1
+			picture = CHE_General_staff_of_chechnya
+			modifier = {
+				army_org_regain = 0.05
+				command_power_gain_mult = 0.05
+			}
+		}
+
+		CHE_hq_bonus_shatoy = {
+			allowed = { original_tag = CHE }
+			removal_cost = -1
+			picture = CHE_General_staff_of_chechnya
+			modifier = {
+				army_org_factor = 0.025
+				army_defence_factor = 0.025
+			}
+		}
+
+		CHE_hq_bonus_itum_kali = {
+			allowed = { original_tag = CHE }
+			removal_cost = -1
+			picture = CHE_General_staff_of_chechnya
+			modifier = {
+				out_of_supply_factor = -0.075
+			}
+		}
+
+		CHE_hq_bonus_vedeno = {
+			allowed = { original_tag = CHE }
+			removal_cost = -1
+			picture = CHE_General_staff_of_chechnya
+			modifier = {
+				army_speed_factor = 0.05
+				equipment_capture_factor = 0.05
+			}
+		}
+
+		CHE_hq_disorganized_command = {
+			allowed = { original_tag = CHE }
+			removal_cost = -1
+			picture = CHE_disorganized_defense_idea
+			modifier = {
+				army_org_regain = -0.05
+				command_power_gain_mult = -0.05
+			}
+		}
+
 		CHE_hit_and_run_idea = {
 
 			allowed = {

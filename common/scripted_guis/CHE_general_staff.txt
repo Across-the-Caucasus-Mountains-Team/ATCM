@@ -11,7 +11,10 @@ scripted_gui = {
 		effects = {
 			general_staff_map_button_click = {
 				if = {
-					limit = { has_variable = CHE_show_general_staff }
+					limit = {
+						has_variable = CHE_show_general_staff
+						check_variable = { CHE_show_general_staff > 0 }
+					}
 					clear_variable = CHE_show_general_staff
 				}
 				else = {
@@ -33,12 +36,14 @@ scripted_gui = {
  
 		visible = {
 			tag = CHE
+			has_global_flag = FirstChechenWar
+			has_variable = CHE_show_general_staff
 			check_variable = { CHE_show_general_staff > 0 }
 		}
  
 		effects = {
 			close_map_button_click = {
-				set_variable = { CHE_show_general_staff = 0 }
+				clear_variable = CHE_show_general_staff
 			}
 			button_grozny_click = {
 				set_variable = { CHE_grozny_selected = 1 }
@@ -1241,7 +1246,12 @@ scripted_gui = {
 		}
 
 		triggers = {
-
+			CHE_hq_marker_grozny_visible = { CHE_hq_in_grozny = yes }
+			CHE_hq_marker_shatoy_visible = { CHE_hq_in_shatoy = yes }
+			CHE_hq_marker_itum_kali_visible = { CHE_hq_in_itum_kali = yes }
+			CHE_hq_marker_vedeno_visible = { CHE_hq_in_vedeno = yes }
+			CHE_hq_map_key_visible = { CHE_has_hq_site = yes }
+			CHE_hq_map_destination_visible = { CHE_hq_transfer_valid = yes }
 		}
 		
 		properties = {
