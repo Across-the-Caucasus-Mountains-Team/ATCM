@@ -5593,9 +5593,9 @@ completion_reward = {
 		completion_reward = {
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.05 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0015 }
-			add_to_variable = { CHE_wcaf_army_attack_factor = 0.06 }
+			add_to_variable = { CHE_wcaf_army_attack_factor = 0.075 }
 			add_to_variable = { CHE_wcaf_army_defence_factor = 0.02 }
-			add_to_variable = { CHE_wcaf_army_org_factor = 0.09 }
+			add_to_variable = { CHE_wcaf_army_org_factor = 0.1 }
 			add_to_variable = { CHE_wcaf_army_speed_factor = 0.1 }
 			add_to_variable = { CHE_wcaf_war_stability_factor = 0.1 }
 			add_to_variable = { CHE_wcaf_army_org_regain = 0.1 }
@@ -5603,12 +5603,16 @@ completion_reward = {
 				type = modern_tank_equipment_1 
 				amount = 15
 			}
+			custom_effect_tooltip = 29_CHE_tt
 			custom_effect_tooltip = 3_CHE_tt
 			army_experience = -75
 			custom_effect_tooltip = cash_balance_minus_45_tt
 			subtract_from_variable = {
 				var = cash
 				value = 45
+			}
+			hidden_effect = {
+			load_oob = CHE_tank
 			}
 		}
 	}
@@ -5696,6 +5700,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
+			custom_effect_tooltip = 28_CHE_tt
 			add_equipment_to_stockpile = { 
 				type = grenade_launcher_equipment
 				amount = 160
@@ -5722,6 +5727,9 @@ completion_reward = {
 			subtract_from_variable = {
 				var = cash
 				value = 25
+			}
+			hidden_effect = {
+			load_oob = CHE_Heavy_groups
 			}
 		}
 	}
@@ -6643,10 +6651,10 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			132 = {
+			125 = {
 				add_building_construction = {
 					type = supply_node
-					province = 10792
+					province = 10883
 					level = 1
 					instant_build = yes
 				}
