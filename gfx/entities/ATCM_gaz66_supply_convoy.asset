@@ -1,0 +1,8 @@
+entity = {
+	name = "ATCM_gaz66_supply_convoy_entity"
+	pdxmesh = "ATCM_gaz66_supply_convoy_mesh"
+	default_state = "idle"
+
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.18 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.18 }
+}

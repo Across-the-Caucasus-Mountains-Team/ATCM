@@ -1,0 +1,39 @@
+# Visual replacement only. Supply still follows the game's railway network.
+wagon_data = {
+	entity = ATCM_gaz66_supply_convoy_entity
+	scale = 0.30
+	rotation = 90
+	shift = { 0.0 0.6 0.0 }
+	length = 2.2
+}
+
+default = {
+	train_equipment = {
+		wagon_0 = ATCM_gaz66_supply_convoy_entity
+		wagon_1 = ATCM_gaz66_supply_convoy_entity
+		wagon_2 = ATCM_gaz66_supply_convoy_entity
+		wagon_last = ATCM_gaz66_supply_convoy_entity
+		wagons = { ATCM_gaz66_supply_convoy_entity }
+	}
+	train_equipment_1 = {
+		wagon_0 = ATCM_gaz66_supply_convoy_entity
+		wagon_1 = ATCM_gaz66_supply_convoy_entity
+		wagon_2 = ATCM_gaz66_supply_convoy_entity
+		wagon_last = ATCM_gaz66_supply_convoy_entity
+		wagons = { ATCM_gaz66_supply_convoy_entity }
+	}
+	train_equipment_2 = {
+		wagon_0 = ATCM_gaz66_supply_convoy_entity
+		wagon_1 = ATCM_gaz66_supply_convoy_entity
+		wagon_2 = ATCM_gaz66_supply_convoy_entity
+		wagon_last = ATCM_gaz66_supply_convoy_entity
+		wagons = { ATCM_gaz66_supply_convoy_entity }
+	}
+	train_equipment_3 = {
+		wagon_0 = ATCM_gaz66_supply_convoy_entity
+		wagon_1 = ATCM_gaz66_supply_convoy_entity
+		wagon_2 = ATCM_gaz66_supply_convoy_entity
+		wagon_last = ATCM_gaz66_supply_convoy_entity
+		wagons = { ATCM_gaz66_supply_convoy_entity }
+	}
+}
