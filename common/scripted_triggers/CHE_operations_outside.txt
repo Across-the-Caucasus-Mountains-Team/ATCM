@@ -1,0 +1,190 @@
+CHE_ops_unlocked = {
+	tag = CHE
+	has_global_flag = FirstChechenWar
+	has_completed_focus = CHE_operations_outside_of_chechnya
+}
+
+# 0 = overview, 1..8 = Caucasus, 9 = Moscow, 10 = Caucasus without selection, 11..15 = other regions.
+CHE_ops_caucasus = {
+	OR = {
+		CHE_ops_regional = yes
+		check_variable = { CHE_ops_region = 10 }
+	}
+}
+
+CHE_ops_regional = {
+	check_variable = { CHE_ops_region > 0 }
+	check_variable = { CHE_ops_region < 9 }
+}
+
+CHE_ops_overview_region = {
+	OR = {
+		check_variable = { CHE_ops_region = 9 }
+		AND = {
+			check_variable = { CHE_ops_region > 10 }
+			check_variable = { CHE_ops_region < 16 }
+		}
+	}
+}
+
+CHE_ops_selected = {
+	OR = {
+		CHE_ops_regional = yes
+		CHE_ops_overview_region = yes
+	}
+}
+
+# State scope. Use the same filter for eligibility and for the actual modifier.
+CHE_ops_target_state = {
+	is_controlled_by = RAS
+	OR = {
+		AND = { # dagestan
+			OR = { state = 8 state = 13 state = 28 }
+			CHE = { check_variable = { CHE_ops_region = 1 } }
+		}
+		AND = { # ingushetia
+			state = 17
+			CHE = { check_variable = { CHE_ops_region = 2 } }
+		}
+		AND = { # north_ossetia
+			OR = { state = 14 state = 24 }
+			CHE = { check_variable = { CHE_ops_region = 3 } }
+		}
+		AND = { # kabardino_balkaria
+			state = 10
+			CHE = { check_variable = { CHE_ops_region = 4 } }
+		}
+		AND = { # karachay
+			state = 9
+			CHE = { check_variable = { CHE_ops_region = 5 } }
+		}
+		AND = { # stavropol
+			OR = { state = 2 state = 3 }
+			CHE = { check_variable = { CHE_ops_region = 6 } }
+		}
+		AND = { # krasnodar
+			OR = { state = 1 state = 7 }
+			CHE = { check_variable = { CHE_ops_region = 7 } }
+		}
+		AND = { # adygea
+			OR = { state = 6 state = 123 }
+			CHE = { check_variable = { CHE_ops_region = 8 } }
+		}
+	}
+}
+
+CHE_ops_target_available = {
+	CHE_ops_regional = yes
+	any_state = { CHE_ops_target_state = yes }
+}
+
+CHE_ops_ready = {
+	CHE_ops_unlocked = yes
+	has_war_with = RAS
+	NOT = { has_country_flag = CHE_ops_recovery }
+}
+
+CHE_ops_prepared = {
+	has_country_flag = CHE_ops_scouted
+	check_variable = { CHE_ops_scouted_region = var:CHE_ops_region }
+}
+
+CHE_ops_can_scout = {
+	CHE_ops_ready = yes
+	NOT = { has_country_flag = CHE_ops_scouted }
+	NOT = { command_power < 10 }
+	CHE_ops_target_available = yes
+}
+
+CHE_ops_can_raid = {
+	CHE_ops_ready = yes
+	NOT = { command_power < 15 }
+	CHE_ops_target_available = yes
+}
+
+CHE_ops_can_recruit = {
+	CHE_ops_ready = yes
+	CHE_ops_regional = yes
+	NOT = { has_political_power < 30 }
+}
+
+CHE_ops_can_intimidate = {
+	CHE_ops_ready = yes
+	CHE_ops_selected = yes
+	NOT = { has_political_power < 25 }
+	RAS = { has_war_support > 0 }
+}
+
+CHE_ops_influence_available = {
+	OR = {
+		check_variable = { CHE_chechen_infowar_value < 100 }
+		check_variable = { RAS_russian_infowar_value > 0 }
+	}
+}
+
+CHE_ops_can_campaign = {
+	CHE_ops_ready = yes
+	CHE_ops_overview_region = yes
+	NOT = { has_political_power < 20 }
+	CHE_ops_influence_available = yes
+}
+
+CHE_ops_border_region = {
+	OR = {
+		check_variable = { CHE_ops_region = 1 }
+		check_variable = { CHE_ops_region = 2 }
+	}
+}
+
+# The national focuses can also remove the penalty. Check the actual state modifiers.
+CHE_ops_has_penalty = {
+	has_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+}
+
+# Only completing the operation closes it. A national focus or a later
+# bookmark can leave these states without a penalty before any preparation.
+CHE_ops_border_active = {
+	OR = {
+		AND = {
+			check_variable = { CHE_ops_region = 1 }
+			NOT = { has_country_flag = CHE_ops_dagestan_breached }
+		}
+		AND = {
+			check_variable = { CHE_ops_region = 2 }
+			NOT = { has_country_flag = CHE_ops_ingushetia_breached }
+		}
+	}
+}
+
+CHE_ops_border_has_penalty = {
+	OR = {
+		AND = {
+			check_variable = { CHE_ops_region = 1 }
+			OR = {
+				8 = { CHE_ops_has_penalty = yes }
+				13 = { CHE_ops_has_penalty = yes }
+			}
+		}
+		AND = {
+			check_variable = { CHE_ops_region = 2 }
+			17 = { CHE_ops_has_penalty = yes }
+		}
+	}
+}
+
+# Claim the completed preparation immediately, even during the last raid's cooldown.
+CHE_ops_can_break_border = {
+	CHE_ops_unlocked = yes
+	has_war_with = RAS
+	CHE_ops_border_active = yes
+	OR = {
+		AND = {
+			check_variable = { CHE_ops_region = 1 }
+			check_variable = { CHE_ops_dagestan_ready > 99 }
+		}
+		AND = {
+			check_variable = { CHE_ops_region = 2 }
+			check_variable = { CHE_ops_ingushetia_ready > 99 }
+		}
+	}
+}

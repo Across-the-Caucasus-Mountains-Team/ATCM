@@ -1,53 +1,136 @@
 scripted_gui = {
-
 	CHE_operations_decision_window = {
-	   context_type = decision_category
-	   window_name = "CHE_operations_decision_window"
- 
-		visible = {
-			tag = CHE
-		}
- 
+		context_type = decision_category
+		window_name = "CHE_operations_decision_window"
+		visible = { CHE_ops_unlocked = yes }
+
 		effects = {
 			operations_outside_button_click = {
 				if = {
-					limit = { has_variable = CHE_show_operations_outside }
+					limit = { check_variable = { CHE_show_operations_outside > 0 } }
 					clear_variable = CHE_show_operations_outside
 				}
 				else = {
+					clear_variable = CHE_show_general_staff
+					CHE_ops_restore_border_progress = yes
 					set_variable = { CHE_show_operations_outside = 1 }
+					set_variable = { CHE_ops_region = 0 }
 				}
 			}
-		}
-		triggers = {
-		}
-		
-		properties = {
-			
 		}
 	}
 
 	CHE_operations_window = {
-	   context_type = player_context 
-	   window_name = "CHE_operations_window"
- 
+		context_type = player_context
+		window_name = "CHE_operations_window"
 		visible = {
-			tag = CHE
+			CHE_ops_unlocked = yes
 			check_variable = { CHE_show_operations_outside > 0 }
-		}
- 
-		effects = {
-			close_operations_outside_button_click = {
-				set_variable = { CHE_show_operations_outside = 0 }
-			}
 		}
 
 		triggers = {
+			russia_map_visible = { CHE_ops_caucasus = no }
+			overview_help_visible = { CHE_ops_caucasus = no }
+			button_caucasus_region_visible = { CHE_ops_caucasus = no }
+			caucasus_map_visible = { CHE_ops_caucasus = yes }
+			back_to_overview_visible = { CHE_ops_caucasus = yes }
+			button_dagestan_region_visible = { CHE_ops_caucasus = yes }
+			button_dagestan_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 1 } } }
+			button_ingushetia_region_visible = { CHE_ops_caucasus = yes }
+			button_ingushetia_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 2 } } }
+			button_north_ossetia_region_visible = { CHE_ops_caucasus = yes }
+			button_north_ossetia_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 3 } } }
+			button_kabardino_balkaria_region_visible = { CHE_ops_caucasus = yes }
+			button_kabardino_balkaria_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 4 } } }
+			button_karachay_region_visible = { CHE_ops_caucasus = yes }
+			button_karachay_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 5 } } }
+			button_stavropol_region_visible = { CHE_ops_caucasus = yes }
+			button_stavropol_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 6 } } }
+			button_krasnodar_region_visible = { CHE_ops_caucasus = yes }
+			button_krasnodar_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 7 } } }
+			button_adygea_region_visible = { CHE_ops_caucasus = yes }
+			button_adygea_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 8 } } }
+			button_moscow_region_visible = { CHE_ops_caucasus = no }
+			button_moscow_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 9 } } }
+			button_siberia_region_visible = { CHE_ops_caucasus = no }
+			button_siberia_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 11 } } }
+			button_urals_region_visible = { CHE_ops_caucasus = no }
+			button_urals_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 12 } } }
+			button_volga_region_visible = { CHE_ops_caucasus = no }
+			button_volga_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 13 } } }
+			button_northwest_region_visible = { CHE_ops_caucasus = no }
+			button_northwest_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 14 } } }
+			button_far_east_region_visible = { CHE_ops_caucasus = no }
+			button_far_east_region_click_enabled = { NOT = { check_variable = { CHE_ops_region = 15 } } }
 
+			border_panel_visible = { CHE_ops_border_region = yes }
+			border_progress_visible = { CHE_ops_border_region = yes }
+			break_border_visible = { CHE_ops_border_active = yes }
+			break_border_click_enabled = { CHE_ops_can_break_border = yes }
+			border_clear_visible = { CHE_ops_border_region = yes NOT = { CHE_ops_border_active = yes } }
+			pick_direction_visible = { NOT = { check_variable = { CHE_ops_region > 0 } } }
+			pick_region_visible = { check_variable = { CHE_ops_region = 10 } }
+			scout_status_visible = { has_country_flag = CHE_ops_scouted }
+			raid_visible = { CHE_ops_regional = yes }
+			raid_info_visible = { CHE_ops_regional = yes }
+			raid_click_enabled = { CHE_ops_can_raid = yes }
+			scout_visible = { CHE_ops_regional = yes }
+			scout_info_visible = { CHE_ops_regional = yes }
+			scout_click_enabled = { CHE_ops_can_scout = yes }
+			intimidate_visible = { CHE_ops_selected = yes }
+			intimidate_info_visible = { CHE_ops_selected = yes }
+			intimidate_click_enabled = { CHE_ops_can_intimidate = yes }
+			recruit_visible = { CHE_ops_regional = yes }
+			recruit_info_visible = { CHE_ops_regional = yes }
+			recruit_click_enabled = { CHE_ops_can_recruit = yes }
+			campaign_visible = { CHE_ops_overview_region = yes }
+			campaign_info_visible = { CHE_ops_overview_region = yes }
+			campaign_click_enabled = { CHE_ops_can_campaign = yes }
 		}
-		
-		properties = {
-			
+
+		effects = {
+			close_operations_outside_button_click = { clear_variable = CHE_show_operations_outside }
+			back_to_overview_click = { set_variable = { CHE_ops_region = 0 } }
+			button_caucasus_region_click = { set_variable = { CHE_ops_region = 10 } }
+			button_dagestan_region_click = {
+				CHE_ops_restore_border_progress = yes
+				set_variable = { CHE_ops_region = 1 }
+				if = {
+					limit = { NOT = { has_variable = CHE_ops_dagestan_ready } }
+					set_variable = { CHE_ops_dagestan_ready = 0 }
+					set_variable = { CHE_ops_dagestan_scout = 0 }
+					set_variable = { CHE_ops_dagestan_raid = 0 }
+				}
+			}
+			button_ingushetia_region_click = {
+				CHE_ops_restore_border_progress = yes
+				set_variable = { CHE_ops_region = 2 }
+				if = {
+					limit = { NOT = { has_variable = CHE_ops_ingushetia_ready } }
+					set_variable = { CHE_ops_ingushetia_ready = 0 }
+					set_variable = { CHE_ops_ingushetia_scout = 0 }
+					set_variable = { CHE_ops_ingushetia_raid = 0 }
+				}
+			}
+			button_north_ossetia_region_click = { set_variable = { CHE_ops_region = 3 } }
+			button_kabardino_balkaria_region_click = { set_variable = { CHE_ops_region = 4 } }
+			button_karachay_region_click = { set_variable = { CHE_ops_region = 5 } }
+			button_stavropol_region_click = { set_variable = { CHE_ops_region = 6 } }
+			button_krasnodar_region_click = { set_variable = { CHE_ops_region = 7 } }
+			button_adygea_region_click = { set_variable = { CHE_ops_region = 8 } }
+			button_moscow_region_click = { set_variable = { CHE_ops_region = 9 } }
+			button_siberia_region_click = { set_variable = { CHE_ops_region = 11 } }
+			button_urals_region_click = { set_variable = { CHE_ops_region = 12 } }
+			button_volga_region_click = { set_variable = { CHE_ops_region = 13 } }
+			button_northwest_region_click = { set_variable = { CHE_ops_region = 14 } }
+			button_far_east_region_click = { set_variable = { CHE_ops_region = 15 } }
+
+			break_border_click = { CHE_ops_break_border = yes }
+			raid_click = { CHE_ops_raid = yes }
+			scout_click = { CHE_ops_scout = yes }
+			intimidate_click = { CHE_ops_intimidate = yes }
+			recruit_click = { CHE_ops_recruit = yes }
+			campaign_click = { CHE_ops_campaign = yes }
 		}
 	}
 }

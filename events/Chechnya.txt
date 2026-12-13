@@ -2591,3 +2591,13 @@ country_event = {
 	trigger = { tag = CHE country_exists = CHI 134 = { is_owned_by = CHI } }
 	option = { name = chechnya.99.a }
 }
+
+country_event = {
+	id = chechnya.100
+	title = chechnya.100.t
+	desc = chechnya.100.d
+	picture = GFX_Report_event_chechen_and_russian_soldier
+	is_triggered_only = yes
+	trigger = { tag = CHE }
+	option = { name = chechnya.100.a }
+}

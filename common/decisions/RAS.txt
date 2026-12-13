@@ -672,6 +672,43 @@ RAS_preparing_for_war_decision = {
 
 RAS_first_chechen_war_decision = {
 
+	RAS_raid_chechen_general_staff = {
+		icon = generic_air
+		cost = 50
+		fire_only_once = yes
+
+		visible = {
+			tag = RAS
+			has_global_flag = FirstChechenWar
+			has_war_with = CHE
+		}
+		available = {
+			CHE = {
+				has_completed_focus = CHE_General_Staff_of_Chechnya
+				CHE_has_hq_site = yes
+				custom_trigger_tooltip = {
+					tooltip = RAS_hq_raid_maskhadov_tt
+					has_character = CHE_aslan_maskhadov
+					NOT = { has_country_flag = AslanMaskhadovKilled }
+					NOT = { CHE_aslan_maskhadov = { has_trait = wounded } }
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = RAS_hq_raid_effect_tt
+			hidden_effect = {
+				CHE = {
+					CHE_refresh_hq_effect = yes
+					CHE_aslan_maskhadov = {
+						add_timed_unit_leader_trait = { trait = wounded days = 60 }
+					}
+					country_event = { id = chechnya.100 }
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	RAS_failed_blitzkrieg_decision = {
 
 		icon = GFX_decision_btr_and_russian_flag

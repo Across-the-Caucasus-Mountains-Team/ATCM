@@ -1214,3 +1214,187 @@ country_event = {
 	trigger = { tag = RAS }
 	option = { name = russia.55.a }
 }
+
+# Regional reports. The war support change is applied once in CHE_ops_intimidate.
+
+country_event = {
+	id = russia.60
+	title = russia.60.t
+	desc = russia.60.d
+	picture = GFX_Report_event_RAS_Tensions
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.60.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.61
+	title = russia.61.t
+	desc = russia.61.d
+	picture = GFX_Report_event_CHE_ingushetia_separating
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.61.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.62
+	title = russia.62.t
+	desc = russia.62.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.62.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.63
+	title = russia.63.t
+	desc = russia.63.d
+	picture = GFX_Report_event_RAS_Tensions
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.63.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.64
+	title = russia.64.t
+	desc = russia.64.d
+	picture = GFX_Report_event_federativni_dogovor
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.64.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.65
+	title = russia.65.t
+	desc = russia.65.d
+	picture = GFX_Report_event_RAS_Rallies
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.65.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.66
+	title = russia.66.t
+	desc = russia.66.d
+	picture = GFX_Report_event_RAS_Tensions
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.66.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.67
+	title = russia.67.t
+	desc = russia.67.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.67.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.68
+	title = russia.68.t
+	desc = russia.68.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.68.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.69
+	title = russia.69.t
+	desc = russia.69.d
+	picture = GFX_Report_event_RAS_Poll
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.69.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.70
+	title = russia.70.t
+	desc = russia.70.d
+	picture = GFX_Report_event_RAS_Rallies
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.70.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.71
+	title = russia.71.t
+	desc = russia.71.d
+	picture = GFX_Report_event_federativni_dogovor
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.71.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.72
+	title = russia.72.t
+	desc = russia.72.d
+	picture = GFX_Report_event_RAS_Rallies
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.72.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}
+
+country_event = {
+	id = russia.73
+	title = russia.73.t
+	desc = russia.73.d
+	picture = GFX_Report_event_RAS_Tensions
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = russia.73.a
+		custom_effect_tooltip = RAS_CHE_ops_support_tt
+	}
+}

@@ -624,6 +624,15 @@ defined_text = {
 
 	text = {
 		trigger = {
+			has_character = CHE_aslan_maskhadov
+			NOT = { has_country_flag = AslanMaskhadovKilled }
+			CHE_aslan_maskhadov = { has_trait = wounded }
+		}
+		localization_key = "CHE_maskhadov_wounded_name"
+	}
+
+	text = {
+		trigger = {
 			has_country_flag = AslanMaskhadovChiefoftheGeneralStaff
 		}
 		localization_key = "AslanMaskhadovChiefoftheGeneralStaff_TEXT"
@@ -710,4 +719,251 @@ defined_text = {
 		}
 		localization_key = "Urus_Martanovsky_District_select"
 	}
+}
+
+# Operations outside Chechnya
+defined_text = {
+	name = GetCHEOpsMap
+	text = {
+		trigger = { CHE_ops_caucasus = yes }
+		localization_key = "CHE_ops_caucasus"
+	}
+	text = { localization_key = "CHE_ops_russia" }
+}
+
+defined_text = {
+	name = GetCHEOpsRegion
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 1 } }
+		localization_key = "CHE_ops_dagestan"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 2 } }
+		localization_key = "CHE_ops_ingushetia"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 3 } }
+		localization_key = "CHE_ops_north_ossetia"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 4 } }
+		localization_key = "CHE_ops_kabardino_balkaria"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 5 } }
+		localization_key = "CHE_ops_karachay"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 6 } }
+		localization_key = "CHE_ops_stavropol"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 7 } }
+		localization_key = "CHE_ops_krasnodar"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 8 } }
+		localization_key = "CHE_ops_adygea"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 9 } }
+		localization_key = "CHE_ops_moscow"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_region = 11 } }
+		localization_key = "CHE_ops_siberia"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_region = 12 } }
+		localization_key = "CHE_ops_urals"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_region = 13 } }
+		localization_key = "CHE_ops_volga"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_region = 14 } }
+		localization_key = "CHE_ops_northwest"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_region = 15 } }
+		localization_key = "CHE_ops_far_east"
+	}
+	text = { localization_key = "CHE_ops_choose" }
+}
+
+defined_text = {
+	name = GetCHEOpsLastRegion
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 1 } }
+		localization_key = "CHE_ops_dagestan"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 2 } }
+		localization_key = "CHE_ops_ingushetia"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 3 } }
+		localization_key = "CHE_ops_north_ossetia"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 4 } }
+		localization_key = "CHE_ops_kabardino_balkaria"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 5 } }
+		localization_key = "CHE_ops_karachay"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 6 } }
+		localization_key = "CHE_ops_stavropol"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 7 } }
+		localization_key = "CHE_ops_krasnodar"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 8 } }
+		localization_key = "CHE_ops_adygea"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 9 } }
+		localization_key = "CHE_ops_moscow"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 11 } }
+		localization_key = "CHE_ops_siberia"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 12 } }
+		localization_key = "CHE_ops_urals"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 13 } }
+		localization_key = "CHE_ops_volga"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 14 } }
+		localization_key = "CHE_ops_northwest"
+	}	text = {
+		trigger = { check_variable = { CHE_ops_last_region = 15 } }
+		localization_key = "CHE_ops_far_east"
+	}
+	text = { localization_key = "CHE_ops_none" }
+}
+
+defined_text = {
+	name = GetCHEOpsScoutRegion
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 1 } }
+		localization_key = "CHE_ops_dagestan"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 2 } }
+		localization_key = "CHE_ops_ingushetia"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 3 } }
+		localization_key = "CHE_ops_north_ossetia"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 4 } }
+		localization_key = "CHE_ops_kabardino_balkaria"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 5 } }
+		localization_key = "CHE_ops_karachay"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 6 } }
+		localization_key = "CHE_ops_stavropol"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 7 } }
+		localization_key = "CHE_ops_krasnodar"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_scouted_region = 8 } }
+		localization_key = "CHE_ops_adygea"
+	}
+	text = { localization_key = "CHE_ops_none" }
+}
+
+defined_text = {
+	name = GetCHEOpsStatus
+	text = {
+		trigger = { NOT = { has_war_with = RAS } }
+		localization_key = "CHE_ops_peace"
+	}
+	text = {
+		trigger = { has_country_flag = CHE_ops_recovery }
+		localization_key = "CHE_ops_recovering"
+	}
+	text = {
+		trigger = { CHE_ops_overview_region = yes CHE_ops_influence_available = no }
+		localization_key = "CHE_ops_maxed"
+	}
+	text = {
+		trigger = { CHE_ops_regional = yes CHE_ops_target_available = no }
+		localization_key = "CHE_ops_no_target"
+	}
+	text = {
+		trigger = { CHE_ops_overview_region = yes has_political_power < 20 }
+		localization_key = "CHE_ops_need_pp"
+	}
+	text = {
+		trigger = { CHE_ops_regional = yes command_power < 15 }
+		localization_key = "CHE_ops_need_cp"
+	}
+	text = { localization_key = "CHE_ops_ready" }
+}
+
+defined_text = {
+	name = GetCHEOpsRaidInfo
+	text = {
+		trigger = { CHE_ops_prepared = yes }
+		localization_key = "CHE_ops_raid_prepared"
+	}
+	text = { localization_key = "CHE_ops_raid_info" }
+}
+
+defined_text = {
+	name = GetCHEOpsReport
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 1 } }
+		localization_key = "CHE_ops_scouted"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 2 } }
+		localization_key = "CHE_ops_won"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 3 } }
+		localization_key = "CHE_ops_lost"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 4 } NOT = { has_variable = CHE_ops_volunteers } }
+		localization_key = "CHE_ops_joined_legacy"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 4 } }
+		localization_key = "CHE_ops_joined"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 5 } }
+		localization_key = "CHE_ops_published"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 6 } }
+		localization_key = "CHE_ops_intimidated"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 7 } }
+		localization_key = "CHE_ops_border_done"
+	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 8 } }
+		localization_key = "CHE_ops_border_bonus"
+	}
+	text = { localization_key = "CHE_ops_empty" }
+}
+
+defined_text = {
+	name = GetCHEOpsBorderProgress
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 1 } }
+		localization_key = "CHE_ops_dagestan_progress"
+	}
+	text = { localization_key = "CHE_ops_ingushetia_progress" }
 }
