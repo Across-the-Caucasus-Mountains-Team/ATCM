@@ -1,7 +1,7 @@
 state = {
 	id = 122
 	name = "STATE_122"
-	provinces = { 366 810 1869 2198 2208 3224 3743 3837 4041 4285 4346 7315 }
+	provinces = { 366 810 1869 2198 2208 3224 3743 3837 4041 4285 4346 7315 15742 }
 	history = {
 		owner = RAS
 		add_core_of = RAS
@@ -23,6 +23,7 @@ state = {
 		victory_points = { 4041 3 }
 		victory_points = { 4285 2 }
 		victory_points = { 4346 5 }
+		victory_points = { 15742 2 }
 	}
 	manpower = 185000
 	buildings_max_level_factor = 1.000

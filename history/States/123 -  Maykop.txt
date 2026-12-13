@@ -2,8 +2,7 @@ state={
 	id=123
 	name="STATE_123"
 	provinces={
-		2114 2767 4148 6587 7157 8326
-	}
+		2114 2767 4148 6587 7157 8326 15784 }
 	history={
 	    owner = RAS
 	    add_core_of = RAS
@@ -15,6 +14,9 @@ state={
 					arms_factory = 2
 }
 		victory_points = { 8326 15 }
+		victory_points = { 2114 3 }
+		victory_points = { 7157 8 }
+		victory_points = { 15784 5 }
 	}	
 	manpower=150000
 	buildings_max_level_factor=1.000
