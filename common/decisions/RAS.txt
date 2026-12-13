@@ -757,7 +757,7 @@ RAS_first_chechen_war_decision = {
 			clr_country_flag = RAS_airport_reinforcements_unlocked
 			set_country_flag = RAS_airport_second_wave_sent
 			load_oob = RAS_VDV_landing_in_grozny_2
-			hidden_effect = { country_event = { id = atcm_il76.4 } }
+			hidden_effect = { country_event = { id = atcm_il76.10 } }
 		}
 		ai_will_do = { factor = 20 }
 		highlight_states = { highlight_state_targets = { state = 111 } }
@@ -1790,6 +1790,7 @@ RAS_first_chechen_war_decision = {
 		complete_effect = {
 			add_command_power = -15
 			load_oob = RAS_VDV_khankala_reinforcements
+			hidden_effect = { country_event = { id = atcm_il76.13 } }
 		}
 		ai_will_do = { factor = 20 }
 		highlight_states = { highlight_state_targets = { state = 110 } }
@@ -1820,6 +1821,7 @@ RAS_first_chechen_war_decision = {
 			load_oob = RAS_VDV_IL76_grozny_airport
 			hidden_effect = {
 				country_event = { id = atcm_il76.4 }
+				country_event = { id = atcm_il76.15 }
 			}
 		}
 		ai_will_do = { factor = 20 }
@@ -1850,6 +1852,7 @@ RAS_first_chechen_war_decision = {
 			load_oob = RAS_VDV_shatoy
 			load_oob = RAS_VDV_sharoy
 			load_oob = RAS_VDV_veduchi
+			hidden_effect = { country_event = { id = atcm_il76.14 } }
 		}
 		ai_will_do = { factor = 20 }
 		highlight_states = { highlight_provinces = { 2481 2964 10883 } }

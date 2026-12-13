@@ -19,7 +19,7 @@ country_event = {
 	option = { name = OK }
 }
 
-# The two entry points are visual only. Keep the anchors within render range
+# These entry points are visual only. Keep the anchors within render range
 # throughout a zoom change (the map camera tops out at 3000).
 country_event = {
 	id = atcm_il76.3
@@ -54,8 +54,7 @@ country_event = {
 		create_entity = { entity = ATCM_grozny_il76_arrival_entity id = 7663 province = 10569 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
 		set_entity_animation = { id = 7663 animation = "land" }
 		log = "[ATCM] Grozny: started Il-76 runway landing"
-		# Two different decisions can request a landing. An older cleanup must
-		# leave the newer aircraft alone while its clip is playing.
+		# Queued arrivals from older saves can still request this scene again.
 		clr_global_flag = ATCM_grozny_recent_arrival
 		set_global_flag = { flag = ATCM_grozny_recent_arrival days = 13 }
 		country_event = { id = atcm_il76.9 days = 14 }
@@ -116,5 +115,175 @@ country_event = {
 	is_triggered_only = yes
 	trigger = { NOT = { has_global_flag = ATCM_grozny_recent_arrival } }
 	immediate = { destroy_entity = 7663 }
+	option = { name = OK }
+}
+
+# Each deployment has its own map handles and cleanup, so overlapping waves
+# can finish independently even when the game clock is running at high speed.
+# Second wave at Grozny airport
+country_event = {
+	id = atcm_il76.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7700 province = 10569 rotation = 2.85 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7700 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_left_entity id = 7701 province = 10569 rotation = 2.85 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7701 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_right_entity id = 7702 province = 10569 rotation = 2.85 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7702 animation = "fly" }
+		country_event = { id = atcm_il76.20 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.20
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7700
+		destroy_entity = 7701
+		destroy_entity = 7702
+	}
+	option = { name = OK }
+}
+
+# Terek crossings
+country_event = {
+	id = atcm_il76.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7710 province = 6000 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7710 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_left_entity id = 7711 province = 10530 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7711 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_right_entity id = 7712 province = 15688 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7712 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7713 province = 885 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7713 animation = "fly" }
+		country_event = { id = atcm_il76.21 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.21
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7710
+		destroy_entity = 7711
+		destroy_entity = 7712
+		destroy_entity = 7713
+	}
+	option = { name = OK }
+}
+
+# Khankala landing
+country_event = {
+	id = atcm_il76.12
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7720 province = 10612 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7720 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_left_entity id = 7721 province = 10612 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7721 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_right_entity id = 7722 province = 10612 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7722 animation = "fly" }
+		country_event = { id = atcm_il76.22 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.22
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7720
+		destroy_entity = 7721
+		destroy_entity = 7722
+	}
+	option = { name = OK }
+}
+
+# Khankala reinforcements
+country_event = {
+	id = atcm_il76.13
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		create_entity = { entity = ATCM_grozny_il76_right_entity id = 7730 province = 10612 rotation = 2.85 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7730 animation = "fly" }
+		country_event = { id = atcm_il76.23 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.23
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7730
+	}
+	option = { name = OK }
+}
+
+# Mountain drops
+country_event = {
+	id = atcm_il76.14
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7740 province = 2481 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7740 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_lead_entity id = 7741 province = 2964 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7741 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_left_entity id = 7742 province = 8617 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7742 animation = "fly" }
+		create_entity = { entity = ATCM_grozny_il76_right_entity id = 7743 province = 10883 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7743 animation = "fly" }
+		country_event = { id = atcm_il76.24 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.24
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7740
+		destroy_entity = 7741
+		destroy_entity = 7742
+		destroy_entity = 7743
+	}
+	option = { name = OK }
+}
+
+# Parachute escort for the runway arrival
+country_event = {
+	id = atcm_il76.15
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		create_entity = { entity = ATCM_grozny_il76_left_entity id = 7750 province = 10569 rotation = 3.18 scale = 0.46 min_zoom = 4000 }
+		set_entity_animation = { id = 7750 animation = "fly" }
+		country_event = { id = atcm_il76.25 days = 14 }
+	}
+	option = { name = OK }
+}
+
+country_event = {
+	id = atcm_il76.25
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		destroy_entity = 7750
+	}
 	option = { name = OK }
 }

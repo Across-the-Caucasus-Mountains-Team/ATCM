@@ -1089,6 +1089,7 @@ country_event = {
 		clr_country_flag = RAS_terek_crossings_prepared
 		set_country_flag = RAS_terek_crossings_operation_completed
 		load_oob = RAS_VDV_terek_crossings
+		country_event = { id = atcm_il76.11 }
 	}
 }
 
@@ -1162,6 +1163,7 @@ country_event = {
 			load_oob = RAS_VDV_hankala_losses
 		}
 		else = { load_oob = RAS_VDV_hankala }
+		country_event = { id = atcm_il76.12 }
 	}
 }
 
