@@ -141,7 +141,22 @@ CHE_ops_has_penalty = {
 	has_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
 }
 
+# Only completing the operation closes it. A national focus or a later
+# bookmark can leave these states without a penalty before any preparation.
 CHE_ops_border_active = {
+	OR = {
+		AND = {
+			check_variable = { CHE_ops_region = 1 }
+			NOT = { has_country_flag = CHE_ops_dagestan_breached }
+		}
+		AND = {
+			check_variable = { CHE_ops_region = 2 }
+			NOT = { has_country_flag = CHE_ops_ingushetia_breached }
+		}
+	}
+}
+
+CHE_ops_border_has_penalty = {
 	OR = {
 		AND = {
 			check_variable = { CHE_ops_region = 1 }
@@ -165,11 +180,11 @@ CHE_ops_can_break_border = {
 	OR = {
 		AND = {
 			check_variable = { CHE_ops_region = 1 }
-			check_variable = { CHE_ops_dagestan_ready = 100 }
+			check_variable = { CHE_ops_dagestan_ready > 99 }
 		}
 		AND = {
 			check_variable = { CHE_ops_region = 2 }
-			check_variable = { CHE_ops_ingushetia_ready = 100 }
+			check_variable = { CHE_ops_ingushetia_ready > 99 }
 		}
 	}
 }

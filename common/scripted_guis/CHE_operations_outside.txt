@@ -12,6 +12,7 @@ scripted_gui = {
 				}
 				else = {
 					clear_variable = CHE_show_general_staff
+					CHE_ops_restore_border_progress = yes
 					set_variable = { CHE_show_operations_outside = 1 }
 					set_variable = { CHE_ops_region = 0 }
 				}
@@ -92,6 +93,7 @@ scripted_gui = {
 			back_to_overview_click = { set_variable = { CHE_ops_region = 0 } }
 			button_caucasus_region_click = { set_variable = { CHE_ops_region = 10 } }
 			button_dagestan_region_click = {
+				CHE_ops_restore_border_progress = yes
 				set_variable = { CHE_ops_region = 1 }
 				if = {
 					limit = { NOT = { has_variable = CHE_ops_dagestan_ready } }
@@ -101,6 +103,7 @@ scripted_gui = {
 				}
 			}
 			button_ingushetia_region_click = {
+				CHE_ops_restore_border_progress = yes
 				set_variable = { CHE_ops_region = 2 }
 				if = {
 					limit = { NOT = { has_variable = CHE_ops_ingushetia_ready } }

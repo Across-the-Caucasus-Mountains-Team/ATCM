@@ -57,10 +57,12 @@ guiTypes = {
 			gridBoxType = {
 				name = "state_building_entries"
 				position = { x = 153 y = 45 }
-				size = { width = 480 height = 105 }
+				# Keep the four standard buildings in the first row. If the grid wraps
+				# the HQ entry, the lower-left panel's 655px offset puts it below the screen.
+				size = { width = 240 height = 80 }
 				format = "UPPER_LEFT"
-				slotsize = { width = 60 height = 52 }
-				max_slots_horizontal = 5
+				slotsize = { width = 60 height = 655 }
+				max_slots_horizontal = 4
 				max_slots_vertical = 1
 			}
 			

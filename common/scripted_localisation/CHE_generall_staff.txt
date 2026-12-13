@@ -930,6 +930,10 @@ defined_text = {
 		trigger = { check_variable = { CHE_ops_result = 7 } }
 		localization_key = "CHE_ops_border_done"
 	}
+	text = {
+		trigger = { check_variable = { CHE_ops_result = 8 } }
+		localization_key = "CHE_ops_border_bonus"
+	}
 	text = { localization_key = "CHE_ops_empty" }
 }
 

@@ -4,6 +4,63 @@ CHE_ops_finish = {
 	set_country_flag = { flag = CHE_ops_recovery days = 21 }
 }
 
+# In older saves a missing penalty blocked both counters. Only recover operations
+# recorded in that save, once, without replaying costs, rewards or cooldowns.
+CHE_ops_restore_border_progress = {
+	if = {
+		limit = { NOT = { has_country_flag = CHE_ops_border_progress_restored } }
+		if = {
+			limit = {
+				check_variable = { CHE_ops_last_region = 1 }
+				check_variable = { CHE_ops_result = 7 }
+			}
+			set_country_flag = CHE_ops_dagestan_breached
+		}
+		if = {
+			limit = {
+				check_variable = { CHE_ops_scouted_region = 1 }
+				NOT = { check_variable = { CHE_ops_dagestan_scout > 0 } }
+			}
+			set_variable = { CHE_ops_dagestan_scout = 20 }
+			add_to_variable = { CHE_ops_dagestan_ready = 20 }
+		}
+		if = {
+			limit = {
+				check_variable = { CHE_ops_last_region = 1 }
+				check_variable = { CHE_ops_result = 2 }
+				NOT = { check_variable = { CHE_ops_dagestan_raid > 0 } }
+			}
+			set_variable = { CHE_ops_dagestan_raid = 30 }
+			add_to_variable = { CHE_ops_dagestan_ready = 30 }
+		}
+		if = {
+			limit = {
+				check_variable = { CHE_ops_last_region = 2 }
+				check_variable = { CHE_ops_result = 7 }
+			}
+			set_country_flag = CHE_ops_ingushetia_breached
+		}
+		if = {
+			limit = {
+				check_variable = { CHE_ops_scouted_region = 2 }
+				NOT = { check_variable = { CHE_ops_ingushetia_scout > 0 } }
+			}
+			set_variable = { CHE_ops_ingushetia_scout = 20 }
+			add_to_variable = { CHE_ops_ingushetia_ready = 20 }
+		}
+		if = {
+			limit = {
+				check_variable = { CHE_ops_last_region = 2 }
+				check_variable = { CHE_ops_result = 2 }
+				NOT = { check_variable = { CHE_ops_ingushetia_raid > 0 } }
+			}
+			set_variable = { CHE_ops_ingushetia_raid = 30 }
+			add_to_variable = { CHE_ops_ingushetia_ready = 30 }
+		}
+		set_country_flag = CHE_ops_border_progress_restored
+	}
+}
+
 # Permanent regional preparation is separate from the 30-day intelligence bonus.
 CHE_ops_progress_scout = {
 	if = {
@@ -210,14 +267,23 @@ CHE_ops_break_border = {
 	if = {
 		limit = { CHE_ops_can_break_border = yes }
 		if = {
+			limit = { CHE_ops_border_has_penalty = yes }
+			set_variable = { CHE_ops_result = 7 }
+		}
+		else = {
+			army_experience = 5
+			set_variable = { CHE_ops_result = 8 }
+		}
+		if = {
 			limit = { check_variable = { CHE_ops_region = 1 } }
+			set_country_flag = CHE_ops_dagestan_breached
 			8 = { CHE_ops_remove_border_penalty = yes }
 			13 = { CHE_ops_remove_border_penalty = yes }
 		}
 		else = {
+			set_country_flag = CHE_ops_ingushetia_breached
 			17 = { CHE_ops_remove_border_penalty = yes }
 		}
 		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
-		set_variable = { CHE_ops_result = 7 }
 	}
 }
