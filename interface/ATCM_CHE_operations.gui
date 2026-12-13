@@ -1,264 +1,464 @@
 guiTypes = {
 	containerWindowType = {
 		name = "CHE_operations_decision_window"
-		size = { width = 345 height = 220 }
+		size = { width = 345 height = 66 }
 		position = { x = 0 y = 0 }
 
 		buttonType = {
 			name = "operations_outside_button"
-			spriteType = "GFX_CHE_Chechen_General_Staff_Button"
-			position = { x = 175 y = 25 }
-			shortcut = "shift+c"
-			buttonText = "Open map"
+			position = { x = 98 y = 14 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_open"
 			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "[CAT_OPENING]"
+			pdx_tooltip = "CHE_ops_open_tt"
 			clicksound = click_ok
-			oversound = ui_menu_over
 		}
-    }
+	}
 
 	containerWindowType = {
 		name = "CHE_operations_window"
-		size = { width = 1500 height = 900 }
 		position = { x = 0 y = 0 }
+		size = { width = 1080 height = 648 }
 		orientation = center
 		origo = center
 		moveable = yes
+		click_to_front = yes
+		background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
 
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_CHE_operations_outside_chechnya_background"
+		iconType = {
+			name = "russia_map"
+			spriteType = "GFX_CHE_operations_outside_chechnya_background"
+			position = { x = 8 y = 8 }
+			scale = 0.49
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "caucasus_map"
+			spriteType = "GFX_CHE_operations_in_caucasus_background"
+			position = { x = 0 y = 0 }
+			scale = 0.72
+			alwaystransparent = yes
 		}
 
+		containerWindowType = {
+			name = "map_header"
+			position = { x = 8 y = 8 }
+			size = { width = 329 height = 56 }
+			background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+		}
+		instantTextBoxType = {
+			name = "area"
+			position = { x = 16 y = 23 }
+			maxWidth = 313
+			maxHeight = 28
+			font = "hoi_24header"
+			format = centre
+			text = "[GetCHEOpsMap]"
+			alwaystransparent = yes
+		}
 		buttonType = {
-			name = "close_operations_outside_button"
-			position = { x = 1447 y = 22 }
-			quadTextureSprite = "GFX_closebutton"
-			pdx_tooltip = "CLOSE"
-			clicksound = click_close
-			shortcut = "ESCAPE"
+			name = "back_to_overview"
+			position = { x = 573 y = 24 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_back"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
 		}
-
+		instantTextBoxType = {
+			name = "overview_help"
+			position = { x = 46 y = 469 }
+			maxWidth = 658
+			maxHeight = 70
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_ops_overview_help"
+			alwaystransparent = yes
+		}
 		buttonType = {
 			name = "button_caucasus_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 85 y = 465 }
+			position = { x = 24 y = 255 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_caucasus"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_caucasus_tt"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
 		}
-
-		buttonType = {
-			name = "button_moscow_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 165 y = 325 }
-			buttonFont = "hoi_16mbs"
-			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.8
+		containerWindowType = {
+			name = "border_panel"
+			position = { x = 16 y = 72 }
+			size = { width = 714 height = 84 }
+			background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
 		}
-    }
-
-	containerWindowType = {
-		name = "CHE_caucasus_region_selected_window"
-		size = { width = 1500 height = 900 }
-		position = { x = 0 y = 0 }
-		orientation = center
-		origo = center
-		moveable = yes
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_CHE_operations_in_caucasus_background"
-		}
-
 		instantTextBoxType = {
-			name = "CHE_region_selected"
-			text = "[get_chechen_operation_state_name]"
-			font = "hoi_30header"
-			maxWidth = 315
-			maxHeight = 12
-			position = { x = 1180 y = 165 }
-			pdx_tooltip = "[CAT_OPENING]"
+			name = "border_progress"
+			position = { x = 28 y = 94 }
+			maxWidth = 398
+			maxHeight = 52
+			font = "hoi_18mbs"
+			format = centre
+			text = "[GetCHEOpsBorderProgress]"
+			pdx_tooltip = "CHE_ops_border_tt"
 		}
-
 		buttonType = {
-			name = "button_carry_out_an_act_of_intimidation"
-			spriteType = "GFX_event_option_entry"
-			position = { x = 1090 y = 425 }
-			buttonText = "chechen_operations_carry_out_an_act_of_intimidation"
+			name = "break_border"
+			position = { x = 446 y = 97 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_break_border"
 			buttonFont = "hoi_16mbs"
-			pdx_tooltip = "chechen_operations_carry_out_an_act_of_intimidation_tt"
-			clicksound = click_close
-			oversound = ui_menu_over
+			pdx_tooltip = "CHE_ops_border_tt"
+			clicksound = click_ok
+		}
+		instantTextBoxType = {
+			name = "border_clear"
+			position = { x = 440 y = 104 }
+			maxWidth = 273
+			maxHeight = 42
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_ops_border_clear"
+			alwaystransparent = yes
 		}
 
 		buttonType = {
 			name = "button_dagestan_region"
-			spriteType = "GFX_CHE_Coat_Of_Arms_Dagestan"
-			position = { x = 825 y = 515 }
+			position = { x = 565 y = 459 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_dagestan"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_dagestan"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.30
 		}
-
 		buttonType = {
 			name = "button_ingushetia_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 675 y = 515 }
+			position = { x = 477 y = 389 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_ingushetia"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_ingushetia"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.6
-		}	
-		
+		}
 		buttonType = {
 			name = "button_north_ossetia_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 605 y = 535 }
+			position = { x = 358 y = 431 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_north_ossetia"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_north_ossetia"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.6
-		}	
-		
+		}
 		buttonType = {
 			name = "button_kabardino_balkaria_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 535 y = 505 }
+			position = { x = 308 y = 351 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_kabardino_balkaria_short"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_kabardino_balkaria"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.6
 		}
-
 		buttonType = {
-			name = "button_karachevo_cherkessia_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 415 y = 475 }
+			name = "button_karachay_region"
+			position = { x = 204 y = 311 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_karachay_short"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_karachay"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.8
-		}		
-		
-		buttonType = {
-			name = "button_starvopol_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 535 y = 325 }
-			buttonFont = "hoi_16mbs"
-			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 1
 		}
-		
+		buttonType = {
+			name = "button_stavropol_region"
+			position = { x = 346 y = 222 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_stavropol_short"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_stavropol"
+			clicksound = click_ok
+		}
 		buttonType = {
 			name = "button_krasnodar_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 235 y = 225 }
+			position = { x = 100 y = 172 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_krasnodar_short"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_krasnodar"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 1
-		}		
-
+		}
 		buttonType = {
 			name = "button_adygea_region"
-			spriteType = "GFX_Russian_Embleme"
-			position = { x = 285 y = 365 }
+			position = { x = 153 y = 267 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_adygea"
 			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_adygea"
 			clicksound = click_ok
-			oversound = ui_menu_over
-			multiline = yes
-			scale = 0.7
-		}		
+		}
+		buttonType = {
+			name = "button_moscow_region"
+			position = { x = 75 y = 172 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_moscow"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_overview_region_tt"
+			clicksound = click_ok
+		}
 
 		buttonType = {
+			name = "button_siberia_region"
+			position = { x = 350 y = 230 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_siberia"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_overview_region_tt"
+			clicksound = click_ok
+		}
+		buttonType = {
+			name = "button_urals_region"
+			position = { x = 211 y = 172 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_urals"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_overview_region_tt"
+			clicksound = click_ok
+		}
+		buttonType = {
+			name = "button_volga_region"
+			position = { x = 111 y = 214 }
+			spriteType = "GFX_button_123x34"
+			buttonText = "CHE_ops_volga"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_overview_region_tt"
+			clicksound = click_ok
+		}
+		buttonType = {
+			name = "button_northwest_region"
+			position = { x = 82 y = 106 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_northwest"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_overview_region_tt"
+			clicksound = click_ok
+		}
+		buttonType = {
+			name = "button_far_east_region"
+			position = { x = 514 y = 159 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_ops_far_east"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_overview_region_tt"
+			clicksound = click_ok
+		}
+
+		containerWindowType = {
+			name = "report_panel"
+			position = { x = 16 y = 551 }
+			size = { width = 714 height = 83 }
+			background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+		}
+		instantTextBoxType = {
+			name = "report_title"
+			position = { x = 26 y = 564 }
+			maxWidth = 694
+			maxHeight = 22
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_ops_report_title"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "report"
+			position = { x = 26 y = 594 }
+			maxWidth = 694
+			maxHeight = 35
+			font = "hoi_16mbs"
+			format = centre
+			text = "[GetCHEOpsReport]"
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "action_panel"
+			position = { x = 745 y = 8 }
+			size = { width = 327 height = 632 }
+			background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+		}
+		buttonType = {
 			name = "close_operations_outside_button"
-			position = { x = 1447 y = 22 }
-			quadTextureSprite = "GFX_closebutton"
+			position = { x = 1030 y = 18 }
+			spriteType = "GFX_closebutton"
 			pdx_tooltip = "CLOSE"
 			clicksound = click_close
 			shortcut = "ESCAPE"
 		}
-    }
 
-	containerWindowType = {
-		name = "CHE_dagestan_region_selected_window"
-		size = { width = 1500 height = 900 }
-		position = { x = 0 y = 0 }
-		orientation = center
-		origo = center
-		moveable = yes
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_CHE_operations_outside_chechnya_background"
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 764 y = 26 }
+			maxWidth = 250
+			maxHeight = 27
+			font = "hoi_24header"
+			format = centre
+			text = "CHE_ops_title"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "region"
+			position = { x = 755 y = 73 }
+			maxWidth = 307
+			maxHeight = 28
+			font = "hoi_24header"
+			format = centre
+			text = "[GetCHEOpsRegion]"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "status"
+			position = { x = 762 y = 104 }
+			maxWidth = 293
+			maxHeight = 50
+			font = "hoi_16mbs"
+			format = centre
+			text = "[GetCHEOpsStatus]"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pick_direction"
+			position = { x = 770 y = 202 }
+			maxWidth = 277
+			maxHeight = 242
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_ops_pick_direction"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "pick_region"
+			position = { x = 770 y = 202 }
+			maxWidth = 277
+			maxHeight = 242
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_ops_pick_region"
+			alwaystransparent = yes
 		}
 
 		buttonType = {
-			name = "close_operations_outside_button"
-			position = { x = 1447 y = 22 }
-			quadTextureSprite = "GFX_closebutton"
-			pdx_tooltip = "CLOSE"
-			clicksound = click_close
-			shortcut = "ESCAPE"
+			name = "intimidate"
+			position = { x = 778 y = 156 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_intimidate"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_intimidate_tt"
+			clicksound = click_ok
 		}
-    }
-
-	containerWindowType = {
-		name = "CHE_starvopol_region_selected_window"
-		size = { width = 1500 height = 900 }
-		position = { x = 0 y = 0 }
-		orientation = center
-		origo = center
-		moveable = yes
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_CHE_operations_outside_chechnya_background"
+		instantTextBoxType = {
+			name = "intimidate_info"
+			position = { x = 761 y = 194 }
+			maxWidth = 295
+			maxHeight = 44
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_ops_intimidate_info"
+			alwaystransparent = yes
 		}
 
 		buttonType = {
-			name = "close_operations_outside_button"
-			position = { x = 1447 y = 22 }
-			quadTextureSprite = "GFX_closebutton"
-			pdx_tooltip = "CLOSE"
-			clicksound = click_close
-			shortcut = "ESCAPE"
+			name = "recruit"
+			position = { x = 778 y = 242 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_recruit"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_recruit_tt"
+			clicksound = click_ok
 		}
-    }
-
-	containerWindowType = {
-		name = "CHE_ingushetia_and_north_ossetia_region_selected_window"
-		size = { width = 1500 height = 900 }
-		position = { x = 0 y = 0 }
-		orientation = center
-		origo = center
-		moveable = yes
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_CHE_operations_outside_chechnya_background"
+		instantTextBoxType = {
+			name = "recruit_info"
+			position = { x = 761 y = 280 }
+			maxWidth = 295
+			maxHeight = 44
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_ops_recruit_info"
+			alwaystransparent = yes
 		}
 
 		buttonType = {
-			name = "close_operations_outside_button"
-			position = { x = 1447 y = 22 }
-			quadTextureSprite = "GFX_closebutton"
-			pdx_tooltip = "CLOSE"
-			clicksound = click_close
-			shortcut = "ESCAPE"
+			name = "raid"
+			position = { x = 778 y = 328 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_raid"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_raid_tt"
+			clicksound = click_ok
 		}
-    }
+		instantTextBoxType = {
+			name = "raid_info"
+			position = { x = 761 y = 366 }
+			maxWidth = 295
+			maxHeight = 44
+			font = "hoi_16mbs"
+			format = centre
+			text = "[GetCHEOpsRaidInfo]"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "scout"
+			position = { x = 778 y = 414 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_scout"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_scout_tt"
+			clicksound = click_ok
+		}
+		instantTextBoxType = {
+			name = "scout_info"
+			position = { x = 761 y = 452 }
+			maxWidth = 295
+			maxHeight = 44
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_ops_scout_info"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "campaign"
+			position = { x = 778 y = 242 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_ops_campaign"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_ops_campaign_tt"
+			clicksound = click_ok
+		}
+		instantTextBoxType = {
+			name = "campaign_info"
+			position = { x = 761 y = 280 }
+			maxWidth = 295
+			maxHeight = 44
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_ops_campaign_info"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "scout_status"
+			position = { x = 758 y = 501 }
+			maxWidth = 301
+			maxHeight = 52
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_ops_scout_status"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "cooldown"
+			position = { x = 761 y = 570 }
+			maxWidth = 295
+			maxHeight = 58
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_ops_cooldown"
+			alwaystransparent = yes
+		}
+	}
 }

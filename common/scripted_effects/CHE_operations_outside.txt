@@ -1,0 +1,223 @@
+# Reports persist across map changes and reopening the window.
+CHE_ops_finish = {
+	set_variable = { CHE_ops_last_region = var:CHE_ops_region }
+	set_country_flag = { flag = CHE_ops_recovery days = 21 }
+}
+
+# Permanent regional preparation is separate from the 30-day intelligence bonus.
+CHE_ops_progress_scout = {
+	if = {
+		limit = {
+			check_variable = { CHE_ops_region = 1 }
+			CHE_ops_border_active = yes
+			check_variable = { CHE_ops_dagestan_scout < 40 }
+		}
+		add_to_variable = { CHE_ops_dagestan_scout = 20 }
+		add_to_variable = { CHE_ops_dagestan_ready = 20 }
+	}
+	if = {
+		limit = {
+			check_variable = { CHE_ops_region = 2 }
+			CHE_ops_border_active = yes
+			check_variable = { CHE_ops_ingushetia_scout < 40 }
+		}
+		add_to_variable = { CHE_ops_ingushetia_scout = 20 }
+		add_to_variable = { CHE_ops_ingushetia_ready = 20 }
+	}
+}
+
+CHE_ops_progress_raid = {
+	if = {
+		limit = {
+			check_variable = { CHE_ops_region = 1 }
+			CHE_ops_border_active = yes
+			check_variable = { CHE_ops_dagestan_raid < 60 }
+		}
+		add_to_variable = { CHE_ops_dagestan_raid = 30 }
+		add_to_variable = { CHE_ops_dagestan_ready = 30 }
+	}
+	if = {
+		limit = {
+			check_variable = { CHE_ops_region = 2 }
+			CHE_ops_border_active = yes
+			check_variable = { CHE_ops_ingushetia_raid < 60 }
+		}
+		add_to_variable = { CHE_ops_ingushetia_raid = 30 }
+		add_to_variable = { CHE_ops_ingushetia_ready = 30 }
+	}
+}
+
+CHE_ops_scout = {
+	if = {
+		limit = { CHE_ops_can_scout = yes }
+		add_command_power = -10
+		set_variable = { CHE_ops_scouted_region = var:CHE_ops_region }
+		set_country_flag = { flag = CHE_ops_scouted days = 30 }
+		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
+		CHE_ops_progress_scout = yes
+		set_variable = { CHE_ops_result = 1 }
+	}
+}
+
+CHE_ops_raid_success = {
+	every_state = {
+		limit = { CHE_ops_target_state = yes }
+		add_dynamic_modifier = {
+			modifier = general_staff_enemy_disrupt_logistics_modifier
+			scope = RAS
+			days = 21
+		}
+	}
+	CHE_ops_progress_raid = yes
+	army_experience = 5
+	set_variable = { CHE_ops_result = 2 }
+}
+
+CHE_ops_raid = {
+	if = {
+		limit = { CHE_ops_can_raid = yes }
+		add_command_power = -15
+		if = {
+			limit = { CHE_ops_prepared = yes }
+			clr_country_flag = CHE_ops_scouted
+			clear_variable = CHE_ops_scouted_region
+			CHE_ops_raid_success = yes
+		}
+		else = {
+			random_list = {
+				70 = { CHE_ops_raid_success = yes }
+				30 = { set_variable = { CHE_ops_result = 3 } }
+			}
+		}
+		CHE_ops_finish = yes
+	}
+}
+
+CHE_ops_recruit = {
+	if = {
+		limit = { CHE_ops_can_recruit = yes }
+		add_political_power = -30
+		randomize_variable = {
+			var = CHE_ops_volunteers
+			distribution = uniform
+			min = 5
+			max = 50
+		}
+		round_variable = CHE_ops_volunteers
+		add_manpower = var:CHE_ops_volunteers
+		set_variable = { CHE_ops_result = 4 }
+		CHE_ops_finish = yes
+	}
+}
+
+CHE_ops_shift_influence = {
+	add_to_variable = { CHE_chechen_infowar_value = 5 }
+	subtract_from_variable = { RAS_russian_infowar_value = 5 }
+	CHE_chechen_infowar_value_clamp_and_update_ui_effect = yes
+	RAS_russian_infowar_value_clamp_and_update_ui_effect = yes
+}
+
+CHE_ops_campaign = {
+	if = {
+		limit = { CHE_ops_can_campaign = yes }
+		add_political_power = -20
+		CHE_ops_shift_influence = yes
+		RAS = { CHE_ops_shift_influence = yes }
+		set_variable = { CHE_ops_result = 5 }
+		CHE_ops_finish = yes
+	}
+}
+
+# Resolve the region at the time of the click, not when Russia reads the report.
+CHE_ops_notify_russia = {
+	if = {
+		limit = { check_variable = { CHE_ops_region = 1 } }
+		RAS = { country_event = { id = russia.60 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 2 } }
+		RAS = { country_event = { id = russia.61 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 3 } }
+		RAS = { country_event = { id = russia.62 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 4 } }
+		RAS = { country_event = { id = russia.63 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 5 } }
+		RAS = { country_event = { id = russia.64 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 6 } }
+		RAS = { country_event = { id = russia.65 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 7 } }
+		RAS = { country_event = { id = russia.66 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 8 } }
+		RAS = { country_event = { id = russia.67 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 9 } }
+		RAS = { country_event = { id = russia.68 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 11 } }
+		RAS = { country_event = { id = russia.69 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 12 } }
+		RAS = { country_event = { id = russia.70 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 13 } }
+		RAS = { country_event = { id = russia.71 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 14 } }
+		RAS = { country_event = { id = russia.72 } }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_ops_region = 15 } }
+		RAS = { country_event = { id = russia.73 } }
+	}
+}
+
+CHE_ops_intimidate = {
+	if = {
+		limit = { CHE_ops_can_intimidate = yes }
+		add_political_power = -25
+		RAS = { add_war_support = -0.01 }
+		CHE_ops_notify_russia = yes
+		set_variable = { CHE_ops_result = 6 }
+		CHE_ops_finish = yes
+	}
+}
+
+CHE_ops_remove_border_penalty = {
+	if = {
+		limit = { CHE_ops_has_penalty = yes }
+		remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+	}
+}
+
+CHE_ops_break_border = {
+	if = {
+		limit = { CHE_ops_can_break_border = yes }
+		if = {
+			limit = { check_variable = { CHE_ops_region = 1 } }
+			8 = { CHE_ops_remove_border_penalty = yes }
+			13 = { CHE_ops_remove_border_penalty = yes }
+		}
+		else = {
+			17 = { CHE_ops_remove_border_penalty = yes }
+		}
+		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
+		set_variable = { CHE_ops_result = 7 }
+	}
+}

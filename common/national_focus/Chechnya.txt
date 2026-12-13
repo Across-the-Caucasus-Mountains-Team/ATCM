@@ -3257,7 +3257,7 @@ completion_reward = {
 				amount = 75
 			}
 			unlock_decision_category_tooltip = CHE_operations_outside_of_chechnya_decision
-			unlock_decision_tooltip = CHE_prepare_operation_in_budenovsk_decision
+			custom_effect_tooltip = CHE_ops_open_tt
 		}
 	}
 
@@ -3403,10 +3403,10 @@ completion_reward = {
 		completion_reward = {
 			army_experience = 25
 			8 = {
-				remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+				CHE_ops_remove_border_penalty = yes
 			}
 			13 = {
-				remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+				CHE_ops_remove_border_penalty = yes
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 60 }
 			}
 		}
@@ -3447,7 +3447,7 @@ completion_reward = {
 		completion_reward = {
 			army_experience = 25
 			17 = {
-				remove_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+				CHE_ops_remove_border_penalty = yes
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 60 }
 			}
 		}
