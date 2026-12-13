@@ -456,6 +456,7 @@ news_event = {
 
 	immediate = {
 		clr_global_flag = FirstChechenWar
+		CHE = { CHE_sync_hq_map = yes }
 		clr_global_flag = Fail_Blitz_First_ChechenWar
 	}
 	

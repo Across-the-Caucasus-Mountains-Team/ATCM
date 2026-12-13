@@ -1,4 +1,25 @@
 on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_global_flag = FirstChechenWar country_exists = CHE }
+				CHE = { CHE_refresh_hq_effect = yes }
+			}
+		}
+	}
+
+	on_annex = {
+		effect = {
+			if = {
+				limit = { FROM = { tag = CHE } }
+				FROM = {
+					clear_variable = CHE_hq_province
+					CHE_sync_hq_map = yes
+				}
+			}
+		}
+	}
+
 	on_monthly = {
 		effect = {
 			ATCM_economy_setup = yes

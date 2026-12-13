@@ -59,6 +59,54 @@ CHE_moderate_opposition_clamp_and_update_ui_effect = {
 	}
 }
 
+# Each possible HQ city has one fixed map position in its own state.
+# Read the actual building level so existing saves also acquire the model.
+CHE_show_hq_site = {
+	if = {
+		limit = { atcm_che_field_hq < 1 }
+		set_building_level = { type = atcm_che_field_hq level = 1 }
+	}
+}
+
+CHE_hide_hq_site = {
+	if = {
+		limit = { atcm_che_field_hq > 0 }
+		set_building_level = { type = atcm_che_field_hq level = 0 }
+	}
+}
+
+CHE_sync_hq_map = {
+	set_temp_variable = { CHE_hq_target = 0 }
+	if = {
+		limit = {
+			has_global_flag = FirstChechenWar
+			has_completed_focus = CHE_General_Staff_of_Chechnya
+			CHE_hq_still_held = yes
+		}
+		set_temp_variable = { CHE_hq_target = var:CHE_hq_province }
+	}
+	if = {
+		limit = { check_variable = { CHE_hq_target = 10609 } }
+		21 = { CHE_show_hq_site = yes }
+	}
+	else = { 21 = { CHE_hide_hq_site = yes } }
+	if = {
+		limit = { check_variable = { CHE_hq_target = 2481 } }
+		130 = { CHE_show_hq_site = yes }
+	}
+	else = { 130 = { CHE_hide_hq_site = yes } }
+	if = {
+		limit = { check_variable = { CHE_hq_target = 8617 } }
+		125 = { CHE_show_hq_site = yes }
+	}
+	else = { 125 = { CHE_hide_hq_site = yes } }
+	if = {
+		limit = { check_variable = { CHE_hq_target = 5622 } }
+		127 = { CHE_show_hq_site = yes }
+	}
+	else = { 127 = { CHE_hide_hq_site = yes } }
+}
+
 CHE_refresh_hq_effect = {
 	if = {
 		limit = { NOT = { CHE_hq_still_held = yes } }
@@ -83,6 +131,7 @@ CHE_refresh_hq_effect = {
 			clear_variable = CHE_hq_province
 		}
 	}
+	CHE_sync_hq_map = yes
 }
 
 CHE_azerbaijan_victory_effect = {

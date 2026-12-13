@@ -670,6 +670,7 @@ CHE_general_staff_decision = {
 				if = {
 					limit = { controls_province = 10609 }
 					set_variable = { CHE_hq_province = 10609 }
+					CHE_sync_hq_map = yes
 				}
 			}
 		}
@@ -689,6 +690,7 @@ CHE_general_staff_decision = {
 				if = {
 					limit = { controls_province = 2481 }
 					set_variable = { CHE_hq_province = 2481 }
+					CHE_sync_hq_map = yes
 				}
 			}
 		}
@@ -708,6 +710,7 @@ CHE_general_staff_decision = {
 				if = {
 					limit = { controls_province = 8617 }
 					set_variable = { CHE_hq_province = 8617 }
+					CHE_sync_hq_map = yes
 				}
 			}
 		}
@@ -727,6 +730,7 @@ CHE_general_staff_decision = {
 				if = {
 					limit = { controls_province = 5622 }
 					set_variable = { CHE_hq_province = 5622 }
+					CHE_sync_hq_map = yes
 				}
 			}
 		}
