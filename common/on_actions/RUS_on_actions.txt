@@ -1,5 +1,57 @@
 on_actions = {
 
+	on_daily_RAS = {
+		effect = {
+			if = {
+				limit = {
+					date < 1992.1.1
+					has_cosmetic_tag = SOV_RAS
+					NOT = { has_global_flag = USSR_Colapsed }
+				}
+				if = {
+					limit = { NOT = { date < 1991.3.1 } date < 1991.3.2 }
+					country_event = soviet_union.25
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.4.2 } date < 1991.4.3 }
+					country_event = soviet_union.20
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.4.29 } date < 1991.4.30 }
+					country_event = soviet_union.26
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.5.13 } date < 1991.5.14 }
+					country_event = soviet_union.21
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.5.18 } date < 1991.5.19 }
+					country_event = soviet_union.27
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.6.28 } date < 1991.6.29 }
+					country_event = soviet_union.28
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.7.31 } date < 1991.8.1 }
+					country_event = soviet_union.22
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.9.6 } date < 1991.9.7 }
+					country_event = soviet_union.29
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.10.18 } date < 1991.10.19 }
+					country_event = soviet_union.23
+				}
+				else_if = {
+					limit = { NOT = { date < 1991.12.2 } date < 1991.12.3 }
+					country_event = soviet_union.24
+				}
+			}
+		}
+	}
+
 	on_war_relation_added = {
 		effect = {
 			if = {

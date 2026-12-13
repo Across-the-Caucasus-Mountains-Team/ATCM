@@ -1,6 +1,14 @@
 ideas = {
 
 	country = {
+		RAS_1991_coal_shortages = {
+			allowed = { original_tag = RAS }
+			picture = RAS_1991_coal_shortages
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.05
+			}
+		}
 	
 		RAS_Failed_perestroika = {
 			

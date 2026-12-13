@@ -526,3 +526,211 @@ country_event = {
 		add_political_power = 25
 	}	
 }
+
+# 2 April 1991. The retail price revision was separate from the banknote exchange.
+country_event = {
+	id = soviet_union.20
+	title = soviet_union.20.t
+	desc = soviet_union.20.d
+	picture = GFX_Report_event_sberkassa
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.20.a
+		add_political_power = -10
+		add_stability = 0.01
+	}
+	option = {
+		name = soviet_union.20.b
+		add_stability = -0.01
+	}
+}
+
+# 13 May 1991. The first Vesti bulletin on Russian television.
+country_event = {
+	id = soviet_union.21
+	title = soviet_union.21.t
+	desc = soviet_union.21.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.21.a
+		add_stability = 0.01
+		add_popularity = { ideology = liberalism popularity = 0.01 }
+	}
+	option = {
+		name = soviet_union.21.b
+		add_political_power = 5
+	}
+}
+
+# 31 July 1991. The signature of START I, before ratification.
+country_event = {
+	id = soviet_union.22
+	title = soviet_union.22.t
+	desc = soviet_union.22.d
+	picture = GFX_Report_event_RAS_fsb_report
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_leader = { character = RAS_Mikhail_Gorbachev ruling_only = yes } }
+
+	option = {
+		name = soviet_union.22.a
+		add_political_power = 10
+	}
+}
+
+# 18 October 1991. Eight republics sign the Treaty on Economic Community.
+country_event = {
+	id = soviet_union.23
+	title = soviet_union.23.t
+	desc = soviet_union.23.d
+	picture = GFX_Report_event_train_picture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = Coup_Happened }
+
+	option = {
+		name = soviet_union.23.a
+		add_political_power = -10
+		custom_effect_tooltip = soviet_union.23.contacts_tt
+		hidden_effect = { set_country_flag = ATCM_soviet_1991_kyiv_contacts }
+	}
+	option = {
+		name = soviet_union.23.b
+		add_stability = 0.01
+	}
+}
+
+# 2 December 1991. Moscow receives the returns from the previous day's vote.
+country_event = {
+	id = soviet_union.24
+	title = soviet_union.24.t
+	desc = soviet_union.24.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = Coup_Happened }
+
+	option = {
+		name = soviet_union.24.a
+		trigger = { has_country_flag = ATCM_soviet_1991_kyiv_contacts }
+		add_stability = 0.01
+	}
+	option = {
+		name = soviet_union.24.b
+		trigger = { NOT = { has_country_flag = ATCM_soviet_1991_kyiv_contacts } }
+		add_political_power = -15
+		add_stability = 0.01
+	}
+	option = {
+		name = soviet_union.24.c
+		add_political_power = 5
+		add_stability = -0.01
+	}
+}
+
+# 1 March 1991. Coal miners go on strike.
+country_event = {
+	id = soviet_union.25
+	title = soviet_union.25.t
+	desc = soviet_union.25.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.25.a
+		add_political_power = -15
+		add_timed_idea = { idea = RAS_1991_coal_shortages days = 14 }
+	}
+	option = {
+		name = soviet_union.25.b
+		add_timed_idea = { idea = RAS_1991_coal_shortages days = 35 }
+	}
+}
+
+# 29 April 1991. The Racha earthquake and landslides.
+country_event = {
+	id = soviet_union.26
+	title = soviet_union.26.t
+	desc = soviet_union.26.d
+	picture = GFX_Report_event_SAK_Roki_Tunnel
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.26.a
+		add_political_power = -10
+		29 = { damage_building = { type = infrastructure damage = 0.75 repair_speed_modifier = 0.5 } }
+		custom_effect_tooltip = soviet_union.26.repair_tt
+	}
+	option = {
+		name = soviet_union.26.b
+		29 = { damage_building = { type = infrastructure damage = 0.75 } }
+	}
+}
+
+# 18 May 1991. Soyuz TM-12 departs for Mir.
+country_event = {
+	id = soviet_union.27
+	title = soviet_union.27.t
+	desc = soviet_union.27.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.27.a
+		add_stability = 0.01
+	}
+	option = {
+		name = soviet_union.27.b
+		add_political_power = -10
+		add_tech_bonus = { name = RAS_1991_mir_experiments bonus = 0.25 uses = 1 category = electronics }
+	}
+}
+
+# 28 June 1991. The final session of Comecon in Budapest.
+country_event = {
+	id = soviet_union.28
+	title = soviet_union.28.t
+	desc = soviet_union.28.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.28.a
+		add_political_power = -10
+		add_tech_bonus = { name = RAS_1991_machine_parts bonus = 0.25 uses = 1 category = cat_production }
+	}
+	option = {
+		name = soviet_union.28.b
+		add_political_power = 5
+	}
+}
+
+# 6 September 1991. The RSFSR restores the name Saint Petersburg.
+country_event = {
+	id = soviet_union.29
+	title = soviet_union.29.t
+	desc = soviet_union.29.d
+	picture = GFX_Report_event_train_picture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = Coup_Happened }
+
+	option = {
+		name = soviet_union.29.a
+		add_political_power = -5
+		add_stability = 0.01
+	}
+	option = {
+		name = soviet_union.29.b
+		add_political_power = 5
+	}
+}

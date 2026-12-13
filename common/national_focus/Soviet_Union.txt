@@ -659,9 +659,20 @@ focus_tree = {
 			}
 			send_equipment = {
 				target = OST
-				type = towed_artillery_equipment
-				amount = 100
+				type = uniform_equipment_1
+				amount = 3500
 			}
+			send_equipment = {
+				target = OST
+				type = bulletproof_vests_equipment_1
+				amount = 1500
+			}
+			send_equipment = {
+				target = OST
+				type = towed_artillery_equipment
+				amount = 25
+			}
+
 			add_manpower = -3800
 			OST = {
 				add_manpower = 3800
@@ -744,7 +755,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_hold_elections_in_rsfsr
-		icon = GFX_RAS_New_Union_Treaty
+		icon = GFX_RAS_hold_elections_in_rsfsr
 		x = 14
 		y = 8
 		prerequisite = { focus = RAS_novo_ogarevo_process }
@@ -788,7 +799,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_dissolution_of_the_warsaw_pact
-		icon = GFX_RAS_New_Union_Treaty
+		icon = GFX_RAS_dissolution_of_the_warsaw_pact
 		x = 16
 		y = 8
 		prerequisite = { focus = RAS_novo_ogarevo_process }
@@ -827,7 +838,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_treaty_of_union
-		icon = GFX_RAS_New_Union_Treaty
+		icon = GFX_RAS_New_Union_Treaty 
 		x = 15
 		y = 10
 		prerequisite = { focus = RAS_hold_elections_in_rsfsr }
