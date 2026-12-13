@@ -59,6 +59,32 @@ CHE_moderate_opposition_clamp_and_update_ui_effect = {
 	}
 }
 
+CHE_refresh_hq_effect = {
+	if = {
+		limit = { NOT = { CHE_hq_still_held = yes } }
+		if = {
+			limit = { CHE_hq_in_grozny = yes }
+			set_variable = { CHE_hq_province = 10609 }
+		}
+		else_if = {
+			limit = { CHE_hq_in_shatoy = yes }
+			set_variable = { CHE_hq_province = 2481 }
+		}
+		else_if = {
+			limit = { CHE_hq_in_itum_kali = yes }
+			set_variable = { CHE_hq_province = 8617 }
+		}
+		else_if = {
+			limit = { CHE_hq_in_vedeno = yes }
+			set_variable = { CHE_hq_province = 5622 }
+		}
+		else_if = {
+			limit = { has_variable = CHE_hq_province }
+			clear_variable = CHE_hq_province
+		}
+	}
+}
+
 CHE_azerbaijan_victory_effect = {
 	set_country_flag = CHE_azerbaijan_campaign_finished
 	set_country_flag = CHE_azerbaijan_victory

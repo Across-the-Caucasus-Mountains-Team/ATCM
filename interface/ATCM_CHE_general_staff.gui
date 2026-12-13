@@ -16,6 +16,17 @@ guiTypes = {
 			oversound = ui_menu_over
 		}
 
+		instantTextBoxType = {
+			name = "CHE_hq_location"
+			position = { x = 5 y = 155 }
+			font = "hoi_18mbs"
+			text = "CHE_hq_location_label"
+			pdx_tooltip = "CHE_hq_location_tt"
+			format = centre
+			maxWidth = 240
+			maxHeight = 19
+		}
+
 		iconType = {
 		    name = "general_staff_country_leader"
 			spriteType = "GFX_portrait_CHE_aslan_maskhadov"

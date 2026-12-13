@@ -574,6 +574,30 @@ defined_text = {
 
 
 defined_text = {
+	name = CHE_get_hq_location
+
+	text = {
+		trigger = { CHE_hq_in_grozny = yes }
+		localization_key = "CHE_hq_grozny"
+	}
+	text = {
+		trigger = { CHE_hq_in_shatoy = yes }
+		localization_key = "CHE_hq_shatoy"
+	}
+	text = {
+		trigger = { CHE_hq_in_itum_kali = yes }
+		localization_key = "CHE_hq_itum_kali"
+	}
+	text = {
+		trigger = { CHE_hq_in_vedeno = yes }
+		localization_key = "CHE_hq_vedeno"
+	}
+	text = {
+		localization_key = "CHE_hq_no_site"
+	}
+}
+
+defined_text = {
 	name = general_staff_leader_name
 
 	text = {

@@ -85,6 +85,15 @@ on_actions = {
 		}
 	}
 
+	on_daily_CHE = {
+		effect = {
+			if = {
+				limit = { has_global_flag = FirstChechenWar }
+				CHE_refresh_hq_effect = yes
+			}
+		}
+	}
+
 	on_daily = {
 		effect = {
 			if = {
@@ -139,6 +148,13 @@ on_actions = {
 
 	on_state_control_changed = {
 		effect = {
+			if = {
+				limit = {
+					has_global_flag = FirstChechenWar
+					OR = { tag = CHE FROM = { tag = CHE } }
+				}
+				CHE = { CHE_refresh_hq_effect = yes }
+			}
 			if = {
 				limit = {
 					FROM = { tag = CHE }

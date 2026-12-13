@@ -2535,7 +2535,7 @@ completion_reward = {
 		}
 
 		available = {
-
+			CHE_has_hq_site = yes
 		}
 
 		bypass = {
@@ -2549,7 +2549,26 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			load_oob = CHE_Elite_Divisions
+			custom_effect_tooltip = CHE_hq_deploy_tt
+			hidden_effect = {
+				CHE_refresh_hq_effect = yes
+				if = {
+					limit = { CHE_hq_in_grozny = yes }
+					load_oob = CHE_Elite_Divisions_grozny
+				}
+				else_if = {
+					limit = { CHE_hq_in_shatoy = yes }
+					load_oob = CHE_Elite_Divisions_shatoy
+				}
+				else_if = {
+					limit = { CHE_hq_in_itum_kali = yes }
+					load_oob = CHE_Elite_Divisions_itum_kali
+				}
+				else_if = {
+					limit = { CHE_hq_in_vedeno = yes }
+					load_oob = CHE_Elite_Divisions_vedeno
+				}
+			}
 		}
 	}
 	focus = {
@@ -2600,7 +2619,7 @@ completion_reward = {
 		}
 
 		available = {
-
+			CHE_has_hq_site = yes
 		}
 
 		bypass = {
@@ -2627,7 +2646,26 @@ completion_reward = {
 				type = grenade_launcher_equipment_0 
 				amount = 300
 			}
-			load_oob = CHE_sleepless_tanks_enemy_first_chechen_war
+			custom_effect_tooltip = CHE_hq_deploy_tt
+			hidden_effect = {
+				CHE_refresh_hq_effect = yes
+				if = {
+					limit = { CHE_hq_in_grozny = yes }
+					load_oob = CHE_sleepless_tanks_enemy_first_chechen_war_grozny
+				}
+				else_if = {
+					limit = { CHE_hq_in_shatoy = yes }
+					load_oob = CHE_sleepless_tanks_enemy_first_chechen_war_shatoy
+				}
+				else_if = {
+					limit = { CHE_hq_in_itum_kali = yes }
+					load_oob = CHE_sleepless_tanks_enemy_first_chechen_war_itum_kali
+				}
+				else_if = {
+					limit = { CHE_hq_in_vedeno = yes }
+					load_oob = CHE_sleepless_tanks_enemy_first_chechen_war_vedeno
+				}
+			}
 		}
 	}
 
@@ -2692,7 +2730,7 @@ completion_reward = {
 		}
 
 		available = {
-
+			CHE_has_hq_site = yes
 		}
 
 		bypass = {
@@ -2710,7 +2748,26 @@ completion_reward = {
 				type = modern_tank_equipment_1 
 				amount = 50
 			}
-			load_oob = CHE_iron_ghost_first_chechen_war
+			custom_effect_tooltip = CHE_hq_deploy_tt
+			hidden_effect = {
+				CHE_refresh_hq_effect = yes
+				if = {
+					limit = { CHE_hq_in_grozny = yes }
+					load_oob = CHE_iron_ghost_first_chechen_war_grozny
+				}
+				else_if = {
+					limit = { CHE_hq_in_shatoy = yes }
+					load_oob = CHE_iron_ghost_first_chechen_war_shatoy
+				}
+				else_if = {
+					limit = { CHE_hq_in_itum_kali = yes }
+					load_oob = CHE_iron_ghost_first_chechen_war_itum_kali
+				}
+				else_if = {
+					limit = { CHE_hq_in_vedeno = yes }
+					load_oob = CHE_iron_ghost_first_chechen_war_vedeno
+				}
+			}
 		}
 	}
 
@@ -2745,6 +2802,7 @@ completion_reward = {
 		completion_reward = {
 			army_experience = 25
 			add_ideas = CHE_general_staff
+			hidden_effect = { CHE_refresh_hq_effect = yes }
 			unlock_decision_category_tooltip = CHE_general_staff_decision
 		}
 	}

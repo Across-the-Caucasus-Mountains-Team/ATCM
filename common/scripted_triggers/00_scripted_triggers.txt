@@ -605,6 +605,72 @@ can_unlock_second_track_of_sf_doctrine = {
 	has_dlc = "Arms Against Tyranny"
 }
 
+CHE_has_hq_site = {
+	custom_trigger_tooltip = {
+		tooltip = CHE_hq_site_required_tt
+		OR = {
+			controls_province = 10609
+			controls_province = 2481
+			controls_province = 8617
+			controls_province = 5622
+		}
+	}
+}
+
+CHE_hq_still_held = {
+	has_variable = CHE_hq_province
+	OR = {
+		AND = { check_variable = { CHE_hq_province = 10609 } controls_province = 10609 }
+		AND = { check_variable = { CHE_hq_province = 2481 } controls_province = 2481 }
+		AND = { check_variable = { CHE_hq_province = 8617 } controls_province = 8617 }
+		AND = { check_variable = { CHE_hq_province = 5622 } controls_province = 5622 }
+	}
+}
+
+# Resolve the current city even if a province changed hands before the daily update.
+CHE_hq_in_grozny = {
+	controls_province = 10609
+	OR = {
+		NOT = { CHE_hq_still_held = yes }
+		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 10609 } }
+	}
+}
+
+CHE_hq_in_shatoy = {
+	controls_province = 2481
+	OR = {
+		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 2481 } }
+		AND = {
+			NOT = { CHE_hq_still_held = yes }
+			NOT = { controls_province = 10609 }
+		}
+	}
+}
+
+CHE_hq_in_itum_kali = {
+	controls_province = 8617
+	OR = {
+		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 8617 } }
+		AND = {
+			NOT = { CHE_hq_still_held = yes }
+			NOT = { controls_province = 10609 }
+			NOT = { controls_province = 2481 }
+		}
+	}
+}
+
+CHE_hq_in_vedeno = {
+	controls_province = 5622
+	OR = {
+		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 5622 } }
+		AND = {
+			NOT = { controls_province = 10609 }
+			NOT = { controls_province = 2481 }
+			NOT = { controls_province = 8617 }
+		}
+	}
+}
+
 CHE_georgia_pair_controlled_by_SAK = {
 	34 = { is_owned_by = SAK is_fully_controlled_by = SAK }
 	120 = { is_owned_by = SAK is_fully_controlled_by = SAK }
