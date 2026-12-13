@@ -1,0 +1,128 @@
+# The quote supplies both the price and the exact equipment type for checkout.
+CHE_market_quote = {
+	clamp_variable = { var = CHE_market_quantity min = 1 max = 1000 }
+	if = {
+		limit = { check_variable = { CHE_market_item = 1 } }
+		set_variable = { CHE_market_price = 0.2 }
+		set_temp_variable = { CHE_market_delivery_model = token:infantry_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 2 } }
+		set_variable = { CHE_market_price = 0.8 }
+		set_temp_variable = { CHE_market_delivery_model = token:grenade_launcher_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 3 } }
+		set_variable = { CHE_market_price = 2.5 }
+		set_temp_variable = { CHE_market_delivery_model = token:mortar_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 4 } }
+		set_variable = { CHE_market_price = 22 }
+		set_temp_variable = { CHE_market_delivery_model = token:apc_1_equipment }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 5 } }
+		set_variable = { CHE_market_price = 28 }
+		set_temp_variable = { CHE_market_delivery_model = token:apc_2_equipment }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 6 } }
+		set_variable = { CHE_market_price = 32 }
+		set_temp_variable = { CHE_market_delivery_model = token:ifv_0_equipment }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 7 } }
+		set_variable = { CHE_market_price = 42 }
+		set_temp_variable = { CHE_market_delivery_model = token:ifv_1_equipment }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 8 } }
+		set_variable = { CHE_market_price = 45 }
+		set_temp_variable = { CHE_market_delivery_model = token:modern_tank_equipment_1 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 9 } }
+		set_variable = { CHE_market_price = 55 }
+		set_temp_variable = { CHE_market_delivery_model = token:modern_tank_equipment_2 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 10 } }
+		set_variable = { CHE_market_price = 2 }
+		set_temp_variable = { CHE_market_delivery_model = token:bbm_chassis_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 11 } }
+		set_variable = { CHE_market_price = 3 }
+		set_temp_variable = { CHE_market_delivery_model = token:bbm_chassis_1 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 12 } }
+		set_variable = { CHE_market_price = 12 }
+		set_temp_variable = { CHE_market_delivery_model = token:brdm2_equipment }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 13 } }
+		set_variable = { CHE_market_price = 5 }
+		set_temp_variable = { CHE_market_delivery_model = token:motorized_equipment_1 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 14 } }
+		set_variable = { CHE_market_price = 4 }
+		set_temp_variable = { CHE_market_delivery_model = token:atgm_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 15 } }
+		set_variable = { CHE_market_price = 6 }
+		set_temp_variable = { CHE_market_delivery_model = token:atgm_equipment_1 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 16 } }
+		set_variable = { CHE_market_price = 5 }
+		set_temp_variable = { CHE_market_delivery_model = token:manpads_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 17 } }
+		set_variable = { CHE_market_price = 7 }
+		set_temp_variable = { CHE_market_delivery_model = token:manpads_equipment_1 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 18 } }
+		set_variable = { CHE_market_price = 0.5 }
+		set_temp_variable = { CHE_market_delivery_model = token:support_equipment_1 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 19 } }
+		set_variable = { CHE_market_price = 0.3 }
+		set_temp_variable = { CHE_market_delivery_model = token:bulletproof_vests_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 20 } }
+		set_variable = { CHE_market_price = 0.1 }
+		set_temp_variable = { CHE_market_delivery_model = token:uniform_equipment_0 }
+	}
+	else_if = {
+		limit = { check_variable = { CHE_market_item = 21 } }
+		set_variable = { CHE_market_price = 1.5 }
+		set_temp_variable = { CHE_market_delivery_model = token:atcm_air_spares_1 }
+	}
+	else = { set_variable = { CHE_market_price = 0 } }
+	set_variable = { CHE_market_total = var:CHE_market_quantity }
+	multiply_variable = { CHE_market_total = var:CHE_market_price }
+}
+
+CHE_market_buy = {
+	if = {
+		limit = { CHE_market_unlocked = yes has_country_flag = CHE_market_open }
+		CHE_market_quote = yes
+		if = {
+			limit = { CHE_market_can_buy = yes }
+			add_equipment_to_stockpile = {
+				type = var:CHE_market_delivery_model
+				amount = var:CHE_market_quantity
+				producer = RAS
+			}
+			subtract_from_variable = { cash = var:CHE_market_total }
+		}
+	}
+}

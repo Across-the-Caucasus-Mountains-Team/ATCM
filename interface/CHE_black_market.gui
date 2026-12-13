@@ -1,0 +1,441 @@
+guiTypes = {
+	containerWindowType = {
+		name = "CHE_market_topbar"
+		position = { x = 1050 y = 7 }
+		size = { width = 76 height = 28 }
+
+		buttonType = {
+			name = "market_toggle"
+			spriteType = "GFX_small_button_71x26"
+			position = { x = 2 y = 0 }
+			buttonText = "CHE_market_short"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_black_market"
+			clicksound = click_ok
+		}
+	}
+
+	containerWindowType = {
+		name = "CHE_market_window"
+		position = { x = 0 y = 0 }
+		size = { width = 740 height = 432 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+
+		instantTextBoxType = {
+			name = "market_title"
+			position = { x = 22 y = 16 }
+			maxWidth = 215
+			maxHeight = 28
+			font = "hoi_24header"
+			format = left
+			text = "CHE_black_market"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "treasury"
+			position = { x = 441 y = 19 }
+			maxWidth = 235
+			maxHeight = 28
+			font = "hoi_18mbs"
+			format = right
+			text = "CHE_market_treasury"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "close"
+			spriteType = "GFX_closebutton"
+			position = { x = 699 y = 12 }
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+		}
+
+		buttonType = {
+			name = "tab_infantry"
+			position = { x = 18 y = 59 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_market_cat_infantry"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "tab_heavy"
+			position = { x = 18 y = 95 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_market_cat_heavy"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "tab_vehicles"
+			position = { x = 18 y = 131 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_market_cat_vehicles"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "tab_missiles"
+			position = { x = 18 y = 167 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_market_cat_missiles"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "tab_supplies"
+			position = { x = 18 y = 203 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_market_cat_supplies"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "tab_aviation"
+			position = { x = 18 y = 239 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "CHE_market_cat_aviation"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "akm"
+			position = { x = 180 y = 59 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "infantry_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "rpg"
+			position = { x = 180 y = 95 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "grenade_launcher_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "mortar"
+			position = { x = 180 y = 131 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "mortar_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "btr60"
+			position = { x = 180 y = 59 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "apc_1_equipment"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "btr70"
+			position = { x = 180 y = 95 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "apc_2_equipment"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "bmp1"
+			position = { x = 180 y = 131 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "ifv_0_equipment"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "bmp2"
+			position = { x = 180 y = 167 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "ifv_1_equipment"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "t54"
+			position = { x = 180 y = 203 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "modern_tank_equipment_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "t55"
+			position = { x = 180 y = 239 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "modern_tank_equipment_2"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "gaz69"
+			position = { x = 180 y = 59 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "bbm_chassis_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "uaz"
+			position = { x = 180 y = 95 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "bbm_chassis_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "brdm"
+			position = { x = 180 y = 131 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "atcm_brdm2_equipment"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "truck"
+			position = { x = 180 y = 167 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "CHE_market_truck"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "atgm0"
+			position = { x = 180 y = 59 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "atgm_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "atgm1"
+			position = { x = 180 y = 95 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "atgm_equipment_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "strela2"
+			position = { x = 180 y = 131 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "manpads_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "strela3"
+			position = { x = 180 y = 167 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "manpads_equipment_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "support"
+			position = { x = 180 y = 59 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "support_equipment_short"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "vest"
+			position = { x = 180 y = 95 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "bulletproof_vests_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "uniform"
+			position = { x = 180 y = 131 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "uniform_equipment_0"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "spares"
+			position = { x = 180 y = 59 }
+			spriteType = "GFX_button_221x34"
+			buttonText = "atcm_air_spares_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		iconType = {
+			name = "item_picture"
+			position = { x = 572 y = 111 }
+			centerposition = yes
+			spriteType = "GFX_infantry_weapons_medium"
+			scale = 0.8
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "selected_stock"
+			position = { x = 416 y = 157 }
+			maxWidth = 308
+			maxHeight = 48
+			font = "hoi_18mbs"
+			format = centre
+			text = "[GetCHEMarketStock]"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "unit_price"
+			position = { x = 416 y = 207 }
+			maxWidth = 308
+			maxHeight = 28
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_market_unit_price"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "quantity_label"
+			position = { x = 256 y = 302 }
+			maxWidth = 228
+			maxHeight = 28
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_market_quantity_label"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "minus_100"
+			spriteType = "GFX_icon_button_45x32"
+			position = { x = 136 y = 324 }
+			buttonText = "−100"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "minus_10"
+			spriteType = "GFX_icon_button_45x32"
+			position = { x = 189 y = 324 }
+			buttonText = "−10"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "minus_1"
+			spriteType = "GFX_icon_button_45x32"
+			position = { x = 242 y = 324 }
+			buttonText = "−1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "plus_1"
+			spriteType = "GFX_icon_button_45x32"
+			position = { x = 453 y = 324 }
+			buttonText = "+1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "plus_10"
+			spriteType = "GFX_icon_button_45x32"
+			position = { x = 506 y = 324 }
+			buttonText = "+10"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "plus_100"
+			spriteType = "GFX_icon_button_45x32"
+			position = { x = 559 y = 324 }
+			buttonText = "+100"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_ok
+		}
+
+		instantTextBoxType = {
+			name = "quantity_value"
+			position = { x = 303 y = 327 }
+			maxWidth = 134
+			maxHeight = 28
+			font = "hoi_24header"
+			format = centre
+			text = "[?CHE_market_quantity|0]"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "funds_warning"
+			position = { x = 131 y = 358 }
+			maxWidth = 478
+			maxHeight = 18
+			font = "hoi_16mbs"
+			format = centre
+			text = "CHE_market_insufficient"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "order_total"
+			position = { x = 130 y = 386 }
+			maxWidth = 245
+			maxHeight = 28
+			font = "hoi_20b"
+			format = left
+			text = "CHE_market_order_total"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "buy"
+			spriteType = "GFX_button_221x34"
+			position = { x = 389 y = 378 }
+			buttonText = "CHE_market_buy_label"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "CHE_market_purchase_tt"
+			clicksound = click_ok
+		}
+	}
+}

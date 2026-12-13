@@ -1,0 +1,53 @@
+CHE_market_unlocked = {
+	tag = CHE
+	has_completed_focus = CHE_black_market
+}
+
+CHE_market_can_buy = {
+	CHE_market_unlocked = yes
+	has_country_flag = CHE_market_open
+	check_variable = { var = CHE_market_quantity value = 1 compare = greater_than_or_equals }
+	check_variable = { var = CHE_market_quantity value = 1000 compare = less_than_or_equals }
+	check_variable = { CHE_market_total > 0 }
+	custom_trigger_tooltip = {
+		tooltip = CHE_market_funds_tt
+		check_variable = { var = cash value = var:CHE_market_total compare = greater_than_or_equals }
+	}
+}
+
+CHE_market_in_infantry = {
+	check_variable = { CHE_market_item > 0 }
+	check_variable = { CHE_market_item < 4 }
+}
+
+CHE_market_in_heavy = {
+	check_variable = { CHE_market_item > 3 }
+	check_variable = { CHE_market_item < 10 }
+}
+
+CHE_market_in_vehicles = {
+	check_variable = { CHE_market_item > 9 }
+	check_variable = { CHE_market_item < 14 }
+}
+
+CHE_market_in_missiles = {
+	check_variable = { CHE_market_item > 13 }
+	check_variable = { CHE_market_item < 18 }
+}
+
+CHE_market_in_supplies = {
+	check_variable = { CHE_market_item > 17 }
+	check_variable = { CHE_market_item < 21 }
+}
+
+CHE_market_in_aviation = {
+	check_variable = { CHE_market_item = 21 }
+}
+
+CHE_market_can_service = {
+	CHE_market_unlocked = yes
+	has_country_flag = CHE_market_open
+	CHE_market_in_aviation = yes
+	has_equipment = { atcm_air_spares > 9 }
+	NOT = { has_idea = CHE_market_air_maintenance }
+}

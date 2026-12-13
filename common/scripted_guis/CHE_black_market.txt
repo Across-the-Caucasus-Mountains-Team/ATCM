@@ -1,0 +1,241 @@
+scripted_gui = {
+	CHE_market_topbar_gui = {
+		window_name = "CHE_market_topbar"
+		context_type = player_context
+		parent_window_token = top_bar
+		visible = { CHE_market_unlocked = yes }
+
+		effects = {
+			market_toggle_click = {
+				if = {
+					limit = { has_country_flag = CHE_market_open }
+					clr_country_flag = CHE_market_open
+				}
+				else = {
+					clr_country_flag = economy_tab_on
+					clr_country_flag = economy_decisions_tab_on
+					if = {
+						limit = { NOT = { has_variable = CHE_market_item } }
+						set_variable = { CHE_market_item = 1 }
+					}
+					if = {
+						limit = { NOT = { has_variable = CHE_market_quantity } }
+						set_variable = { CHE_market_quantity = 1 }
+					}
+					CHE_market_quote = yes
+					set_country_flag = CHE_market_open
+				}
+			}
+		}
+	}
+
+	CHE_market_window_gui = {
+		window_name = "CHE_market_window"
+		context_type = player_context
+		visible = {
+			CHE_market_unlocked = yes
+			has_country_flag = CHE_market_open
+		}
+
+		properties = {
+			item_picture = { image = "[GetCHEMarketPicture]" }
+		}
+
+		triggers = {
+			tab_infantry_click_enabled = { NOT = { CHE_market_in_infantry = yes } }
+			tab_heavy_click_enabled = { NOT = { CHE_market_in_heavy = yes } }
+			tab_vehicles_click_enabled = { NOT = { CHE_market_in_vehicles = yes } }
+			tab_missiles_click_enabled = { NOT = { CHE_market_in_missiles = yes } }
+			tab_supplies_click_enabled = { NOT = { CHE_market_in_supplies = yes } }
+			tab_aviation_click_enabled = { NOT = { CHE_market_in_aviation = yes } }
+
+			akm_visible = { CHE_market_in_infantry = yes }
+			akm_click_enabled = { NOT = { check_variable = { CHE_market_item = 1 } } }
+			rpg_visible = { CHE_market_in_infantry = yes }
+			rpg_click_enabled = { NOT = { check_variable = { CHE_market_item = 2 } } }
+			mortar_visible = { CHE_market_in_infantry = yes }
+			mortar_click_enabled = { NOT = { check_variable = { CHE_market_item = 3 } } }
+			btr60_visible = { CHE_market_in_heavy = yes }
+			btr60_click_enabled = { NOT = { check_variable = { CHE_market_item = 4 } } }
+			btr70_visible = { CHE_market_in_heavy = yes }
+			btr70_click_enabled = { NOT = { check_variable = { CHE_market_item = 5 } } }
+			bmp1_visible = { CHE_market_in_heavy = yes }
+			bmp1_click_enabled = { NOT = { check_variable = { CHE_market_item = 6 } } }
+			bmp2_visible = { CHE_market_in_heavy = yes }
+			bmp2_click_enabled = { NOT = { check_variable = { CHE_market_item = 7 } } }
+			t54_visible = { CHE_market_in_heavy = yes }
+			t54_click_enabled = { NOT = { check_variable = { CHE_market_item = 8 } } }
+			t55_visible = { CHE_market_in_heavy = yes }
+			t55_click_enabled = { NOT = { check_variable = { CHE_market_item = 9 } } }
+			gaz69_visible = { CHE_market_in_vehicles = yes }
+			gaz69_click_enabled = { NOT = { check_variable = { CHE_market_item = 10 } } }
+			uaz_visible = { CHE_market_in_vehicles = yes }
+			uaz_click_enabled = { NOT = { check_variable = { CHE_market_item = 11 } } }
+			brdm_visible = { CHE_market_in_vehicles = yes }
+			brdm_click_enabled = { NOT = { check_variable = { CHE_market_item = 12 } } }
+			truck_visible = { CHE_market_in_vehicles = yes }
+			truck_click_enabled = { NOT = { check_variable = { CHE_market_item = 13 } } }
+			atgm0_visible = { CHE_market_in_missiles = yes }
+			atgm0_click_enabled = { NOT = { check_variable = { CHE_market_item = 14 } } }
+			atgm1_visible = { CHE_market_in_missiles = yes }
+			atgm1_click_enabled = { NOT = { check_variable = { CHE_market_item = 15 } } }
+			strela2_visible = { CHE_market_in_missiles = yes }
+			strela2_click_enabled = { NOT = { check_variable = { CHE_market_item = 16 } } }
+			strela3_visible = { CHE_market_in_missiles = yes }
+			strela3_click_enabled = { NOT = { check_variable = { CHE_market_item = 17 } } }
+			support_visible = { CHE_market_in_supplies = yes }
+			support_click_enabled = { NOT = { check_variable = { CHE_market_item = 18 } } }
+			vest_visible = { CHE_market_in_supplies = yes }
+			vest_click_enabled = { NOT = { check_variable = { CHE_market_item = 19 } } }
+			uniform_visible = { CHE_market_in_supplies = yes }
+			uniform_click_enabled = { NOT = { check_variable = { CHE_market_item = 20 } } }
+			spares_visible = { CHE_market_in_aviation = yes }
+			spares_click_enabled = { NOT = { check_variable = { CHE_market_item = 21 } } }
+			minus_100_click_enabled = { check_variable = { CHE_market_quantity > 1 } }
+			minus_10_click_enabled = { check_variable = { CHE_market_quantity > 1 } }
+			minus_1_click_enabled = { check_variable = { CHE_market_quantity > 1 } }
+			plus_1_click_enabled = { check_variable = { CHE_market_quantity < 1000 } }
+			plus_10_click_enabled = { check_variable = { CHE_market_quantity < 1000 } }
+			plus_100_click_enabled = { check_variable = { CHE_market_quantity < 1000 } }
+			funds_warning_visible = { check_variable = { cash < var:CHE_market_total } }
+			buy_click_enabled = { CHE_market_can_buy = yes }
+		}
+
+		effects = {
+			close_click = { clr_country_flag = CHE_market_open }
+			tab_infantry_click = {
+				set_variable = { CHE_market_item = 1 }
+				CHE_market_quote = yes
+			}
+			tab_heavy_click = {
+				set_variable = { CHE_market_item = 4 }
+				CHE_market_quote = yes
+			}
+			tab_vehicles_click = {
+				set_variable = { CHE_market_item = 10 }
+				CHE_market_quote = yes
+			}
+			tab_missiles_click = {
+				set_variable = { CHE_market_item = 14 }
+				CHE_market_quote = yes
+			}
+			tab_supplies_click = {
+				set_variable = { CHE_market_item = 18 }
+				CHE_market_quote = yes
+			}
+			tab_aviation_click = {
+				set_variable = { CHE_market_item = 21 }
+				CHE_market_quote = yes
+			}
+			akm_click = {
+				set_variable = { CHE_market_item = 1 }
+				CHE_market_quote = yes
+			}
+			rpg_click = {
+				set_variable = { CHE_market_item = 2 }
+				CHE_market_quote = yes
+			}
+			mortar_click = {
+				set_variable = { CHE_market_item = 3 }
+				CHE_market_quote = yes
+			}
+			btr60_click = {
+				set_variable = { CHE_market_item = 4 }
+				CHE_market_quote = yes
+			}
+			btr70_click = {
+				set_variable = { CHE_market_item = 5 }
+				CHE_market_quote = yes
+			}
+			bmp1_click = {
+				set_variable = { CHE_market_item = 6 }
+				CHE_market_quote = yes
+			}
+			bmp2_click = {
+				set_variable = { CHE_market_item = 7 }
+				CHE_market_quote = yes
+			}
+			t54_click = {
+				set_variable = { CHE_market_item = 8 }
+				CHE_market_quote = yes
+			}
+			t55_click = {
+				set_variable = { CHE_market_item = 9 }
+				CHE_market_quote = yes
+			}
+			gaz69_click = {
+				set_variable = { CHE_market_item = 10 }
+				CHE_market_quote = yes
+			}
+			uaz_click = {
+				set_variable = { CHE_market_item = 11 }
+				CHE_market_quote = yes
+			}
+			brdm_click = {
+				set_variable = { CHE_market_item = 12 }
+				CHE_market_quote = yes
+			}
+			truck_click = {
+				set_variable = { CHE_market_item = 13 }
+				CHE_market_quote = yes
+			}
+			atgm0_click = {
+				set_variable = { CHE_market_item = 14 }
+				CHE_market_quote = yes
+			}
+			atgm1_click = {
+				set_variable = { CHE_market_item = 15 }
+				CHE_market_quote = yes
+			}
+			strela2_click = {
+				set_variable = { CHE_market_item = 16 }
+				CHE_market_quote = yes
+			}
+			strela3_click = {
+				set_variable = { CHE_market_item = 17 }
+				CHE_market_quote = yes
+			}
+			support_click = {
+				set_variable = { CHE_market_item = 18 }
+				CHE_market_quote = yes
+			}
+			vest_click = {
+				set_variable = { CHE_market_item = 19 }
+				CHE_market_quote = yes
+			}
+			uniform_click = {
+				set_variable = { CHE_market_item = 20 }
+				CHE_market_quote = yes
+			}
+			spares_click = {
+				set_variable = { CHE_market_item = 21 }
+				CHE_market_quote = yes
+			}
+			minus_100_click = {
+				add_to_variable = { CHE_market_quantity = -100 }
+				CHE_market_quote = yes
+			}
+			minus_10_click = {
+				add_to_variable = { CHE_market_quantity = -10 }
+				CHE_market_quote = yes
+			}
+			minus_1_click = {
+				add_to_variable = { CHE_market_quantity = -1 }
+				CHE_market_quote = yes
+			}
+			plus_1_click = {
+				add_to_variable = { CHE_market_quantity = 1 }
+				CHE_market_quote = yes
+			}
+			plus_10_click = {
+				add_to_variable = { CHE_market_quantity = 10 }
+				CHE_market_quote = yes
+			}
+			plus_100_click = {
+				add_to_variable = { CHE_market_quantity = 100 }
+				CHE_market_quote = yes
+			}
+			buy_click = { CHE_market_buy = yes }
+		}
+	}
+}

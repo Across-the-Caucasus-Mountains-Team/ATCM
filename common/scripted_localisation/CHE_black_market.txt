@@ -1,0 +1,169 @@
+defined_text = {
+	name = GetCHEMarketStock
+	text = {
+		trigger = { check_variable = { CHE_market_item = 2 } }
+		localization_key = CHE_market_stock_rpg
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 3 } }
+		localization_key = CHE_market_stock_mortar
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 4 } }
+		localization_key = CHE_market_stock_btr60
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 5 } }
+		localization_key = CHE_market_stock_btr70
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 6 } }
+		localization_key = CHE_market_stock_bmp1
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 7 } }
+		localization_key = CHE_market_stock_bmp2
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 8 } }
+		localization_key = CHE_market_stock_t54
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 9 } }
+		localization_key = CHE_market_stock_t55
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 10 } }
+		localization_key = CHE_market_stock_gaz69
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 11 } }
+		localization_key = CHE_market_stock_uaz
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 12 } }
+		localization_key = CHE_market_stock_brdm
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 13 } }
+		localization_key = CHE_market_stock_truck
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 14 } }
+		localization_key = CHE_market_stock_atgm0
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 15 } }
+		localization_key = CHE_market_stock_atgm1
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 16 } }
+		localization_key = CHE_market_stock_strela2
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 17 } }
+		localization_key = CHE_market_stock_strela3
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 18 } }
+		localization_key = CHE_market_stock_support
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 19 } }
+		localization_key = CHE_market_stock_vest
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 20 } }
+		localization_key = CHE_market_stock_uniform
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 21 } }
+		localization_key = CHE_market_stock_spares
+	}
+	text = { localization_key = CHE_market_stock_akm }
+}
+
+defined_text = {
+	name = GetCHEMarketPicture
+	text = {
+		trigger = { check_variable = { CHE_market_item = 2 } }
+		localization_key = GFX_grenade_launcher_equipment_0_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 3 } }
+		localization_key = GFX_mortar_weapons_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 4 } }
+		localization_key = GFX_apc_1_equipment_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 5 } }
+		localization_key = GFX_apc_2_equipment_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 6 } }
+		localization_key = GFX_IFV_1_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 7 } }
+		localization_key = GFX_IFV_2_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 8 } }
+		localization_key = GFX_modern_tank_1_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 9 } }
+		localization_key = GFX_modern_tank_2_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 10 } }
+		localization_key = GFX_bbm_chassis_0_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 11 } }
+		localization_key = GFX_bbm_chassis_1_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 12 } }
+		localization_key = GFX_atcm_brdm2_equipment_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 13 } }
+		localization_key = GFX_motorised_infantry_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 14 } }
+		localization_key = GFX_atgm_equipment_0_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 15 } }
+		localization_key = GFX_atgm_equipment_1_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 16 } }
+		localization_key = GFX_manpads_equipment_0_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 17 } }
+		localization_key = GFX_manpads_equipment_1_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 18 } }
+		localization_key = GFX_tech_support_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 19 } }
+		localization_key = GFX_bulletproof_vests_equipment_0_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 20 } }
+		localization_key = GFX_uniform_equipment_0_medium
+	}
+	text = {
+		trigger = { check_variable = { CHE_market_item = 21 } }
+		localization_key = GFX_atcm_air_spares_1_medium
+	}
+	text = { localization_key = GFX_infantry_weapons_medium }
+}

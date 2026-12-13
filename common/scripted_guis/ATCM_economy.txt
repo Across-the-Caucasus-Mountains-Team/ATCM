@@ -22,6 +22,7 @@ scripted_gui = {
 
 		effects = {
 			cash_button_click = {
+				clr_country_flag = CHE_market_open
 				ATCM_economy_setup = yes
 				if = {
 					limit = {
@@ -35,6 +36,7 @@ scripted_gui = {
 				}
 			}
 			debt_button_click = {
+				clr_country_flag = CHE_market_open
 				ATCM_economy_setup = yes
 				if = {
 					limit = {
