@@ -22,17 +22,7 @@ sp_air_bouncing_bomb = {
 	available = { 
 		# FROM is country 
 		# THIS/ROOT is project
-		if = {
-			limit = {
-				has_dlc = "By Blood Alone"
-			}
-			FROM = {
-				has_tech = heavy_bombs
-			}
-		}
-		else = {
-			FROM = { has_tech = tactical_bomber2 }
-		}
+		FROM = { has_tech = tactical_bomber2 }
 	}
 
 	breakthrough_cost = {
@@ -183,7 +173,6 @@ sp_air_bouncing_bomb = {
 	}
 }
 
-
 sp_air_earthshaker_bomb = {
 	specialization = specialization_air 	
 	icon = GFX_sp_air_earthshaker_bomb
@@ -198,16 +187,8 @@ sp_air_earthshaker_bomb = {
 	}
 
 	available = { 
-		if = {
-			limit = { has_dlc = "By Blood Alone" }
-			FROM = {
-				has_tech = heavy_bombs
-			}
-		}
-		else = {
-			FROM = {
-				has_tech = tactical_bomber2
-			}
+		FROM = {
+			has_tech = tactical_bomber2
 		}
 	}
 
@@ -230,10 +211,7 @@ sp_air_earthshaker_bomb = {
 		country_effects = {
 			custom_effect_tooltip = sp_air_earthshaker_bomb_completion_tt
 		}
-		enable_equipment_modules = {
-			limit = { has_dlc = "By Blood Alone" }
-			earthshaker_bomb_release
-		}
+
 	}
 
 	generic_prototype_rewards = {
@@ -271,25 +249,11 @@ sp_air_earthshaker_bomb = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_earthshaker_bomb_naval_targetting
-								bonus = {
-									large_plane_airframe = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										naval_strike_targetting = 0.1									
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_earthshaker_bomb_naval_targetting
-								bonus = {
-									large_plane_airframe = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										naval_strike_targetting = 0.1
-									}
+						add_equipment_bonus = {
+							name = sp_earthshaker_bomb_naval_targetting
+							bonus = {
+								strat_bomber_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									naval_strike_targetting = 0.1
 								}
 							}
 						}
@@ -302,27 +266,12 @@ sp_air_earthshaker_bomb = {
 				default = yes
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_earthshaker_bomb_power
-								bonus = {
-									large_plane_airframe = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										naval_strike_attack = 0.05
-										air_bombing = 0.05									
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_earthshaker_bomb_power
-								bonus = {
-									large_plane_airframe = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										naval_strike_attack = 0.05
-										air_bombing = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_earthshaker_bomb_power
+							bonus = {
+								strat_bomber_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									naval_strike_attack = 0.05
+									air_bombing = 0.05
 								}
 							}
 						}
@@ -335,31 +284,14 @@ sp_air_earthshaker_bomb = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_earthshaker_bomb_both
-								bonus = {
-									large_plane_airframe = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										naval_strike_targetting = 0.1
-										naval_strike_attack = 0.05
-										air_bombing = 0.05
-										build_cost_ic = 0.05								
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_earthshaker_bomb_both
-								bonus = {
-									large_plane_airframe = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										naval_strike_targetting = 0.1
-										naval_strike_attack = 0.05
-										air_bombing = 0.05
-										build_cost_ic = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_earthshaker_bomb_both
+							bonus = {
+								strat_bomber_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									naval_strike_targetting = 0.1
+									naval_strike_attack = 0.05
+									air_bombing = 0.05
+									build_cost_ic = 0.05
 								}
 							}
 						}
@@ -370,16 +302,12 @@ sp_air_earthshaker_bomb = {
 	}
 }
 
-
-
-
    ##    #  #####    ####   #####     ##    ######  ##### 
   #  #   #  #    #  #    #  #    #   #  #   #         #   
  #    #  #  #    #  #       #    #  #    #  #####     #   
  ######  #  #####   #       #####   ######  #         #   
  #    #  #  #   #   #    #  #   #   #    #  #         #   
  #    #  #  #    #   ####   #    #  #    #  #         #   
-
 
 sp_air_intercontinental_bomber = {
 	specialization = specialization_air 	
@@ -393,15 +321,7 @@ sp_air_intercontinental_bomber = {
 
 	available = { 
 		FROM = {
-			if = {
-				limit = { 
-					has_dlc = "By Blood Alone"
-				}
-				has_tech = improved_large_airframe
-			}
-			else = {
-				has_tech = tactical_bomber2
-			}
+			has_tech = tactical_bomber2
 		}
 	}
 
@@ -425,26 +345,7 @@ sp_air_intercontinental_bomber = {
 			strat_bomber_intercontinental_equipment_1
 		}
 
-		country_effects = {
-			if = {
-				limit = {
-					original_tag = GER
-					has_country_flag = GER_amerikabomber_focke_wulf_flag
-				}
-				custom_effect_tooltip = GER_amerikabomber_focke_wulf_name
-				#SCRIPTED EFFECT BOOSTING AMERIKABOMBER
-				GER_amerika_bomber_focke_wulf_completion_SP_effects = yes
-
-				custom_effect_tooltip = generic_skip_one_line_tt
-				#SCRIPTED EFFECT BOOSTING MIO
-				mio:GER_focke_wulf_organization = {
-					GER_amerika_bomber_focke_wulf_completion_MIO_effects = yes
-				}
-			}
-		}
 	}
-
-	
 
 	generic_prototype_rewards = {
 		sp_air_political_interference_generic_reward
@@ -481,25 +382,11 @@ sp_air_intercontinental_bomber = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_air_intercontinental_bomber_balanced
-								bonus = {
-									strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										reliability = 0.05									
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_intercontinental_bomber_balanced
-								bonus = {
-									strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										reliability = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_air_intercontinental_bomber_balanced
+							bonus = {
+								strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									reliability = 0.05
 								}
 							}
 						}
@@ -512,29 +399,13 @@ sp_air_intercontinental_bomber = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_air_intercontinental_bomber_bombing_payload
-								bonus = {
-									strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										air_bombing = 0.15
-										air_defence	= -0.05
-										air_attack = -0.1
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_intercontinental_bomber_bombing_payload
-								bonus = {
-									strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-								      air_bombing = 0.15
-										air_defence	= -0.05
-										air_attack = -0.1	
-									}
+						add_equipment_bonus = {
+							name = sp_air_intercontinental_bomber_bombing_payload
+							bonus = {
+								strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+							      air_bombing = 0.15
+									air_defence	= -0.05
+									air_attack = -0.1
 								}
 							}
 						}
@@ -547,29 +418,13 @@ sp_air_intercontinental_bomber = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_air_intercontinental_bomber_protection
-								bonus = {
-									strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										air_defence = 0.15
-										air_attack = -0.1
-										air_bombing = -0.1
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_intercontinental_bomber_protection
-								bonus = {
-									strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										air_defence = 0.15
-										air_attack = -0.1
-										air_bombing = -0.1
-									}
+						add_equipment_bonus = {
+							name = sp_air_intercontinental_bomber_protection
+							bonus = {
+								strat_bomber_intercontinental_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									air_defence = 0.15
+									air_attack = -0.1
+									air_bombing = -0.1
 								}
 							}
 						}
@@ -610,18 +465,8 @@ sp_air_mothership_aircraft = {
 	}
 
 	available = { 
-		if = {
-			limit = {
-				has_dlc = "By Blood Alone"
-			}
-			FROM = {
-				has_tech = improved_large_airframe
-			}
-		}
-		else = {
-			FROM = { 
-				has_tech = tactical_bomber2
-			}
+		FROM = {
+			has_tech = tactical_bomber2
 		}
 	}
 
@@ -677,29 +522,13 @@ sp_air_mothership_aircraft = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_air_mothership_speed_agility
-								bonus = {
-									mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										air_agility = 0.1
-										maximum_speed = 0.1
-										fuel_consumption = 0.15
-									}
-								}
-							}
-						}	
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_mothership_speed_agility
-								bonus = {
-									mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-								      air_agility = 0.1
-										maximum_speed = 0.1
-										fuel_consumption = 0.15							
-									}
+						add_equipment_bonus = {
+							name = sp_air_mothership_speed_agility
+							bonus = {
+								mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+							      air_agility = 0.1
+									maximum_speed = 0.1
+									fuel_consumption = 0.15
 								}
 							}						
 						}		
@@ -712,25 +541,11 @@ sp_air_mothership_aircraft = {
 				default = yes
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_air_mothership_balanced
-								bonus = {
-									mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										reliability = 0.1									
-									}
-								}
-							}
-						}							
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_mothership_balanced
-								bonus = {
-									mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										reliability = 0.1									
-									}
+						add_equipment_bonus = {
+							name = sp_air_mothership_balanced
+							bonus = {
+								mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									reliability = 0.1
 								}
 							}						
 						}
@@ -743,29 +558,13 @@ sp_air_mothership_aircraft = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-							add_equipment_bonus = {
-								name = sp_air_mothership_strength
-								bonus = {
-									mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										air_defence = 0.1
-										air_attack = 0.1	
-										build_cost_ic = 0.1						
-									}
-								}
-							}
-						}	
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_mothership_strength
-								bonus = {
-									mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
-										air_defence = 0.1
-										air_attack = 0.1
-										build_cost_ic = 0.1
-									}
+						add_equipment_bonus = {
+							name = sp_air_mothership_strength
+							bonus = {
+								mothership_equipment = { #SETUP IN CASE OF HAVING TO BALANCE DIFFERENTLY FOR NON-BBA AND BBA
+									air_defence = 0.1
+									air_attack = 0.1
+									build_cost_ic = 0.1
 								}
 							}						
 						}
@@ -776,16 +575,12 @@ sp_air_mothership_aircraft = {
 	}
 }
 
-
-
       #  ######  #####   ####  
       #  #         #    #      
       #  #####     #     ####  
       #  #         #         # 
  #    #  #         #    #    # 
   ####   ######    #     ####  
-
-
 
 sp_air_jet_engine = {
 	specialization = specialization_air 	
@@ -798,19 +593,9 @@ sp_air_jet_engine = {
 
 	available = { 
 		FROM = {
-			if = {
-				limit = { has_dlc = "By Blood Alone" }
-				has_tech = engines_2
-				OR = {
-					has_tech = improved_small_airframe
-					has_tech = improved_medium_airframe
-				}
-			}
-			else = {
-				OR = {
-					has_tech = fighter2
-					has_tech = tactical_bomber2
-				}
+			OR = {
+				has_tech = fighter2
+				has_tech = tactical_bomber2
 			}	
 		}
 	}
@@ -836,79 +621,43 @@ sp_air_jet_engine = {
 		country_effects = {
 			if = {
 				limit = {
-				 	has_dlc = "Gotterdammerung" 
-				 }			
+					has_dlc = "Gotterdammerung"
+				}
 				custom_effect_tooltip = {
 					localization_key = SP_UNLOCK_TECH
 					TECH = sp_centrifugal_jet_tech
 				}
 			}
-			if =  {	
-				limit = {
-					has_dlc = "By Blood Alone"
-				}
-				add_design_template_bonus = {
-					name = air_equipment
-					uses = 1
-					cost_factor = 0.75
-					equipment = small_plane_airframe
-					equipment = medium_plane_airframe
-					equipment = large_plane_airframe
-				}
-				add_design_template_bonus = {
-					name = air_equipment
-					uses = 1
-					cost_factor = 0.5
-					equipment = small_plane_airframe
-					equipment = medium_plane_airframe
-					equipment = large_plane_airframe
-				}				
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = jet_fighter_equipment_1
 			}
-			else = {
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = jet_fighter_equipment_1
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = jet_tac_bomber_equipment_1
-				}				
-				add_equipment_bonus = {
-					name = sp_air_jet_engine
-					bonus = {
-						medium_plane_airframe = {
-							air_agility = 0.05
-							maximum_speed = 0.05
-							instant = yes
-						}
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = jet_tac_bomber_equipment_1
+			}
+			add_equipment_bonus = {
+				name = sp_air_jet_engine
+				bonus = {
+					tac_bomber_equipment = {
+						air_agility = 0.05
+						maximum_speed = 0.05
+						instant = yes
 					}
 				}
-				add_equipment_bonus = {
-					name = sp_air_jet_engine
-					bonus = {
-						small_plane_airframe = {
-							air_agility = 0.05
-							maximum_speed = 0.05
-							instant = yes
-						}
+			}
+			add_equipment_bonus = {
+				name = sp_air_jet_engine
+				bonus = {
+					fighter_equipment = {
+						air_agility = 0.05
+						maximum_speed = 0.05
+						instant = yes
 					}
 				}
 			}
 		}	
 
-		enable_equipment_modules = {
-			limit = { has_dlc = "By Blood Alone" }
-			jet_engine_1x
-			jet_engine_2x
-			jet_engine_3x
-			jet_engine_4x
-			jet_engine_6x
-		}
-		
-		enable_equipment_modules = {
-			limit = { has_dlc = "No Step Back"}
-			tank_gas_turbine_engine
-		}
 	}
 
 	generic_prototype_rewards = {
@@ -946,34 +695,23 @@ sp_air_jet_engine = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-							add_tech_bonus = {
-								name = sp_air_light_air_tech_bonus
-								bonus = 0.5
-								uses = 1
-								category = light_air
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_jet_engine_fighter
-								bonus = {
-									jet_tac_bomber_equipment = { 
-										air_ground_attack = -0.05
-										air_range = -0.05
-										build_cost_ic = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_fighter
+							bonus = {
+								jet_tac_bomber_equipment = {
+									air_ground_attack = -0.05
+									air_range = -0.05
+									build_cost_ic = 0.05
 								}
 							}
-							add_equipment_bonus = {	
-								name = sp_air_jet_engine_fighter
-								bonus = {
-									jet_fighter_equipment = {
-										maximum_speed = 0.05
-										air_agility = 0.05
-										build_cost_ic = -0.05
-									}	
+						}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_fighter
+							bonus = {
+								jet_fighter_equipment = {
+									maximum_speed = 0.05
+									air_agility = 0.05
+									build_cost_ic = -0.05
 								}
 							}						
 						}
@@ -981,38 +719,24 @@ sp_air_jet_engine = {
 				}
 			}
 		
-
 			option = {
 				token = sp_air_jet_engine_preference_compromise
 				default = yes
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-						
-
-							add_tech_bonus = {
-								name = sp_air_air_equipment_tech_bonus
-								bonus = 0.25
-								uses = 2
-								category = air_equipment
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_jet_engine_compromise
-								bonus = {
-									jet_tac_bomber_equipment = {
-										reliability = 0.03
-									}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_compromise
+							bonus = {
+								jet_tac_bomber_equipment = {
+									reliability = 0.03
 								}
 							}
-							add_equipment_bonus = {	
-								name = sp_air_jet_engine_compromise
-								bonus = {
-									jet_fighter_equipment = {
-										reliability = 0.03
-									}	
+						}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_compromise
+							bonus = {
+								jet_fighter_equipment = {
+									reliability = 0.03
 								}
 							}						
 						}
@@ -1025,34 +749,23 @@ sp_air_jet_engine = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-							add_tech_bonus = {
-								name = sp_air_medium_air_tech_bonus
-								bonus = 0.5
-								uses = 1
-								category = medium_air
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_jet_engine_bomber
-								bonus = {
-									jet_tac_bomber_equipment = {
-										air_ground_attack = 0.05
-										air_range = 0.05
-										build_cost_ic = -0.05
-									}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_bomber
+							bonus = {
+								jet_tac_bomber_equipment = {
+									air_ground_attack = 0.05
+									air_range = 0.05
+									build_cost_ic = -0.05
 								}
 							}
-							add_equipment_bonus = {	
-								name = sp_air_jet_engine_bomber
-								bonus = {
-									jet_fighter_equipment = {
-										maximum_speed = -0.05
-										air_agility = -0.05
-										build_cost_ic = 0.05
-									}	
+						}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_bomber
+							bonus = {
+								jet_fighter_equipment = {
+									maximum_speed = -0.05
+									air_agility = -0.05
+									build_cost_ic = 0.05
 								}
 							}						
 						}
@@ -1078,19 +791,9 @@ sp_air_axial_jet_engine = {
 
 	available = { 
 		FROM = {
-			if = {
-				limit = { has_dlc = "By Blood Alone" }
-				has_tech = engines_3
-				OR = {
-					has_tech = advanced_small_airframe
-					has_tech = advanced_medium_airframe
-				}
-			}
-			else = {
-				OR = {
-					has_tech = jet_fighter1
-					has_tech = jet_tactical_bomber1
-				}
+			OR = {
+				has_tech = jet_fighter1
+				has_tech = tactical_bomber3
 			}	
 		}
 	}
@@ -1113,91 +816,49 @@ sp_air_axial_jet_engine = {
 
 	project_output = {
 		country_effects = {
-			if = {
-				limit = { has_dlc = "By Blood Alone" }
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = modern_small_airframe
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = modern_medium_airframe
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = modern_large_airframe
-				}
-						
-				add_design_template_bonus = {
-					name = air_equipment
-					uses = 1
-					cost_factor = 0.75
-					equipment = medium_plane_airframe
-					equipment = small_plane_airframe
-					equipment = large_plane_airframe
-				}
-				add_design_template_bonus = {
-					name = air_equipment
-					uses = 1
-					cost_factor = 0.5
-					equipment = small_plane_airframe
-					equipment = medium_plane_airframe
-					equipment = large_plane_airframe
-				}				
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = jet_fighter_equipment_2
 			}
-			else = {
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = jet_fighter_equipment_2
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = jet_tac_bomber_equipment_2
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_TECH
-					TECH = jet_strat_bomber_equipment_1
-				}
-				add_equipment_bonus = {
-					name = sp_air_axial_jet_engine
-					bonus = {
-						medium_plane_airframe = {
-							air_range = 0.1
-							instant = yes
-						}
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = jet_tac_bomber_equipment_2
+			}
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_TECH
+				TECH = jet_strat_bomber_equipment_1
+			}
+			add_equipment_bonus = {
+				name = sp_air_axial_jet_engine
+				bonus = {
+					tac_bomber_equipment = {
+						air_range = 0.1
+						instant = yes
 					}
 				}
-				add_equipment_bonus = {
-					name = sp_air_axial_jet_engine
-					bonus = {
-						small_plane_airframe = {
-							air_range = 0.1
-							instant = yes
-						}
+			}
+			add_equipment_bonus = {
+				name = sp_air_axial_jet_engine
+				bonus = {
+					fighter_equipment = {
+						air_range = 0.1
+						instant = yes
 					}
 				}
-				add_equipment_bonus = {
-					name = sp_air_axial_jet_engine
-					bonus = {
-						large_plane_airframe = {
-							air_agility = 0.05
-							maximum_speed = 0.05
-							air_range = 0.1
-							instant = yes
-						}
+			}
+			add_equipment_bonus = {
+				name = sp_air_axial_jet_engine
+				bonus = {
+					strat_bomber_equipment = {
+						air_agility = 0.05
+						maximum_speed = 0.05
+						air_range = 0.1
+						instant = yes
 					}
 				}									
 			}	
 		}		
 
-		enable_equipment_modules = {
-			limit = { has_dlc = "By Blood Alone"}
-			jet_engine_axial_1x
-			jet_engine_axial_2x
-			jet_engine_axial_3x
-			jet_engine_axial_4x
-			jet_engine_axial_6x
-		}
 	}
 
 	generic_prototype_rewards = {
@@ -1235,34 +896,23 @@ sp_air_axial_jet_engine = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}												
-							add_tech_bonus = {
-								name = sp_air_light_air_tech_bonus
-								bonus = 0.5
-								uses = 1
-								category = light_air
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_jet_engine_fighter_2
-								bonus = {
-									jet_tac_bomber_equipment = {
-										air_ground_attack = -0.03
-										air_range = -0.03
-										build_cost_ic = 0.03
-									}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_fighter_2
+							bonus = {
+								jet_tac_bomber_equipment = {
+									air_ground_attack = -0.03
+									air_range = -0.03
+									build_cost_ic = 0.03
 								}
 							}
-							add_equipment_bonus = {	
-								name = sp_air_jet_engine_fighter_2
-								bonus = {
-									jet_fighter_equipment = {
-										maximum_speed = 0.03
-										air_agility = 0.03
-										build_cost_ic = -0.03
-									}	
+						}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_fighter_2
+							bonus = {
+								jet_fighter_equipment = {
+									maximum_speed = 0.03
+									air_agility = 0.03
+									build_cost_ic = -0.03
 								}
 							}													
 						}
@@ -1270,37 +920,24 @@ sp_air_axial_jet_engine = {
 				}
 			}
 		
-
 			option = {
 				token = sp_air_axial_jet_engine_preference_compromise
 				default = yes
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-
-							add_tech_bonus = {
-								name = sp_air_air_equipment_tech_bonus
-								bonus = 0.33
-								uses = 2
-								category = air_equipment
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_jet_engine_compromise_2
-								bonus = {
-									jet_tac_bomber_equipment = {
-										reliability = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_compromise_2
+							bonus = {
+								jet_tac_bomber_equipment = {
+									reliability = 0.05
 								}
 							}
-							add_equipment_bonus = {	
-								name = sp_air_jet_engine_compromise_2
-								bonus = {
-									jet_fighter_equipment = {
-										reliability = 0.05
-									}	
+						}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_compromise_2
+							bonus = {
+								jet_fighter_equipment = {
+									reliability = 0.05
 								}
 							}												
 						}
@@ -1313,34 +950,23 @@ sp_air_axial_jet_engine = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}												
-							add_tech_bonus = {
-								name = sp_air_medium_air_tech_bonus
-								bonus = 0.5
-								uses = 1
-								category = medium_air
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_jet_engine_bomber_2
-								bonus = {
-									jet_tac_bomber_equipment = {
-										air_ground_attack = 0.03
-										air_range = 0.03
-										build_cost_ic = -0.03
-									}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_bomber_2
+							bonus = {
+								jet_tac_bomber_equipment = {
+									air_ground_attack = 0.03
+									air_range = 0.03
+									build_cost_ic = -0.03
 								}
 							}
-							add_equipment_bonus = {	
-								name = sp_air_jet_engine_bomber_2
-								bonus = {
-									jet_fighter_equipment = {
-										maximum_speed = -0.03
-										air_agility = -0.03
-										build_cost_ic = 0.03
-									}	
+						}
+						add_equipment_bonus = {
+							name = sp_air_jet_engine_bomber_2
+							bonus = {
+								jet_fighter_equipment = {
+									maximum_speed = -0.03
+									air_agility = -0.03
+									build_cost_ic = 0.03
 								}
 							}												
 						}
@@ -1385,31 +1011,7 @@ sp_air_supersonic_jet = {
 	prototype_time = sp_time.prototype.long
 
 	project_output = {
-		country_effects = {
-			if = {
-				limit = { has_dlc = "By Blood Alone" }
-				add_design_template_bonus = {
-					name = sp_air_supersonic_jet_fighter_free_design
-					uses = 1
-					cost_factor = 1
-					equipment = small_plane_airframe_5
-				}
-			}
-		}	
-
-		enable_equipments = {
-			limit = {
-				has_dlc = "By Blood Alone"
-			}
-			small_plane_airframe_5 
-		}
-
-		enable_equipments = {
-			limit = {
-				NOT = { has_dlc = "By Blood Alone" }
-			}
-			supersonic_fighter_equipment_1 
-		}	
+		enable_equipments = { supersonic_fighter_equipment_1 }
 	}
 
 	generic_prototype_rewards = {
@@ -1447,30 +1049,14 @@ sp_air_supersonic_jet = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-							add_equipment_bonus = {
-								name = sp_air_supersonic_jet_cost_reduction
-								bonus = {
-									small_plane_airframe_5 = {
-										air_range = -0.05
-										maximum_speed = -0.05
-										reliability = -0.1
-										build_cost_ic = -0.1
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_supersonic_jet_cost_reduction
-								bonus = {
-									supersonic_fighter_equipment_1 = {
-										air_range = -0.05
-										maximum_speed = -0.05
-										reliability = -0.1
-										build_cost_ic = -0.1
-									}
+						add_equipment_bonus = {
+							name = sp_air_supersonic_jet_cost_reduction
+							bonus = {
+								supersonic_fighter_equipment_1 = {
+									air_range = -0.05
+									maximum_speed = -0.05
+									reliability = -0.1
+									build_cost_ic = -0.1
 								}
 							}						
 						}
@@ -1478,30 +1064,16 @@ sp_air_supersonic_jet = {
 				}
 			}
 		
-
 			option = {
 				token = sp_air_supersonic_jet_preference_compromise
 				default = yes
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}												
-							add_equipment_bonus = {
-								name = sp_air_supersonic_jet_compromise
-								bonus = {
-									small_plane_airframe_5 = {
-										reliability = 0.03
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_supersonic_jet_compromise
-								bonus = {
-									supersonic_fighter_equipment_1 = {
-										reliability = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_air_supersonic_jet_compromise
+							bonus = {
+								supersonic_fighter_equipment_1 = {
+									reliability = 0.05
 								}
 							}						
 						}
@@ -1514,30 +1086,14 @@ sp_air_supersonic_jet = {
 				
 				iteration_output = {
 					country_effects = {
-						if = {
-							limit = { has_dlc = "By Blood Alone"}							
-							add_equipment_bonus = {
-								name = sp_air_supersonic_jet_cost_increase
-								bonus = {
-									small_plane_airframe_5 = {
-										reliability = 0.05
-										build_cost_ic = 0.1
-										air_agility = 0.05
-										air_defence = 0.05
-									}
-								}
-							}
-						}
-						else = {
-							add_equipment_bonus = {
-								name = sp_air_supersonic_jet_cost_increase
-								bonus = {
-									supersonic_fighter_equipment_1 = {
-										reliability = 0.05
-										build_cost_ic = 0.1
-										air_agility = 0.05
-										air_defence = 0.05
-									}
+						add_equipment_bonus = {
+							name = sp_air_supersonic_jet_cost_increase
+							bonus = {
+								supersonic_fighter_equipment_1 = {
+									reliability = 0.05
+									build_cost_ic = 0.1
+									air_agility = 0.05
+									air_defence = 0.05
 								}
 							}						
 						}
@@ -1548,19 +1104,12 @@ sp_air_supersonic_jet = {
 	}
 }
 
-
-
-
-
-
  #    #  ######  #       #   ####    ####   #####   #####  ######  #####  
  #    #  #       #       #  #    #  #    #  #    #    #    #       #    # 
  ######  #####   #       #  #       #    #  #    #    #    #####   #    # 
  #    #  #       #       #  #       #    #  #####     #    #       #####  
  #    #  #       #       #  #    #  #    #  #         #    #       #   #  
  #    #  ######  ######  #   ####    ####   #         #    ######  #    # 
-
-
 
 sp_air_helicopter = {
 	specialization = specialization_air 	
@@ -1591,36 +1140,15 @@ sp_air_helicopter = {
 	complexity = sp_complexity.medium
 
 	project_output = {
-		country_effects = {
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_TECH
-				TECH = sp_helicopter_transport_pods_tech
-			}
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_TECH
-				TECH = sp_helicopter_artillery_observers_tech
-			}
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_TECH
-				TECH = sp_helicopter_med_evac_tech
-			}
-		}		
 
 		enable_equipments = {
-			helicopter_equipment_1 
+			atcm_attack_helicopter_equipment_1
 		}
 
 		enable_subunits = { 
-			helicopter_brigade
+			atcm_attack_helicopter
 		}
 
-		enable_equipment_modules = {
-			limit = {
-				has_dlc = "Gotterdammerung"
-				has_dlc = "No Step Back"
-			}
-			lc_helipad #Module for Land Cruiser
-		}
 	}
 
 	generic_prototype_rewards = {
@@ -1663,7 +1191,7 @@ sp_air_helicopter = {
 						add_equipment_bonus = {
 							name = sp_air_helicopter_speed
 							bonus = {
-								helicopter_equipment  = {
+								atcm_attack_helicopter_equipment  = {
 									maximum_speed = 0.1
 									fuel_consumption = 0.05
 									build_cost_ic = 0.05
@@ -1674,7 +1202,6 @@ sp_air_helicopter = {
 				}
 			}
 		
-
 			option = {
 				token = sp_air_helicopter_preference_compromise
 				default = yes
@@ -1683,7 +1210,7 @@ sp_air_helicopter = {
 						add_equipment_bonus = {
 							name = sp_air_helicopter_compromise
 							bonus = {
-								helicopter_equipment  = {
+								atcm_attack_helicopter_equipment  = {
 									reliability = 0.05
 								}
 							}
@@ -1700,7 +1227,7 @@ sp_air_helicopter = {
 						add_equipment_bonus = {
 							name = sp_air_helicopter_protection
 							bonus = {
-								helicopter_equipment  = {
+								atcm_attack_helicopter_equipment  = {
 									armor_value = 0.1
 									defense = 0.1
 									breakthrough = 0.1

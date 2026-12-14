@@ -96,49 +96,17 @@ is_not_controlled_by_ROOT_or_ally = {
 	}
 }
 
-ai_air_doctrine_tier_1_trigger = {
-	OR = {
-		has_tech = naval_strike_tactics
-		has_tech = direct_ground_support
-		has_tech = low_echelon_support
-	}
-}
+# These legacy AI checks have no matching doctrine technologies in ATCM.
+# Retain the callable names for scripts inherited from the base game.
+ai_air_doctrine_tier_1_trigger = { always = no }
 
-ai_air_doctrine_tier_2_trigger = {
-	OR = {
-		has_tech = multialtitude_flying
-		has_tech = hunt_and_destroy
-		has_tech = operational_destruction
-	}
-}
+ai_air_doctrine_tier_2_trigger = { always = no }
 
-ai_air_doctrine_tier_3_trigger = {
-	OR = {
-		has_tech = flying_fortress
-		has_tech = naval_strike_torpedo_tactics
-		has_tech = infiltration_bombing
-	}
-}
+ai_air_doctrine_tier_3_trigger = { always = no }
 
-ai_land_doctrine_tier_1_trigger = {
-	OR = {
-		has_tech = elastic_defence
-		has_tech = mobile_defence
-		has_tech = grand_assault
-		has_tech = defence_in_depth
-	}
-}
+ai_land_doctrine_tier_1_trigger = { always = no }
 
-ai_land_doctrine_tier_2_trigger = {
-	OR = {
-		has_tech = kampfgruppe
-		has_tech = mechanised_offensive
-		has_tech = branch_interoperation
-		has_tech = infiltration_assault
-		has_tech = vast_offensives
-		has_tech = large_front_offensive
-	}
-}
+ai_land_doctrine_tier_2_trigger = { always = no }
 
 enemy_has_equal_or_better_radar_tech_trigger = {
 	custom_trigger_tooltip = {
@@ -527,29 +495,9 @@ FROM_is_twice_as_weak = {
 	}
 }
 
-ai_has_completed_army_doctrine = {
-	is_ai = yes
-	OR = {
-		has_tech = werwolf_guerillas
-		has_tech = modern_blitzkrieg
-		has_tech = air_land_battle
-		has_tech = shock_and_awe
-		has_tech = c3i_theory
-		has_tech = infiltration_in_depth
-		has_tech = continuous_offensive
-		has_tech = guerilla_warfare
-	}
-}
+ai_has_completed_army_doctrine = { always = no }
 
-ai_has_completed_air_doctrine = {
-	is_ai = yes
-	OR = {
-		has_tech = offensive_formations
-		has_tech = mass_destruction
-		has_tech = forward_interception
-		has_tech = high_level_bombing
-	}
-}
+ai_has_completed_air_doctrine = { always = no }
 
 ai_has_completed_naval_doctrine = {
 	always = no
@@ -832,11 +780,4 @@ RAS_airborne_operation_active = {
 RAS_grozny_airborne_operation_active = {
 	RAS_airborne_operation_active = yes
 	NOT = { has_country_flag = RAS_airport_landing_failed }
-}
-
-# Use the same threshold for the event description and the actual transfer.
-CHE_opposition_takes_north = {
-	tag = CHE
-	check_variable = { CHE_power_of_opposition_value > 60 }
-	11 = { is_owned_by = CHE }
 }

@@ -45,10 +45,10 @@ scripted_gui = {
 			close_map_button_click = {
 				clear_variable = CHE_show_general_staff
 			}
-			CHE_hq_map_move_grozny_click = { CHE_begin_hq_move_effect = { PROVINCE = 10609 } }
-			CHE_hq_map_move_shatoy_click = { CHE_begin_hq_move_effect = { PROVINCE = 2481 } }
-			CHE_hq_map_move_itum_kali_click = { CHE_begin_hq_move_effect = { PROVINCE = 8617 } }
-			CHE_hq_map_move_vedeno_click = { CHE_begin_hq_move_effect = { PROVINCE = 5622 } }
+			CHE_hq_map_move_grozny_click = { CHE_begin_hq_move_to_grozny = yes }
+			CHE_hq_map_move_shatoy_click = { CHE_begin_hq_move_to_shatoy = yes }
+			CHE_hq_map_move_itum_kali_click = { CHE_begin_hq_move_to_itum_kali = yes }
+			CHE_hq_map_move_vedeno_click = { CHE_begin_hq_move_to_vedeno = yes }
 			button_grozny_click = {
 				set_variable = { CHE_grozny_selected = 1 }
 				if = {

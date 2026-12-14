@@ -107,24 +107,6 @@ CHE_sync_hq_map = {
 }
 
 # Keep the four location bonuses mutually exclusive without re-adding them each day.
-CHE_update_hq_bonus_effect = {
-	if = {
-		limit = {
-			CHE_hq_operational = yes
-			has_variable = CHE_hq_province
-			check_variable = { var = CHE_hq_province value = $PROVINCE$ compare = equals }
-		}
-		if = {
-			limit = { NOT = { has_idea = $BONUS$ } }
-			add_ideas = $BONUS$
-		}
-	}
-	else_if = {
-		limit = { has_idea = $BONUS$ }
-		remove_ideas = $BONUS$
-	}
-}
-
 CHE_refresh_hq_effect = {
 	# Check both endpoints before choosing a fallback, even if it is the intended destination.
 	if = {
@@ -174,22 +156,120 @@ CHE_refresh_hq_effect = {
 		}
 	}
 	CHE_sync_hq_map = yes
-	CHE_update_hq_bonus_effect = { PROVINCE = 10609 BONUS = CHE_hq_bonus_grozny }
-	CHE_update_hq_bonus_effect = { PROVINCE = 2481 BONUS = CHE_hq_bonus_shatoy }
-	CHE_update_hq_bonus_effect = { PROVINCE = 8617 BONUS = CHE_hq_bonus_itum_kali }
-	CHE_update_hq_bonus_effect = { PROVINCE = 5622 BONUS = CHE_hq_bonus_vedeno }
+	if = {
+		limit = {
+			has_variable = CHE_hq_province
+			CHE_hq_operational = yes
+			check_variable = { var = CHE_hq_province value = 10609 compare = equals }
+		}
+		if = {
+			limit = { NOT = { has_idea = CHE_hq_bonus_grozny } }
+			add_ideas = CHE_hq_bonus_grozny
+		}
+	}
+	else_if = {
+		limit = { has_idea = CHE_hq_bonus_grozny }
+		remove_ideas = CHE_hq_bonus_grozny
+	}
+	if = {
+		limit = {
+			has_variable = CHE_hq_province
+			CHE_hq_operational = yes
+			check_variable = { var = CHE_hq_province value = 2481 compare = equals }
+		}
+		if = {
+			limit = { NOT = { has_idea = CHE_hq_bonus_shatoy } }
+			add_ideas = CHE_hq_bonus_shatoy
+		}
+	}
+	else_if = {
+		limit = { has_idea = CHE_hq_bonus_shatoy }
+		remove_ideas = CHE_hq_bonus_shatoy
+	}
+	if = {
+		limit = {
+			has_variable = CHE_hq_province
+			CHE_hq_operational = yes
+			check_variable = { var = CHE_hq_province value = 8617 compare = equals }
+		}
+		if = {
+			limit = { NOT = { has_idea = CHE_hq_bonus_itum_kali } }
+			add_ideas = CHE_hq_bonus_itum_kali
+		}
+	}
+	else_if = {
+		limit = { has_idea = CHE_hq_bonus_itum_kali }
+		remove_ideas = CHE_hq_bonus_itum_kali
+	}
+	if = {
+		limit = {
+			has_variable = CHE_hq_province
+			CHE_hq_operational = yes
+			check_variable = { var = CHE_hq_province value = 5622 compare = equals }
+		}
+		if = {
+			limit = { NOT = { has_idea = CHE_hq_bonus_vedeno } }
+			add_ideas = CHE_hq_bonus_vedeno
+		}
+	}
+	else_if = {
+		limit = { has_idea = CHE_hq_bonus_vedeno }
+		remove_ideas = CHE_hq_bonus_vedeno
+	}
 }
 
-CHE_begin_hq_move_effect = {
+CHE_begin_hq_move_to_grozny = {
 	CHE_refresh_hq_effect = yes
 	if = {
 		limit = {
 			CHE_hq_can_move = yes
 			CHE_hq_still_held = yes
-			controls_province = $PROVINCE$
-			NOT = { check_variable = { var = CHE_hq_province value = $PROVINCE$ compare = equals } }
+			controls_province = 10609
+			NOT = { check_variable = { var = CHE_hq_province value = 10609 compare = equals } }
 		}
-		set_variable = { CHE_hq_target = $PROVINCE$ }
+		set_variable = { CHE_hq_target = 10609 }
+		activate_mission = CHE_hq_relocation
+	}
+}
+
+CHE_begin_hq_move_to_shatoy = {
+	CHE_refresh_hq_effect = yes
+	if = {
+		limit = {
+			CHE_hq_can_move = yes
+			CHE_hq_still_held = yes
+			controls_province = 2481
+			NOT = { check_variable = { var = CHE_hq_province value = 2481 compare = equals } }
+		}
+		set_variable = { CHE_hq_target = 2481 }
+		activate_mission = CHE_hq_relocation
+	}
+}
+
+CHE_begin_hq_move_to_itum_kali = {
+	CHE_refresh_hq_effect = yes
+	if = {
+		limit = {
+			CHE_hq_can_move = yes
+			CHE_hq_still_held = yes
+			controls_province = 8617
+			NOT = { check_variable = { var = CHE_hq_province value = 8617 compare = equals } }
+		}
+		set_variable = { CHE_hq_target = 8617 }
+		activate_mission = CHE_hq_relocation
+	}
+}
+
+CHE_begin_hq_move_to_vedeno = {
+	CHE_refresh_hq_effect = yes
+	if = {
+		limit = {
+			CHE_hq_can_move = yes
+			CHE_hq_still_held = yes
+			controls_province = 5622
+			NOT = { check_variable = { var = CHE_hq_province value = 5622 compare = equals } }
+		}
+		set_variable = { CHE_hq_target = 5622 }
 		activate_mission = CHE_hq_relocation
 	}
 }

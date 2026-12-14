@@ -706,7 +706,7 @@ CHE_general_staff_decision = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 10609 } }
+			hidden_effect = { CHE_begin_hq_move_to_grozny = yes }
 		}
 		highlight_states = { highlight_provinces = { 10609 } }
 		ai_will_do = { factor = 0 }
@@ -730,7 +730,7 @@ CHE_general_staff_decision = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 2481 } }
+			hidden_effect = { CHE_begin_hq_move_to_shatoy = yes }
 		}
 		highlight_states = { highlight_provinces = { 2481 } }
 		ai_will_do = { factor = 0 }
@@ -754,7 +754,7 @@ CHE_general_staff_decision = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 8617 } }
+			hidden_effect = { CHE_begin_hq_move_to_itum_kali = yes }
 		}
 		highlight_states = { highlight_provinces = { 8617 } }
 		ai_will_do = { factor = 0 }
@@ -778,7 +778,7 @@ CHE_general_staff_decision = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
-			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 5622 } }
+			hidden_effect = { CHE_begin_hq_move_to_vedeno = yes }
 		}
 		highlight_states = { highlight_provinces = { 5622 } }
 		ai_will_do = { factor = 0 }

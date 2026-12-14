@@ -6,7 +6,32 @@ peace_ai_desires = {
 			ROOT = { tag = ROOT.FROM }
 			ROOT.FROM.FROM.FROM = { is_core_of = ROOT.FROM }
 		}
-		ai_desire = 100
+		ai_desire = 300
+	}
+
+	take_our_claims = {
+		peace_action_type = take_states
+		enable = {
+			ROOT = { tag = ROOT.FROM }
+			ROOT.FROM.FROM.FROM = {
+				is_claimed_by = ROOT
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		ai_desire = 200
+	}
+
+	keep_our_territory = {
+		peace_action_type = { liberate puppet force_government }
+		enable = {
+			ROOT.FROM.FROM.FROM = {
+				OR = {
+					is_core_of = ROOT
+					is_claimed_by = ROOT
+				}
+			}
+		}
+		ai_desire = -400
 	}
 
 	dont_take_states_for_wrong_ideology_allies = {
@@ -89,10 +114,7 @@ peace_ai_desires = {
 			ROOT.FROM = {
 				OR = {
 					is_subject_of = ROOT
-					AND = {
-						pc_is_puppeted_by = ROOT
-						NOT = { original_tag = GER }#This messes with yalta too much.
-					}
+					pc_is_puppeted_by = ROOT
 				}
 			}
 			ROOT.FROM.FROM.FROM = {
@@ -188,6 +210,8 @@ peace_ai_desires = {
 		peace_action_type = { take_states puppet force_government }
 		enable = {
 			ROOT.FROM.FROM.FROM = {
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
 				any_country_with_core = {
 					pc_is_liberated = yes
 				}
@@ -222,7 +246,6 @@ peace_ai_desires = {
 			ROOT.FROM.FROM = {
 				pc_is_puppeted = yes
 				NOT = { ROOT.FROM.FROM = { pc_is_puppeted_by = ROOT }}
-				NOT = { original_tag = GER }
 			}
 		}
 		ai_desire = -50
@@ -291,7 +314,6 @@ peace_ai_desires = {
 
 		enable = {
 			ROOT.FROM.FROM = { check_variable = { num_owned_states > 30 }}
-			ROOT.FROM.FROM = { NOT = { tag = GER }}#Special handling
 		}
 		ai_desire = -200
 	}
@@ -306,10 +328,14 @@ peace_ai_desires = {
 	}
 
 	dont_take_state_if_already_puppeted_by_us = { ###Too messy
-		peace_action_type = { take_state }
+		peace_action_type = { take_states }
 
 		enable = {
 			ROOT.FROM = { pc_is_puppeted_by = ROOT }
+			ROOT.FROM.FROM.FROM = {
+				NOT = { is_core_of = ROOT.FROM }
+				NOT = { is_claimed_by = ROOT.FROM }
+			}
 		}
 		ai_desire = -200
 	}
@@ -324,9 +350,6 @@ peace_ai_desires = {
 				OR = {
 					pc_is_puppeted = no
 					pc_is_puppeted_by = ROOT
-				}
-				overlord = {
-					NOT = { tag = GER }
 				}
 			}
 			ROOT.FROM.FROM.FROM = {
@@ -357,7 +380,10 @@ peace_ai_desires = {
 		enable = {
 			ROOT = { tag = ROOT.FROM }#We are negotiating for ourselves
 			ROOT.FROM.FROM.FROM = { 
+				NOT = { is_core_of = ROOT }
+				NOT = { is_claimed_by = ROOT }
 				any_country_with_core = {
+					NOT = { tag = ROOT }
 					pc_is_winner = yes
 					pc_current_score > 200 #arbitrary but relevant
 					pc_turn < 12 #give them some leeway to take demands

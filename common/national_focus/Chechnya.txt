@@ -2684,7 +2684,7 @@ completion_reward = {
 		}
 
 		available = {
-
+			CHE_has_hq_site = yes
 		}
 
 		bypass = {
@@ -2698,7 +2698,59 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			load_oob = CHE_ghost_of_mountains_first_chechen_war
+			custom_effect_tooltip = CHE_hq_deploy_tt
+			hidden_effect = {
+				CHE_refresh_hq_effect = yes
+				load_oob = CHE_ghost_of_mountains_first_chechen_war
+				if = {
+					limit = { CHE_hq_in_grozny = yes }
+					21 = {
+						create_unit = {
+							division = "division_template = \"Ghosts-of-the-Mountains\" start_experience_factor = 0.5"
+							owner = CHE
+							prioritize_location = 10609
+							allow_spawning_on_enemy_provs = no
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = { CHE_hq_in_shatoy = yes }
+					130 = {
+						create_unit = {
+							division = "division_template = \"Ghosts-of-the-Mountains\" start_experience_factor = 0.5"
+							owner = CHE
+							prioritize_location = 2481
+							allow_spawning_on_enemy_provs = no
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = { CHE_hq_in_itum_kali = yes }
+					125 = {
+						create_unit = {
+							division = "division_template = \"Ghosts-of-the-Mountains\" start_experience_factor = 0.5"
+							owner = CHE
+							prioritize_location = 8617
+							allow_spawning_on_enemy_provs = no
+							count = 6
+						}
+					}
+				}
+				else_if = {
+					limit = { CHE_hq_in_vedeno = yes }
+					127 = {
+						create_unit = {
+							division = "division_template = \"Ghosts-of-the-Mountains\" start_experience_factor = 0.5"
+							owner = CHE
+							prioritize_location = 5622
+							allow_spawning_on_enemy_provs = no
+							count = 6
+						}
+					}
+				}
+			}
 			add_ideas = CHE_mountains_ghosts
 			SAK = {
 				give_military_access = CHE
@@ -3958,6 +4010,41 @@ completion_reward = {
 	}
 
 	focus = {
+		id = CHE_State_of_Emergency
+		icon = GFX_CHE_State_of_emergency
+		x = 4
+		y = 1
+		relative_position_id = CHE_Aftermath_of_First_wave
+		prerequisite = { focus = CHE_Aftermath_of_First_wave }
+
+		cost = 1
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			add_ideas = CHE_State_of_emergency_idea
+			unlock_decision_tooltip = CHE_resistance_in_grozny
+			unlock_decision_tooltip = CHE_resistance_in_notrh_chechnya
+		}
+	}
+
+	focus = {
 		id = CHE_inside_remaining_lands
 		icon = GFX_CHE_inside_remaining_lands
 		x = 0
@@ -4067,41 +4154,6 @@ completion_reward = {
 		completion_reward = {
 			add_manpower = 285
 			add_political_power = 100
-		}
-	}
-
-	focus = {
-		id = CHE_State_of_Emergency
-		icon = GFX_CHE_State_of_emergency
-		x = 4
-		y = 1
-		relative_position_id = CHE_Aftermath_of_First_wave
-		prerequisite = { focus = CHE_Aftermath_of_First_wave }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_ideas = CHE_State_of_emergency_idea
-			unlock_decision_tooltip = CHE_resistance_in_grozny
-			unlock_decision_tooltip = CHE_resistance_in_notrh_chechnya
 		}
 	}
 
@@ -5982,15 +6034,6 @@ completion_reward = {
 		}
 
 		offset = {
-			x = -4
-			y = 0
-			trigger = {
-				has_completed_focus = CHE_build_islamic_state
-				has_country_flag = 12
-			}
-		}
-
-		offset = {
 			x = -1
 			y = 0
 			trigger = {
@@ -6034,15 +6077,6 @@ completion_reward = {
 
 		available = {
 			
-		}
-
-		offset = {
-			x = -4
-			y = 0
-			trigger = {
-				has_completed_focus = CHE_build_islamic_state
-				has_country_flag = 12
-			}
 		}
 
 		offset = {

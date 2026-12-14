@@ -2,6 +2,13 @@ ideas = {
 
 	country = {
 
+		CHE_market_air_maintenance = {
+			allowed = { original_tag = CHE }
+			removal_cost = -1
+			picture = CHE_market_air_maintenance
+			modifier = { air_accidents_factor = -0.10 }
+		}
+
 		CHE_handicraft_rifles_idea = {
 			allowed = { original_tag = CHE }
 			allowed_civil_war = { always = yes }

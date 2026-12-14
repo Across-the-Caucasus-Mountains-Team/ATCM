@@ -249,9 +249,8 @@ focus_tree = {
 		id = RAS_series_of_military_reforms
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_strengthening_vertical_of_power }
-		x = -5
-		y = 1
-		relative_position_id = RAS_strengthening_vertical_of_power
+		x = 6
+		y = 3
 
 		cost = 25
 
@@ -286,11 +285,9 @@ focus_tree = {
 	focus = {
 		id = RAS_combat_military_disloyalty
 		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_continue_economic_reforms }
 		prerequisite = { focus = RAS_series_of_military_reforms }
-		x = -5
-		y = 2
-		relative_position_id = RAS_strengthening_vertical_of_power
+		x = 6
+		y = 4
 
 		cost = 25
 
@@ -3672,7 +3669,9 @@ focus_tree = {
 
 		completion_reward = {
 			add_war_support = 0.05
+			add_opinion_modifier = { target = CHE modifier = ATCM_chechen_ultimatum }
 			CHE = {
+				add_opinion_modifier = { target = RAS modifier = ATCM_chechen_ultimatum }
 				country_event = russia.20
 			}
 			mark_focus_tree_layout_dirty = yes

@@ -27,7 +27,8 @@ focus_tree = {
 		}
 
 		available = {
-
+			controls_province = 10955
+			country_exists = SAK
 		}
 
 		bypass = {
@@ -662,7 +663,7 @@ focus_tree = {
 		}
 
 		available = {
-
+			has_war = no
 		}
 
 		bypass = {
@@ -694,7 +695,7 @@ focus_tree = {
 		}
 
 		available = {
-
+			country_exists = ABK
 		}
 
 		bypass = {
@@ -708,9 +709,12 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
-			declare_war_on = {
-				target = ABK
-				type = annex_everything
+			if = {
+				limit = { country_exists = ABK }
+				declare_war_on = {
+					target = ABK
+					type = annex_everything
+				}
 			}
 		}
 	}
@@ -729,7 +733,7 @@ focus_tree = {
 		}
 
 		available = {
-
+			country_exists = OST
 		}
 
 		bypass = {
@@ -743,9 +747,12 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
-			declare_war_on = {
-				target = OST
-				type = annex_everything
+			if = {
+				limit = { country_exists = OST }
+				declare_war_on = {
+					target = OST
+					type = annex_everything
+				}
 			}
 		}
 	}

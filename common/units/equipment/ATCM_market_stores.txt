@@ -1,0 +1,20 @@
+equipments = {
+	atcm_air_spares = {
+		year = 1990
+		is_archetype = yes
+		is_buildable = no
+		picture = atcm_air_spares_1
+		type = support
+		group_by = archetype
+		interface_category = interface_category_land
+		reliability = 1
+		build_cost_ic = 1
+	}
+	atcm_air_spares_1 = {
+		year = 1990
+		archetype = atcm_air_spares
+		is_buildable = no
+		active = yes
+		priority = 1
+	}
+}

@@ -770,19 +770,19 @@ focus_tree = {
 				popularity = 0.1
 			}
 			27 = {
-				add_resistance = -30
+				if = { limit = { has_resistance = yes } add_resistance = -30 }
 				add_manpower = -50
 			}
 			25 = {
-				add_resistance = -30
+				if = { limit = { has_resistance = yes } add_resistance = -30 }
 				add_manpower = -50
 			}
 			19 = {
-				add_resistance = -30
+				if = { limit = { has_resistance = yes } add_resistance = -30 }
 				add_manpower = -50
 			}
 			18 = {
-				add_resistance = -30
+				if = { limit = { has_resistance = yes } add_resistance = -30 }
 				add_manpower = -50
 			}
 			add_stability = -0.05

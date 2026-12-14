@@ -38,7 +38,6 @@ ideas = {
 			modifier = {
 				war_support_factor = -0.15
 				army_speed_factor = 0.3
-				army_defence_factor = -0.35
 				army_attack_factor = -0.35
 			}
 		}
@@ -59,7 +58,7 @@ ideas = {
 			
 			modifier = {
 				war_support_factor = 0.05
-				weekly_manpower = 50
+				weekly_manpower = 25
 			}
 		}
 		
@@ -78,7 +77,7 @@ ideas = {
 			picture = ABK_hold_the_line
 			
 			modifier = {
-				army_defence_factor = 0.45
+				army_defence_factor = 0.30
 				army_speed_factor = 0.2
 			}
 		}
@@ -100,7 +99,6 @@ ideas = {
 			modifier = {
 				army_attack_factor = 0.25
 				breakthrough_factor = 0.15
-				weekly_manpower = -15
 			}
 		}
 	}

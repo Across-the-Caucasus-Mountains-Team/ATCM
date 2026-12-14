@@ -133,18 +133,4 @@ equipments = {
 			steel = 6
 		}
 	}
-
-
-	brdm2_equipment = {
-		year = 1965
-		archetype = bbm_chassis
-		active = yes
-		is_buildable = no
-		picture = atcm_brdm2_equipment
-		priority = 15
-		hardness = 0.20
-		armor_value = 3
-		defense = 4
-		build_cost_ic = 2.5
-	}
 }

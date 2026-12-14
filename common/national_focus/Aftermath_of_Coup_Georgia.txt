@@ -1679,6 +1679,7 @@ focus_tree = {
 					is_locked = yes
 				}
 				random_owned_state = {
+					limit = { is_fully_controlled_by = SAK }
 					create_unit = {
 						division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.05"
 						owner = SAK
@@ -1686,6 +1687,7 @@ focus_tree = {
 					}
 				}
 				random_owned_state = {
+					limit = { is_fully_controlled_by = SAK }
 					create_unit = {
 						division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.05"
 						owner = SAK
@@ -1693,6 +1695,7 @@ focus_tree = {
 					}
 				}
 				random_owned_state = {
+					limit = { is_fully_controlled_by = SAK }
 					create_unit = {
 						division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.05"
 						owner = SAK
@@ -1700,6 +1703,7 @@ focus_tree = {
 					}
 				}
 				random_owned_state = {
+					limit = { is_fully_controlled_by = SAK }
 					create_unit = {
 						division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.02"
 						owner = SAK
@@ -1707,6 +1711,7 @@ focus_tree = {
 					}
 				}
 				random_owned_state = {
+					limit = { is_fully_controlled_by = SAK }
 					create_unit = {
 						division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.02"
 						owner = SAK
@@ -1714,6 +1719,7 @@ focus_tree = {
 					}
 				}
 				random_owned_state = {
+					limit = { is_fully_controlled_by = SAK }
 					create_unit = {
 						division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.03"
 						owner = SAK
@@ -2025,6 +2031,7 @@ focus_tree = {
 		completion_reward = {
 			add_to_variable = { SAK_wdaf_army_attack_factor = 0.10 }
 			random_owned_state = {
+				limit = { is_fully_controlled_by = SAK }
 				create_unit = {
 					division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.05"
 					owner = SAK
@@ -2032,6 +2039,7 @@ focus_tree = {
 				}
 			}
 			random_owned_state = {
+				limit = { is_fully_controlled_by = SAK }
 				create_unit = {
 					division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.05"
 					owner = SAK
@@ -2039,6 +2047,7 @@ focus_tree = {
 				}
 			}
 			random_owned_state = {
+				limit = { is_fully_controlled_by = SAK }
 				create_unit = {
 					division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.05"
 					owner = SAK
@@ -2046,6 +2055,7 @@ focus_tree = {
 				}
 			}
 			random_owned_state = {
+				limit = { is_fully_controlled_by = SAK }
 				create_unit = {
 					division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.02"
 					owner = SAK
@@ -2053,6 +2063,7 @@ focus_tree = {
 				}
 			}
 			random_owned_state = {
+				limit = { is_fully_controlled_by = SAK }
 				create_unit = {
 					division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.02"
 					owner = SAK
@@ -2060,6 +2071,7 @@ focus_tree = {
 				}
 			}
 			random_owned_state = {
+				limit = { is_fully_controlled_by = SAK }
 				create_unit = {
 					division = "name = \"Bolo Khazis Militsia\" division_template = \"Bolo Khazis Militsia\" start_experience_factor = 0.03"
 					owner = SAK
