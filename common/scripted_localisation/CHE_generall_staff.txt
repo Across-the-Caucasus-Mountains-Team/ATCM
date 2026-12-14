@@ -601,19 +601,19 @@ defined_text = {
 	name = CHE_get_hq_target
 
 	text = {
-		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 10609 } }
+		trigger = { has_variable = CHE_hq_target check_variable = { var = CHE_hq_target value = 10609 compare = equals } }
 		localization_key = "CHE_hq_grozny"
 	}
 	text = {
-		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 2481 } }
+		trigger = { has_variable = CHE_hq_target check_variable = { var = CHE_hq_target value = 2481 compare = equals } }
 		localization_key = "CHE_hq_shatoy"
 	}
 	text = {
-		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 8617 } }
+		trigger = { has_variable = CHE_hq_target check_variable = { var = CHE_hq_target value = 8617 compare = equals } }
 		localization_key = "CHE_hq_itum_kali"
 	}
 	text = {
-		trigger = { has_variable = CHE_hq_target check_variable = { CHE_hq_target = 5622 } }
+		trigger = { has_variable = CHE_hq_target check_variable = { var = CHE_hq_target value = 5622 compare = equals } }
 		localization_key = "CHE_hq_vedeno"
 	}
 	text = { localization_key = "CHE_hq_no_site" }

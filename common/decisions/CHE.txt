@@ -661,6 +661,7 @@ CHE_general_staff_decision = {
 	CHE_hq_relocation = {
 		icon = generic_soldier
 		allowed = { original_tag = CHE }
+		priority = 15
 		selectable_mission = no
 		fire_only_once = no
 		is_good = yes
@@ -689,10 +690,20 @@ CHE_general_staff_decision = {
 
 	CHE_move_hq_to_grozny = {
 		icon = generic_soldier
+		allowed = { original_tag = CHE }
+		on_map_mode = decision_view_only
+		priority = 14
 		cost = 0
 		fire_only_once = no
-		visible = { tag = CHE NOT = { CHE_hq_in_grozny = yes } }
-		available = { controls_province = 10609 CHE_hq_can_move = yes }
+		visible = { tag = CHE }
+		available = {
+			controls_province = 10609
+			CHE_hq_can_move = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_hq_location_label
+				NOT = { CHE_hq_in_grozny = yes }
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
 			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 10609 } }
@@ -703,10 +714,20 @@ CHE_general_staff_decision = {
 
 	CHE_move_hq_to_shatoy = {
 		icon = generic_soldier
+		allowed = { original_tag = CHE }
+		on_map_mode = decision_view_only
+		priority = 13
 		cost = 0
 		fire_only_once = no
-		visible = { tag = CHE NOT = { CHE_hq_in_shatoy = yes } }
-		available = { controls_province = 2481 CHE_hq_can_move = yes }
+		visible = { tag = CHE }
+		available = {
+			controls_province = 2481
+			CHE_hq_can_move = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_hq_location_label
+				NOT = { CHE_hq_in_shatoy = yes }
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
 			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 2481 } }
@@ -717,10 +738,20 @@ CHE_general_staff_decision = {
 
 	CHE_move_hq_to_itum_kali = {
 		icon = generic_soldier
+		allowed = { original_tag = CHE }
+		on_map_mode = decision_view_only
+		priority = 12
 		cost = 0
 		fire_only_once = no
-		visible = { tag = CHE NOT = { CHE_hq_in_itum_kali = yes } }
-		available = { controls_province = 8617 CHE_hq_can_move = yes }
+		visible = { tag = CHE }
+		available = {
+			controls_province = 8617
+			CHE_hq_can_move = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_hq_location_label
+				NOT = { CHE_hq_in_itum_kali = yes }
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
 			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 8617 } }
@@ -731,10 +762,20 @@ CHE_general_staff_decision = {
 
 	CHE_move_hq_to_vedeno = {
 		icon = generic_soldier
+		allowed = { original_tag = CHE }
+		on_map_mode = decision_view_only
+		priority = 11
 		cost = 0
 		fire_only_once = no
-		visible = { tag = CHE NOT = { CHE_hq_in_vedeno = yes } }
-		available = { controls_province = 5622 CHE_hq_can_move = yes }
+		visible = { tag = CHE }
+		available = {
+			controls_province = 5622
+			CHE_hq_can_move = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_hq_location_label
+				NOT = { CHE_hq_in_vedeno = yes }
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = CHE_hq_move_tt
 			hidden_effect = { CHE_begin_hq_move_effect = { PROVINCE = 5622 } }

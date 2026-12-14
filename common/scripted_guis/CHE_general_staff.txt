@@ -45,6 +45,10 @@ scripted_gui = {
 			close_map_button_click = {
 				clear_variable = CHE_show_general_staff
 			}
+			CHE_hq_map_move_grozny_click = { CHE_begin_hq_move_effect = { PROVINCE = 10609 } }
+			CHE_hq_map_move_shatoy_click = { CHE_begin_hq_move_effect = { PROVINCE = 2481 } }
+			CHE_hq_map_move_itum_kali_click = { CHE_begin_hq_move_effect = { PROVINCE = 8617 } }
+			CHE_hq_map_move_vedeno_click = { CHE_begin_hq_move_effect = { PROVINCE = 5622 } }
 			button_grozny_click = {
 				set_variable = { CHE_grozny_selected = 1 }
 				if = {
@@ -1252,6 +1256,28 @@ scripted_gui = {
 			CHE_hq_marker_vedeno_visible = { CHE_hq_in_vedeno = yes }
 			CHE_hq_map_key_visible = { CHE_has_hq_site = yes }
 			CHE_hq_map_destination_visible = { CHE_hq_transfer_valid = yes }
+			CHE_hq_map_move_hint_visible = { NOT = { CHE_hq_transfer_valid = yes } }
+			CHE_hq_map_move_active_visible = { CHE_hq_transfer_valid = yes }
+			CHE_hq_map_move_grozny_click_enabled = {
+				controls_province = 10609
+				CHE_hq_can_move = yes
+				NOT = { CHE_hq_in_grozny = yes }
+			}
+			CHE_hq_map_move_shatoy_click_enabled = {
+				controls_province = 2481
+				CHE_hq_can_move = yes
+				NOT = { CHE_hq_in_shatoy = yes }
+			}
+			CHE_hq_map_move_itum_kali_click_enabled = {
+				controls_province = 8617
+				CHE_hq_can_move = yes
+				NOT = { CHE_hq_in_itum_kali = yes }
+			}
+			CHE_hq_map_move_vedeno_click_enabled = {
+				controls_province = 5622
+				CHE_hq_can_move = yes
+				NOT = { CHE_hq_in_vedeno = yes }
+			}
 		}
 		
 		properties = {

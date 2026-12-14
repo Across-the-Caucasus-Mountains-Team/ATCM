@@ -85,22 +85,22 @@ CHE_sync_hq_map = {
 		set_temp_variable = { CHE_hq_map_province = var:CHE_hq_province }
 	}
 	if = {
-		limit = { check_variable = { CHE_hq_map_province = 10609 } }
+		limit = { check_variable = { var = CHE_hq_map_province value = 10609 compare = equals } }
 		21 = { CHE_show_hq_site = yes }
 	}
 	else = { 21 = { CHE_hide_hq_site = yes } }
 	if = {
-		limit = { check_variable = { CHE_hq_map_province = 2481 } }
+		limit = { check_variable = { var = CHE_hq_map_province value = 2481 compare = equals } }
 		130 = { CHE_show_hq_site = yes }
 	}
 	else = { 130 = { CHE_hide_hq_site = yes } }
 	if = {
-		limit = { check_variable = { CHE_hq_map_province = 8617 } }
+		limit = { check_variable = { var = CHE_hq_map_province value = 8617 compare = equals } }
 		125 = { CHE_show_hq_site = yes }
 	}
 	else = { 125 = { CHE_hide_hq_site = yes } }
 	if = {
-		limit = { check_variable = { CHE_hq_map_province = 5622 } }
+		limit = { check_variable = { var = CHE_hq_map_province value = 5622 compare = equals } }
 		127 = { CHE_show_hq_site = yes }
 	}
 	else = { 127 = { CHE_hide_hq_site = yes } }
@@ -112,7 +112,7 @@ CHE_update_hq_bonus_effect = {
 		limit = {
 			CHE_hq_operational = yes
 			has_variable = CHE_hq_province
-			check_variable = { CHE_hq_province = $PROVINCE$ }
+			check_variable = { var = CHE_hq_province value = $PROVINCE$ compare = equals }
 		}
 		if = {
 			limit = { NOT = { has_idea = $BONUS$ } }
@@ -187,7 +187,7 @@ CHE_begin_hq_move_effect = {
 			CHE_hq_can_move = yes
 			CHE_hq_still_held = yes
 			controls_province = $PROVINCE$
-			NOT = { check_variable = { CHE_hq_province = $PROVINCE$ } }
+			NOT = { check_variable = { var = CHE_hq_province value = $PROVINCE$ compare = equals } }
 		}
 		set_variable = { CHE_hq_target = $PROVINCE$ }
 		activate_mission = CHE_hq_relocation

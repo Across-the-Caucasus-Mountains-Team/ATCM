@@ -160,6 +160,72 @@ guiTypes = {
 			oversound = ui_menu_over
 		}
 
+		instantTextBoxType = {
+			name = "CHE_hq_map_move_hint"
+			position = { x = 925 y = 723 }
+			text = "CHE_hq_move_tt"
+			font = "hoi_16mbs"
+			format = centre
+			maxWidth = 533
+			maxHeight = 42
+			pdx_tooltip = "CHE_hq_location_tt"
+		}
+
+		instantTextBoxType = {
+			name = "CHE_hq_map_move_active"
+			position = { x = 925 y = 731 }
+			text = "CHE_hq_relocation"
+			font = "hoi_18mbs"
+			format = centre
+			maxWidth = 533
+			maxHeight = 26
+			pdx_tooltip = "CHE_hq_relocation_desc"
+		}
+
+		buttonType = {
+			name = "CHE_hq_map_move_grozny"
+			position = { x = 925 y = 770 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_move_hq_to_grozny"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_move_hq_to_grozny_desc"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+
+		buttonType = {
+			name = "CHE_hq_map_move_shatoy"
+			position = { x = 1197 y = 770 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_move_hq_to_shatoy"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_move_hq_to_shatoy_desc"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+
+		buttonType = {
+			name = "CHE_hq_map_move_itum_kali"
+			position = { x = 925 y = 814 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_move_hq_to_itum_kali"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_move_hq_to_itum_kali_desc"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+
+		buttonType = {
+			name = "CHE_hq_map_move_vedeno"
+			position = { x = 1197 y = 814 }
+			spriteType = "GFX_button_261x34"
+			buttonText = "CHE_move_hq_to_vedeno"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHE_move_hq_to_vedeno_desc"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+
 		iconType = {
 			name = "Empty_background_image"
 			position = { x = 957 y = 44 }

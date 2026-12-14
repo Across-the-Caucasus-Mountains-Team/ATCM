@@ -37,6 +37,61 @@ RAS_chechen_war_is_going = {
 	}
 }
 
+RAS_prepare_dagestan_front = {
+	allowed = { original_tag = RAS }
+	enable = {
+		is_ai = yes
+		has_war = no
+		country_exists = CHE
+		is_ally_with = DAG
+		DAG = { exists = yes has_war = no }
+		NOT = { is_ally_with = CHE }
+		NOT = { has_completed_focus = RAS_blitz_chechnya }
+		NOT = { has_global_flag = AfterFirstChechenWar }
+		OR = {
+			focus_progress = { focus = RAS_send_an_ultimatum_to_dudayev progress > 0 }
+			has_completed_focus = RAS_send_an_ultimatum_to_dudayev
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		states = { 8 13 }
+		ratio = 0.12
+		subtract_fronts_from_need = yes
+	}
+}
+
+RAS_dagestan_front = {
+	allowed = { original_tag = RAS }
+	enable = {
+		is_ai = yes
+		has_war_with = CHE
+		is_ally_with = DAG
+		DAG = {
+			exists = yes
+			has_capitulated = no
+			has_war_with = CHE
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = DAG
+		value = 100
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 8
+		state = 13
+		country_trigger = { tag = CHE }
+		value = 100
+	}
+}
+
 RAS_inter_war = {
 	allowed = {
 		original_tag = RAS

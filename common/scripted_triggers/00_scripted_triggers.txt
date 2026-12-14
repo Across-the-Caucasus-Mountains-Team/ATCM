@@ -617,13 +617,14 @@ CHE_has_hq_site = {
 	}
 }
 
+# Province IDs must match exactly. The default check_variable comparison is >=.
 CHE_hq_still_held = {
 	has_variable = CHE_hq_province
 	OR = {
-		AND = { check_variable = { CHE_hq_province = 10609 } controls_province = 10609 }
-		AND = { check_variable = { CHE_hq_province = 2481 } controls_province = 2481 }
-		AND = { check_variable = { CHE_hq_province = 8617 } controls_province = 8617 }
-		AND = { check_variable = { CHE_hq_province = 5622 } controls_province = 5622 }
+		AND = { check_variable = { var = CHE_hq_province value = 10609 compare = equals } controls_province = 10609 }
+		AND = { check_variable = { var = CHE_hq_province value = 2481 compare = equals } controls_province = 2481 }
+		AND = { check_variable = { var = CHE_hq_province value = 8617 compare = equals } controls_province = 8617 }
+		AND = { check_variable = { var = CHE_hq_province value = 5622 compare = equals } controls_province = 5622 }
 	}
 }
 
@@ -649,10 +650,10 @@ CHE_hq_transfer_valid = {
 	CHE_hq_still_held = yes
 	has_variable = CHE_hq_target
 	OR = {
-		AND = { check_variable = { CHE_hq_target = 10609 } controls_province = 10609 }
-		AND = { check_variable = { CHE_hq_target = 2481 } controls_province = 2481 }
-		AND = { check_variable = { CHE_hq_target = 8617 } controls_province = 8617 }
-		AND = { check_variable = { CHE_hq_target = 5622 } controls_province = 5622 }
+		AND = { check_variable = { var = CHE_hq_target value = 10609 compare = equals } controls_province = 10609 }
+		AND = { check_variable = { var = CHE_hq_target value = 2481 compare = equals } controls_province = 2481 }
+		AND = { check_variable = { var = CHE_hq_target value = 8617 compare = equals } controls_province = 8617 }
+		AND = { check_variable = { var = CHE_hq_target value = 5622 compare = equals } controls_province = 5622 }
 	}
 }
 
@@ -661,14 +662,14 @@ CHE_hq_in_grozny = {
 	controls_province = 10609
 	OR = {
 		NOT = { CHE_hq_still_held = yes }
-		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 10609 } }
+		AND = { has_variable = CHE_hq_province check_variable = { var = CHE_hq_province value = 10609 compare = equals } }
 	}
 }
 
 CHE_hq_in_shatoy = {
 	controls_province = 2481
 	OR = {
-		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 2481 } }
+		AND = { has_variable = CHE_hq_province check_variable = { var = CHE_hq_province value = 2481 compare = equals } }
 		AND = {
 			NOT = { CHE_hq_still_held = yes }
 			NOT = { controls_province = 10609 }
@@ -679,7 +680,7 @@ CHE_hq_in_shatoy = {
 CHE_hq_in_itum_kali = {
 	controls_province = 8617
 	OR = {
-		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 8617 } }
+		AND = { has_variable = CHE_hq_province check_variable = { var = CHE_hq_province value = 8617 compare = equals } }
 		AND = {
 			NOT = { CHE_hq_still_held = yes }
 			NOT = { controls_province = 10609 }
@@ -691,7 +692,7 @@ CHE_hq_in_itum_kali = {
 CHE_hq_in_vedeno = {
 	controls_province = 5622
 	OR = {
-		AND = { has_variable = CHE_hq_province check_variable = { CHE_hq_province = 5622 } }
+		AND = { has_variable = CHE_hq_province check_variable = { var = CHE_hq_province value = 5622 compare = equals } }
 		AND = {
 			NOT = { controls_province = 10609 }
 			NOT = { controls_province = 2481 }
