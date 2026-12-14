@@ -2,6 +2,7 @@ on_actions = {
 
 	on_daily_RAS = {
 		effect = {
+			ATCM_check_second_chechen_war = yes
 			if = {
 				limit = {
 					date < 1992.1.1
@@ -61,7 +62,13 @@ on_actions = {
 						AND = { tag = CHE FROM = { tag = RAS } }
 					}
 				}
-				RAS = { RAS_start_airborne_operation_effect = yes }
+				RAS = {
+					ATCM_check_second_chechen_war = yes
+					if = {
+						limit = { NOT = { has_global_flag = AfterFirstChechenWar } }
+						RAS_start_airborne_operation_effect = yes
+					}
+				}
 			}
 		}
 	}

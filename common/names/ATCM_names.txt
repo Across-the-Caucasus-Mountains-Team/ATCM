@@ -1,0 +1,235 @@
+# Supplement only tags without a base name pool.
+
+CHE = {
+	male = {
+		names = { "Аслан" "Муса" "Саид" "Руслан" "Магомед" "Апти" "Иса" "Тимур" "Хасан" "Али" "Анзор" "Умар" "Султан" "Салман" "Хамзат" "Адам" }
+		surnames = { "Алиев" "Бисаев" "Вахаев" "Дениев" "Усманов" "Хасанов" "Магомадов" "Ахмадов" "Хусейнов" "Халидов" "Исаев" "Умаров" "Мусаев" "Садаев" "Эдилов" "Шарипов" }
+	}
+	female = {
+		names = { "Мадина" "Амина" "Зарема" "Аза" "Лейла" "Хеда" "Тамара" "Ася" }
+		surnames = { "Алиева" "Бисаева" "Вахаева" "Дениева" "Усманова" "Хасанова" "Магомадова" "Ахмадова" "Хусейнова" "Халидова" "Исаева" "Умарова" "Мусаева" "Садаева" "Эдилова" "Шарипова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+ISC = {
+	male = {
+		names = { "Аслан" "Муса" "Саид" "Руслан" "Магомед" "Апти" "Иса" "Тимур" "Хасан" "Али" "Анзор" "Умар" "Султан" "Салман" "Хамзат" "Адам" }
+		surnames = { "Алиев" "Бисаев" "Вахаев" "Дениев" "Усманов" "Хасанов" "Магомадов" "Ахмадов" "Хусейнов" "Халидов" "Исаев" "Умаров" "Мусаев" "Садаев" "Эдилов" "Шарипов" }
+	}
+	female = {
+		names = { "Мадина" "Амина" "Зарема" "Аза" "Лейла" "Хеда" "Тамара" "Ася" }
+		surnames = { "Алиева" "Бисаева" "Вахаева" "Дениева" "Усманова" "Хасанова" "Магомадова" "Ахмадова" "Хусейнова" "Халидова" "Исаева" "Умарова" "Мусаева" "Садаева" "Эдилова" "Шарипова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+ING = {
+	male = {
+		names = { "Магомед" "Ахмед" "Мурад" "Руслан" "Идрис" "Муса" "Адам" "Беслан" "Али" "Исса" "Тимур" "Осман" }
+		surnames = { "Аушев" "Евлоев" "Оздоев" "Картоев" "Джабагиев" "Цечоев" "Хамхоев" "Ферзаули" "Беков" "Яндиев" }
+	}
+	female = {
+		names = { "Мадина" "Малика" "Хава" "Залина" "Роза" "Тамара" }
+		surnames = { "Аушева" "Евлоева" "Оздоева" "Картоева" "Джабагиева" "Цечоева" "Хамхоева" "Ферзаули" "Бекова" "Яндиева" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+TKM = {
+	male = {
+		names = { "Мурад" "Берды" "Сердар" "Гурбан" "Ораз" "Аман" "Ата" "Батыр" "Байрам" "Довлет" "Керим" "Арслан" }
+		surnames = { "Сапаров" "Аманов" "Аннаев" "Нуриев" "Оразов" "Мурадов" "Реджепов" "Керимов" "Байрамов" "Бердыев" "Атаев" "Ягмуров" }
+	}
+	female = {
+		names = { "Гульнара" "Айна" "Огульджан" "Джемал" "Марал" "Лейли" }
+		surnames = { "Сапарова" "Аманова" "Аннаева" "Нуриева" "Оразова" "Мурадова" "Реджепова" "Керимова" "Байрамова" "Бердыева" "Атаева" "Ягмурова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+ARS = {
+	male = {
+		names = { "Арам" "Армен" "Гагик" "Артур" "Ашот" "Вардан" "Давид" "Арман" "Геворг" "Карен" "Артак" "Тигран" "Самвел" "Рубен" }
+		surnames = { "Мкртчян" "Григорян" "Саркисян" "Арутюнян" "Петросян" "Аветисян" "Оганесян" "Бабаян" "Мартиросян" "Акопян" "Минасян" "Аракелян" "Меликян" "Саргсян" }
+	}
+	female = {
+		names = { "Ани" "Анаит" "Нарине" "Гаяне" "Мариам" "Лусине" "Армине" "Карине" }
+		surnames = { "Мкртчян" "Григорян" "Саркисян" "Арутюнян" "Петросян" "Аветисян" "Оганесян" "Бабаян" "Мартиросян" "Акопян" "Минасян" "Аракелян" "Меликян" "Саргсян" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+SAK = {
+	male = {
+		names = { "Георгий" "Леван" "Давид" "Ираклий" "Гиви" "Темур" "Зураб" "Каха" "Вахтанг" "Лаша" "Мамука" "Шота" "Нодар" "Бека" }
+		surnames = { "Капанадзе" "Беридзе" "Метревели" "Гоголадзе" "Церетели" "Гелашвили" "Ломидзе" "Шенгелия" "Меладзе" "Джапаридзе" "Кобахидзе" "Чиковани" }
+	}
+	female = {
+		names = { "Нино" "Тамар" "Майя" "Нана" "Кетеван" "Теа" "Лика" "Ия" }
+		surnames = { "Капанадзе" "Беридзе" "Метревели" "Гоголадзе" "Церетели" "Гелашвили" "Ломидзе" "Шенгелия" "Меладзе" "Джапаридзе" "Кобахидзе" "Чиковани" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+ADJ = {
+	male = {
+		names = { "Георгий" "Леван" "Давид" "Ираклий" "Гиви" "Темур" "Зураб" "Каха" "Вахтанг" "Лаша" "Мамука" "Шота" "Нодар" "Бека" }
+		surnames = { "Капанадзе" "Беридзе" "Метревели" "Гоголадзе" "Церетели" "Гелашвили" "Ломидзе" "Шенгелия" "Меладзе" "Джапаридзе" "Кобахидзе" "Чиковани" }
+	}
+	female = {
+		names = { "Нино" "Тамар" "Майя" "Нана" "Кетеван" "Теа" "Лика" "Ия" }
+		surnames = { "Капанадзе" "Беридзе" "Метревели" "Гоголадзе" "Церетели" "Гелашвили" "Ломидзе" "Шенгелия" "Меладзе" "Джапаридзе" "Кобахидзе" "Чиковани" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+GOM = {
+	male = {
+		names = { "Георгий" "Леван" "Давид" "Ираклий" "Гиви" "Темур" "Зураб" "Каха" "Вахтанг" "Лаша" "Мамука" "Шота" "Нодар" "Бека" }
+		surnames = { "Капанадзе" "Беридзе" "Метревели" "Гоголадзе" "Церетели" "Гелашвили" "Ломидзе" "Шенгелия" "Меладзе" "Джапаридзе" "Кобахидзе" "Чиковани" }
+	}
+	female = {
+		names = { "Нино" "Тамар" "Майя" "Нана" "Кетеван" "Теа" "Лика" "Ия" }
+		surnames = { "Капанадзе" "Беридзе" "Метревели" "Гоголадзе" "Церетели" "Гелашвили" "Ломидзе" "Шенгелия" "Меладзе" "Джапаридзе" "Кобахидзе" "Чиковани" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+OST = {
+	male = {
+		names = { "Алан" "Сослан" "Артур" "Казбек" "Марат" "Таймураз" "Аслан" "Эльбрус" "Олег" "Хетаг" "Ацамаз" "Руслан" }
+		surnames = { "Кокоев" "Габараев" "Тедеев" "Дзагоев" "Бестаев" "Джиоев" "Калоев" "Кабисов" "Санакоев" "Плиев" "Гассиев" "Кесаев" }
+	}
+	female = {
+		names = { "Зарина" "Мадина" "Фатима" "Алана" "Ирина" "Диана" }
+		surnames = { "Кокоева" "Габараева" "Тедеева" "Дзагоева" "Бестаева" "Джиоева" "Калоева" "Кабисова" "Санакоева" "Плиева" "Гассиева" "Кесаева" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+ADY = {
+	male = {
+		names = { "Аслан" "Аскер" "Казбек" "Мурат" "Азамат" "Заур" "Руслан" "Арсен" "Темир" "Адам" "Альберт" "Анзор" }
+		surnames = { "Тхакушинов" "Бжассо" "Беков" "Асланов" "Шогенов" "Карданов" "Абаев" "Биджиев" "Шовгенов" "Кушхов" "Ногмов" "Хатитов" }
+	}
+	female = {
+		names = { "Мадина" "Аминат" "Лиана" "Марина" "Фатима" "Залина" }
+		surnames = { "Тхакушинова" "Бжассо" "Бекова" "Асланова" "Шогенова" "Карданова" "Абаева" "Биджиева" "Шовгенова" "Кушхова" "Ногмова" "Хатитова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+KCC = {
+	male = {
+		names = { "Аслан" "Аскер" "Казбек" "Мурат" "Азамат" "Заур" "Руслан" "Арсен" "Темир" "Адам" "Альберт" "Анзор" }
+		surnames = { "Тхакушинов" "Бжассо" "Беков" "Асланов" "Шогенов" "Карданов" "Абаев" "Биджиев" "Шовгенов" "Кушхов" "Ногмов" "Хатитов" }
+	}
+	female = {
+		names = { "Мадина" "Аминат" "Лиана" "Марина" "Фатима" "Залина" }
+		surnames = { "Тхакушинова" "Бжассо" "Бекова" "Асланова" "Шогенова" "Карданова" "Абаева" "Биджиева" "Шовгенова" "Кушхова" "Ногмова" "Хатитова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+KLM = {
+	male = {
+		names = { "Батор" "Санал" "Мингиян" "Эрдни" "Баатр" "Очир" "Джангар" "Арслан" "Валерий" "Борис" "Сергей" "Антон" }
+		surnames = { "Санджиев" "Бадмаев" "Очиров" "Эрдниев" "Убушаев" "Дорджиев" "Басанов" "Сангаев" "Манджиев" "Хонинов" }
+	}
+	female = {
+		names = { "Элиста" "Баира" "Саяна" "Алтана" "Людмила" "Валентина" }
+		surnames = { "Санджиева" "Бадмаева" "Очирова" "Эрдниева" "Убушаева" "Дорджиева" "Басанова" "Сангаева" "Манджиева" "Хонинова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}
+
+WAL = {
+	male = {
+		names = { "Алексей" "Александр" "Андрей" "Дмитрий" "Евгений" "Игорь" "Иван" "Михаил" "Николай" "Павел" "Виктор" "Олег" "Юрий" "Сергей" "Василий" "Константин" }
+		surnames = { "Иванов" "Николаев" "Петров" "Орлов" "Семёнов" "Белов" "Лебедев" "Волков" "Павлов" "Ковалёв" "Смирнов" "Громов" "Сергеев" "Алексеев" "Фомин" "Воронов" }
+	}
+	female = {
+		names = { "Елена" "Ирина" "Наталья" "Анна" "Ольга" "Татьяна" "Мария" "Светлана" }
+		surnames = { "Иванова" "Николаева" "Петрова" "Орлова" "Семёнова" "Белова" "Лебедева" "Волкова" "Павлова" "Ковалёва" "Смирнова" "Громова" "Сергеева" "Алексеева" "Фомина" "Воронова" }
+	}
+	callsigns = { "Сокол" "Гроза" "Утёс" "Север" "Ветер" "Ястреб" "Звезда" "Волна" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}

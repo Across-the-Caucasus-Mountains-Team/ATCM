@@ -1,0 +1,147 @@
+# ATCM government groups. Keep standard award IDs for localisation and saves.
+unit_medals = {
+	democratic_gallantry = {
+		available = { OR = { has_government = liberalism has_government = conservatism } }
+		icon = "GFX_medal_icon_democratic"
+		frame = 1
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_morale_factor = 0.1 }
+		ship_modifiers = { naval_morale_factor = 0.1 }
+	}
+	democratic_honor = {
+		available = { OR = { has_government = liberalism has_government = conservatism } }
+		icon = "GFX_medal_icon_democratic"
+		frame = 2
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { supply_consumption_factor = -0.15 }
+		ship_modifiers = { naval_supply_consumption_factor = -0.15 }
+	}
+	democratic_war_cross = {
+		available = { OR = { has_government = liberalism has_government = conservatism } }
+		icon = "GFX_medal_icon_democratic"
+		frame = 3
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_defence_factor = 0.05 recon_factor = 0.1 }
+		ship_modifiers = { naval_detection = 0.1 naval_defense_factor = 0.05 }
+	}
+	democratic_lion = {
+		available = { OR = { has_government = liberalism has_government = conservatism } }
+		icon = "GFX_medal_icon_democratic"
+		frame = 4
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { experience_loss_factor = -0.25 }
+		ship_modifiers = { experience_gain_navy_unit_factor = 0.25 }
+	}
+	communist_service_medal = {
+		available = { has_government = communism }
+		icon = "GFX_medal_icon_communism"
+		frame = 1
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { supply_consumption_factor = -0.15 army_fuel_consumption_factor = -0.15 }
+		ship_modifiers = { naval_supply_consumption_factor = -0.15 }
+	}
+	communist_red_star = {
+		available = { has_government = communism }
+		icon = "GFX_medal_icon_communism"
+		frame = 2
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_morale_factor = 0.1 army_defence_factor = 0.05 }
+		ship_modifiers = { naval_morale_factor = 0.05 naval_defense_factor = 0.05 }
+	}
+	communist_merit_medal = {
+		available = { has_government = communism }
+		icon = "GFX_medal_icon_communism"
+		frame = 3
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_org_factor = 0.1 }
+		ship_modifiers = { navy_org_factor = 0.1 }
+	}
+	communist_hero_of_revolution = {
+		available = { has_government = communism }
+		icon = "GFX_medal_icon_communism"
+		frame = 4
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_strength_factor = 0.1 }
+		ship_modifiers = { naval_damage_factor = 0.1 }
+	}
+	fascism_bravery = {
+		available = { has_government = nationalism }
+		icon = "GFX_medal_icon_fascism"
+		frame = 1
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_org_factor = 0.1 }
+		ship_modifiers = { navy_org_factor = 0.1 }
+	}
+	fascism_merit = {
+		available = { has_government = nationalism }
+		icon = "GFX_medal_icon_fascism"
+		frame = 2
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_attack_factor = 0.05 }
+		ship_modifiers = { naval_damage_factor = 0.05 }
+	}
+	fascism_order_brave = {
+		available = { has_government = nationalism }
+		icon = "GFX_medal_icon_fascism"
+		frame = 3
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { armor_factor = 0.1 recon_factor = 0.1 }
+		ship_modifiers = { naval_detection = 0.1 critical_receive_chance = -0.1 }
+	}
+	fascism_heroism = {
+		available = { has_government = nationalism }
+		icon = "GFX_medal_icon_fascism"
+		frame = 4
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { breakthrough_factor = 0.1 }
+		ship_modifiers = { naval_critical_score_chance_factor = 0.1 }
+	}
+	neutral_bravery = {
+		available = { OR = { has_government = authoritarianism has_government = junta has_government = anarchism has_government = islam } }
+		icon = "GFX_medal_icon_default"
+		frame = 1
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_defence_factor = 0.05 max_dig_in_factor = 0.1 }
+		ship_modifiers = { naval_defense_factor = 0.05 naval_mines_effect_reduction = 0.1 }
+	}
+	neutral_military_order = {
+		available = { OR = { has_government = authoritarianism has_government = junta has_government = anarchism has_government = islam } }
+		icon = "GFX_medal_icon_default"
+		frame = 2
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { supply_consumption_factor = -0.15 army_morale_factor = 0.1 }
+		ship_modifiers = { naval_morale_factor = 0.1 naval_supply_consumption_factor = -0.15 }
+	}
+	neutral_sword = {
+		available = { OR = { has_government = authoritarianism has_government = junta has_government = anarchism has_government = islam } }
+		icon = "GFX_medal_icon_default"
+		frame = 3
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { army_attack_factor = 0.05 }
+		ship_modifiers = { naval_damage_factor = 0.05 }
+	}
+	neutral_virtue = {
+		available = { OR = { has_government = authoritarianism has_government = junta has_government = anarchism has_government = islam } }
+		icon = "GFX_medal_icon_default"
+		frame = 4
+		cost = 30
+		officer_xp = 100
+		unit_modifiers = { experience_loss_factor = -0.2 army_morale_factor = 0.05 }
+		ship_modifiers = { naval_morale_factor = 0.05 experience_gain_navy_unit_factor = 0.2 }
+	}
+}

@@ -28,6 +28,12 @@ defined_text = {
 	}
 	text = {
 		trigger = {
+			has_global_flag = RAS_Second_Chechen_War_supervent_flag
+		}
+		localization_key = "sp_event_RAS_Second_Chechen_War_title"
+	}
+	text = {
+		trigger = {
 			has_global_flag = ATCM_Nuclear_War_supervent_flag
 		}
 		localization_key = "sp_event_RAS_Nuclear_War_title"
@@ -70,6 +76,12 @@ defined_text = {
 	}
 	text = {
 		trigger = {
+			has_global_flag = RAS_Second_Chechen_War_supervent_flag
+		}
+		localization_key = "sp_event_RAS_Second_Chechen_War_quote"
+	}
+	text = {
+		trigger = {
 			has_global_flag = ATCM_Nuclear_War_supervent_flag
 		}
 		localization_key = "sp_event_RAS_Nuclear_War_quote"
@@ -108,6 +120,12 @@ defined_text = {
 			has_global_flag = RAS_First_Chechen_War_supervent_flag
 		}
 		localization_key = "sp_event_RAS_First_Chechen_War_remark"
+	}
+	text = {
+		trigger = {
+			has_global_flag = RAS_Second_Chechen_War_supervent_flag
+		}
+		localization_key = "sp_event_RAS_Second_Chechen_War_remark"
 	}
 	text = {
 		trigger = {

@@ -18,6 +18,9 @@ scripted_gui = {
 			Super_Event_Image_RAS_Black_October_visible = {
 				has_global_flag = RAS_black_october_supervent_flag
 			}
+			Super_Event_Image_RAS_Second_Chechen_War_visible = {
+				has_global_flag = RAS_Second_Chechen_War_supervent_flag
+			}
 			Super_Event_Image_RAS_First_Chechen_War_visible = {
 				has_global_flag = RAS_First_Chechen_War_supervent_flag
 			}
@@ -220,44 +223,7 @@ scripted_gui = {
 
 		effects = {
 			sp_event_close_button_click = {
-				clr_global_flag = Visbile_sp_events
-				
-				if = {
-					limit = {
-						has_global_flag = SOV_august_coup_supervent_flag
-					}
-					clr_global_flag = SOV_august_coup_supervent_flag
-				}
-				if = {
-					limit = {
-						has_global_flag = SOV_end_of_ussr_supervent_flag
-					}
-					clr_global_flag = SOV_end_of_ussr_supervent_flag
-				}
-				if = {
-					limit = {
-						has_global_flag = RAS_black_october_supervent_flag
-					}
-					clr_global_flag = RAS_black_october_supervent_flag
-				}
-				if = {
-					limit = {
-						has_global_flag = RAS_First_Chechen_War_supervent_flag
-					}
-					clr_global_flag = RAS_First_Chechen_War_supervent_flag
-				}
-				if = {
-					limit = {
-						has_global_flag = ATCM_Nuclear_War_supervent_flag
-					}
-					clr_global_flag = ATCM_Nuclear_War_supervent_flag
-				}
-				if = {
-					limit = {
-						has_global_flag = ATCM_Chechnya_Nuke_supervent_flag
-					}
-					clr_global_flag = ATCM_Chechnya_Nuke_supervent_flag
-				}
+				ATCM_clear_superevent = yes
 			}
 		}
 	}
