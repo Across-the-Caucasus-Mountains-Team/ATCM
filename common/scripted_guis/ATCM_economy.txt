@@ -23,6 +23,7 @@ scripted_gui = {
 		effects = {
 			cash_button_click = {
 				clr_country_flag = CHE_market_open
+				clr_country_flag = ATCM_macro_open
 				ATCM_economy_setup = yes
 				if = {
 					limit = {
@@ -37,6 +38,7 @@ scripted_gui = {
 			}
 			debt_button_click = {
 				clr_country_flag = CHE_market_open
+				clr_country_flag = ATCM_macro_open
 				ATCM_economy_setup = yes
 				if = {
 					limit = {
@@ -55,7 +57,7 @@ scripted_gui = {
 	economy_window_sg = {
 		window_name = "economy_window"
 		context_type = player_context
-		visible = { has_country_flag = economy_tab_on }
+		visible = { has_country_flag = economy_tab_on NOT = { has_country_flag = ATCM_macro_open } }
 
 		properties = {
 			cpi_bar_1 = { frame = ATCM_bar_1 }
@@ -155,6 +157,7 @@ scripted_gui = {
 		}
 
 		effects = {
+			macro_open_click = { ATCM_economy_setup = yes set_country_flag = ATCM_macro_open }
 			close_button_click = {
 				clr_country_flag = economy_tab_on
 				clr_country_flag = economy_decisions_tab_on
@@ -263,6 +266,89 @@ scripted_gui = {
 					subtract_from_variable = { ATCM_gold_tons = var:ATCM_lot }
 					add_to_variable = { cash = var:ATCM_gold_trade }
 					ATCM_finance_quote = yes
+				}
+			}
+		}
+	}
+
+	ATCM_macro_window_sg = {
+		window_name = "ATCM_macro_window"
+		context_type = player_context
+		visible = { has_country_flag = economy_tab_on has_country_flag = ATCM_macro_open }
+		properties = {
+			db_1 = { frame = ATCM_debt_bar_1 }
+			db_2 = { frame = ATCM_debt_bar_2 }
+			db_3 = { frame = ATCM_debt_bar_3 }
+			db_4 = { frame = ATCM_debt_bar_4 }
+			db_5 = { frame = ATCM_debt_bar_5 }
+			db_6 = { frame = ATCM_debt_bar_6 }
+			db_7 = { frame = ATCM_debt_bar_7 }
+			db_8 = { frame = ATCM_debt_bar_8 }
+			db_9 = { frame = ATCM_debt_bar_9 }
+			db_10 = { frame = ATCM_debt_bar_10 }
+			db_11 = { frame = ATCM_debt_bar_11 }
+			db_12 = { frame = ATCM_debt_bar_12 }
+		}
+		triggers = {
+			db_2_visible = { check_variable = { ATCM_debt_months > 0 } }
+			db_3_visible = { check_variable = { ATCM_debt_months > 1 } }
+			db_4_visible = { check_variable = { ATCM_debt_months > 2 } }
+			db_5_visible = { check_variable = { ATCM_debt_months > 3 } }
+			db_6_visible = { check_variable = { ATCM_debt_months > 4 } }
+			db_7_visible = { check_variable = { ATCM_debt_months > 5 } }
+			db_8_visible = { check_variable = { ATCM_debt_months > 6 } }
+			db_9_visible = { check_variable = { ATCM_debt_months > 7 } }
+			db_10_visible = { check_variable = { ATCM_debt_months > 8 } }
+			db_11_visible = { check_variable = { ATCM_debt_months > 9 } }
+			db_12_visible = { check_variable = { ATCM_debt_months > 10 } }
+			domestic_borrow_click_enabled = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = ATCM_domestic_room value = var:ATCM_debt_step compare = greater_than_or_equals } }
+			domestic_repay_click_enabled = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = cash value = var:ATCM_debt_step compare = greater_than_or_equals } check_variable = { var = ATCM_domestic value = var:ATCM_debt_step compare = greater_than_or_equals } }
+			external_borrow_click_enabled = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = ATCM_external_room value = var:ATCM_debt_step compare = greater_than_or_equals } }
+			external_repay_click_enabled = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = cash value = var:ATCM_debt_step compare = greater_than_or_equals } check_variable = { var = ATCM_external value = var:ATCM_debt_step compare = greater_than_or_equals } }
+		}
+		effects = {
+			macro_close_click = {
+				clr_country_flag = ATCM_macro_open
+				clr_country_flag = economy_tab_on
+				clr_country_flag = economy_decisions_tab_on
+			}
+			macro_back_click = {
+				clr_country_flag = ATCM_macro_open
+				ATCM_economy_setup = yes
+			}
+			step_1_click = { set_variable = { ATCM_debt_step = 1 } }
+			step_10_click = { set_variable = { ATCM_debt_step = 10 } }
+			step_100_click = { set_variable = { ATCM_debt_step = 100 } }
+			domestic_borrow_click = {
+				if = {
+					limit = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = ATCM_domestic_room value = var:ATCM_debt_step compare = greater_than_or_equals } }
+					add_to_variable = { cash = var:ATCM_debt_step }
+					add_to_variable = { ATCM_domestic = var:ATCM_debt_step }
+					ATCM_update_budget = yes
+				}
+			}
+			domestic_repay_click = {
+				if = {
+					limit = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = cash value = var:ATCM_debt_step compare = greater_than_or_equals } check_variable = { var = ATCM_domestic value = var:ATCM_debt_step compare = greater_than_or_equals } }
+					subtract_from_variable = { cash = var:ATCM_debt_step }
+					subtract_from_variable = { ATCM_domestic = var:ATCM_debt_step }
+					ATCM_update_budget = yes
+				}
+			}
+			external_borrow_click = {
+				if = {
+					limit = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = ATCM_external_room value = var:ATCM_debt_step compare = greater_than_or_equals } }
+					add_to_variable = { cash = var:ATCM_debt_step }
+					add_to_variable = { ATCM_external = var:ATCM_debt_step }
+					ATCM_update_budget = yes
+				}
+			}
+			external_repay_click = {
+				if = {
+					limit = { check_variable = { ATCM_debt_step > 0 } check_variable = { var = cash value = var:ATCM_debt_step compare = greater_than_or_equals } check_variable = { var = ATCM_external value = var:ATCM_debt_step compare = greater_than_or_equals } }
+					subtract_from_variable = { cash = var:ATCM_debt_step }
+					subtract_from_variable = { ATCM_external = var:ATCM_debt_step }
+					ATCM_update_budget = yes
 				}
 			}
 		}

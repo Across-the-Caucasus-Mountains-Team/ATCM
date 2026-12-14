@@ -96,6 +96,8 @@ ATCM_update_budget = {
 	set_variable = { expense = var:ATCM_public_costs }
 	add_to_variable = { expense = var:military_salary_expense }
 	add_to_variable = { expense = var:ATCM_indexation }
+	ATCM_macro_budget = yes
+	add_to_variable = { expense = var:ATCM_interest }
 	set_variable = { ATCM_monthly_balance = var:income }
 	subtract_from_variable = { ATCM_monthly_balance = var:expense }
 	ATCM_finance_quote = yes
@@ -113,6 +115,8 @@ ATCM_finance_quote = {
 	multiply_variable = { ATCM_gold_value = var:ATCM_gold_tons }
 	set_variable = { ATCM_reserve_total = var:ATCM_cash_reserve }
 	add_to_variable = { ATCM_reserve_total = var:ATCM_gold_value }
+	set_variable = { ATCM_net_debt = var:ATCM_total_debt }
+	subtract_from_variable = { ATCM_net_debt = var:ATCM_reserve_total }
 
 	# A deficit adds up to 1.2 points, a surplus offsets at most 0.12.
 	set_variable = { ATCM_cpi_forecast = 0.18 }
@@ -585,4 +589,116 @@ ATCM_ai_investments = {
 			1 = { }
 		}
 	}
+}
+
+# Money in millions, population in thousands. Recalculation never posts a loan.
+ATCM_macro_budget = {
+	if = {
+		limit = { NOT = { has_variable = ATCM_output_pc } }
+		set_variable = { ATCM_output_pc = 1.5 }
+		set_variable = { ATCM_debt_step = 10 }
+		set_variable = { ATCM_debt_months = 0 }
+	}
+	set_variable = { ATCM_local_output = var:ATCM_population_k }
+	multiply_variable = { ATCM_local_output = var:ATCM_output_pc }
+	set_variable = { ATCM_annual_industry = var:ATCM_industry }
+	multiply_variable = { ATCM_annual_industry = 12 }
+	set_variable = { ATCM_gdp = var:ATCM_local_output }
+	add_to_variable = { ATCM_gdp = var:ATCM_annual_industry }
+
+	# Old saves and dynamically created countries start with 10% + 5% once.
+	if = {
+		limit = { check_variable = { ATCM_gdp > 0 } }
+		if = {
+			limit = { NOT = { has_variable = ATCM_domestic } }
+			set_variable = { ATCM_domestic = var:ATCM_gdp }
+			divide_variable = { ATCM_domestic = 10 }
+			round_variable = ATCM_domestic
+		}
+		if = {
+			limit = { NOT = { has_variable = ATCM_external } }
+			set_variable = { ATCM_external = var:ATCM_gdp }
+			divide_variable = { ATCM_external = 20 }
+			round_variable = ATCM_external
+		}
+	}
+	set_variable = { ATCM_gdp_pc = 0 }
+	if = {
+		limit = { check_variable = { ATCM_population_k > 0 } }
+		set_variable = { ATCM_gdp_pc = var:ATCM_gdp }
+		divide_variable = { ATCM_gdp_pc = var:ATCM_population_k }
+		multiply_variable = { ATCM_gdp_pc = 1000 }
+		round_variable = ATCM_gdp_pc
+	}
+	set_variable = { ATCM_total_debt = var:ATCM_domestic }
+	add_to_variable = { ATCM_total_debt = var:ATCM_external }
+	set_variable = { ATCM_debt_ratio = 0 }
+	if = {
+		limit = { check_variable = { ATCM_gdp > 0 } }
+		set_variable = { ATCM_debt_ratio = var:ATCM_total_debt }
+		divide_variable = { ATCM_debt_ratio = var:ATCM_gdp }
+		multiply_variable = { ATCM_debt_ratio = 100 }
+	}
+	# Monthly simple interest at 6% and 9% annual, respectively.
+	set_variable = { ATCM_domestic_fee = var:ATCM_domestic }
+	divide_variable = { ATCM_domestic_fee = 200 }
+	set_variable = { ATCM_external_fee = var:ATCM_external }
+	multiply_variable = { ATCM_external_fee = 3 }
+	divide_variable = { ATCM_external_fee = 400 }
+	set_variable = { ATCM_interest = var:ATCM_domestic_fee }
+	add_to_variable = { ATCM_interest = var:ATCM_external_fee }
+	set_variable = { ATCM_service_share = 0 }
+	if = {
+		limit = { check_variable = { income > 0 } }
+		set_variable = { ATCM_service_share = var:ATCM_interest }
+		divide_variable = { ATCM_service_share = var:income }
+		multiply_variable = { ATCM_service_share = 100 }
+	}
+	set_variable = { ATCM_primary_balance = var:income }
+	subtract_from_variable = { ATCM_primary_balance = var:expense }
+	set_variable = { ATCM_domestic_room = var:ATCM_gdp }
+	multiply_variable = { ATCM_domestic_room = 0.6 }
+	subtract_from_variable = { ATCM_domestic_room = var:ATCM_domestic }
+	clamp_variable = { var = ATCM_domestic_room min = 0 max = 1000000 }
+	set_variable = { ATCM_external_room = var:ATCM_gdp }
+	multiply_variable = { ATCM_external_room = 0.4 }
+	subtract_from_variable = { ATCM_external_room = var:ATCM_external }
+	clamp_variable = { var = ATCM_external_room min = 0 max = 1000000 }
+	set_variable = { ATCM_credit = var:ATCM_domestic_room }
+	add_to_variable = { ATCM_credit = var:ATCM_external_room }
+	# Chart zero is frame 37. Three grid intervals cover 0 to 120%.
+	set_variable = { ATCM_debt_sample_1 = var:ATCM_debt_ratio }
+	set_variable = { ATCM_debt_bar_1 = var:ATCM_debt_ratio }
+	multiply_variable = { ATCM_debt_bar_1 = 0.9 }
+	round_variable = ATCM_debt_bar_1
+	add_to_variable = { ATCM_debt_bar_1 = 37 }
+	clamp_variable = { var = ATCM_debt_bar_1 min = 37 max = 145 }
+}
+
+# Snapshot the closing ratio before ATCM_close_prices refreshes the current column.
+ATCM_close_debt = {
+	set_variable = { ATCM_debt_bar_12 = var:ATCM_debt_bar_11 }
+	set_variable = { ATCM_debt_sample_12 = var:ATCM_debt_sample_11 }
+	set_variable = { ATCM_debt_bar_11 = var:ATCM_debt_bar_10 }
+	set_variable = { ATCM_debt_sample_11 = var:ATCM_debt_sample_10 }
+	set_variable = { ATCM_debt_bar_10 = var:ATCM_debt_bar_9 }
+	set_variable = { ATCM_debt_sample_10 = var:ATCM_debt_sample_9 }
+	set_variable = { ATCM_debt_bar_9 = var:ATCM_debt_bar_8 }
+	set_variable = { ATCM_debt_sample_9 = var:ATCM_debt_sample_8 }
+	set_variable = { ATCM_debt_bar_8 = var:ATCM_debt_bar_7 }
+	set_variable = { ATCM_debt_sample_8 = var:ATCM_debt_sample_7 }
+	set_variable = { ATCM_debt_bar_7 = var:ATCM_debt_bar_6 }
+	set_variable = { ATCM_debt_sample_7 = var:ATCM_debt_sample_6 }
+	set_variable = { ATCM_debt_bar_6 = var:ATCM_debt_bar_5 }
+	set_variable = { ATCM_debt_sample_6 = var:ATCM_debt_sample_5 }
+	set_variable = { ATCM_debt_bar_5 = var:ATCM_debt_bar_4 }
+	set_variable = { ATCM_debt_sample_5 = var:ATCM_debt_sample_4 }
+	set_variable = { ATCM_debt_bar_4 = var:ATCM_debt_bar_3 }
+	set_variable = { ATCM_debt_sample_4 = var:ATCM_debt_sample_3 }
+	set_variable = { ATCM_debt_bar_3 = var:ATCM_debt_bar_2 }
+	set_variable = { ATCM_debt_sample_3 = var:ATCM_debt_sample_2 }
+	set_variable = { ATCM_debt_bar_2 = var:ATCM_debt_bar_1 }
+	set_variable = { ATCM_debt_sample_2 = var:ATCM_debt_sample_1 }
+	add_to_variable = { ATCM_debt_months = 1 }
+	clamp_variable = { var = ATCM_debt_months min = 0 max = 11 }
 }

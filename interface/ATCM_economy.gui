@@ -71,14 +71,22 @@ guiTypes = {
 			text = "ATCM_fin_title"
 		}
 
-		instantTextBoxType = {
-			name = "units"
-			position = { x = 88 y = 44 }
+		buttonType = {
+			name = "macro_open"
+			position = { x = 86 y = 39 }
+			spriteType = "GFX_ATCM_finance_store"
+			clicksound = click_close
 			font = "hoi_16mbs"
-			maxWidth = 190
+			text = "ATCM_macro_open"
+		}
+		instantTextBoxType = {
+			name = "macro_units"
+			position = { x = 174 y = 45 }
+			font = "hoi_16mbs"
+			maxWidth = 99
 			maxHeight = 21
 			format = left
-			text = "ATCM_fin_units"
+			text = "ATCM_macro_units"
 		}
 
 		instantTextBoxType = {
@@ -297,7 +305,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "health"
-			position = { x = 276 y = 139 }
+			position = { x = 276 y = 134 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -307,7 +315,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "health_value"
-			position = { x = 423 y = 139 }
+			position = { x = 423 y = 134 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -317,7 +325,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "social"
-			position = { x = 276 y = 164 }
+			position = { x = 276 y = 156 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -327,7 +335,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "social_value"
-			position = { x = 423 y = 164 }
+			position = { x = 423 y = 156 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -337,7 +345,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "schools"
-			position = { x = 276 y = 189 }
+			position = { x = 276 y = 178 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -347,7 +355,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "schools_value"
-			position = { x = 423 y = 189 }
+			position = { x = 423 y = 178 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -357,7 +365,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "police"
-			position = { x = 276 y = 214 }
+			position = { x = 276 y = 200 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -367,7 +375,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "police_value"
-			position = { x = 423 y = 214 }
+			position = { x = 423 y = 200 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -377,7 +385,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "military_pay"
-			position = { x = 276 y = 239 }
+			position = { x = 276 y = 222 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -388,7 +396,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "military_pay_value"
-			position = { x = 423 y = 239 }
+			position = { x = 423 y = 222 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -399,7 +407,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "indexation"
-			position = { x = 276 y = 264 }
+			position = { x = 276 y = 244 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -410,7 +418,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "indexation_value"
-			position = { x = 423 y = 264 }
+			position = { x = 423 y = 244 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -419,6 +427,26 @@ guiTypes = {
 			pdx_tooltip = "ATCM_fin_indexation_tt"
 		}
 
+		instantTextBoxType = {
+			name = "debt_cost"
+			position = { x = 276 y = 266 }
+			font = "hoi_16mbs"
+			maxWidth = 145
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_fees"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "debt_cost_v"
+			position = { x = 416 y = 266 }
+			font = "hoi_16mbs"
+			maxWidth = 76
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_interest|1]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
 		instantTextBoxType = {
 			name = "tax_hint"
 			position = { x = 32 y = 264 }
@@ -1141,6 +1169,883 @@ guiTypes = {
 			format = left
 			text = "ATCM_fin_price_3000"
 			pdx_tooltip = "investment_military_factories_tt"
+		}
+	}
+
+	containerWindowType = {
+		name = "ATCM_macro_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1020 height = 620 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = no
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_ATCM_finance_board"
+		}
+		buttonType = {
+			name = "macro_close"
+			spriteType = "GFX_Startgui_close_btn"
+			position = { x = 972 y = 24 }
+			clicksound = click_close
+			shortcut = ESCAPE
+		}
+
+		instantTextBoxType = {
+			name = "macro_title"
+			position = { x = 87 y = 14 }
+			font = "hoi_24header"
+			maxWidth = 190
+			maxHeight = 29
+			format = left
+			text = "ATCM_macro_title"
+		}
+		buttonType = {
+			name = "macro_back"
+			position = { x = 86 y = 39 }
+			spriteType = "GFX_ATCM_finance_draw"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "ATCM_macro_back"
+		}
+		instantTextBoxType = {
+			name = "macro_units"
+			position = { x = 174 y = 45 }
+			font = "hoi_16mbs"
+			maxWidth = 99
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_units"
+		}
+		instantTextBoxType = {
+			name = "ATCM_gdp_label"
+			position = { x = 286 y = 17 }
+			font = "hoi_16mbs"
+			maxWidth = 166
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_ATCM_gdp"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_gdp_v"
+			position = { x = 286 y = 36 }
+			font = "hoi_24header"
+			maxWidth = 166
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_gdp|1]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_gdp_pc_label"
+			position = { x = 461 y = 17 }
+			font = "hoi_16mbs"
+			maxWidth = 161
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_ATCM_gdp_pc"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_gdp_pc_v"
+			position = { x = 461 y = 36 }
+			font = "hoi_24header"
+			maxWidth = 161
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_gdp_pc|0]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_total_debt_label"
+			position = { x = 632 y = 17 }
+			font = "hoi_16mbs"
+			maxWidth = 158
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_ATCM_total_debt"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_total_debt_v"
+			position = { x = 632 y = 36 }
+			font = "hoi_24header"
+			maxWidth = 158
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_total_debt|1]"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_debt_ratio_label"
+			position = { x = 800 y = 17 }
+			font = "hoi_16mbs"
+			maxWidth = 162
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_ATCM_debt_ratio"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "ATCM_debt_ratio_v"
+			position = { x = 800 y = 36 }
+			font = "hoi_24header"
+			maxWidth = 162
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_debt_ratio|1]%"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "col0"
+			position = { x = 32 y = 98 }
+			font = "hoi_18mbs"
+			maxWidth = 220
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_col0"
+		}
+		instantTextBoxType = {
+			name = "line00"
+			position = { x = 32 y = 141 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line00"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line00v"
+			position = { x = 164 y = 141 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_population_k|1]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line01"
+			position = { x = 32 y = 170 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line01"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line01v"
+			position = { x = 164 y = 170 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_output_pc|2]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line02"
+			position = { x = 32 y = 199 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line02"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line02v"
+			position = { x = 164 y = 199 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_local_output|1]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line03"
+			position = { x = 32 y = 228 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line03"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line03v"
+			position = { x = 164 y = 228 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_annual_industry|1]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line04"
+			position = { x = 32 y = 257 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line04"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "line04v"
+			position = { x = 164 y = 257 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_gdp|1]"
+			pdx_tooltip = "ATCM_macro_gdp_tt"
+		}
+		instantTextBoxType = {
+			name = "col1"
+			position = { x = 276 y = 98 }
+			font = "hoi_18mbs"
+			maxWidth = 220
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_col1"
+		}
+		instantTextBoxType = {
+			name = "line10"
+			position = { x = 276 y = 141 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line10"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line10v"
+			position = { x = 408 y = 141 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?income|1]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line11"
+			position = { x = 276 y = 170 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line11"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line11v"
+			position = { x = 408 y = 170 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?expense|1]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line12"
+			position = { x = 276 y = 199 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line12"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line12v"
+			position = { x = 408 y = 199 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_primary_balance|+1]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line13"
+			position = { x = 276 y = 228 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line13"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line13v"
+			position = { x = 408 y = 228 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_interest|2]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line14"
+			position = { x = 276 y = 257 }
+			font = "hoi_16mbs"
+			maxWidth = 135
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_line14"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "line14v"
+			position = { x = 408 y = 257 }
+			font = "hoi_16mbs"
+			maxWidth = 85
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_monthly_balance|+1]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "tab0"
+			position = { x = 32 y = 325 }
+			font = "hoi_16mbs"
+			maxWidth = 125
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_tab0"
+		}
+		instantTextBoxType = {
+			name = "tab1"
+			position = { x = 155 y = 325 }
+			font = "hoi_16mbs"
+			maxWidth = 91
+			maxHeight = 21
+			format = right
+			text = "ATCM_macro_tab1"
+		}
+		instantTextBoxType = {
+			name = "tab2"
+			position = { x = 251 y = 325 }
+			font = "hoi_16mbs"
+			maxWidth = 92
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_tab2"
+		}
+		instantTextBoxType = {
+			name = "tab3"
+			position = { x = 345 y = 325 }
+			font = "hoi_16mbs"
+			maxWidth = 144
+			maxHeight = 21
+			format = right
+			text = "ATCM_macro_tab3"
+		}
+		instantTextBoxType = {
+			name = "domestic"
+			position = { x = 32 y = 369 }
+			font = "hoi_16mbs"
+			maxWidth = 127
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_domestic"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "domesticv"
+			position = { x = 154 y = 369 }
+			font = "hoi_16mbs"
+			maxWidth = 92
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_domestic|1]"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "domesticrate"
+			position = { x = 263 y = 370 }
+			font = "hoi_16mbs"
+			maxWidth = 68
+			maxHeight = 21
+			format = centre
+			text = "6%"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "domesticfee"
+			position = { x = 350 y = 369 }
+			font = "hoi_16mbs"
+			maxWidth = 139
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_domestic_fee|3]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "external"
+			position = { x = 32 y = 420 }
+			font = "hoi_16mbs"
+			maxWidth = 127
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_external"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "externalv"
+			position = { x = 154 y = 420 }
+			font = "hoi_16mbs"
+			maxWidth = 92
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_external|1]"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "externalrate"
+			position = { x = 263 y = 421 }
+			font = "hoi_16mbs"
+			maxWidth = 68
+			maxHeight = 21
+			format = centre
+			text = "9%"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "externalfee"
+			position = { x = 350 y = 420 }
+			font = "hoi_16mbs"
+			maxWidth = 139
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_external_fee|3]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "total_debt"
+			position = { x = 32 y = 471 }
+			font = "hoi_16mbs"
+			maxWidth = 127
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_total_debt"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "total_debtv"
+			position = { x = 154 y = 471 }
+			font = "hoi_16mbs"
+			maxWidth = 92
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_total_debt|1]"
+			pdx_tooltip = "ATCM_macro_debt_tt"
+		}
+		instantTextBoxType = {
+			name = "total_debtrate"
+			position = { x = 263 y = 472 }
+			font = "hoi_16mbs"
+			maxWidth = 68
+			maxHeight = 21
+			format = centre
+			text = "—"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "total_debtfee"
+			position = { x = 350 y = 471 }
+			font = "hoi_16mbs"
+			maxWidth = 139
+			maxHeight = 21
+			format = right
+			text = "[?ATCM_interest|3]"
+			pdx_tooltip = "ATCM_macro_fee_tt"
+		}
+		instantTextBoxType = {
+			name = "chart"
+			position = { x = 532 y = 99 }
+			font = "hoi_18mbs"
+			maxWidth = 270
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_chart"
+			pdx_tooltip = "ATCM_macro_chart_tt"
+		}
+		instantTextBoxType = {
+			name = "current"
+			position = { x = 785 y = 100 }
+			font = "hoi_16mbs"
+			maxWidth = 196
+			maxHeight = 21
+			format = right
+			text = "ATCM_macro_current"
+			pdx_tooltip = "ATCM_macro_chart_tt"
+		}
+		instantTextBoxType = {
+			name = "months"
+			position = { x = 531 y = 137 }
+			font = "hoi_16mbs"
+			maxWidth = 452
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_months"
+			pdx_tooltip = "ATCM_macro_chart_tt"
+		}
+		instantTextBoxType = {
+			name = "macro_axis0"
+			position = { x = 520 y = 169 }
+			font = "hoi_16mbs"
+			maxWidth = 46
+			maxHeight = 21
+			format = right
+			text = "120"
+		}
+		instantTextBoxType = {
+			name = "macro_axis1"
+			position = { x = 520 y = 205 }
+			font = "hoi_16mbs"
+			maxWidth = 46
+			maxHeight = 21
+			format = right
+			text = "80"
+		}
+		instantTextBoxType = {
+			name = "macro_axis2"
+			position = { x = 520 y = 241 }
+			font = "hoi_16mbs"
+			maxWidth = 46
+			maxHeight = 21
+			format = right
+			text = "40"
+		}
+		instantTextBoxType = {
+			name = "macro_axis3"
+			position = { x = 520 y = 277 }
+			font = "hoi_16mbs"
+			maxWidth = 46
+			maxHeight = 21
+			format = right
+			text = "0"
+		}
+		iconType = {
+			name = "db_12"
+			position = { x = 579 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar12"
+		}
+		iconType = {
+			name = "db_11"
+			position = { x = 613 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar11"
+		}
+		iconType = {
+			name = "db_10"
+			position = { x = 647 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar10"
+		}
+		iconType = {
+			name = "db_9"
+			position = { x = 681 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar9"
+		}
+		iconType = {
+			name = "db_8"
+			position = { x = 715 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar8"
+		}
+		iconType = {
+			name = "db_7"
+			position = { x = 749 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar7"
+		}
+		iconType = {
+			name = "db_6"
+			position = { x = 783 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar6"
+		}
+		iconType = {
+			name = "db_5"
+			position = { x = 817 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar5"
+		}
+		iconType = {
+			name = "db_4"
+			position = { x = 851 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar4"
+		}
+		iconType = {
+			name = "db_3"
+			position = { x = 885 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar3"
+		}
+		iconType = {
+			name = "db_2"
+			position = { x = 919 y = 178 }
+			spriteType = "GFX_ATCM_finance_bars"
+			pdx_tooltip = "ATCM_macro_bar2"
+		}
+		iconType = {
+			name = "db_1"
+			position = { x = 953 y = 178 }
+			spriteType = "GFX_ATCM_finance_latest"
+			pdx_tooltip = "ATCM_macro_bar1"
+		}
+		instantTextBoxType = {
+			name = "macro_past"
+			position = { x = 576 y = 330 }
+			font = "hoi_16mbs"
+			maxWidth = 132
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_past"
+		}
+		instantTextBoxType = {
+			name = "macro_middle"
+			position = { x = 704 y = 330 }
+			font = "hoi_16mbs"
+			maxWidth = 145
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_scale"
+		}
+		instantTextBoxType = {
+			name = "macro_now"
+			position = { x = 850 y = 330 }
+			font = "hoi_16mbs"
+			maxWidth = 133
+			maxHeight = 21
+			format = right
+			text = "ATCM_macro_now"
+		}
+		instantTextBoxType = {
+			name = "debt_controls"
+			position = { x = 531 y = 375 }
+			font = "hoi_18mbs"
+			maxWidth = 208
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_controls"
+		}
+		instantTextBoxType = {
+			name = "debt_lot"
+			position = { x = 724 y = 379 }
+			font = "hoi_16mbs"
+			maxWidth = 121
+			maxHeight = 21
+			format = right
+			text = "ATCM_macro_lot"
+		}
+		buttonType = {
+			name = "step_1"
+			position = { x = 853 y = 374 }
+			spriteType = "GFX_ATCM_finance_lot"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "1"
+		}
+		buttonType = {
+			name = "step_10"
+			position = { x = 900 y = 374 }
+			spriteType = "GFX_ATCM_finance_lot"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "10"
+		}
+		buttonType = {
+			name = "step_100"
+			position = { x = 947 y = 374 }
+			spriteType = "GFX_ATCM_finance_lot"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "100"
+		}
+		instantTextBoxType = {
+			name = "domestic_amount"
+			position = { x = 572 y = 411 }
+			font = "hoi_16mbs"
+			maxWidth = 239
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_domestic_step"
+			pdx_tooltip = "ATCM_macro_domestic_tt"
+		}
+		instantTextBoxType = {
+			name = "domestic_room"
+			position = { x = 572 y = 433 }
+			font = "hoi_16mbs"
+			maxWidth = 239
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_domestic_room"
+			pdx_tooltip = "ATCM_macro_domestic_tt"
+		}
+		buttonType = {
+			name = "domestic_borrow"
+			position = { x = 820 y = 418 }
+			spriteType = "GFX_ATCM_finance_store"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "ATCM_macro_borrow"
+			pdx_tooltip = "ATCM_macro_domestic_tt"
+		}
+		buttonType = {
+			name = "domestic_repay"
+			position = { x = 907 y = 418 }
+			spriteType = "GFX_ATCM_finance_draw"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "ATCM_macro_repay"
+			pdx_tooltip = "ATCM_macro_domestic_tt"
+		}
+		instantTextBoxType = {
+			name = "external_amount"
+			position = { x = 572 y = 463 }
+			font = "hoi_16mbs"
+			maxWidth = 239
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_external_step"
+			pdx_tooltip = "ATCM_macro_external_tt"
+		}
+		instantTextBoxType = {
+			name = "external_room"
+			position = { x = 572 y = 485 }
+			font = "hoi_16mbs"
+			maxWidth = 239
+			maxHeight = 21
+			format = left
+			text = "ATCM_macro_external_room"
+			pdx_tooltip = "ATCM_macro_external_tt"
+		}
+		buttonType = {
+			name = "external_borrow"
+			position = { x = 820 y = 470 }
+			spriteType = "GFX_ATCM_finance_store"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "ATCM_macro_borrow"
+			pdx_tooltip = "ATCM_macro_external_tt"
+		}
+		buttonType = {
+			name = "external_repay"
+			position = { x = 907 y = 470 }
+			spriteType = "GFX_ATCM_finance_draw"
+			clicksound = click_close
+			font = "hoi_16mbs"
+			text = "ATCM_macro_repay"
+			pdx_tooltip = "ATCM_macro_external_tt"
+		}
+		instantTextBoxType = {
+			name = "footer0"
+			position = { x = 24 y = 541 }
+			font = "hoi_16mbs"
+			maxWidth = 187
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_foot0"
+		}
+		instantTextBoxType = {
+			name = "footv0"
+			position = { x = 24 y = 564 }
+			font = "hoi_24header"
+			maxWidth = 187
+			maxHeight = 29
+			format = centre
+			text = "[?cash|+1]"
+		}
+		instantTextBoxType = {
+			name = "footer1"
+			position = { x = 221 y = 541 }
+			font = "hoi_16mbs"
+			maxWidth = 187
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_foot1"
+		}
+		instantTextBoxType = {
+			name = "footv1"
+			position = { x = 221 y = 564 }
+			font = "hoi_24header"
+			maxWidth = 187
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_reserve_total|1]"
+		}
+		instantTextBoxType = {
+			name = "footer2"
+			position = { x = 418 y = 541 }
+			font = "hoi_16mbs"
+			maxWidth = 187
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_foot2"
+		}
+		instantTextBoxType = {
+			name = "footv2"
+			position = { x = 418 y = 564 }
+			font = "hoi_24header"
+			maxWidth = 187
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_net_debt|1]"
+		}
+		instantTextBoxType = {
+			name = "footer3"
+			position = { x = 615 y = 541 }
+			font = "hoi_16mbs"
+			maxWidth = 187
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_foot3"
+		}
+		instantTextBoxType = {
+			name = "footv3"
+			position = { x = 615 y = 564 }
+			font = "hoi_24header"
+			maxWidth = 187
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_credit|1]"
+		}
+		instantTextBoxType = {
+			name = "footer4"
+			position = { x = 812 y = 541 }
+			font = "hoi_16mbs"
+			maxWidth = 187
+			maxHeight = 21
+			format = centre
+			text = "ATCM_macro_foot4"
+		}
+		instantTextBoxType = {
+			name = "footv4"
+			position = { x = 812 y = 564 }
+			font = "hoi_24header"
+			maxWidth = 187
+			maxHeight = 29
+			format = centre
+			text = "[?ATCM_service_share|1]%"
 		}
 	}
 }
