@@ -7301,6 +7301,10 @@ completion_reward = {
 
 		ai_will_do = {
 			factor = 110
+			modifier = {
+				factor = 50
+				has_country_flag = CHEChechenOppositionUprising
+			}
 		}
 
 		available = {
