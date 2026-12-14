@@ -55,97 +55,53 @@ scripted_gui = {
 	economy_window_sg = {
 		window_name = "economy_window"
 		context_type = player_context
+		visible = { has_country_flag = economy_tab_on }
 
-		visible = {
-			has_country_flag = economy_tab_on
+		properties = {
+			cpi_bar_1 = { frame = ATCM_bar_1 }
+			cpi_bar_2 = { frame = ATCM_bar_2 }
+			cpi_bar_3 = { frame = ATCM_bar_3 }
+			cpi_bar_4 = { frame = ATCM_bar_4 }
+			cpi_bar_5 = { frame = ATCM_bar_5 }
+			cpi_bar_6 = { frame = ATCM_bar_6 }
+			cpi_bar_7 = { frame = ATCM_bar_7 }
+			cpi_bar_8 = { frame = ATCM_bar_8 }
+			cpi_bar_9 = { frame = ATCM_bar_9 }
+			cpi_bar_10 = { frame = ATCM_bar_10 }
+			cpi_bar_11 = { frame = ATCM_bar_11 }
+			cpi_bar_12 = { frame = ATCM_bar_12 }
 		}
 
 		triggers = {
-			cash_bg_visible = {
-				check_variable = {
-					var = cash
-					value = 0
-					compare = greater_than_or_equals
-				}
-			}
-			cash_icon_visible = {
-				check_variable = {
-					var = cash
-					value = 0
-					compare = greater_than_or_equals
-				}
-			}
-			cash_balance_value_visible = {
-				check_variable = {
-					var = cash
-					value = 0
-					compare = greater_than_or_equals
-				}
-			}
-			debt_bg_visible = {
-				check_variable = {
-					cash < 0
-				}
-			}
-			debt_icon_visible = {
-				check_variable = {
-					cash < 0
-				}
-			}
-			debt_balance_value_visible = {
-				check_variable = {
-					cash < 0
-				}
-			}
-		}
-
-		effects = {
-			close_button_click = {
-				clr_country_flag = economy_tab_on
-				clr_country_flag = economy_decisions_tab_on
-			}
-			economic_decisions_button_click = {
-				if = {
-					limit = {
-						has_country_flag = economy_decisions_tab_on
-					}
-					clr_country_flag = economy_decisions_tab_on
-				}
-				else = {
-					set_country_flag = economy_decisions_tab_on
-				}
-			}
-		}
-	}
-
-	economy_decisions_window_sg = {
-		window_name = "economy_decision_window"
-		context_type = player_context
-
-		visible = {
-			has_country_flag = economy_tab_on
-			has_country_flag = economy_decisions_tab_on
-		}
-
-		triggers = {
-			cash_bg_visible = {
-				check_variable = { var = cash value = 0 compare = greater_than_or_equals }
-			}
-			cash_icon_visible = {
-				check_variable = { var = cash value = 0 compare = greater_than_or_equals }
-			}
-			cash_balance_value_visible = {
-				check_variable = { var = cash value = 0 compare = greater_than_or_equals }
-			}
-			debt_bg_visible = {
-				check_variable = { cash < 0 }
-			}
-			debt_icon_visible = {
-				check_variable = { cash < 0 }
-			}
-			debt_balance_value_visible = {
-				check_variable = { cash < 0 }
-			}
+			cpi_empty_visible = { check_variable = { ATCM_cpi_months = 0 } }
+			cpi_recent_visible = { check_variable = { ATCM_cpi_months > 0 } }
+			cpi_partial_visible = { check_variable = { ATCM_cpi_months > 0 } check_variable = { ATCM_cpi_months < 12 } }
+			cpi_year_visible = { check_variable = { ATCM_cpi_months = 12 } }
+			cpi_bar_1_visible = { check_variable = { ATCM_cpi_months > 0 } }
+			cpi_bar_2_visible = { check_variable = { ATCM_cpi_months > 1 } }
+			cpi_bar_3_visible = { check_variable = { ATCM_cpi_months > 2 } }
+			cpi_bar_4_visible = { check_variable = { ATCM_cpi_months > 3 } }
+			cpi_bar_5_visible = { check_variable = { ATCM_cpi_months > 4 } }
+			cpi_bar_6_visible = { check_variable = { ATCM_cpi_months > 5 } }
+			cpi_bar_7_visible = { check_variable = { ATCM_cpi_months > 6 } }
+			cpi_bar_8_visible = { check_variable = { ATCM_cpi_months > 7 } }
+			cpi_bar_9_visible = { check_variable = { ATCM_cpi_months > 8 } }
+			cpi_bar_10_visible = { check_variable = { ATCM_cpi_months > 9 } }
+			cpi_bar_11_visible = { check_variable = { ATCM_cpi_months > 10 } }
+			cpi_bar_12_visible = { check_variable = { ATCM_cpi_months > 11 } }
+			lot_1_click_enabled = { NOT = { check_variable = { ATCM_lot = 1 } } }
+			lot_10_click_enabled = { NOT = { check_variable = { ATCM_lot = 10 } } }
+			lot_100_click_enabled = { NOT = { check_variable = { ATCM_lot = 100 } } }
+			pit_down_click_enabled = { check_variable = { ATCM_pit_rate > 0 } }
+			pit_up_click_enabled = { check_variable = { ATCM_pit_rate < 40 } }
+			vat_down_click_enabled = { check_variable = { ATCM_vat_rate > 0 } }
+			vat_up_click_enabled = { check_variable = { ATCM_vat_rate < 30 } }
+			business_down_click_enabled = { check_variable = { ATCM_business_rate > 0 } }
+			business_up_click_enabled = { check_variable = { ATCM_business_rate < 40 } }
+			fund_deposit_click_enabled = { check_variable = { var = cash value = var:ATCM_lot compare = greater_than_or_equals } }
+			fund_draw_click_enabled = { check_variable = { var = ATCM_cash_reserve value = var:ATCM_lot compare = greater_than_or_equals } }
+			gold_buy_click_enabled = { check_variable = { var = cash value = var:ATCM_gold_trade compare = greater_than_or_equals } }
+			gold_sell_click_enabled = { check_variable = { var = ATCM_gold_tons value = var:ATCM_lot compare = greater_than_or_equals } }
 			invest_civil_industry_button_click_enabled = {
 				custom_trigger_tooltip = {
 					tooltip = investment_cost_2500_tt
@@ -200,25 +156,115 @@ scripted_gui = {
 
 		effects = {
 			close_button_click = {
+				clr_country_flag = economy_tab_on
 				clr_country_flag = economy_decisions_tab_on
 			}
 			invest_civil_industry_button_click = {
 				ATCM_invest_factories = yes
+				ATCM_finance_quote = yes
 			}
 			invest_infrastructure_button_click = {
 				ATCM_invest_infrastructure = yes
+				ATCM_finance_quote = yes
 			}
 			invest_ports_button_click = {
 				ATCM_invest_ports = yes
+				ATCM_finance_quote = yes
 			}
 			invest_education_button_click = {
 				ATCM_invest_education = yes
+				ATCM_finance_quote = yes
 			}
 			invest_millitray_factories_button_click = {
 				ATCM_invest_military_factories = yes
+				ATCM_finance_quote = yes
 			}
-			
+			lot_1_click = {
+				set_variable = { ATCM_lot = 1 }
+				ATCM_finance_quote = yes
+			}
+			lot_10_click = {
+				set_variable = { ATCM_lot = 10 }
+				ATCM_finance_quote = yes
+			}
+			lot_100_click = {
+				set_variable = { ATCM_lot = 100 }
+				ATCM_finance_quote = yes
+			}
+			pit_down_click = {
+				if = {
+					limit = { check_variable = { ATCM_pit_rate > 0 } }
+					subtract_from_variable = { ATCM_pit_rate = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			pit_up_click = {
+				if = {
+					limit = { check_variable = { ATCM_pit_rate < 40 } }
+					add_to_variable = { ATCM_pit_rate = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			vat_down_click = {
+				if = {
+					limit = { check_variable = { ATCM_vat_rate > 0 } }
+					subtract_from_variable = { ATCM_vat_rate = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			vat_up_click = {
+				if = {
+					limit = { check_variable = { ATCM_vat_rate < 30 } }
+					add_to_variable = { ATCM_vat_rate = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			business_down_click = {
+				if = {
+					limit = { check_variable = { ATCM_business_rate > 0 } }
+					subtract_from_variable = { ATCM_business_rate = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			business_up_click = {
+				if = {
+					limit = { check_variable = { ATCM_business_rate < 40 } }
+					add_to_variable = { ATCM_business_rate = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			fund_deposit_click = {
+				if = {
+					limit = { check_variable = { var = cash value = var:ATCM_lot compare = greater_than_or_equals } }
+					subtract_from_variable = { cash = var:ATCM_lot }
+					add_to_variable = { ATCM_cash_reserve = var:ATCM_lot }
+					ATCM_finance_quote = yes
+				}
+			}
+			fund_draw_click = {
+				if = {
+					limit = { check_variable = { var = ATCM_cash_reserve value = var:ATCM_lot compare = greater_than_or_equals } }
+					subtract_from_variable = { ATCM_cash_reserve = var:ATCM_lot }
+					add_to_variable = { cash = var:ATCM_lot }
+					ATCM_finance_quote = yes
+				}
+			}
+			gold_buy_click = {
+				if = {
+					limit = { check_variable = { var = cash value = var:ATCM_gold_trade compare = greater_than_or_equals } }
+					subtract_from_variable = { cash = var:ATCM_gold_trade }
+					add_to_variable = { ATCM_gold_tons = var:ATCM_lot }
+					ATCM_finance_quote = yes
+				}
+			}
+			gold_sell_click = {
+				if = {
+					limit = { check_variable = { var = ATCM_gold_tons value = var:ATCM_lot compare = greater_than_or_equals } }
+					subtract_from_variable = { ATCM_gold_tons = var:ATCM_lot }
+					add_to_variable = { cash = var:ATCM_gold_trade }
+					ATCM_finance_quote = yes
+				}
+			}
 		}
-
 	}
 }

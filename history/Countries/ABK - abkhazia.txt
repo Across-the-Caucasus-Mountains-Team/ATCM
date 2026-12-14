@@ -51,8 +51,6 @@ if = {
 	recruit_character = ABK_shamil_basayev
 }
 
-set_variable = { cash = 1 }
-
 add_ideas = {
 	volunteer_only
 	civilian_economy
@@ -72,4 +70,66 @@ add_ideas = {
 	unlock_national_focus = ABK_sign_with_baskhortastan_friendship_deal
 }
 
-ATCM_economy_setup = yes
+# Opening budget, in-game estimates. CPI slot 1 is December 1990.
+1991.1.1 = {
+	add_ideas = {
+		free_checkups
+		veteran_benefits
+		free_high_schools
+		regular_policing
+	}
+	set_country_flag = ATCM_finance_started
+	set_variable = { cash = 185 }
+	set_variable = { ATCM_cash_reserve = 42 }
+	set_variable = { ATCM_gold_tons = 3 }
+	set_variable = { ATCM_gold_index = 10 }
+	set_variable = { ATCM_lot = 1 }
+	set_variable = { ATCM_pit_rate = 11 }
+	set_variable = { ATCM_vat_rate = 8 }
+	set_variable = { ATCM_last_vat = 8 }
+	set_variable = { ATCM_business_rate = 19 }
+	set_variable = { ATCM_cpi_months = 12 }
+	set_variable = { ATCM_cpi_1 = 0.89 }
+	set_variable = { ATCM_cpi_2 = 0.80 }
+	set_variable = { ATCM_cpi_3 = 0.71 }
+	set_variable = { ATCM_cpi_4 = 0.59 }
+	set_variable = { ATCM_cpi_5 = 0.65 }
+	set_variable = { ATCM_cpi_6 = 0.53 }
+	set_variable = { ATCM_cpi_7 = 0.58 }
+	set_variable = { ATCM_cpi_8 = 0.46 }
+	set_variable = { ATCM_cpi_9 = 0.50 }
+	set_variable = { ATCM_cpi_10 = 0.35 }
+	set_variable = { ATCM_cpi_11 = 0.41 }
+	set_variable = { ATCM_cpi_12 = 0.37 }
+	ATCM_rebuild_prices = yes
+	ATCM_economy_setup = yes
+}
+
+# Opening budget, in-game estimates. CPI slot 1 is December 1995.
+1996.1.1 = {
+	set_country_flag = ATCM_finance_started
+	set_variable = { cash = 125 }
+	set_variable = { ATCM_cash_reserve = 26 }
+	set_variable = { ATCM_gold_tons = 2 }
+	set_variable = { ATCM_gold_index = 13 }
+	set_variable = { ATCM_lot = 1 }
+	set_variable = { ATCM_pit_rate = 10 }
+	set_variable = { ATCM_vat_rate = 14 }
+	set_variable = { ATCM_last_vat = 14 }
+	set_variable = { ATCM_business_rate = 18 }
+	set_variable = { ATCM_cpi_months = 12 }
+	set_variable = { ATCM_cpi_1 = 1.98 }
+	set_variable = { ATCM_cpi_2 = 1.69 }
+	set_variable = { ATCM_cpi_3 = 1.55 }
+	set_variable = { ATCM_cpi_4 = 1.87 }
+	set_variable = { ATCM_cpi_5 = 2.28 }
+	set_variable = { ATCM_cpi_6 = 2.03 }
+	set_variable = { ATCM_cpi_7 = 1.61 }
+	set_variable = { ATCM_cpi_8 = 1.40 }
+	set_variable = { ATCM_cpi_9 = 1.76 }
+	set_variable = { ATCM_cpi_10 = 1.93 }
+	set_variable = { ATCM_cpi_11 = 1.58 }
+	set_variable = { ATCM_cpi_12 = 1.06 }
+	ATCM_rebuild_prices = yes
+	ATCM_economy_setup = yes
+}

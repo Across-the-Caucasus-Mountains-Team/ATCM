@@ -17,3 +17,47 @@ CHE_chechen_infowar_value_clamp_and_update_ui_effect = {
 		max = 100
 	}
 }
+
+# The two player views keep local copies. Publish the acting side's values
+# after applying both changes so the other side sees the same result.
+ATCM_infowar_sync = {
+	RAS_russian_infowar_value_clamp_and_update_ui_effect = yes
+	CHE_chechen_infowar_value_clamp_and_update_ui_effect = yes
+	if = {
+		limit = { tag = CHE }
+		RAS = {
+			set_variable = { RAS_russian_infowar_value = CHE.RAS_russian_infowar_value }
+			set_variable = { CHE_chechen_infowar_value = CHE.CHE_chechen_infowar_value }
+		}
+	}
+	else_if = {
+		limit = { tag = RAS }
+		CHE = {
+			set_variable = { RAS_russian_infowar_value = RAS.RAS_russian_infowar_value }
+			set_variable = { CHE_chechen_infowar_value = RAS.CHE_chechen_infowar_value }
+		}
+	}
+}
+
+# The 1996 bookmark can bypass the focus which initializes the two scores.
+ATCM_infowar_initialize = {
+	if = {
+		limit = {
+			NOT = { has_variable = RAS_russian_infowar_value }
+			NOT = { has_variable = CHE_chechen_infowar_value }
+		}
+		if = {
+			limit = { RAS = { has_variable = RAS_russian_infowar_value } }
+			RAS = { ATCM_infowar_sync = yes }
+		}
+		else_if = {
+			limit = { CHE = { has_variable = CHE_chechen_infowar_value } }
+			CHE = { ATCM_infowar_sync = yes }
+		}
+		else = {
+			set_variable = { RAS_russian_infowar_value = 50 }
+			set_variable = { CHE_chechen_infowar_value = 50 }
+			ATCM_infowar_sync = yes
+		}
+	}
+}

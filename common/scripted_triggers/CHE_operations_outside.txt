@@ -81,7 +81,6 @@ CHE_ops_target_available = {
 CHE_ops_ready = {
 	CHE_ops_unlocked = yes
 	has_war_with = RAS
-	NOT = { has_country_flag = CHE_ops_recovery }
 }
 
 CHE_ops_prepared = {
@@ -91,6 +90,7 @@ CHE_ops_prepared = {
 
 CHE_ops_can_scout = {
 	CHE_ops_ready = yes
+	NOT = { has_country_flag = CHE_ops_scout_wait }
 	NOT = { has_country_flag = CHE_ops_scouted }
 	NOT = { command_power < 10 }
 	CHE_ops_target_available = yes
@@ -98,18 +98,21 @@ CHE_ops_can_scout = {
 
 CHE_ops_can_raid = {
 	CHE_ops_ready = yes
+	NOT = { has_country_flag = CHE_ops_raid_wait }
 	NOT = { command_power < 15 }
 	CHE_ops_target_available = yes
 }
 
 CHE_ops_can_recruit = {
 	CHE_ops_ready = yes
+	NOT = { has_country_flag = CHE_ops_recruit_wait }
 	CHE_ops_regional = yes
 	NOT = { has_political_power < 30 }
 }
 
 CHE_ops_can_intimidate = {
 	CHE_ops_ready = yes
+	NOT = { has_country_flag = CHE_ops_recovery }
 	CHE_ops_selected = yes
 	NOT = { has_political_power < 25 }
 	RAS = { has_war_support > 0 }
@@ -124,6 +127,7 @@ CHE_ops_influence_available = {
 
 CHE_ops_can_campaign = {
 	CHE_ops_ready = yes
+	NOT = { has_country_flag = CHE_ops_recovery }
 	CHE_ops_overview_region = yes
 	NOT = { has_political_power < 20 }
 	CHE_ops_influence_available = yes
@@ -133,6 +137,7 @@ CHE_ops_border_region = {
 	OR = {
 		check_variable = { CHE_ops_region = 1 }
 		check_variable = { CHE_ops_region = 2 }
+		check_variable = { CHE_ops_region = 6 }
 	}
 }
 
@@ -153,6 +158,10 @@ CHE_ops_border_active = {
 			check_variable = { CHE_ops_region = 2 }
 			NOT = { has_country_flag = CHE_ops_ingushetia_breached }
 		}
+		AND = {
+			check_variable = { CHE_ops_region = 6 }
+			NOT = { has_country_flag = CHE_ops_stavropol_breached }
+		}
 	}
 }
 
@@ -168,6 +177,13 @@ CHE_ops_border_has_penalty = {
 		AND = {
 			check_variable = { CHE_ops_region = 2 }
 			17 = { CHE_ops_has_penalty = yes }
+		}
+		AND = {
+			check_variable = { CHE_ops_region = 6 }
+			OR = {
+				2 = { CHE_ops_has_penalty = yes }
+				3 = { CHE_ops_has_penalty = yes }
+			}
 		}
 	}
 }
@@ -185,6 +201,10 @@ CHE_ops_can_break_border = {
 		AND = {
 			check_variable = { CHE_ops_region = 2 }
 			check_variable = { CHE_ops_ingushetia_ready > 99 }
+		}
+		AND = {
+			check_variable = { CHE_ops_region = 6 }
+			check_variable = { CHE_ops_stavropol_ready > 99 }
 		}
 	}
 }

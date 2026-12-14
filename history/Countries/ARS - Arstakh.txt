@@ -64,8 +64,6 @@ add_ideas = {
 	police_state
 }
 
-set_variable = { cash = 1 }
-
 add_ideas = {
 	volunteer_only
 	low_economic_mobilisation
@@ -77,4 +75,60 @@ add_ideas = {
 	drop_cosmetic_tag = yes
 }
 
-ATCM_economy_setup = yes
+# Opening budget, in-game estimates. CPI slot 1 is December 1990.
+1991.1.1 = {
+	set_country_flag = ATCM_finance_started
+	set_variable = { cash = 120 }
+	set_variable = { ATCM_cash_reserve = 26 }
+	set_variable = { ATCM_gold_tons = 2 }
+	set_variable = { ATCM_gold_index = 10 }
+	set_variable = { ATCM_lot = 1 }
+	set_variable = { ATCM_pit_rate = 10 }
+	set_variable = { ATCM_vat_rate = 8 }
+	set_variable = { ATCM_last_vat = 8 }
+	set_variable = { ATCM_business_rate = 16 }
+	set_variable = { ATCM_cpi_months = 12 }
+	set_variable = { ATCM_cpi_1 = 0.98 }
+	set_variable = { ATCM_cpi_2 = 0.89 }
+	set_variable = { ATCM_cpi_3 = 0.80 }
+	set_variable = { ATCM_cpi_4 = 0.68 }
+	set_variable = { ATCM_cpi_5 = 0.74 }
+	set_variable = { ATCM_cpi_6 = 0.62 }
+	set_variable = { ATCM_cpi_7 = 0.67 }
+	set_variable = { ATCM_cpi_8 = 0.55 }
+	set_variable = { ATCM_cpi_9 = 0.59 }
+	set_variable = { ATCM_cpi_10 = 0.44 }
+	set_variable = { ATCM_cpi_11 = 0.50 }
+	set_variable = { ATCM_cpi_12 = 0.46 }
+	ATCM_rebuild_prices = yes
+	ATCM_economy_setup = yes
+}
+
+# Opening budget, in-game estimates. CPI slot 1 is December 1995.
+1996.1.1 = {
+	set_country_flag = ATCM_finance_started
+	set_variable = { cash = 155 }
+	set_variable = { ATCM_cash_reserve = 32 }
+	set_variable = { ATCM_gold_tons = 2 }
+	set_variable = { ATCM_gold_index = 13 }
+	set_variable = { ATCM_lot = 1 }
+	set_variable = { ATCM_pit_rate = 10 }
+	set_variable = { ATCM_vat_rate = 15 }
+	set_variable = { ATCM_last_vat = 15 }
+	set_variable = { ATCM_business_rate = 18 }
+	set_variable = { ATCM_cpi_months = 12 }
+	set_variable = { ATCM_cpi_1 = 1.87 }
+	set_variable = { ATCM_cpi_2 = 1.58 }
+	set_variable = { ATCM_cpi_3 = 1.44 }
+	set_variable = { ATCM_cpi_4 = 1.76 }
+	set_variable = { ATCM_cpi_5 = 2.17 }
+	set_variable = { ATCM_cpi_6 = 1.92 }
+	set_variable = { ATCM_cpi_7 = 1.50 }
+	set_variable = { ATCM_cpi_8 = 1.29 }
+	set_variable = { ATCM_cpi_9 = 1.65 }
+	set_variable = { ATCM_cpi_10 = 1.82 }
+	set_variable = { ATCM_cpi_11 = 1.47 }
+	set_variable = { ATCM_cpi_12 = 0.95 }
+	ATCM_rebuild_prices = yes
+	ATCM_economy_setup = yes
+}

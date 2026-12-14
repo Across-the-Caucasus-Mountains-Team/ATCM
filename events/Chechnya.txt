@@ -492,7 +492,14 @@ country_event = {
 country_event = {
 	id = chechnya.21
 	title = chechnya.21.t
-	desc = chechnya.21.d
+	desc = {
+		trigger = { CHE_opposition_takes_north = yes }
+		text = chechnya.21.north.d
+	}
+	desc = {
+		trigger = { NOT = { CHE_opposition_takes_north = yes } }
+		text = chechnya.21.d
+	}
 	picture = GFX_Report_event_opposition_takes_region
 
 	is_triggered_only = yes
@@ -513,6 +520,11 @@ country_event = {
 		add_stability = -0.10
 		add_popularity = {ideology = Nationalism Popularity = -0.05}
 		131 = { transfer_state_to = CHI }
+		if = {
+			limit = { CHE_opposition_takes_north = yes }
+			CHI = { add_state_core = 11 }
+			11 = { transfer_state_to = CHI }
+		}
 	}
 }
 

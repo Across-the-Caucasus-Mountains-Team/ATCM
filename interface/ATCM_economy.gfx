@@ -47,6 +47,51 @@ spriteTypes = {
 		textureFile = "gfx/interface/scripted_guis/economy/InvestIntoRoads.png"
 		effectFile = "gfx/FX/buttonstate.lua"
 	}
-	
 
+	spriteType = {
+		name = "GFX_ATCM_finance_board"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_board.png"
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_bars"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_bars.png"
+		noOfFrames = 145
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_latest"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_latest.png"
+		noOfFrames = 145
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_more"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_more.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_less"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_less.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_store"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_store.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_draw"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_draw.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_finance_lot"
+		textureFile = "gfx/interface/scripted_guis/economy/finance_lot.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
 }

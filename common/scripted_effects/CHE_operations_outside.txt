@@ -1,5 +1,5 @@
 # Reports persist across map changes and reopening the window.
-CHE_ops_finish = {
+CHE_ops_finish_campaign = {
 	set_variable = { CHE_ops_last_region = var:CHE_ops_region }
 	set_country_flag = { flag = CHE_ops_recovery days = 21 }
 }
@@ -7,6 +7,25 @@ CHE_ops_finish = {
 # In older saves a missing penalty blocked both counters. Only recover operations
 # recorded in that save, once, without replaying costs, rewards or cooldowns.
 CHE_ops_restore_border_progress = {
+	# The Caucasus overview reads all three totals before a region is selected.
+	if = {
+		limit = { NOT = { has_variable = CHE_ops_dagestan_ready } }
+		set_variable = { CHE_ops_dagestan_ready = 0 }
+		set_variable = { CHE_ops_dagestan_scout = 0 }
+		set_variable = { CHE_ops_dagestan_raid = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = CHE_ops_ingushetia_ready } }
+		set_variable = { CHE_ops_ingushetia_ready = 0 }
+		set_variable = { CHE_ops_ingushetia_scout = 0 }
+		set_variable = { CHE_ops_ingushetia_raid = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = CHE_ops_stavropol_ready } }
+		set_variable = { CHE_ops_stavropol_ready = 0 }
+		set_variable = { CHE_ops_stavropol_scout = 0 }
+		set_variable = { CHE_ops_stavropol_raid = 0 }
+	}
 	if = {
 		limit = { NOT = { has_country_flag = CHE_ops_border_progress_restored } }
 		if = {
@@ -81,6 +100,15 @@ CHE_ops_progress_scout = {
 		add_to_variable = { CHE_ops_ingushetia_scout = 20 }
 		add_to_variable = { CHE_ops_ingushetia_ready = 20 }
 	}
+	if = {
+		limit = {
+			check_variable = { CHE_ops_region = 6 }
+			CHE_ops_border_active = yes
+			check_variable = { CHE_ops_stavropol_scout < 40 }
+		}
+		add_to_variable = { CHE_ops_stavropol_scout = 20 }
+		add_to_variable = { CHE_ops_stavropol_ready = 20 }
+	}
 }
 
 CHE_ops_progress_raid = {
@@ -102,6 +130,15 @@ CHE_ops_progress_raid = {
 		add_to_variable = { CHE_ops_ingushetia_raid = 30 }
 		add_to_variable = { CHE_ops_ingushetia_ready = 30 }
 	}
+	if = {
+		limit = {
+			check_variable = { CHE_ops_region = 6 }
+			CHE_ops_border_active = yes
+			check_variable = { CHE_ops_stavropol_raid < 60 }
+		}
+		add_to_variable = { CHE_ops_stavropol_raid = 30 }
+		add_to_variable = { CHE_ops_stavropol_ready = 30 }
+	}
 }
 
 CHE_ops_scout = {
@@ -109,6 +146,8 @@ CHE_ops_scout = {
 		limit = { CHE_ops_can_scout = yes }
 		add_command_power = -10
 		set_variable = { CHE_ops_scouted_region = var:CHE_ops_region }
+		# Using the intelligence consumes the bonus, not the 30-day timer.
+		set_country_flag = { flag = CHE_ops_scout_wait days = 30 }
 		set_country_flag = { flag = CHE_ops_scouted days = 30 }
 		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
 		CHE_ops_progress_scout = yes
@@ -146,7 +185,8 @@ CHE_ops_raid = {
 				30 = { set_variable = { CHE_ops_result = 3 } }
 			}
 		}
-		CHE_ops_finish = yes
+		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
+		set_country_flag = { flag = CHE_ops_raid_wait days = 30 }
 	}
 }
 
@@ -163,25 +203,21 @@ CHE_ops_recruit = {
 		round_variable = CHE_ops_volunteers
 		add_manpower = var:CHE_ops_volunteers
 		set_variable = { CHE_ops_result = 4 }
-		CHE_ops_finish = yes
+		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
+		set_country_flag = { flag = CHE_ops_recruit_wait days = 20 }
 	}
-}
-
-CHE_ops_shift_influence = {
-	add_to_variable = { CHE_chechen_infowar_value = 5 }
-	subtract_from_variable = { RAS_russian_infowar_value = 5 }
-	CHE_chechen_infowar_value_clamp_and_update_ui_effect = yes
-	RAS_russian_infowar_value_clamp_and_update_ui_effect = yes
 }
 
 CHE_ops_campaign = {
 	if = {
 		limit = { CHE_ops_can_campaign = yes }
 		add_political_power = -20
-		CHE_ops_shift_influence = yes
-		RAS = { CHE_ops_shift_influence = yes }
+		ATCM_infowar_initialize = yes
+		add_to_variable = { CHE_chechen_infowar_value = 5 }
+		subtract_from_variable = { RAS_russian_infowar_value = 5 }
+		ATCM_infowar_sync = yes
 		set_variable = { CHE_ops_result = 5 }
-		CHE_ops_finish = yes
+		CHE_ops_finish_campaign = yes
 	}
 }
 
@@ -252,7 +288,7 @@ CHE_ops_intimidate = {
 		RAS = { add_war_support = -0.01 }
 		CHE_ops_notify_russia = yes
 		set_variable = { CHE_ops_result = 6 }
-		CHE_ops_finish = yes
+		CHE_ops_finish_campaign = yes
 	}
 }
 
@@ -280,9 +316,16 @@ CHE_ops_break_border = {
 			8 = { CHE_ops_remove_border_penalty = yes }
 			13 = { CHE_ops_remove_border_penalty = yes }
 		}
-		else = {
+		else_if = {
+			limit = { check_variable = { CHE_ops_region = 2 } }
 			set_country_flag = CHE_ops_ingushetia_breached
 			17 = { CHE_ops_remove_border_penalty = yes }
+		}
+		else_if = {
+			limit = { check_variable = { CHE_ops_region = 6 } }
+			set_country_flag = CHE_ops_stavropol_breached
+			2 = { CHE_ops_remove_border_penalty = yes }
+			3 = { CHE_ops_remove_border_penalty = yes }
 		}
 		set_variable = { CHE_ops_last_region = var:CHE_ops_region }
 	}

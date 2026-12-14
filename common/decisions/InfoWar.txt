@@ -6,6 +6,10 @@ information_war_decision = {
 
 		available = {
 			tag = CHE
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { CHE_chechen_infowar_value = 100 } }
+			}
 		}
 
 		visible = {
@@ -17,8 +21,14 @@ information_war_decision = {
 
 		cost = 50
 
-		complete_effect = {	
-			
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_5_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { CHE_chechen_infowar_value = 5 }
+				subtract_from_variable = { RAS_russian_infowar_value = 5 }
+				ATCM_infowar_sync = yes
+			}
 		}
 
 		ai_will_do = {
@@ -28,7 +38,7 @@ information_war_decision = {
 
 	CHE_anti_russian_propaganda = {
 
-		icon = GFX_decision_generic_soldie
+		icon = GFX_decision_generic_soldier
 
 		cost = 75
 		fire_only_once = yes
@@ -52,6 +62,172 @@ information_war_decision = {
 
 		ai_will_do = {
 			factor = 40		
+		}
+	}
+
+	RAS_federal_briefings = {
+		icon = GFX_decision_generic_political_discourse
+		visible = { tag = RAS country_exists = CHE }
+		available = {
+			tag = RAS
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { RAS_russian_infowar_value = 100 } }
+			}
+		}
+		cost = 25
+		days_re_enable = 45
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_3_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { RAS_russian_infowar_value = 3 }
+				subtract_from_variable = { CHE_chechen_infowar_value = 3 }
+				ATCM_infowar_sync = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 75 }
+		}
+	}
+
+	RAS_families_hotline = {
+		icon = GFX_decision_generic_civil_support
+		visible = { tag = RAS country_exists = CHE }
+		available = {
+			tag = RAS
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { RAS_russian_infowar_value = 100 } }
+			}
+		}
+		cost = 40
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_4_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { RAS_russian_infowar_value = 4 }
+				subtract_from_variable = { CHE_chechen_infowar_value = 4 }
+				ATCM_infowar_sync = yes
+			}
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 75 }
+		}
+	}
+
+	RAS_duma_hearings = {
+		icon = GFX_decision_generic_political_rally
+		visible = { tag = RAS country_exists = CHE }
+		available = {
+			tag = RAS
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { RAS_russian_infowar_value = 100 } }
+			}
+		}
+		cost = 55
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_8_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { RAS_russian_infowar_value = 8 }
+				subtract_from_variable = { CHE_chechen_infowar_value = 8 }
+				ATCM_infowar_sync = yes
+			}
+			add_war_support = -0.02
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 75 }
+		}
+	}
+
+	CHE_local_radio = {
+		icon = GFX_decision_hol_radio_oranje
+		visible = { tag = CHE country_exists = RAS }
+		available = {
+			tag = CHE
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { CHE_chechen_infowar_value = 100 } }
+			}
+		}
+		cost = 20
+		days_re_enable = 40
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_3_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { CHE_chechen_infowar_value = 3 }
+				subtract_from_variable = { RAS_russian_infowar_value = 3 }
+				ATCM_infowar_sync = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 75 }
+		}
+	}
+
+	CHE_witness_archive = {
+		icon = GFX_decision_generic_civil_support
+		visible = { tag = CHE country_exists = RAS }
+		available = {
+			tag = CHE
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { CHE_chechen_infowar_value = 100 } }
+			}
+		}
+		cost = 35
+		days_re_enable = 80
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_4_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { CHE_chechen_infowar_value = 4 }
+				subtract_from_variable = { RAS_russian_infowar_value = 4 }
+				ATCM_infowar_sync = yes
+			}
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 75 }
+		}
+	}
+
+	CHE_foreign_press_center = {
+		icon = GFX_decision_generic_political_discourse
+		visible = { tag = CHE country_exists = RAS }
+		available = {
+			tag = CHE
+			custom_trigger_tooltip = {
+				tooltip = ATCM_iw_room_tt
+				NOT = { check_variable = { CHE_chechen_infowar_value = 100 } }
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = ATCM_iw_shift_6_tt
+			hidden_effect = {
+				ATCM_infowar_initialize = yes
+				add_to_variable = { CHE_chechen_infowar_value = 6 }
+				subtract_from_variable = { RAS_russian_infowar_value = 6 }
+				ATCM_infowar_sync = yes
+			}
+			add_war_support = 0.02
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 75 }
 		}
 	}
 }

@@ -26,13 +26,6 @@ guiTypes = {
 		background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
 
 		iconType = {
-			name = "russia_map"
-			spriteType = "GFX_CHE_operations_outside_chechnya_background"
-			position = { x = 8 y = 8 }
-			scale = 0.49
-			alwaystransparent = yes
-		}
-		iconType = {
 			name = "caucasus_map"
 			spriteType = "GFX_CHE_operations_in_caucasus_background"
 			position = { x = 0 y = 0 }
@@ -40,6 +33,19 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+		containerWindowType = {
+			name = "border_panel"
+			position = { x = 16 y = 72 }
+			size = { width = 714 height = 84 }
+			background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+		}
+		iconType = {
+			name = "russia_map"
+			spriteType = "GFX_CHE_operations_outside_chechnya_background"
+			position = { x = 8 y = 8 }
+			scale = 0.49
+			alwaystransparent = yes
+		}
 		containerWindowType = {
 			name = "map_header"
 			position = { x = 8 y = 8 }
@@ -83,11 +89,15 @@ guiTypes = {
 			pdx_tooltip = "CHE_ops_caucasus_tt"
 			clicksound = click_ok
 		}
-		containerWindowType = {
-			name = "border_panel"
-			position = { x = 16 y = 72 }
-			size = { width = 714 height = 84 }
-			background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+		instantTextBoxType = {
+			name = "border_overview"
+			position = { x = 28 y = 93 }
+			maxWidth = 690
+			maxHeight = 52
+			font = "hoi_18mbs"
+			format = centre
+			text = "CHE_ops_border_overview"
+			pdx_tooltip = "CHE_ops_border_tt"
 		}
 		instantTextBoxType = {
 			name = "border_progress"
@@ -376,7 +386,7 @@ guiTypes = {
 			maxHeight = 44
 			font = "hoi_16mbs"
 			format = centre
-			text = "CHE_ops_recruit_info"
+			text = "[GetCHEOpsRecruitInfo]"
 			alwaystransparent = yes
 		}
 
@@ -416,7 +426,7 @@ guiTypes = {
 			maxHeight = 44
 			font = "hoi_16mbs"
 			format = centre
-			text = "CHE_ops_scout_info"
+			text = "[GetCHEOpsScoutInfo]"
 			alwaystransparent = yes
 		}
 

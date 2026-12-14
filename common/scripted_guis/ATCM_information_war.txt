@@ -5,7 +5,7 @@ scripted_gui = {
 	   window_name = "CHE_information_war_window"
  
 		visible = {
-			tag = CHE
+			OR = { tag = CHE tag = RAS }
 		}
  
 		effects = {

@@ -1,4 +1,319 @@
+# All money is in millions. Rates, including CPI, use percentage points.
+# Initialize once for new countries and for saves created before the fiscal panel.
+ATCM_finance_init = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_country_flag = ATCM_finance_started }
+				NOT = { has_variable = ATCM_lot }
+				check_variable = { ATCM_lot < 1 }
+			}
+		}
+		set_variable = { ATCM_pit_rate = 13 }
+		set_variable = { ATCM_vat_rate = 18 }
+		set_variable = { ATCM_business_rate = 20 }
+		set_variable = { ATCM_last_vat = 18 }
+		set_variable = { ATCM_cash_reserve = 0 }
+		set_variable = { ATCM_gold_tons = 0 }
+		set_variable = { ATCM_gold_index = 10 }
+		set_variable = { ATCM_lot = 1 }
+		set_variable = { ATCM_cpi_months = 0 }
+		set_variable = { ATCM_cpi_annual = 0 }
+		set_variable = { ATCM_tick = 0.25 }
+		set_variable = { ATCM_tick2 = 0.5 }
+		set_variable = { ATCM_tick3 = 0.75 }
+		set_variable = { ATCM_pixels = 144 }
+		set_variable = { ATCM_cpi_1 = 0 }
+		set_variable = { ATCM_bar_1 = 37 }
+		set_variable = { ATCM_cpi_2 = 0 }
+		set_variable = { ATCM_bar_2 = 37 }
+		set_variable = { ATCM_cpi_3 = 0 }
+		set_variable = { ATCM_bar_3 = 37 }
+		set_variable = { ATCM_cpi_4 = 0 }
+		set_variable = { ATCM_bar_4 = 37 }
+		set_variable = { ATCM_cpi_5 = 0 }
+		set_variable = { ATCM_bar_5 = 37 }
+		set_variable = { ATCM_cpi_6 = 0 }
+		set_variable = { ATCM_bar_6 = 37 }
+		set_variable = { ATCM_cpi_7 = 0 }
+		set_variable = { ATCM_bar_7 = 37 }
+		set_variable = { ATCM_cpi_8 = 0 }
+		set_variable = { ATCM_bar_8 = 37 }
+		set_variable = { ATCM_cpi_9 = 0 }
+		set_variable = { ATCM_bar_9 = 37 }
+		set_variable = { ATCM_cpi_10 = 0 }
+		set_variable = { ATCM_bar_10 = 37 }
+		set_variable = { ATCM_cpi_11 = 0 }
+		set_variable = { ATCM_bar_11 = 37 }
+		set_variable = { ATCM_cpi_12 = 0 }
+		set_variable = { ATCM_bar_12 = 37 }
+		set_country_flag = ATCM_finance_started
+	}
+}
+
+# The three bases represent wages, consumption and taxable industrial profit.
+# Apply the rate after scaling down to keep the arithmetic within the game limit.
+ATCM_update_budget = {
+	set_variable = { ATCM_wages = var:ATCM_population_k }
+	divide_variable = { ATCM_wages = 20 }
+	set_variable = { ATCM_consumption = var:ATCM_wages }
+	multiply_variable = { ATCM_consumption = 0.6 }
+	add_to_variable = { ATCM_consumption = var:civ_factories_income }
+	set_variable = { ATCM_profit = var:ATCM_industry }
+	multiply_variable = { ATCM_profit = 0.5 }
+	set_variable = { ATCM_taxes = 0 }
+	set_variable = { ATCM_pit_income = var:ATCM_wages }
+	multiply_variable = { ATCM_pit_income = var:ATCM_pit_rate }
+	divide_variable = { ATCM_pit_income = 100 }
+	multiply_variable = { ATCM_pit_income = 10 }
+	round_variable = ATCM_pit_income
+	divide_variable = { ATCM_pit_income = 10 }
+	add_to_variable = { ATCM_taxes = var:ATCM_pit_income }
+	set_variable = { ATCM_vat_income = var:ATCM_consumption }
+	multiply_variable = { ATCM_vat_income = var:ATCM_vat_rate }
+	divide_variable = { ATCM_vat_income = 100 }
+	multiply_variable = { ATCM_vat_income = 10 }
+	round_variable = ATCM_vat_income
+	divide_variable = { ATCM_vat_income = 10 }
+	add_to_variable = { ATCM_taxes = var:ATCM_vat_income }
+	set_variable = { ATCM_business_income = var:ATCM_profit }
+	multiply_variable = { ATCM_business_income = var:ATCM_business_rate }
+	divide_variable = { ATCM_business_income = 100 }
+	multiply_variable = { ATCM_business_income = 10 }
+	round_variable = ATCM_business_income
+	divide_variable = { ATCM_business_income = 10 }
+	add_to_variable = { ATCM_taxes = var:ATCM_business_income }
+	set_variable = { income = var:ATCM_industry }
+	add_to_variable = { income = var:ATCM_taxes }
+
+	# Only completed observations index civilian spending. Pay stays at its fixed rate.
+	set_variable = { ATCM_indexation = var:ATCM_public_costs }
+	multiply_variable = { ATCM_indexation = var:ATCM_cpi_annual }
+	divide_variable = { ATCM_indexation = 100 }
+	multiply_variable = { ATCM_indexation = 10 }
+	round_variable = ATCM_indexation
+	divide_variable = { ATCM_indexation = 10 }
+	set_variable = { expense = var:ATCM_public_costs }
+	add_to_variable = { expense = var:military_salary_expense }
+	add_to_variable = { expense = var:ATCM_indexation }
+	set_variable = { ATCM_monthly_balance = var:income }
+	subtract_from_variable = { ATCM_monthly_balance = var:expense }
+	ATCM_finance_quote = yes
+}
+
+# These quotes can be refreshed at any time. They never post a transaction.
+ATCM_finance_quote = {
+	set_variable = { ATCM_gold_price = var:ATCM_gold_index }
+	multiply_variable = { ATCM_gold_price = 10 }
+	round_variable = ATCM_gold_price
+	divide_variable = { ATCM_gold_price = 10 }
+	set_variable = { ATCM_gold_trade = var:ATCM_gold_price }
+	multiply_variable = { ATCM_gold_trade = var:ATCM_lot }
+	set_variable = { ATCM_gold_value = var:ATCM_gold_price }
+	multiply_variable = { ATCM_gold_value = var:ATCM_gold_tons }
+	set_variable = { ATCM_reserve_total = var:ATCM_cash_reserve }
+	add_to_variable = { ATCM_reserve_total = var:ATCM_gold_value }
+
+	# A deficit adds up to 1.2 points, a surplus offsets at most 0.12.
+	set_variable = { ATCM_cpi_forecast = 0.18 }
+	if = {
+		limit = { check_variable = { ATCM_monthly_balance < 0 } check_variable = { expense > 0 } }
+		set_variable = { ATCM_budget_pressure = var:ATCM_monthly_balance }
+		multiply_variable = { ATCM_budget_pressure = -1.2 }
+		divide_variable = { ATCM_budget_pressure = var:expense }
+		add_to_variable = { ATCM_cpi_forecast = var:ATCM_budget_pressure }
+	}
+	else_if = {
+		limit = { check_variable = { ATCM_monthly_balance > 0 } check_variable = { income > 0 } }
+		set_variable = { ATCM_budget_pressure = var:ATCM_monthly_balance }
+		multiply_variable = { ATCM_budget_pressure = 0.12 }
+		divide_variable = { ATCM_budget_pressure = var:income }
+		subtract_from_variable = { ATCM_cpi_forecast = var:ATCM_budget_pressure }
+	}
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { ATCM_cpi_forecast = 0.4 }
+	}
+	if = {
+		limit = { check_variable = { cash < 0 } }
+		add_to_variable = { ATCM_cpi_forecast = 0.2 }
+	}
+	# Only the final VAT change since the last close is passed through once.
+	set_variable = { ATCM_tax_pressure = var:ATCM_vat_rate }
+	subtract_from_variable = { ATCM_tax_pressure = var:ATCM_last_vat }
+	multiply_variable = { ATCM_tax_pressure = 0.06 }
+	add_to_variable = { ATCM_cpi_forecast = var:ATCM_tax_pressure }
+	if = {
+		limit = { check_variable = { ATCM_pit_rate > 13 } }
+		set_variable = { ATCM_tax_pressure = var:ATCM_pit_rate }
+		subtract_from_variable = { ATCM_tax_pressure = 13 }
+		multiply_variable = { ATCM_tax_pressure = 0.02 }
+		add_to_variable = { ATCM_cpi_forecast = var:ATCM_tax_pressure }
+	}
+	if = {
+		limit = { check_variable = { ATCM_vat_rate > 18 } }
+		set_variable = { ATCM_tax_pressure = var:ATCM_vat_rate }
+		subtract_from_variable = { ATCM_tax_pressure = 18 }
+		multiply_variable = { ATCM_tax_pressure = 0.025 }
+		add_to_variable = { ATCM_cpi_forecast = var:ATCM_tax_pressure }
+	}
+	if = {
+		limit = { check_variable = { ATCM_business_rate > 20 } }
+		set_variable = { ATCM_tax_pressure = var:ATCM_business_rate }
+		subtract_from_variable = { ATCM_tax_pressure = 20 }
+		multiply_variable = { ATCM_tax_pressure = 0.02 }
+		add_to_variable = { ATCM_cpi_forecast = var:ATCM_tax_pressure }
+	}
+	clamp_variable = { var = ATCM_cpi_forecast min = -1 max = 3 }
+	multiply_variable = { ATCM_cpi_forecast = 100 }
+	round_variable = ATCM_cpi_forecast
+	divide_variable = { ATCM_cpi_forecast = 100 }
+}
+
+# Scripted effects are called without arguments. The caller sets ATCM_sample.
+ATCM_price_observation = {
+	set_variable = { ATCM_price_delta = var:ATCM_cpi_annual }
+	multiply_variable = { ATCM_price_delta = var:ATCM_sample }
+	divide_variable = { ATCM_price_delta = 100 }
+	add_to_variable = { ATCM_cpi_annual = var:ATCM_price_delta }
+	if = {
+		limit = { check_variable = { ATCM_sample > var:ATCM_peak } }
+		set_variable = { ATCM_peak = var:ATCM_sample }
+	}
+	if = {
+		limit = { check_variable = { ATCM_sample < var:ATCM_trough } }
+		set_variable = { ATCM_trough = var:ATCM_sample }
+	}
+}
+
+# Also used at scenario start. No posting, rotation or revaluation here.
+ATCM_rebuild_prices = {
+	# Start at 10,000 instead of 100 to preserve fixed-point precision.
+	# Empty slots are zero. Compound oldest to newest.
+	set_variable = { ATCM_peak = 0 }
+	set_variable = { ATCM_trough = 0 }
+	set_variable = { ATCM_cpi_annual = 10000 }
+	set_variable = { ATCM_sample = var:ATCM_cpi_12 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_11 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_10 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_9 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_8 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_7 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_6 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_5 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_4 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_3 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_2 }
+	ATCM_price_observation = yes
+	set_variable = { ATCM_sample = var:ATCM_cpi_1 }
+	ATCM_price_observation = yes
+	subtract_from_variable = { ATCM_cpi_annual = 10000 }
+	divide_variable = { ATCM_cpi_annual = 100 }
+
+	set_variable = { ATCM_tick = 0.25 }
+	if = {
+		limit = { OR = { check_variable = { ATCM_peak > 1.5 } check_variable = { ATCM_trough < -0.5 } } }
+		set_variable = { ATCM_tick = 1 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ATCM_peak > 0.75 } check_variable = { ATCM_trough < -0.25 } } }
+		set_variable = { ATCM_tick = 0.5 }
+	}
+	set_variable = { ATCM_tick2 = var:ATCM_tick }
+	multiply_variable = { ATCM_tick2 = 2 }
+	set_variable = { ATCM_tick3 = var:ATCM_tick }
+	multiply_variable = { ATCM_tick3 = 3 }
+	set_variable = { ATCM_pixels = 36 }
+	divide_variable = { ATCM_pixels = var:ATCM_tick }
+	set_variable = { ATCM_bar_1 = var:ATCM_cpi_1 }
+	multiply_variable = { ATCM_bar_1 = var:ATCM_pixels }
+	round_variable = ATCM_bar_1
+	add_to_variable = { ATCM_bar_1 = 37 }
+	set_variable = { ATCM_bar_2 = var:ATCM_cpi_2 }
+	multiply_variable = { ATCM_bar_2 = var:ATCM_pixels }
+	round_variable = ATCM_bar_2
+	add_to_variable = { ATCM_bar_2 = 37 }
+	set_variable = { ATCM_bar_3 = var:ATCM_cpi_3 }
+	multiply_variable = { ATCM_bar_3 = var:ATCM_pixels }
+	round_variable = ATCM_bar_3
+	add_to_variable = { ATCM_bar_3 = 37 }
+	set_variable = { ATCM_bar_4 = var:ATCM_cpi_4 }
+	multiply_variable = { ATCM_bar_4 = var:ATCM_pixels }
+	round_variable = ATCM_bar_4
+	add_to_variable = { ATCM_bar_4 = 37 }
+	set_variable = { ATCM_bar_5 = var:ATCM_cpi_5 }
+	multiply_variable = { ATCM_bar_5 = var:ATCM_pixels }
+	round_variable = ATCM_bar_5
+	add_to_variable = { ATCM_bar_5 = 37 }
+	set_variable = { ATCM_bar_6 = var:ATCM_cpi_6 }
+	multiply_variable = { ATCM_bar_6 = var:ATCM_pixels }
+	round_variable = ATCM_bar_6
+	add_to_variable = { ATCM_bar_6 = 37 }
+	set_variable = { ATCM_bar_7 = var:ATCM_cpi_7 }
+	multiply_variable = { ATCM_bar_7 = var:ATCM_pixels }
+	round_variable = ATCM_bar_7
+	add_to_variable = { ATCM_bar_7 = 37 }
+	set_variable = { ATCM_bar_8 = var:ATCM_cpi_8 }
+	multiply_variable = { ATCM_bar_8 = var:ATCM_pixels }
+	round_variable = ATCM_bar_8
+	add_to_variable = { ATCM_bar_8 = 37 }
+	set_variable = { ATCM_bar_9 = var:ATCM_cpi_9 }
+	multiply_variable = { ATCM_bar_9 = var:ATCM_pixels }
+	round_variable = ATCM_bar_9
+	add_to_variable = { ATCM_bar_9 = 37 }
+	set_variable = { ATCM_bar_10 = var:ATCM_cpi_10 }
+	multiply_variable = { ATCM_bar_10 = var:ATCM_pixels }
+	round_variable = ATCM_bar_10
+	add_to_variable = { ATCM_bar_10 = 37 }
+	set_variable = { ATCM_bar_11 = var:ATCM_cpi_11 }
+	multiply_variable = { ATCM_bar_11 = var:ATCM_pixels }
+	round_variable = ATCM_bar_11
+	add_to_variable = { ATCM_bar_11 = 37 }
+	set_variable = { ATCM_bar_12 = var:ATCM_cpi_12 }
+	multiply_variable = { ATCM_bar_12 = var:ATCM_pixels }
+	round_variable = ATCM_bar_12
+	add_to_variable = { ATCM_bar_12 = 37 }
+}
+
+# Called only by on_monthly, after posting the current budget. Slot 1 is newest.
+ATCM_close_prices = {
+	set_variable = { ATCM_last_vat = var:ATCM_vat_rate }
+	add_to_variable = { ATCM_cpi_months = 1 }
+	clamp_variable = { var = ATCM_cpi_months min = 0 max = 12 }
+	set_variable = { ATCM_cpi_12 = var:ATCM_cpi_11 }
+	set_variable = { ATCM_cpi_11 = var:ATCM_cpi_10 }
+	set_variable = { ATCM_cpi_10 = var:ATCM_cpi_9 }
+	set_variable = { ATCM_cpi_9 = var:ATCM_cpi_8 }
+	set_variable = { ATCM_cpi_8 = var:ATCM_cpi_7 }
+	set_variable = { ATCM_cpi_7 = var:ATCM_cpi_6 }
+	set_variable = { ATCM_cpi_6 = var:ATCM_cpi_5 }
+	set_variable = { ATCM_cpi_5 = var:ATCM_cpi_4 }
+	set_variable = { ATCM_cpi_4 = var:ATCM_cpi_3 }
+	set_variable = { ATCM_cpi_3 = var:ATCM_cpi_2 }
+	set_variable = { ATCM_cpi_2 = var:ATCM_cpi_1 }
+	set_variable = { ATCM_cpi_1 = var:ATCM_cpi_forecast }
+
+	ATCM_rebuild_prices = yes
+	set_variable = { ATCM_price_delta = var:ATCM_gold_index }
+	multiply_variable = { ATCM_price_delta = var:ATCM_cpi_1 }
+	divide_variable = { ATCM_price_delta = 100 }
+	add_to_variable = { ATCM_gold_index = var:ATCM_price_delta }
+	clamp_variable = { var = ATCM_gold_index min = 1 max = 100 }
+	ATCM_update_budget = yes
+}
+
 ATCM_economy_setup = {
+	ATCM_finance_init = yes
 	set_variable = { income = 0 }
 	set_variable = { expense = 0 }
 	set_variable = { mil_factories_income = THIS.num_of_military_factories }
@@ -10,10 +325,13 @@ ATCM_economy_setup = {
 	set_variable = { civ_factories_income = THIS.num_of_civilian_factories }
 	multiply_variable = { civ_factories_income = 25 }
 	add_to_variable = { income = var:civ_factories_income }
+	# Keep industrial receipts separate so changing a tax never taxes itself.
+	set_variable = { ATCM_population_k = 0 }
 	set_variable = { refineries_income = 0 }
 	for_each_scope_loop = {
 		array = controlled_states
 		PREV = {
+			add_to_variable = { ATCM_population_k = PREV.state_population_k }
 			add_to_variable = {
 				refineries_income = PREV.building_level@synthetic_refinery
 			}
@@ -121,6 +439,18 @@ ATCM_economy_setup = {
 	}
 	round_variable = policing_expense
 	add_to_variable = { expense = var:policing_expense }
+
+	set_variable = { ATCM_public_costs = var:expense }
+	# Thousands of deployed personnel at 500 USD per month, in tenths of a million.
+	set_variable = { military_personnel_k = THIS.deployed_total_manpower_k }
+	set_variable = { military_salary_expense = var:military_personnel_k }
+	multiply_variable = { military_salary_expense = 5 }
+	round_variable = military_salary_expense
+	divide_variable = { military_salary_expense = 10 }
+	add_to_variable = { expense = var:military_salary_expense }
+
+	set_variable = { ATCM_industry = var:income }
+	ATCM_update_budget = yes
 }
 
 ATCM_invest_factories = {

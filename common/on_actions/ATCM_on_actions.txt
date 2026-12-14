@@ -1,6 +1,19 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			# State ownership, industry and OOBs are available after country history.
+			every_country = {
+				limit = { NOT = { tag = WAL } }
+				ATCM_economy_setup = yes
+			}
+			if = {
+				limit = {
+					country_exists = RAS
+					country_exists = CHE
+					OR = { has_global_flag = FirstChechenWar has_global_flag = SecondChechenWar }
+				}
+				CHE = { ATCM_infowar_initialize = yes }
+			}
 			if = {
 				limit = { has_global_flag = FirstChechenWar country_exists = CHE }
 				CHE = { CHE_refresh_hq_effect = yes }
@@ -26,6 +39,7 @@ on_actions = {
 			round_variable = cash
 			divide_variable = { cash = 10 }
 			ATCM_ai_investments = yes
+			ATCM_close_prices = yes
 		}
 	}
 
@@ -105,6 +119,17 @@ on_actions = {
 
 	on_daily_CHE = {
 		effect = {
+			if = {
+				limit = {
+					country_exists = RAS
+					OR = {
+						has_global_flag = FirstChechenWar
+						has_global_flag = SecondChechenWar
+						has_completed_focus = CHE_antirussian_propaganda
+					}
+				}
+				ATCM_infowar_initialize = yes
+			}
 			if = {
 				limit = { has_global_flag = FirstChechenWar }
 				CHE_refresh_hq_effect = yes

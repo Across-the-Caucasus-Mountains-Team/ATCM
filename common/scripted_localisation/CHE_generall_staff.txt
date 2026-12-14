@@ -912,6 +912,10 @@ defined_text = {
 defined_text = {
 	name = GetCHEOpsRaidInfo
 	text = {
+		trigger = { has_country_flag = CHE_ops_raid_wait }
+		localization_key = "CHE_ops_raid_remaining"
+	}
+	text = {
 		trigger = { CHE_ops_prepared = yes }
 		localization_key = "CHE_ops_raid_prepared"
 	}
@@ -965,5 +969,27 @@ defined_text = {
 		trigger = { check_variable = { CHE_ops_region = 1 } }
 		localization_key = "CHE_ops_dagestan_progress"
 	}
-	text = { localization_key = "CHE_ops_ingushetia_progress" }
+	text = {
+		trigger = { check_variable = { CHE_ops_region = 2 } }
+		localization_key = "CHE_ops_ingushetia_progress"
+	}
+	text = { localization_key = "CHE_ops_stavropol_progress" }
+}
+
+defined_text = {
+	name = GetCHEOpsRecruitInfo
+	text = {
+		trigger = { has_country_flag = CHE_ops_recruit_wait }
+		localization_key = "CHE_ops_recruit_remaining"
+	}
+	text = { localization_key = "CHE_ops_recruit_info" }
+}
+
+defined_text = {
+	name = GetCHEOpsScoutInfo
+	text = {
+		trigger = { has_country_flag = CHE_ops_scout_wait }
+		localization_key = "CHE_ops_scout_remaining"
+	}
+	text = { localization_key = "CHE_ops_scout_info" }
 }

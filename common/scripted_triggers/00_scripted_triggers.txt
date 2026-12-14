@@ -833,3 +833,10 @@ RAS_grozny_airborne_operation_active = {
 	RAS_airborne_operation_active = yes
 	NOT = { has_country_flag = RAS_airport_landing_failed }
 }
+
+# Use the same threshold for the event description and the actual transfer.
+CHE_opposition_takes_north = {
+	tag = CHE
+	check_variable = { CHE_power_of_opposition_value > 60 }
+	11 = { is_owned_by = CHE }
+}
