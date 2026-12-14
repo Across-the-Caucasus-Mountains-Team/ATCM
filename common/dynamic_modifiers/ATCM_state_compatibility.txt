@@ -1,0 +1,29 @@
+# Resource losses last only as long as the state has resistance.
+sabotaged_resources = {
+	icon = GFX_modifiers_sabotaged_resource
+	remove_trigger = { ROOT = { has_resistance = no } }
+	temporary_state_resource_aluminium = sabotaged_aluminium
+	temporary_state_resource_chromium = sabotaged_chromium
+	temporary_state_resource_coal = sabotaged_coal
+	temporary_state_resource_oil = sabotaged_oil
+	temporary_state_resource_rubber = sabotaged_rubber
+	temporary_state_resource_steel = sabotaged_steel
+	temporary_state_resource_tungsten = sabotaged_tungsten
+}
+
+NORDIC_efficient_resource_extraction = {
+	icon = GFX_modifiers_generic_construction
+	enable = { always = yes }
+	state_resources_factor = 0.1
+}
+
+sp_land_stronghold_network_collapse_workers_drafted = {
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	enable = { always = yes }
+	state_production_speed_buildings_factor = -0.5
+	local_resources_factor = -0.5
+	industry_free_repair_factor = -0.5
+	industry_repair_factor = -0.5
+	repair_speed_rail_way_factor = -0.5
+	repair_speed_infrastructure_factor = -0.5
+}

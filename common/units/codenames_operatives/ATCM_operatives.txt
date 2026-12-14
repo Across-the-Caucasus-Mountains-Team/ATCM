@@ -1,0 +1,11 @@
+ATCM_OPERATIVE_NAMES = {
+	name = NAME_THEME_HISTORICAL_OPERATIVES
+	for_countries = { SAK TUR AZR ARM ABK RAS OST GOM CHE PER KAZ TKM ARS ADJ DAG CHI ING ADY KLM KBK KCC ISC }
+	type = codename
+	fallback_name = "Агент %d"
+	unique = {
+		"Янтарь" "Иней" "Орион" "Север" "Сокол" "Маяк" "Туман" "Ветер"
+		"Восход" "Волна" "Терек" "Рубин" "Каспий" "Буран" "Кедр" "Гранит"
+		"Кварц" "Сапфир" "Ирис" "Тополь" "Ладога" "Мрамор" "Гриф" "Зенит"
+	}
+}

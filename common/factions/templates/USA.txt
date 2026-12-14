@@ -1,0 +1,8 @@
+# Keep historical template identifiers resolvable for rules and existing saves.
+faction_template_usa_commonwealth = {
+	name = usa_commonwealth_faction
+	icon = GFX_faction_logo_generic_17
+	visible = { always = no }
+	manifest = faction_manifest_strength_in_unity
+	goals = { faction_goal_growing_the_faction faction_goal_industrial_expansion faction_goal_industrial_domination }
+}

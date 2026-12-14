@@ -56,7 +56,7 @@ SAK_CAV_01 =
 	division_types = { "cavalry" }
 
 	# Number reservation system will tie to another group.
-	#link_numbering_with = { GEO_INF_01 }
+	#link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Kavaleriyskaya Div."
 
@@ -89,7 +89,7 @@ SAK_MOT_01 =
 	division_types = { "motorized" }
 
 	# Number reservation system will tie to another group.
-	link_numbering_with = { GEO_INF_01 }
+	link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Motorizovannaya Div."
 
@@ -137,7 +137,7 @@ SAK_SAK_01 =
 	division_types = { "modern_armor" }
 
 	# Number reservation system will tie to another group.
-	#link_numbering_with = { GEO_INF_01 }
+	#link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Tankovaya Div."
 
@@ -170,7 +170,7 @@ SAK_MEC_01 =
 	division_types = { "mechanized"  }
 
 	# Number reservation system will tie to another group.
-	link_numbering_with = { GEO_INF_01 }
+	link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Motostrelkovaya Div."
 
@@ -218,7 +218,7 @@ SAK_GAR_01 =
 	division_types = { "infantry" }
 
 	# Number reservation system will tie to another group.
-	link_numbering_with = { GEO_INF_01 }
+	link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Strelkovaya Div."
 
@@ -266,7 +266,7 @@ SAK_MAR_01 =
 	division_types = { "marine" }
 
 	# Number reservation system will tie to another group.
-	#link_numbering_with = { GEO_INF_01 }
+	#link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Div. Morskoi Pekhoty"
 
@@ -299,7 +299,7 @@ SAK_MTN_01 =
 	division_types = { "mountaineers" }
 
 	# Number reservation system will tie to another group.
-	#link_numbering_with = { GEO_INF_01 }
+	#link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Gornostrelkovaya Div."
 
@@ -332,7 +332,7 @@ SAK_PAR_01 =
 	division_types = { "paratrooper" }
 
 	# Number reservation system will tie to another group.
-	#link_numbering_with = { GEO_INF_01 }
+	#link_numbering_with = { SAK_INF_01 }
 
 	fallback_name = "%dya Gruziyanska Vozdushno-Desantnaya Div."
 

@@ -15,7 +15,11 @@ script_enum_advisor_slot_type = {
 	political_advisor
 }
 
-script_enum_equipment_stat = {	
+script_enum_equipment_stat = {
+	submarine_carrier_size
+	max_strength_factor
+	carrier_surface_detection
+	carrier_sub_detection
 								#Viktors note for modders and future CDs: If you want to use a stat in the MIOs it has to be in the equipment category itself, not on the battalion level. So stuff like defense works because its contained within the equipment, but stuff like recon will not work because its owned by the battalion. Adding stuff like recon will not throw an error, but it will _not_ work. Moving stats to the equipment level from the bat-level might fix this if you are brave enough, but it is very risk and might break other stuff. Ive commented what is currently on the battalion level below and should not be used with MIOs.
 
 	default_morale 					#Cannot be used with MIOS
@@ -106,6 +110,8 @@ script_enum_production_stat = {
 }
 
 script_enum_equipment_category = {
+	anti_tank
+	support_ship
 	convoy
 	train
 	floating_harbor
@@ -145,6 +151,11 @@ script_enum_equipment_category = {
 }
 
 script_enum_equipment_bonus_type = {
+	atcm_air_spares
+	atcm_air_spares_1
+	brdm2_equipment
+	carrier
+	submarine
 	## This script enum contains all equipment types that can be used in equipment_bonus
 	## or in game/common/military_industrial_organization scripts.
 
@@ -189,37 +200,18 @@ script_enum_equipment_bonus_type = {
 	rocket
 	flame
 	land_cruiser
-	super_heavy_artillery_equipment
-	super_heavy_artillery_equipment_1
-	self_propelled_super_heavy_artillery_equipment
-	self_propelled_super_heavy_artillery_equipment_1
 	mothership_equipment
 	mothership_equipment_0
 	strat_bomber_intercontinental_equipment
 	strat_bomber_intercontinental_equipment_1
 
 	# Equipment archetypes & types
-	land_cruiser_chassis
-	land_cruiser_chassis_1
-	land_cruiser_equipment_1 #(No-NSB version)
 	infantry_equipment
 	towed_artillery_equipment
-	anti_air_equipment
-	anti_air_equipment_1
-	anti_air_equipment_2
-	anti_air_equipment_3
-	armored_car_equipment
-	gw_armored_car_equipment
-	armored_car_equipment_1
-	armored_car_equipment_2
-	armored_car_at_equipment
 	towed_artillery_equipment_1
 	towed_artillery_equipment_2
 	towed_artillery_equipment_3
 	towed_artillery_equipment_4
-	rocket_artillery_equipment
-	rocket_artillery_equipment_1
-	rocket_artillery_equipment_2
 	motorized_rocket_equipment
 	motorized_rocket_equipment_1
 	convoy_1
@@ -257,12 +249,8 @@ script_enum_equipment_bonus_type = {
 	railway_gun_equipment_1
 	super_heavy_railway_gun_equipment
 	super_heavy_railway_gun_equipment_1
-	modern_carrier
-	mega_carrier
 	support_equipment
 	support_equipment_1
-	modern_tank_chassis
-	modern_tank_chassis_1
 	train_equipment
 	train_equipment_1
 	train_equipment_2
@@ -323,17 +311,7 @@ script_enum_equipment_bonus_type = {
 	strat_bomber_equipment_2
 	strat_bomber_equipment_3
 	jet_strat_bomber_equipment_1
-	modern_tank_aa_chassis
-	modern_tank_artillery_chassis
-	modern_tank_destroyer_chassis
-	modern_tank_aa_chassis_1
-	modern_tank_artillery_chassis_1
-	modern_tank_destroyer_chassis_1
-	gw_tank_equipment
 	modern_tank_equipment_1
-	modern_tank_artillery_equipment_1
-	modern_tank_destroyer_equipment_1
-	modern_tank_aa_equipment_1
 	manpads_equipment
 	manpads_equipment_1
 	manpads_equipment_2

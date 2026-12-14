@@ -1,0 +1,40 @@
+# ATCM compatibility for the Caucasus scenarios
+faction_goal_growing_the_faction = {
+	name = ATCM_growing_the_faction
+	description = ATCM_growing_the_faction_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { num_faction_members < 3 }
+	completed = { num_faction_members > 2 }
+	complete_effect = {
+		add_faction_power_projection = 50
+		add_faction_initiative = 1
+	}
+	ai_will_do = { base = 1 }
+}
+faction_goal_unlock_research = {
+	name = ATCM_unlock_research
+	description = ATCM_unlock_research_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	visible = { FROM = { has_faction_research_unlocked = no } }
+	completed = { num_faction_members > 2 count_in_collection = { collection = { input = game:scope operators = { faction_members } name = FACTION_NAME } buildings = { industrial_complex } size > 9 } }
+	complete_effect = {
+		set_faction_research_unlocked = yes
+		add_faction_initiative = 1
+	}
+	ai_will_do = { base = 10 }
+}
+faction_goal_unlock_military = {
+	name = ATCM_unlock_military
+	description = ATCM_unlock_military_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	visible = { FROM = { has_faction_military_unlocked = no } }
+	completed = { num_faction_members > 2 count_in_collection = { collection = { input = game:scope operators = { faction_members } name = FACTION_NAME } buildings = { arms_factory } size > 5 } }
+	complete_effect = {
+		set_faction_military_unlocked = yes
+		add_faction_initiative = 1
+	}
+	ai_will_do = { base = 10 }
+}

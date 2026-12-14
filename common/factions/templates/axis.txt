@@ -1,0 +1,15 @@
+# Keep historical template identifiers resolvable for rules and existing saves.
+faction_template_axis = {
+	name = Axis
+	icon = GFX_faction_logo_axis
+	visible = { always = no }
+	manifest = faction_manifest_strength_in_unity
+	goals = { faction_goal_growing_the_faction faction_goal_industrial_expansion faction_goal_industrial_domination }
+}
+faction_template_GER_mitteleuropa_alliance = {
+	name = GER_mitteleuropa_alliance
+	icon = GFX_faction_logo_eu
+	visible = { always = no }
+	manifest = faction_manifest_strength_in_unity
+	goals = { faction_goal_growing_the_faction faction_goal_industrial_expansion faction_goal_industrial_domination }
+}

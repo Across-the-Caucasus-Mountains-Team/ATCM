@@ -1,0 +1,108 @@
+# ATCM compatibility for the Caucasus scenarios
+atcm_theater_north = {
+	name = atcm_theater_north
+	regions = { 4 5 6 7 8 9 10 13 14 }
+	cancel = { has_war = no }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = yes
+			OR = { original_tag = RAS original_tag = CHE original_tag = CHI original_tag = DAG original_tag = ING original_tag = KCC original_tag = KBK original_tag = OST original_tag = ISC }
+		}
+		modifier = {
+			add = 2
+			OR = { has_war_with = RAS has_war_with = CHE has_war_with = CHI has_war_with = DAG has_war_with = ING has_war_with = KCC has_war_with = KBK has_war_with = OST has_war_with = ISC }
+		}
+	}
+}
+
+atcm_theater_steppe = {
+	name = atcm_theater_steppe
+	regions = { 11 12 15 16 }
+	cancel = { has_war = no }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = yes
+			OR = { original_tag = KLM original_tag = ADY original_tag = RAS }
+		}
+		modifier = {
+			add = 2
+			OR = { has_war_with = KLM has_war_with = ADY has_war_with = RAS }
+		}
+	}
+}
+
+atcm_theater_west = {
+	name = atcm_theater_west
+	regions = { 17 18 19 20 21 22 23 24 25 }
+	cancel = { has_war = no }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = yes
+			OR = { original_tag = SAK original_tag = GOM original_tag = ABK original_tag = ADJ }
+		}
+		modifier = {
+			add = 2
+			OR = { has_war_with = SAK has_war_with = GOM has_war_with = ABK has_war_with = ADJ }
+		}
+	}
+}
+
+atcm_theater_east = {
+	name = atcm_theater_east
+	regions = { 27 29 30 31 32 33 34 35 36 37 38 39 }
+	cancel = { has_war = no }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = yes
+			OR = { original_tag = ARM original_tag = AZR original_tag = ARS }
+		}
+		modifier = {
+			add = 2
+			OR = { has_war_with = ARM has_war_with = AZR has_war_with = ARS }
+		}
+	}
+}
+
+atcm_theater_south = {
+	name = atcm_theater_south
+	regions = { 26 28 }
+	cancel = { has_war = no }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = yes
+			OR = { original_tag = PER original_tag = TUR }
+		}
+		modifier = {
+			add = 2
+			OR = { has_war_with = PER has_war_with = TUR }
+		}
+	}
+}
+
+atcm_theater_central_asia = {
+	name = atcm_theater_central_asia
+	regions = { 3 }
+	cancel = { has_war = no }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = yes
+			OR = { original_tag = KAZ original_tag = TKM }
+		}
+		modifier = {
+			add = 2
+			OR = { has_war_with = KAZ has_war_with = TKM }
+		}
+	}
+}

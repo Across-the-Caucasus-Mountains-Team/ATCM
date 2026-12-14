@@ -1,0 +1,21 @@
+# ATCM compatibility for the Caucasus scenarios
+faction_manifest_strength_in_unity = {
+	name = ATCM_unity
+	description = ATCM_unity_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount = 5
+		completed_amount_collection = {
+			input = game:scope
+			operators = { faction_members }
+			name = COLLECTION_FACTION_MEMBERS
+		}
+		scale = { trade_opinion_factor = 0.20 }
+		progress_sections = {
+			manifest_fulfilled = {
+				min = 1.0
+				modifier = { political_power_factor = 0.1 }
+			}
+		}
+	}
+}

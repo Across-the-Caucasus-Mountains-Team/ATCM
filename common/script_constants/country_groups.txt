@@ -1,0 +1,13 @@
+# Preserve the group keys expected by game scripts. CHI is a Caucasus tag.
+country_groups = {
+	schema = {
+		any_key = yes
+		array = country
+	}
+
+	nordics = { }
+	continental_europe_1936 = { }
+	literally_china = { }
+	chinese_warlords = { }
+	islamic_world = { AZR DAG KAZ KBK PER TUR }
+}

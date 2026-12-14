@@ -1,0 +1,85 @@
+# ATCM agency defaults. CHI has no connection to the vanilla China agency.
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_sov
+	names = { "КГБ" }
+	available = { original_tag = RAS has_government = communism }
+	default = { tag = RAS has_government = communism }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_tur
+	names = { "MİT" }
+	available = { original_tag = TUR }
+	default = { tag = TUR }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_PER_savak
+	names = { "VAJA" }
+	available = { original_tag = PER }
+	default = { tag = PER }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_1
+	names = { "Ладья" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_2
+	names = { "Башня" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_3
+	names = { "Гюрза" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_4
+	names = { "Олень" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_5
+	names = { "Барс" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_6
+	names = { "Стрела" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_7
+	names = { "Лев" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_8
+	names = { "Беркут" }
+	available = { always = yes }
+	default = { always = yes }
+}
+
+intelligence_agency = {
+	picture = GFX_intelligence_agency_logo_generic_9
+	names = { "Серп и молот" }
+	available = { has_government = communism }
+	default = { always = yes }
+}

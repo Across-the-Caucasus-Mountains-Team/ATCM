@@ -1,0 +1,15 @@
+# Keep historical template identifiers resolvable for rules and existing saves.
+faction_template_chinese_united_front = {
+	name = chinese_united_front
+	icon = GFX_faction_logo_chinese_united_front
+	visible = { always = no }
+	manifest = faction_manifest_strength_in_unity
+	goals = { faction_goal_growing_the_faction faction_goal_industrial_expansion faction_goal_industrial_domination }
+}
+faction_template_wang_front = {
+	name = faction_template_wang_front
+	icon = GFX_faction_logo_chinese_united_front
+	visible = { always = no }
+	manifest = faction_manifest_strength_in_unity
+	goals = { faction_goal_growing_the_faction faction_goal_industrial_expansion faction_goal_industrial_domination }
+}

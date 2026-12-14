@@ -1,0 +1,27 @@
+# ATCM compatibility for the Caucasus scenarios
+faction_goal_a_large_faction = {
+	name = ATCM_a_large_faction
+	description = ATCM_a_large_faction_desc
+	category = medium_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { num_faction_members > 2 }
+	completed = { num_faction_members > 4 }
+	complete_effect = {
+		add_faction_power_projection = 200
+		add_faction_initiative = 1
+	}
+	ai_will_do = { base = 1 }
+}
+faction_goal_industrial_expansion = {
+	name = ATCM_industrial_expansion
+	description = ATCM_industrial_expansion_desc
+	category = medium_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {  }
+	completed = { count_in_collection = { collection = { input = game:scope operators = { faction_members } name = FACTION_NAME } buildings = { industrial_complex } size > 24 } }
+	complete_effect = {
+		add_faction_power_projection = 200
+		add_faction_initiative = 1
+	}
+	ai_will_do = { base = 1 }
+}

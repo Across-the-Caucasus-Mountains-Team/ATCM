@@ -40,29 +40,6 @@ create_equipment_variant = {
     name = "Су-25"
     type = CAS_equipment_1
 }
-create_equipment_variant = {
-    name = "Ми-24"
-    type = atcm_attack_helicopter_equipment_2
-}
-create_equipment_variant = {
-    name = "Ми-8"
-    type = atcm_attack_helicopter_equipment_1
-}
-
-
-add_equipment_to_stockpile = {
-	type = atcm_attack_helicopter_equipment_1
-	variant_name = "Ми-8"
-	amount = 25
-	producer = RAS
-}
-add_equipment_to_stockpile = {
-	type = atcm_attack_helicopter_equipment_2
-	variant_name = "Ми-24"
-	amount = 15
-	producer = RAS
-}
-
 
 # Starting tech
  set_technology = {
@@ -126,6 +103,17 @@ add_equipment_to_stockpile = {
 	fighter1 = 1
 }
 
+# Issue the researched helicopter types directly, without duplicate variants.
+add_equipment_to_stockpile = {
+	type = atcm_attack_helicopter_equipment_1
+	amount = 25
+	producer = RAS
+}
+add_equipment_to_stockpile = {
+	type = atcm_attack_helicopter_equipment_2
+	amount = 15
+	producer = RAS
+}
 
 1991.1.1 = {
 	set_politics = {

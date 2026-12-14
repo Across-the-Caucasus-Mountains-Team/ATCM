@@ -1,0 +1,13 @@
+# The game calls this exact spelling before applying a new state penalty.
+clear_sabotaged_resources_if_necesary = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = sabotaged_resources } } }
+		clear_variable = sabotaged_aluminium
+		clear_variable = sabotaged_chromium
+		clear_variable = sabotaged_coal
+		clear_variable = sabotaged_oil
+		clear_variable = sabotaged_rubber
+		clear_variable = sabotaged_steel
+		clear_variable = sabotaged_tungsten
+	}
+}

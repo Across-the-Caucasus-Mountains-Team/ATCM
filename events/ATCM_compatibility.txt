@@ -1,0 +1,12 @@
+add_namespace = atcm_compat
+
+# Preserve the delayed research reward without the vanilla event namespace.
+country_event = {
+	id = atcm_compat.2
+	is_triggered_only = yes
+	hidden = yes
+	trigger = { NOT = { is_special_project_completed = sp:sp_nuclear_bomb } }
+	immediate = {
+		sp:sp_nuclear_bomb = { add_project_progress_ratio = 0.1 }
+	}
+}

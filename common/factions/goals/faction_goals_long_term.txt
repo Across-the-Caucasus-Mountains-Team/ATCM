@@ -1,0 +1,14 @@
+# ATCM compatibility for the Caucasus scenarios
+faction_goal_industrial_domination = {
+	name = ATCM_industrial_domination
+	description = ATCM_industrial_domination_desc
+	category = long_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = {  }
+	completed = { count_in_collection = { collection = { input = game:scope operators = { faction_members } name = FACTION_NAME } buildings = { industrial_complex arms_factory dockyard } size > 74 } }
+	complete_effect = {
+		add_faction_power_projection = 400
+		add_faction_initiative = 1
+	}
+	ai_will_do = { base = 1 }
+}
