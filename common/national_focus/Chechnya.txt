@@ -7743,7 +7743,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_after_first_chechen_war
-		icon = GFX_goal_unknown
+
 		x = 55
 		y = 0
 
@@ -7753,9 +7753,8 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
+		available = { NOT = { has_war_with = RAS } }
 
-		}
 
 		allow_branch = {
 			has_global_flag = AfterFirstChechenWar
@@ -7764,15 +7763,9 @@ completion_reward = {
 			}
 		}
 
-		bypass = {
-
-		}
-
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_stability = -0.075
@@ -7782,7 +7775,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_the_struggle_for_power_is_ignited
-		icon = GFX_goal_unknown
+
 		x = 0
 		y = 1
 		prerequisite = { focus = CHE_after_first_chechen_war }
@@ -7794,19 +7787,11 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_war_support = 0.05
@@ -7816,8 +7801,8 @@ completion_reward = {
 
 	focus = {
 		id = CHE_new_criminal_code
-		icon = GFX_goal_unknown
-		x = 2
+
+		x = 3
 		y = 1
 		prerequisite = { focus = CHE_after_first_chechen_war }
 		relative_position_id = CHE_after_first_chechen_war
@@ -7828,19 +7813,11 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_political_power = 25
@@ -7849,7 +7826,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_support_the_secular_line
-		icon = GFX_goal_unknown
+
 		x = 1
 		y = 2
 		prerequisite = { focus = CHE_the_struggle_for_power_is_ignited }
@@ -7862,29 +7839,21 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_war_support = 0.05
-			add_political_power = 25
+			add_stability = 0.03
+			add_political_power = 15
 		}
 	}
 
 	focus = {
 		id = CHE_support_the_islamic_alternative
-		icon = GFX_goal_unknown
+
 		x = -1
 		y = 2
 		prerequisite = { focus = CHE_the_struggle_for_power_is_ignited }
@@ -7897,29 +7866,21 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-			has_country_flag = OpenAccessInNextUpdates
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_war_support = 0.05
-			add_political_power = 25
+			add_war_support = 0.035
+			add_political_power = 35
 		}
 	}
 
 	focus = {
 		id = CHE_hold_new_elections
-		icon = GFX_goal_unknown
+
 		x = 0
 		y = 3
 		prerequisite = { focus = CHE_support_the_islamic_alternative focus = CHE_support_the_secular_line }
@@ -7930,19 +7891,11 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_stability = 0.05
@@ -7958,7 +7911,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_victory_of_mashadov
-		icon = GFX_goal_unknown
+
 		x = 0
 		y = 1
 		prerequisite = { focus = CHE_hold_new_elections}
@@ -7973,23 +7926,9 @@ completion_reward = {
             always = no
 		}
 
-		#offset = {
-			#x = -3
-			#y = 0
-			#trigger = {
-			#	has_completed_focus = CHE_victory_of_mashadov
-			#}
-		#}
-
-		bypass = {
-
-		}
-
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_stability = 0.035
@@ -8000,7 +7939,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_rename_grozny_to_dzohar
-		icon = GFX_goal_unknown
+
 		x = 4
 		y = 1
 		prerequisite = { focus = CHE_victory_of_mashadov}
@@ -8011,19 +7950,11 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_stability = 0.025
@@ -8038,7 +7969,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_unite_yesterday_enemies
-		icon = GFX_goal_unknown
+
 		x = 1
 		y = 1
 		prerequisite = { focus = CHE_victory_of_mashadov}
@@ -8049,19 +7980,11 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_stability = 0.025
@@ -8071,7 +7994,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_fulfill_their_demands
-		icon = GFX_goal_unknown
+
 		x = 0
 		y = 2
 		prerequisite = { focus = CHE_unite_yesterday_enemies}
@@ -8083,29 +8006,21 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_stability = 0.5
-			add_political_power = 25
+			add_stability = 0.045
+			add_political_power = -25
 		}
 	}
 
 	focus = {
 		id = CHE_fight_with_them
-		icon = GFX_goal_unknown
+
 		x = 2
 		y = 2
 		prerequisite = { focus = CHE_unite_yesterday_enemies}
@@ -8117,29 +8032,21 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_stability = 0.5
-			add_political_power = 25
+			add_stability = -0.025
+			add_political_power = 55
 		}
 	}
 
 	focus = {
 		id = CHE_trips_abroad
-		icon = GFX_goal_unknown
+
 		x = 1
 		y = 3
 		prerequisite = { focus = CHE_fulfill_their_demands focus = CHE_fight_with_them}
@@ -8150,62 +8057,47 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_stability = 0.5
-			add_political_power = 25
+			add_to_variable = { cash = 45 }
+			add_political_power = 10
 		}
 	}
 
 	focus = {
 		id = CHE_wahhabism_outlawed
-		icon = GFX_goal_unknown
+
 		x = 1
 		y = 4
 		prerequisite = { focus = CHE_trips_abroad }
 		relative_position_id = CHE_victory_of_mashadov
-		cost = 15
+		mutually_exclusive = { focus = CHE_community_accord }
+		cost = 21
 
 		ai_will_do = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_stability = 0.5
-			add_political_power = 25
+			add_war_support = 0.04
+			add_stability = -0.015
 		}
 	}
 
 	focus = {
 		id = CHE_rebuilidng_of_our_country
-		icon = GFX_goal_unknown
+
 		x = -2
 		y = 1
 		prerequisite = { focus = CHE_victory_of_mashadov}
@@ -8216,19 +8108,11 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = { }
 
 		completion_reward = {
 			add_stability = 0.015
@@ -8239,7 +8123,7 @@ completion_reward = {
 
 	focus = {
 		id = CHE_crime_issue
-		icon = GFX_goal_unknown
+
 		x = 0
 		y = 1
 		prerequisite = { focus = CHE_rebuilidng_of_our_country}
@@ -8250,23 +8134,574 @@ completion_reward = {
 			factor = 100
 		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
+		available = { NOT = { has_war_with = RAS } }
 
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = { }
-
 		completion_reward = {
-			add_stability = 0.5
-			add_political_power = 25
+			add_stability = 0.025
+			add_political_power = 15
 		}
 	}
+
+	focus = {
+		id = CHE_civil_register
+		x = 58
+		y = 2
+		cost = 21
+		prerequisite = { focus = CHE_new_criminal_code }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = CHE_property_court
+		x = 58
+		y = 3
+		cost = 30
+		prerequisite = { focus = CHE_civil_register }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_land_commission days = 365 }
+		}
+	}
+
+	focus = {
+		id = CHE_water_mains
+		x = 51
+		y = 6
+		cost = 30
+		prerequisite = { focus = CHE_rebuilidng_of_our_country }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_public_works days = 365 }
+		}
+	}
+
+	focus = {
+		id = CHE_school_term
+		x = 51
+		y = 7
+		cost = 35
+		prerequisite = { focus = CHE_water_mains }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_tech_bonus = { name = CHE_school_term bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CHE_missing_office
+		x = 53
+		y = 7
+		cost = 21
+		prerequisite = { focus = CHE_crime_issue }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = CHE_power_grid
+		x = 52
+		y = 8
+		cost = 45
+		prerequisite = { focus = CHE_school_term }
+		prerequisite = { focus = CHE_missing_office }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_stability = 0.025
+			add_to_variable = { cash = 35 }
+		}
+	}
+
+	focus = {
+		id = CHE_community_accord
+		x = 54
+		y = 8
+		cost = 21
+		prerequisite = { focus = CHE_trips_abroad }
+		mutually_exclusive = { focus = CHE_wahhabism_outlawed }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_stability = 0.035
+			add_political_power = -15
+		}
+	}
+
+
+	focus = {
+		id = CHE_district_congress
+		x = 54
+		y = 9
+		cost = 35
+		prerequisite = { focus = CHE_power_grid }
+		prerequisite = { focus = CHE_community_accord focus = CHE_wahhabism_outlawed }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_district_pact days = 540 }
+		}
+	}
+
+	focus = {
+		id = CHE_status_talks
+		x = 54
+		y = 10
+		cost = 30
+		prerequisite = { focus = CHE_district_congress }
+		available = { NOT = { has_war_with = RAS } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = CHE_trade_protocol
+		x = 53
+		y = 11
+		cost = 35
+		prerequisite = { focus = CHE_status_talks }
+		mutually_exclusive = { focus = CHE_status_mandate }
+		available = { NOT = { has_war_with = RAS } NOT = { has_global_flag = ATCM_second_war_announced } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_to_variable = { cash = 50 }
+		}
+	}
+
+	focus = {
+		id = CHE_status_mandate
+		x = 55
+		y = 11
+		cost = 35
+		prerequisite = { focus = CHE_status_talks }
+		mutually_exclusive = { focus = CHE_trade_protocol }
+		available = { NOT = { has_war_with = RAS } NOT = { has_global_flag = ATCM_second_war_announced } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = CHE_dagestan_crisis
+		x = 54
+		y = 12
+		cost = 21
+		prerequisite = { focus = CHE_trade_protocol focus = CHE_status_mandate }
+		available = { NOT = { has_war_with = RAS } NOT = { has_global_flag = ATCM_second_war_announced } exists = RAS is_subject = no RAS = { is_subject = no } NOT = { is_in_faction_with = RAS } has_global_flag = { flag = AfterFirstChechenWar days > 539 } }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			RAS = { country_event = { id = chechnya.101 hours = 1 } }
+		}
+	}
+
+	focus = {
+		id = CHE_joint_commission
+		x = 54
+		y = 13
+		cost = 35
+		prerequisite = { focus = CHE_dagestan_crisis }
+		available = { NOT = { has_war_with = RAS } NOT = { has_global_flag = ATCM_second_war_announced } has_country_flag = CHE_protocol_signed }
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_open_markets days = 730 }
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = CHE_second_war
+		x = 66
+		y = 0
+		cost = 5
+		allow_branch = { OR = { has_global_flag = AfterFirstChechenWar has_global_flag = SecondChechenWar } }
+		available = {
+			has_war_with = RAS
+			has_global_flag = SecondChechenWar
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_sw_martial days = 100 }
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = CHE_sw_commanders
+		x = 66
+		y = 1
+		cost = 7
+		prerequisite = { focus = CHE_second_war }
+		available = {
+			has_war_with = RAS
+			has_global_flag = SecondChechenWar
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_sw_command days = 120 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_terek
+		x = 63
+		y = 2
+		cost = 10
+		prerequisite = { focus = CHE_sw_commanders }
+		available = {
+			has_war_with = RAS
+			has_global_flag = SecondChechenWar
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = { limit = { controls_state = 131 } add_war_support = 0.03 }
+			else = { add_command_power = 10 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_reserve
+		x = 69
+		y = 2
+		cost = 10
+		prerequisite = { focus = CHE_sw_commanders }
+		available = {
+			has_war_with = RAS
+			has_global_flag = SecondChechenWar
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			add_manpower = 650
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = CHE_sw_gudermes
+		x = 63
+		y = 3
+		cost = 9
+		prerequisite = { focus = CHE_sw_terek }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 31 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 7335 }
+				add_command_power = 15
+			}
+			else = { army_experience = 5 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_capital
+		x = 69
+		y = 3
+		cost = 10
+		prerequisite = { focus = CHE_sw_reserve }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 21 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 10609 }
+				add_timed_idea = { idea = CHE_sw_garrison days = 75 }
+			}
+			else = { add_command_power = 10 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_argun
+		x = 63
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHE_sw_gudermes }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 45 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 6744 }
+				add_war_support = 0.025
+			}
+			else = { army_experience = 5 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_urus
+		x = 69
+		y = 4
+		cost = 10
+		prerequisite = { focus = CHE_sw_capital }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 45 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 2646 }
+				add_manpower = 350
+			}
+			else = { army_experience = 5 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_siege
+		x = 66
+		y = 5
+		cost = 10
+		prerequisite = { focus = CHE_sw_argun }
+		prerequisite = { focus = CHE_sw_urus }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 67 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 10609 }
+				add_war_support = 0.04
+			}
+			else = { army_experience = 8 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_khankala
+		x = 64
+		y = 6
+		cost = 8
+		prerequisite = { focus = CHE_sw_siege }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 77 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 10612 }
+				add_command_power = 15
+			}
+			else = { army_experience = 5 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_january
+		x = 68
+		y = 6
+		cost = 8
+		prerequisite = { focus = CHE_sw_siege }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 89 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 8778 }
+				add_manpower = 300
+			}
+			else = { army_experience = 5 }
+			if = {
+				limit = { controls_province = 6744 }
+				add_command_power = 10
+			}
+			else = { army_experience = 3 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_minutka
+		x = 64
+		y = 7
+		cost = 8
+		prerequisite = { focus = CHE_sw_khankala }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 97 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 9186 }
+				add_war_support = 0.03
+			}
+			else = { army_experience = 5 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_january_end
+		x = 66
+		y = 8
+		cost = 8
+		prerequisite = { focus = CHE_sw_minutka }
+		prerequisite = { focus = CHE_sw_january }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 109 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 10609 }
+				add_command_power = 20
+			}
+			else = { army_experience = 12 }
+			if = { limit = { has_idea = CHE_sw_garrison NOT = { controls_province = 10609 } } remove_ideas = CHE_sw_garrison }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_gorge
+		x = 66
+		y = 9
+		cost = 10
+		prerequisite = { focus = CHE_sw_january_end }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 119 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_sw_south days = 80 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_shatoy
+		x = 64
+		y = 10
+		cost = 9
+		prerequisite = { focus = CHE_sw_gorge }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 133 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 2481 }
+				add_command_power = 15
+			}
+			else = { army_experience = 7 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_ulus
+		x = 68
+		y = 10
+		cost = 9
+		prerequisite = { focus = CHE_sw_gorge }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 133 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			army_experience = 10
+			add_command_power = 5
+		}
+	}
+
+	focus = {
+		id = CHE_sw_komsomol
+		x = 66
+		y = 11
+		cost = 14
+		prerequisite = { focus = CHE_sw_shatoy }
+		prerequisite = { focus = CHE_sw_ulus }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 150 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 15750 }
+				add_war_support = 0.035
+			}
+			else = { army_experience = 8 }
+		}
+	}
+
+	focus = {
+		id = CHE_sw_long_war
+		x = 66
+		y = 12
+		cost = 14
+		prerequisite = { focus = CHE_sw_komsomol }
+		available = {
+			has_war_with = RAS
+			has_global_flag = { flag = SecondChechenWar days > 164 }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			add_timed_idea = { idea = CHE_sw_protracted days = 180 }
+			add_command_power = 15
+		}
+	}
+
 }

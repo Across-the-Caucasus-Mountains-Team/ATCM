@@ -2392,3 +2392,72 @@ CHE_azerbaijan_influence_decision = {
 		}
 	}
 }
+
+CHE_rebuilding_country = {
+
+	CHE_grozny_works = {
+		allowed = { original_tag = CHE }
+		visible = { has_completed_focus = CHE_rebuilidng_of_our_country }
+		available = {
+			NOT = { has_war_with = RAS }
+			owns_state = 21
+			controls_state = 21
+			check_variable = { var = cash value = 45 compare = greater_than_or_equals }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = { cash = 45 }
+			21 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant = yes }
+			}
+			hidden_effect = { ATCM_economy_setup = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	CHE_argun_works = {
+		allowed = { original_tag = CHE }
+		visible = { has_completed_focus = CHE_rebuilidng_of_our_country }
+		available = {
+			NOT = { has_war_with = RAS }
+			owns_state = 134
+			controls_state = 134
+			check_variable = { var = cash value = 35 compare = greater_than_or_equals }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = { cash = 35 }
+			134 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant = yes }
+			}
+			hidden_effect = { ATCM_economy_setup = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	CHE_gudermes_works = {
+		allowed = { original_tag = CHE }
+		visible = { has_completed_focus = CHE_rebuilidng_of_our_country }
+		available = {
+			NOT = { has_war_with = RAS }
+			owns_state = 16
+			controls_state = 16
+			check_variable = { var = cash value = 40 compare = greater_than_or_equals }
+		}
+		cost = 15
+		fire_only_once = yes
+		complete_effect = {
+			subtract_from_variable = { cash = 40 }
+			16 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant = yes }
+			}
+			hidden_effect = { ATCM_economy_setup = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

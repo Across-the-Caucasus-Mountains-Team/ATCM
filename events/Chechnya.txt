@@ -2613,3 +2613,52 @@ country_event = {
 	trigger = { tag = CHE }
 	option = { name = chechnya.100.a }
 }
+
+country_event = {
+	id = chechnya.101
+	title = chechnya.101.t
+	desc = chechnya.101.d
+	is_triggered_only = yes
+	trigger = {
+		tag = RAS
+		exists = CHE
+		has_global_flag = AfterFirstChechenWar
+		NOT = { has_war_with = CHE }
+		NOT = { has_global_flag = ATCM_second_war_announced }
+	}
+	option = {
+		name = chechnya.101.a
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 5 CHE = { has_completed_focus = CHE_trade_protocol } }
+			modifier = { factor = 0 is_historical_focus_on = yes NOT = { has_non_aggression_pact_with = CHE } is_subject = no CHE = { is_subject = no } NOT = { is_in_faction_with = CHE } }
+		}
+		add_political_power = 25
+		CHE = {
+			set_country_flag = CHE_protocol_signed
+			country_event = { id = chechnya.102 hours = 1 }
+		}
+	}
+	option = {
+		name = chechnya.101.b
+		trigger = {
+			is_subject = no
+			CHE = { is_subject = no }
+			NOT = { is_in_faction_with = CHE }
+			NOT = { has_non_aggression_pact_with = CHE }
+			NOT = { has_war_with = CHE }
+			NOT = { has_global_flag = ATCM_second_war_announced }
+		}
+		ai_chance = { factor = 80 }
+		declare_war_on = { target = CHE type = annex_everything }
+	}
+}
+
+country_event = {
+	id = chechnya.102
+	title = chechnya.102.t
+	desc = chechnya.102.d
+	is_triggered_only = yes
+	trigger = { tag = CHE NOT = { has_war_with = RAS } }
+	option = { name = chechnya.102.a add_stability = 0.025 }
+}
