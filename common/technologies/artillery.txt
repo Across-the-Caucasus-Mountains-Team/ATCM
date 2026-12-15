@@ -155,10 +155,9 @@ technologies = {
 	}
 
 	sau_artillery = {
-
-		enable_equipments = {
-
-		}
+		show_equipment_icon = yes
+		enable_equipments = { sau_equipment_0 }
+		enable_subunits = { sau_brigade }
 
 
 		path = {
@@ -182,10 +181,8 @@ technologies = {
 	}
 
 	sau_artillery_1 = {
-
-		enable_equipments = {
-
-		}
+		show_equipment_icon = yes
+		enable_equipments = { sau_equipment_1 }
 
 
 		path = {
@@ -209,10 +206,8 @@ technologies = {
 	}
 
 	sau_artillery_2 = {
-
-		enable_equipments = {
-
-		}
+		show_equipment_icon = yes
+		enable_equipments = { sau_equipment_2 }
 
 
 			path = {
@@ -236,10 +231,8 @@ technologies = {
 	}
 
 	sau_artillery_3 = {
-
-		enable_equipments = {
-
-		}
+		show_equipment_icon = yes
+		enable_equipments = { sau_equipment_3 }
 
 
 			path = {
@@ -263,10 +256,8 @@ technologies = {
 	}
 
 	sau_artillery_4 = {
-
-		enable_equipments = {
-
-		}
+		show_equipment_icon = yes
+		enable_equipments = { sau_equipment_4 }
 
 
 		research_cost = 1.5

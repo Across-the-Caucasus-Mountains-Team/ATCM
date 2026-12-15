@@ -54,6 +54,14 @@ ATCM_finance_init = {
 # Values are in percentage points. Opening history and GUI refreshes never advance time.
 ATCM_order_init = {
 	if = {
+		limit = { NOT = { has_variable = ATCM_corruption_days_left } }
+		set_variable = { ATCM_corruption_days_left = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = ATCM_crime_days_left } }
+		set_variable = { ATCM_crime_days_left = 0 }
+	}
+	if = {
 		limit = { NOT = { has_variable = ATCM_corruption } }
 		set_variable = { ATCM_corruption = 30 }
 	}
@@ -75,14 +83,14 @@ ATCM_order_update = {
 	# Percent values for the top bar and fractional values for modifiers.
 	set_variable = { ATCM_tax_loss_pct = var:ATCM_corruption }
 	multiply_variable = { ATCM_tax_loss_pct = 0.2 }
-	set_variable = { ATCM_pp_loss_pct = var:ATCM_corruption }
-	multiply_variable = { ATCM_pp_loss_pct = 0.1 }
+	set_variable = { ATCM_pp_bonus_pct = var:ATCM_corruption }
+	multiply_variable = { ATCM_pp_bonus_pct = 0.1 }
 	set_variable = { ATCM_stab_loss_pct = var:ATCM_crime }
 	multiply_variable = { ATCM_stab_loss_pct = 0.2 }
 	set_variable = { ATCM_output_loss_pct = var:ATCM_crime }
 	multiply_variable = { ATCM_output_loss_pct = 0.1 }
-	set_variable = { ATCM_corruption_pp = var:ATCM_pp_loss_pct }
-	multiply_variable = { ATCM_corruption_pp = -0.01 }
+	set_variable = { ATCM_corruption_pp = var:ATCM_pp_bonus_pct }
+	multiply_variable = { ATCM_corruption_pp = 0.01 }
 	set_variable = { ATCM_tax_loss = var:ATCM_tax_loss_pct }
 	multiply_variable = { ATCM_tax_loss = 0.01 }
 	set_variable = { ATCM_tax_collection = 1 }

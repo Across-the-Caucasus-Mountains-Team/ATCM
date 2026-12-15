@@ -151,6 +151,14 @@ on_actions = {
 	on_daily = {
 		effect = {
 			if = {
+				limit = { has_variable = ATCM_corruption_days_left check_variable = { ATCM_corruption_days_left > 0 } }
+				subtract_from_variable = { ATCM_corruption_days_left = 1 }
+			}
+			if = {
+				limit = { has_variable = ATCM_crime_days_left check_variable = { ATCM_crime_days_left > 0 } }
+				subtract_from_variable = { ATCM_crime_days_left = 1 }
+			}
+			if = {
 				limit = {
 					has_global_flag = CHE_georgia_war_news_active
 					NOT = { CHE = { has_war_with = SAK } }

@@ -81,7 +81,7 @@ sub_units = {
 
 
 		abbreviation = "RART"
-		sprite = artillery
+		sprite = "ATCM_bm21"
 		map_icon_category = infantry
 		priority = 1199
 		ai_priority = 90
@@ -155,5 +155,44 @@ sub_units = {
 		fort = { attack = 0.05 }
 		river = { attack = -0.15 movement = -0.20 }
 		amphibious = { attack = -0.45 }
+	}
+	sau_brigade = {
+
+		abbreviation = "SPAR"
+		sprite = "ATCM_2s1"
+		map_icon_category = armored
+		priority = 1200
+		ai_priority = 100
+		active = no
+		is_artillery_brigade = yes
+		type = { motorized artillery }
+		group = mobile_combat_support
+		categories = { category_army category_line_artillery category_artillery category_mobile_and_mobile_combat_sup }
+		combat_width = 3
+		transport = sau_equipment
+
+		essential = { sau_equipment }
+		manpower = 120
+
+		need = {
+			sau_equipment = 12
+			infantry_equipment = 20
+			uniform_equipment = 120
+			bulletproof_vests_equipment = 35
+			support_equipment = 12
+		}
+		max_strength = 3.5
+		max_organisation = 10
+		default_morale = 0.10
+		training_time = 120
+		weight = 0.65
+		supply_consumption = 0.3
+		forest = { attack = -0.15 movement = -0.30 }
+		hills = { movement = -0.15 }
+		mountain = { attack = -0.10 movement = -0.35 }
+		marsh = { attack = -0.20 movement = -0.40 }
+		fort = { attack = 0.10 }
+		river = { attack = -0.15 movement = -0.20 }
+		amphibious = { attack = -0.40 }
 	}
 }

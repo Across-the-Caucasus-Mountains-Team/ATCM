@@ -45,8 +45,9 @@ guiTypes = {
 			name = "Background"
 			spriteType = "GFX_mini_tooltip"
 		}
-		iconType = {
+		buttonType = {
 			name = "corruption_icon"
+			clicksound = click_ok
 			position = { x = 1 y = 0 }
 			spriteType = "GFX_ATCM_corruption_small"
 			pdx_tooltip = "ATCM_corruption_tt"
@@ -71,8 +72,9 @@ guiTypes = {
 			name = "Background"
 			spriteType = "GFX_mini_tooltip"
 		}
-		iconType = {
+		buttonType = {
 			name = "crime_icon"
+			clicksound = click_ok
 			position = { x = 1 y = 0 }
 			spriteType = "GFX_ATCM_crime_small"
 			pdx_tooltip = "ATCM_crime_tt"

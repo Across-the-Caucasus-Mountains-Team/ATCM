@@ -1,0 +1,30 @@
+objectTypes = {
+	pdxmesh = {
+		name = "ATCM_2s1_mesh"
+		file = "gfx/models/units/atcm_2s1/atcm_2s1.mesh"
+		animation = { id = "idle" type = "ATCM_2s1_idle_animation" }
+		animation = { id = "move" type = "ATCM_2s1_move_animation" }
+		animation = { id = "retreat" type = "ATCM_2s1_retreat_animation" }
+		animation = { id = "attack" type = "ATCM_2s1_attack_animation" }
+		animation = { id = "defend" type = "ATCM_2s1_defend_animation" }
+		animation = { id = "support_attack" type = "ATCM_2s1_support_attack_animation" }
+		animation = { id = "training" type = "ATCM_2s1_training_animation" }
+		animation = { id = "death" type = "ATCM_2s1_death_animation" }
+		meshsettings = {
+			name = "ATCM_2S1Shape"
+			index = 0
+			texture_diffuse = "atcm_2s1_diffuse.dds"
+			texture_normal = "atcm_2s1_normal.dds"
+			texture_specular = "atcm_2s1_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+		meshsettings = {
+			name = "ATCM_2S1Shape"
+			index = 1
+			texture_diffuse = "atcm_2s1a_tracks_diffuse.dds"
+			texture_normal = "atcm_2s1a_tracks_normal.dds"
+			texture_specular = "atcm_2s1a_tracks_specular.dds"
+			shader = "PdxMeshAdvancedAnim"
+		}
+	}
+}

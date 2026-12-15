@@ -49,3 +49,33 @@ defined_text = {
 		localization_key = investment_funds_insufficient
 	}
 }
+
+defined_text = {
+	name = ATCMCorruptionAction
+	text = {
+		trigger = { NOT = { check_variable = { ATCM_corruption < 100 } } }
+		localization_key = ATCM_corruption_full
+	}
+	text = {
+		trigger = { check_variable = { ATCM_corruption_days_left > 0 } }
+		localization_key = ATCM_corruption_wait
+	}
+	text = { localization_key = ATCM_order_ready }
+}
+
+defined_text = {
+	name = ATCMCrimeAction
+	text = {
+		trigger = { NOT = { check_variable = { ATCM_crime > 0 } } }
+		localization_key = ATCM_crime_zero
+	}
+	text = {
+		trigger = { check_variable = { ATCM_crime_days_left > 0 } }
+		localization_key = ATCM_crime_wait
+	}
+	text = {
+		trigger = { has_political_power < 30 }
+		localization_key = ATCM_crime_no_pp
+	}
+	text = { localization_key = ATCM_order_ready }
+}

@@ -5,6 +5,27 @@ scripted_gui = {
 		context_type = player_context
 		parent_window_token = top_bar
 		visible = { NOT = { tag = WAL } }
+		triggers = {
+			corruption_icon_click_enabled = {
+				check_variable = { ATCM_corruption < 100 }
+				NOT = { check_variable = { ATCM_corruption_days_left > 0 } }
+			}
+		}
+		effects = {
+			corruption_icon_right_click = { }
+			corruption_icon_click = {
+				if = {
+					limit = {
+						check_variable = { ATCM_corruption < 100 }
+						NOT = { check_variable = { ATCM_corruption_days_left > 0 } }
+					}
+					add_to_variable = { ATCM_corruption = 1 }
+					add_political_power = 35
+					set_variable = { ATCM_corruption_days_left = 30 }
+					ATCM_economy_setup = yes
+				}
+			}
+		}
 	}
 
 	ATCM_crime_topbar_gui = {
@@ -12,6 +33,29 @@ scripted_gui = {
 		context_type = player_context
 		parent_window_token = top_bar
 		visible = { NOT = { tag = WAL } }
+		triggers = {
+			crime_icon_click_enabled = {
+				check_variable = { ATCM_crime > 0 }
+				NOT = { has_political_power < 30 }
+				NOT = { check_variable = { ATCM_crime_days_left > 0 } }
+			}
+		}
+		effects = {
+			crime_icon_click = { }
+			crime_icon_right_click = {
+				if = {
+					limit = {
+						check_variable = { ATCM_crime > 0 }
+						NOT = { has_political_power < 30 }
+						NOT = { check_variable = { ATCM_crime_days_left > 0 } }
+					}
+					subtract_from_variable = { ATCM_crime = 1 }
+					add_political_power = -30
+					set_variable = { ATCM_crime_days_left = 30 }
+					ATCM_order_update = yes
+				}
+			}
+		}
 	}
 
 	economy_button_window_sg = {
