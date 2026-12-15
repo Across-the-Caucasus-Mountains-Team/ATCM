@@ -32,6 +32,8 @@ on_actions = {
 
 	on_monthly = {
 		effect = {
+			ATCM_order_init = yes
+			add_to_variable = { ATCM_crime = var:ATCM_crime_growth }
 			ATCM_economy_setup = yes
 			add_to_variable = { cash = var:income }
 			subtract_from_variable = { cash = var:expense }

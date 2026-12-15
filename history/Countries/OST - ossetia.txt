@@ -71,6 +71,8 @@ add_ideas = {
 		regular_policing
 	}
 	set_country_flag = ATCM_finance_started
+	set_variable = { ATCM_corruption = 28 }
+	set_variable = { ATCM_crime = 25 }
 	# Scenario estimates. Annual non-industrial output in thousand USD per resident.
 	set_variable = { ATCM_output_pc = 1.3 }
 	set_variable = { ATCM_domestic = 12 }
@@ -106,6 +108,8 @@ add_ideas = {
 # Opening budget, in-game estimates. CPI slot 1 is December 1995.
 1996.1.1 = {
 	set_country_flag = ATCM_finance_started
+	set_variable = { ATCM_corruption = 41 }
+	set_variable = { ATCM_crime = 38 }
 	# Scenario estimates. Annual non-industrial output in thousand USD per resident.
 	set_variable = { ATCM_output_pc = 0.95 }
 	set_variable = { ATCM_domestic = 26 }

@@ -51,9 +51,59 @@ ATCM_finance_init = {
 	}
 }
 
+# Values are in percentage points. Opening history and GUI refreshes never advance time.
+ATCM_order_init = {
+	if = {
+		limit = { NOT = { has_variable = ATCM_corruption } }
+		set_variable = { ATCM_corruption = 30 }
+	}
+	if = {
+		limit = { NOT = { has_variable = ATCM_crime } }
+		set_variable = { ATCM_crime = 25 }
+	}
+	set_variable = { ATCM_crime_growth = 0 }
+	if = {
+		limit = { tag = RAS has_idea = RAS_big_criminality check_variable = { ATCM_crime < 100 } }
+		set_variable = { ATCM_crime_growth = 1 }
+	}
+}
+
+ATCM_order_update = {
+	ATCM_order_init = yes
+	clamp_variable = { var = ATCM_corruption min = 0 max = 100 }
+	clamp_variable = { var = ATCM_crime min = 0 max = 100 }
+	# Percent values for the top bar and fractional values for modifiers.
+	set_variable = { ATCM_tax_loss_pct = var:ATCM_corruption }
+	multiply_variable = { ATCM_tax_loss_pct = 0.2 }
+	set_variable = { ATCM_pp_loss_pct = var:ATCM_corruption }
+	multiply_variable = { ATCM_pp_loss_pct = 0.1 }
+	set_variable = { ATCM_stab_loss_pct = var:ATCM_crime }
+	multiply_variable = { ATCM_stab_loss_pct = 0.2 }
+	set_variable = { ATCM_output_loss_pct = var:ATCM_crime }
+	multiply_variable = { ATCM_output_loss_pct = 0.1 }
+	set_variable = { ATCM_corruption_pp = var:ATCM_pp_loss_pct }
+	multiply_variable = { ATCM_corruption_pp = -0.01 }
+	set_variable = { ATCM_tax_loss = var:ATCM_tax_loss_pct }
+	multiply_variable = { ATCM_tax_loss = 0.01 }
+	set_variable = { ATCM_tax_collection = 1 }
+	subtract_from_variable = { ATCM_tax_collection = var:ATCM_tax_loss }
+	set_variable = { ATCM_crime_stability = var:ATCM_stab_loss_pct }
+	multiply_variable = { ATCM_crime_stability = -0.01 }
+	set_variable = { ATCM_crime_output = var:ATCM_output_loss_pct }
+	multiply_variable = { ATCM_crime_output = -0.01 }
+	if = {
+		limit = {
+			NOT = { tag = WAL }
+			NOT = { has_dynamic_modifier = { modifier = ATCM_public_order } }
+		}
+		add_dynamic_modifier = { modifier = ATCM_public_order }
+	}
+}
+
 # The three bases represent wages, consumption and taxable industrial profit.
 # Apply the rate after scaling down to keep the arithmetic within the game limit.
 ATCM_update_budget = {
+	ATCM_order_update = yes
 	set_variable = { ATCM_wages = var:ATCM_population_k }
 	divide_variable = { ATCM_wages = 20 }
 	set_variable = { ATCM_consumption = var:ATCM_wages }
@@ -65,6 +115,7 @@ ATCM_update_budget = {
 	set_variable = { ATCM_pit_income = var:ATCM_wages }
 	multiply_variable = { ATCM_pit_income = var:ATCM_pit_rate }
 	divide_variable = { ATCM_pit_income = 100 }
+	multiply_variable = { ATCM_pit_income = var:ATCM_tax_collection }
 	multiply_variable = { ATCM_pit_income = 10 }
 	round_variable = ATCM_pit_income
 	divide_variable = { ATCM_pit_income = 10 }
@@ -72,6 +123,7 @@ ATCM_update_budget = {
 	set_variable = { ATCM_vat_income = var:ATCM_consumption }
 	multiply_variable = { ATCM_vat_income = var:ATCM_vat_rate }
 	divide_variable = { ATCM_vat_income = 100 }
+	multiply_variable = { ATCM_vat_income = var:ATCM_tax_collection }
 	multiply_variable = { ATCM_vat_income = 10 }
 	round_variable = ATCM_vat_income
 	divide_variable = { ATCM_vat_income = 10 }
@@ -79,6 +131,7 @@ ATCM_update_budget = {
 	set_variable = { ATCM_business_income = var:ATCM_profit }
 	multiply_variable = { ATCM_business_income = var:ATCM_business_rate }
 	divide_variable = { ATCM_business_income = 100 }
+	multiply_variable = { ATCM_business_income = var:ATCM_tax_collection }
 	multiply_variable = { ATCM_business_income = 10 }
 	round_variable = ATCM_business_income
 	divide_variable = { ATCM_business_income = 10 }

@@ -94,4 +94,14 @@ spriteTypes = {
 		textureFile = "gfx/interface/scripted_guis/economy/finance_lot.png"
 		effectFile = "gfx/FX/buttonstate.lua"
 	}
+
+	spriteType = {
+		name = "GFX_ATCM_corruption_small"
+		textureFile = "gfx/interface/scripted_guis/corruption_small.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ATCM_crime_small"
+		textureFile = "gfx/interface/scripted_guis/criminality_small.dds"
+	}
 }

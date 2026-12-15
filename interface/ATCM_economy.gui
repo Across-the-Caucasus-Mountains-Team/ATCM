@@ -19,7 +19,7 @@ guiTypes = {
 
 		buttonType = {
 			name = "debt_button"
-			spriteType = "GFX_im_broke_bae_smol"
+			spriteType = "GFX_im_broke_bae_smol" 
 			position = { x = 5 y = 5 }
 			clicksound = click_close
 		}
@@ -34,6 +34,58 @@ guiTypes = {
 			format = left
 			Orientation = "UPPER_LEFT"
 			text = "[?cash]"
+		}
+	}
+
+	containerWindowType = {
+		name = "ATCM_corruption_topbar"
+		position = { x = 1049 y = 5 }
+		size = { width = 76 height = 30 }
+		background = {
+			name = "Background"
+			spriteType = "GFX_mini_tooltip"
+		}
+		iconType = {
+			name = "corruption_icon"
+			position = { x = 1 y = 0 }
+			spriteType = "GFX_ATCM_corruption_small"
+			pdx_tooltip = "ATCM_corruption_tt"
+		}
+		instantTextBoxType = {
+			name = "corruption_value"
+			position = { x = 30 y = 5 }
+			font = hoi_18mbs
+			maxWidth = 45
+			maxHeight = 20
+			format = center
+			text = "ATCM_corruption_value"
+			pdx_tooltip = "ATCM_corruption_tt"
+		}
+	}
+
+	containerWindowType = {
+		name = "ATCM_crime_topbar"
+		position = { x = 1128 y = 5 }
+		size = { width = 76 height = 30 }
+		background = {
+			name = "Background"
+			spriteType = "GFX_mini_tooltip"
+		}
+		iconType = {
+			name = "crime_icon"
+			position = { x = 1 y = 0 }
+			spriteType = "GFX_ATCM_crime_small"
+			pdx_tooltip = "ATCM_crime_tt"
+		}
+		instantTextBoxType = {
+			name = "crime_value"
+			position = { x = 30 y = 5 }
+			font = hoi_18mbs
+			maxWidth = 45
+			maxHeight = 20
+			format = center
+			text = "ATCM_crime_value"
+			pdx_tooltip = "ATCM_crime_tt"
 		}
 	}
 

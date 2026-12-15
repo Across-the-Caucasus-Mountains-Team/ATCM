@@ -149,3 +149,10 @@
  ATCM_macro_foot2: "Debt less reserves"
  ATCM_macro_foot3: "Credit available"
  ATCM_macro_foot4: "Interest / revenue"
+
+ ATCM_corruption_value: "§Y[?ATCM_corruption|0]%§!"
+ ATCM_crime_value: "§O[?ATCM_crime|0]%§!"
+ ATCM_corruption_tt: "§YCorruption   [?ATCM_corruption|0]%§!\nTax collection   §R-[?ATCM_tax_loss_pct|1]%§!\nPolitical power gain   §R-[?ATCM_pp_loss_pct|1]%§!\n\nThe budget already deducts these losses from personal income tax, VAT and business tax."
+ ATCM_crime_tt: "§YCrime   [?ATCM_crime|0]%§!\nStability   §R-[?ATCM_stab_loss_pct|1]%§!\nMilitary factory output   §R-[?ATCM_output_loss_pct|1]%§!\n\nMonthly increase   §O+[?ATCM_crime_growth|0] pp§!\nMaximum level   §Y100%§!"
+ ATCM_public_order: "Corruption and Crime"
+ ATCM_public_order_desc: "Corruption cuts tax revenue and political power gain. Crime reduces stability and military factory output."

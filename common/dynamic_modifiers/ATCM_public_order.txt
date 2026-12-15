@@ -1,0 +1,7 @@
+ATCM_public_order = {
+	enable = { always = yes }
+	icon = GFX_idea_RAS_big_criminality
+	political_power_factor = ATCM_corruption_pp
+	stability_factor = ATCM_crime_stability
+	industrial_capacity_factory = ATCM_crime_output
+}

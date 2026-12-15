@@ -1,5 +1,19 @@
 scripted_gui = {
 
+	ATCM_corruption_topbar_gui = {
+		window_name = "ATCM_corruption_topbar"
+		context_type = player_context
+		parent_window_token = top_bar
+		visible = { NOT = { tag = WAL } }
+	}
+
+	ATCM_crime_topbar_gui = {
+		window_name = "ATCM_crime_topbar"
+		context_type = player_context
+		parent_window_token = top_bar
+		visible = { NOT = { tag = WAL } }
+	}
+
 	economy_button_window_sg = {
 		window_name = "economy_button_window"
 		context_type = player_context

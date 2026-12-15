@@ -263,3 +263,10 @@
  ATCM_macro_foot2: "Долг минус резерв"
  ATCM_macro_foot3: "Доступно займов"
  ATCM_macro_foot4: "Проценты / доходы"
+
+ ATCM_corruption_value: "§Y[?ATCM_corruption|0]%§!"
+ ATCM_crime_value: "§O[?ATCM_crime|0]%§!"
+ ATCM_corruption_tt: "§YКоррупция   [?ATCM_corruption|0]%§!\nСобираемость налогов   §R-[?ATCM_tax_loss_pct|1]%§!\nПрирост политической власти   §R-[?ATCM_pp_loss_pct|1]%§!\n\nВ бюджете НДФЛ, НДС и налог на бизнес уже показаны с учётом потерь."
+ ATCM_crime_tt: "§YПреступность   [?ATCM_crime|0]%§!\nСтабильность   §R-[?ATCM_stab_loss_pct|1]%§!\nВыпуск военных заводов   §R-[?ATCM_output_loss_pct|1]%§!\n\nЕжемесячный рост   §O+[?ATCM_crime_growth|0]%§!\nМаксимальный уровень   §Y100%§!"
+ ATCM_public_order: "Коррупция и преступность"
+ ATCM_public_order_desc: "Коррупция уменьшает налоговые поступления и замедляет накопление политической власти. Преступность снижает стабильность и выпуск военных заводов."
