@@ -60,6 +60,9 @@ default = {
 	atcm_attack_helicopter_equipment_2 = {
 		pool = { models = { ATCM_mi24_entity } icons = { GFX_atcm_attack_helicopter_equipment_2_medium } }
 	}
+	atcm_attack_helicopter_equipment_3 = {
+		pool = { models = { ATCM_ka52_entity } icons = { GFX_atcm_attack_helicopter_equipment_3_medium } }
+	}
 	jet_tac_bomber_equipment = { pool = { models = { ATCM_tu95_entity } } }
 	jet_strat_bomber_equipment = { pool = { models = { heavy_plane_entity } } }
 	supersonic_fighter_equipment_1 = { pool = { models = { supersonic_jet_plane_entity } } }

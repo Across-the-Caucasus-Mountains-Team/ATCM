@@ -26,4 +26,18 @@ objectTypes = {
 			shader = "PdxMeshAdvanced"
 		}
 	}
+
+	pdxmesh = {
+		name = "ATCM_ka52_mesh"
+		file = "gfx/models/units/atcm_ka52/atcm_ka52.mesh"
+		animation = { id = "rotors" type = "ATCM_ka52_rotors_animation" }
+		meshsettings = {
+			name = "ATCM_Ka52Shape"
+			index = 0
+			texture_diffuse = "atcm_ka52_diffuse.dds"
+			texture_normal = "atcm_ka52_normal.dds"
+			texture_specular = "atcm_ka52_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
 }

@@ -13,9 +13,20 @@ technologies = {
 
 	atcm_mi24 = {
 		enable_equipments = { atcm_attack_helicopter_equipment_2 }
+		path = { leads_to_tech = atcm_ka52 research_cost_coeff = 1 }
 		research_cost = 2
 		start_year = 1976
 		folder = { name = air_techs_folder position = { x = 0 y = 2 } }
+		categories = { air_equipment cas_bomber }
+		special_project_specialization = { specialization_air }
+		ai_will_do = { factor = 1 }
+	}
+
+	atcm_ka52 = {
+		enable_equipments = { atcm_attack_helicopter_equipment_3 }
+		research_cost = 2.5
+		start_year = 1997
+		folder = { name = air_techs_folder position = { x = 0 y = 4 } }
 		categories = { air_equipment cas_bomber }
 		special_project_specialization = { specialization_air }
 		ai_will_do = { factor = 1 }

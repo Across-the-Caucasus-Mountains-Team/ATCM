@@ -339,14 +339,8 @@ focus_tree = {
 		}
 
 		allow_branch = {
-			OR = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = SHOW
-				}
-				NOT = {
-					has_country_flag = Eltsin_victory_1996_elections
-				}
+			NOT = {
+				has_country_flag = Eltsin_victory_1996_elections
 			}
 		}
 
@@ -499,6 +493,7 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.025
 			army_experience = 10
+			remove_dynamic_modifier = { modifier = RAS_chechen_mountains }
 			126 = {
 				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
 			}
@@ -636,7 +631,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_political_power = 75
+			add_political_power = 85
 			add_war_support = 0.025
 			add_to_variable = {
 				var = RAS_russian_infowar_value
@@ -714,8 +709,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_political_power = 25
-			add_war_support = 0.05
+			add_political_power = 55
+			add_war_support = 0.075
 			add_to_variable = {
 				var = RAS_russian_infowar_value
 				value = 5
@@ -792,9 +787,9 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 55
 			add_stability = 0.05
-			add_war_support = 0.025
+			add_war_support = 0.035
 			add_to_variable = {
 				var = RAS_russian_infowar_value
 				value = 5
@@ -872,7 +867,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_political_power = 75
+			add_political_power = 85
 			add_war_support = 0.075
 			add_to_variable = {
 				var = RAS_russian_infowar_value
@@ -950,7 +945,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_political_power = 75
+			add_political_power = 85
 			add_war_support = 0.075
 			add_to_variable = {
 				var = RAS_russian_infowar_value
@@ -1256,6 +1251,7 @@ focus_tree = {
 			add_war_support = 0.05
 			add_political_power = 50
 			army_experience = 10
+			add_command_power = 10
 		}
 	}
 
@@ -1293,6 +1289,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 35
 			add_political_power = 50
+			add_command_power = 10
 		}
 	}
 
@@ -1488,8 +1485,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_war_support = 0.065
 			army_experience = 10
+			add_command_power = 10
 			add_timed_idea = {
 				idea = RAS_reorganize_our_frontline_idea
 				days = 90
@@ -3901,6 +3898,9 @@ focus_tree = {
 				130 = {
 					add_dynamic_modifier = { modifier = RAS_chechen_mountains scope = RAS  }
 				}
+				127 = {
+					add_dynamic_modifier = { modifier = RAS_chechen_mountains scope = RAS  }
+				}				
 				puppet = {
 					target = CHI
 					end_wars = no

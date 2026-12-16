@@ -11,6 +11,18 @@ objectTypes = {
             shader = "PdxMeshAdvanced"
         }
     }
+    pdxmesh = {
+        name = "ATCM_RAS_ak12_dark_mesh"
+        file = "gfx/models/units/atcm_ak74/atcm_ak74.mesh"
+        meshsettings = {
+            name = "ATCM_AK74Shape"
+            index = 0
+            texture_diffuse = "atcm_ras_ak12_dark.dds"
+            texture_normal = "atcm_ak74_normal.dds"
+            texture_specular = "atcm_ak74_specular.dds"
+            shader = "PdxMeshAdvanced"
+        }
+    }
     pdxparticle = {
         name = "atcm_ak74_flash_particle"
         type = "atcm_ak74_flash_file"

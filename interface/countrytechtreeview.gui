@@ -747,7 +747,7 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "ifv_title"
-					position = { x = 70 y = 0  }
+					position = { x = 335 y = 0  }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
@@ -760,7 +760,7 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "apc_title"
-					position = { x = 340 y = -100 }
+					position = { x = 607 y = -100 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
@@ -772,7 +772,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "tank_title"
-					position = { x = -160 y = -100 }
+					position = { x = -560 y = -100 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
@@ -784,7 +784,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "bmd_title"
-					position = { x = 620 y = 0 }
+					position = { x = 880 y = 0 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
@@ -1076,7 +1076,7 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "armour_subtitle_heavy"
-					position = { x = 275k  y = 50 }
+					position = { x = 275  y = 50 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
@@ -1197,7 +1197,7 @@ guiTypes = {
 
 				instantTextBoxType = {
 					name = "artillery_title_rocket"
-					position = { x = -120 y = 200 }
+					position = { x = -660 y = 170 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = {x = 0 y = 4}
@@ -1710,7 +1710,7 @@ guiTypes = {
 			gridboxtype = {
 				name = "atcm_mi8_gunship_tree"
 				position = { x = 995 y = 118 }
-				size = { width = 220 height = 250 }
+				size = { width = 220 height = 390 }
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
 			}

@@ -426,6 +426,6 @@ RAS_OMON_01 = {
 	name = "Отряд ОМОН"
 	for_countries = { RAS }
 	can_use = { always = yes }
-	division_types = { special_forces_infantry }
+	division_types = { law_enforcement_troops }
 	fallback_name = "%d. Отряд ОМОН"
 }

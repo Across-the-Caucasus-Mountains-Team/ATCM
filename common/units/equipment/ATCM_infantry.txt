@@ -34,7 +34,7 @@ equipments = {
 		visual_level = 0
 	}
 
-	# All AK upgrades share the country's standard infantry model on the map.
+	# Keep the standard country model through the AK-74M. Only the AK-12 uses level 2.
 	infantry_equipment_1 = {
 		year = 1960
 
@@ -95,7 +95,7 @@ equipments = {
 		archetype = infantry_equipment
 		parent = infantry_equipment_3
 		priority = 10
-		visual_level = 1
+		visual_level = 2
 
 		defense = 27
 		breakthrough = 4

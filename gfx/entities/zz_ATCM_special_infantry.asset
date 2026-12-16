@@ -63,3 +63,40 @@ entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_in
 entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_2_entity_snow" }
 entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_3_entity" }
 entity = { clone = "ATCM_line_infantry_entity" name = "asian_gfx_ATCM_special_infantry_3_entity_snow" }
+
+entity = {
+	clone = "RAS_infantry_entity"
+	name = "ATCM_law_enforcement_troops_entity"
+	pdxmesh = "ATCM_omon_mesh"
+	attach = { name = "rifle1" Right_Hand_node = "ATCM_RAS_ak12_dark_entity" }
+	attach = { name = "rifle2" Left_Hand_node = "ATCM_RAS_ak12_dark_entity" }
+	attach = { name = "rifle3" mid_back_node = "ATCM_RAS_ak12_dark_entity" }
+	attach = { name = "rifle4" Root_node_2 = "ATCM_RAS_ak12_dark_entity" }
+}
+
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_2_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_2_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_2_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_3_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_3_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "ATCM_law_enforcement_troops_3_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_2_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_2_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_2_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_3_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_3_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "RAS_ATCM_law_enforcement_troops_3_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_2_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_2_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_2_entity_desert" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_3_entity" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_3_entity_snow" }
+entity = { clone = "ATCM_law_enforcement_troops_entity" name = "SOV_RAS_ATCM_law_enforcement_troops_3_entity_desert" }
