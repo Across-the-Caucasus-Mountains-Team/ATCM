@@ -245,3 +245,358 @@ news_event = {
 		}
 	}
 }
+
+news_event = {
+	id = che_grozny.11
+	title = che_grozny.11.t
+	desc = che_grozny.11.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.11.a
+		if = {
+			limit = { tag = CHE }
+			add_stability = -0.05
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.12
+	title = che_grozny.12.t
+	desc = che_grozny.12.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.12.a
+		if = {
+			limit = { tag = CHE }
+			add_manpower = -240
+			add_war_support = -0.03
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.13
+	title = che_grozny.13.t
+	desc = che_grozny.13.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.13.a
+		if = {
+			limit = { tag = RUS }
+			add_manpower = -48
+		}
+		if = {
+			limit = { tag = CHE }
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 48 }
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.14
+	title = che_grozny.14.t
+	desc = che_grozny.14.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.14.a
+		if = {
+			limit = { tag = CHE }
+			add_manpower = -40
+			add_equipment_to_stockpile = { type = portable_anti_aircraft_missile_system amount = 1 }
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.15
+	title = che_grozny.15.t
+	desc = che_grozny.15.d
+	picture = GFX_Report_event_RAS_failed_blitz
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHE
+		RAS = { controls_province = 9192 }
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		every_country = {
+			limit = { NOT = { tag = CHE } }
+			news_event = { id = che_grozny.15 }
+		}
+	}
+
+	option = {
+		name = che_grozny.15.a
+		if = {
+			limit = { tag = CHE }
+			add_stability = -0.04
+			add_war_support = -0.03
+		}
+		if = {
+			limit = { tag = RAS }
+			add_war_support = 0.02
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.16
+	title = che_grozny.16.t
+	desc = che_grozny.16.d
+	picture = GFX_Report_event_RAS_failed_blitz
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHE
+		RAS = { controls_state = 21 }
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		every_country = {
+			limit = { NOT = { tag = CHE } }
+			news_event = { id = che_grozny.16 }
+		}
+	}
+
+	option = {
+		name = che_grozny.16.a
+		if = {
+			limit = { tag = CHE }
+			add_war_support = 0.02
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.17
+	title = che_grozny.17.t
+	desc = che_grozny.17.d
+	picture = GFX_Report_event_RAS_failed_blitz
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHE
+		RAS = {
+			controls_province = 10724
+			controls_province = 2481
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		every_country = {
+			limit = { NOT = { tag = CHE } }
+			news_event = { id = che_grozny.17 }
+		}
+	}
+
+	option = {
+		name = che_grozny.17.a
+		if = {
+			limit = { tag = CHE }
+			add_manpower = -27
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 27 }
+		}
+		if = {
+			limit = { tag = RAS }
+			add_manpower = -27
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.18
+	title = che_grozny.18.t
+	desc = che_grozny.18.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.18.a
+		if = {
+			limit = { tag = RUS }
+			add_stability = 0.01
+		}
+		if = {
+			limit = { tag = CHE }
+			add_stability = 0.01
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.19
+	title = che_grozny.19.t
+	desc = che_grozny.19.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.19.a
+		if = {
+			limit = { tag = RUS }
+			add_stability = -0.02
+		}
+		if = {
+			limit = { tag = CHE }
+			add_war_support = 0.03
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.20
+	title = che_grozny.20.t
+	desc = che_grozny.20.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.20.a
+		if = {
+			limit = { tag = RUS }
+			add_stability = -0.01
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.21
+	title = che_grozny.21.t
+	desc = che_grozny.21.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.21.a
+		if = {
+			limit = { tag = CHE }
+			add_stability = -0.02
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.22
+	title = che_grozny.22.t
+	desc = che_grozny.22.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.22.a
+		if = {
+			limit = { tag = RUS }
+			add_manpower = -95
+			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -4 }
+			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -3 }
+		}
+		if = {
+			limit = { tag = CHE }
+			add_manpower = -45
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 60 }
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.23
+	title = che_grozny.23.t
+	desc = che_grozny.23.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.23.a
+		if = {
+			limit = { tag = RUS }
+			add_manpower = -130
+			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = -4 }
+			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -9 }
+			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -5 }
+		}
+		if = {
+			limit = { tag = CHE }
+			add_manpower = -50
+			add_equipment_to_stockpile = { type = ifv_1_equipment amount = 2 }
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 110 }
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.24
+	title = che_grozny.24.t
+	desc = che_grozny.24.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.24.a
+		if = {
+			limit = { tag = RUS }
+			add_stability = 0.01
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.25
+	title = che_grozny.25.t
+	desc = che_grozny.25.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.25.a
+		if = {
+			limit = { tag = RUS }
+			add_war_support = 0.02
+		}
+	}
+}
+
+news_event = {
+	id = che_grozny.26
+	title = che_grozny.26.t
+	desc = che_grozny.26.d
+	picture = GFX_Report_event_RAS_failed_blitz
+	is_triggered_only = yes
+
+	option = {
+		name = che_grozny.26.a
+		if = {
+			limit = { tag = RUS }
+			add_stability = -0.02
+			add_war_support = -0.02
+		}
+		if = {
+			limit = { tag = CHE }
+			add_war_support = 0.03
+		}
+	}
+}

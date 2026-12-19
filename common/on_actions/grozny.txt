@@ -7,9 +7,24 @@ on_actions = {
 				every_country = { news_event = { id = che_grozny.1 } }
 			}
 			if = {
+				limit = { tag = CHE NOT = { has_global_flag = che_g_24 } date > 1994.12.16 }
+				set_global_flag = che_g_24
+				every_country = { news_event = { id = che_grozny.24 } }
+			}
+			if = {
 				limit = { tag = CHE NOT = { has_global_flag = che_g_11 } date > 1994.12.17 }
 				set_global_flag = che_g_11
 				every_country = { news_event = { id = che_grozny.11 } }
+			}
+			if = {
+				limit = { tag = CHE NOT = { has_global_flag = che_g_25 } date > 1994.12.25 }
+				set_global_flag = che_g_25
+				every_country = { news_event = { id = che_grozny.25 } }
+			}
+			if = {
+				limit = { tag = CHE NOT = { has_global_flag = che_g_26 } date > 1994.12.30 }
+				set_global_flag = che_g_26
+				every_country = { news_event = { id = che_grozny.26 } }
 			}
 			if = {
 				limit = { tag = CHE NOT = { has_global_flag = che_g_3 } date > 1994.12.31 }
@@ -57,21 +72,6 @@ on_actions = {
 				every_country = { news_event = { id = che_grozny.14 } }
 			}
 			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_15 } date > 1995.2.7 }
-				set_global_flag = che_g_15
-				every_country = { news_event = { id = che_grozny.15 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_16 } date > 1995.3.5 }
-				set_global_flag = che_g_16
-				every_country = { news_event = { id = che_grozny.16 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_17 } date > 1995.6.12 }
-				set_global_flag = che_g_17
-				every_country = { news_event = { id = che_grozny.17 } }
-			}
-			if = {
 				limit = { tag = CHE NOT = { has_global_flag = che_g_18 } date > 1995.6.29 }
 				set_global_flag = che_g_18
 				every_country = { news_event = { id = che_grozny.18 } }
@@ -115,21 +115,6 @@ on_actions = {
 				limit = { tag = CHE NOT = { has_global_flag = che_g_10 } date > 1996.8.9 }
 				set_global_flag = che_g_10
 				every_country = { news_event = { id = che_grozny.10 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_24 } date > 1994.12.16 }
-				set_global_flag = che_g_24
-				every_country = { news_event = { id = che_grozny.24 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_25 } date > 1994.12.25 }
-				set_global_flag = che_g_25
-				every_country = { news_event = { id = che_grozny.25 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_26 } date > 1994.12.30 }
-				set_global_flag = che_g_26
-				every_country = { news_event = { id = che_grozny.26 } }
 			}
 		}
 	}
