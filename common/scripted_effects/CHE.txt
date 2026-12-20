@@ -370,7 +370,7 @@ CHE_start_azerbaijan_operation_effect = {
 								AND = { OR = { state = 68 state = 212 state = 213 state = 214 state = 215 state = 216 state = 217 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.5 compare = greater_than_or_equals } } }
 								AND = { OR = { state = 75 state = 80 state = 79 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.6 compare = greater_than_or_equals } } }
 								AND = { OR = { state = 76 state = 146 state = 147 state = 148 state = 149 state = 90 state = 204 state = 205 state = 206 state = 82 state = 170 state = 171 state = 172 state = 173 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.7 compare = greater_than_or_equals } } }
-								AND = { OR = { state = 83 state = 142 state = 143 state = 144 state = 145 state = 104 state = 165 state = 166 state = 167 state = 168 state = 169 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.8 compare = greater_than_or_equals } } }
+								AND = { OR = { state = 83 state = 224 state = 225 state = 142 state = 143 state = 144 state = 145 state = 104 state = 165 state = 166 state = 167 state = 168 state = 169 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.8 compare = greater_than_or_equals } } }
 							}
 						}
 						CHE = { set_state_controller = PREV }

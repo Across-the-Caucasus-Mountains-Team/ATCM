@@ -1473,6 +1473,8 @@ CHE_islamic_republic_stability_decision = {
 					has_full_control_of_state = 172
 					has_full_control_of_state = 173
 					has_full_control_of_state = 83
+					has_full_control_of_state = 224
+					has_full_control_of_state = 225
 					has_full_control_of_state = 142
 					has_full_control_of_state = 143
 					has_full_control_of_state = 144
@@ -1580,6 +1582,8 @@ CHE_islamic_republic_stability_decision = {
 				add_state_claim = 172
 				add_state_claim = 173
 				add_state_claim = 83
+				add_state_claim = 224
+				add_state_claim = 225
 				add_state_claim = 142
 				add_state_claim = 143
 				add_state_claim = 144
@@ -1658,7 +1662,7 @@ CHE_islamic_republic_stability_decision = {
 		icon = generic_political_discourse
 		cost = 25
 		state_target = yes
-		targets = { 6 8 9 10 11 12 13 16 17 20 21 22 28 34 44 45 47 49 53 58 64 68 75 76 79 80 81 82 83 90 96 98 137 104 110 111 120 123 124 125 126 127 128 129 130 131 132 133 134 }
+		targets = { 6 8 9 10 11 12 13 16 17 20 21 22 28 34 44 45 47 49 53 58 64 68 75 76 79 80 81 82 83 224 225 90 96 98 137 104 110 111 120 123 124 125 126 127 128 129 130 131 132 133 134 }
 		allowed = { original_tag = CHE }
 		visible = { has_country_flag = CHE_caucasian_caliphate_proclaimed }
 		target_trigger = {
@@ -1793,6 +1797,8 @@ CHE_islamic_republic_stability_decision = {
 				172 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				173 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				83 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				224 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				225 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				142 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				143 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				144 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
@@ -1928,11 +1934,15 @@ CHE_islamic_republic_stability_decision = {
 			has_full_control_of_state = 172
 			has_full_control_of_state = 173
 			owns_state = 83
+			owns_state = 224
+			owns_state = 225
 			owns_state = 142
 			owns_state = 143
 			owns_state = 144
 			owns_state = 145
 			has_full_control_of_state = 83
+			has_full_control_of_state = 224
+			has_full_control_of_state = 225
 			has_full_control_of_state = 142
 			has_full_control_of_state = 143
 			has_full_control_of_state = 144
@@ -2032,6 +2042,8 @@ CHE_islamic_republic_stability_decision = {
 			172 = { add_core_of = ROOT }
 			173 = { add_core_of = ROOT }
 			83 = { add_core_of = ROOT }
+			224 = { add_core_of = ROOT }
+			225 = { add_core_of = ROOT }
 			142 = { add_core_of = ROOT }
 			143 = { add_core_of = ROOT }
 			144 = { add_core_of = ROOT }
