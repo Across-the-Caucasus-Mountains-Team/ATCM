@@ -1424,7 +1424,10 @@ CHE_islamic_republic_stability_decision = {
 					has_full_control_of_state = 209
 					has_full_control_of_state = 210
 					has_full_control_of_state = 211
+					has_full_control_of_state = 229
 					has_full_control_of_state = 47
+					has_full_control_of_state = 230
+					has_full_control_of_state = 231
 					has_full_control_of_state = 174
 					has_full_control_of_state = 175
 					has_full_control_of_state = 176
@@ -1531,8 +1534,11 @@ CHE_islamic_republic_stability_decision = {
 				add_state_claim = 209
 				add_state_claim = 210
 				add_state_claim = 211
+				add_state_claim = 229
 				add_state_claim = 45
 				add_state_claim = 47
+				add_state_claim = 230
+				add_state_claim = 231
 				add_state_claim = 174
 				add_state_claim = 175
 				add_state_claim = 176
@@ -1662,7 +1668,7 @@ CHE_islamic_republic_stability_decision = {
 		icon = generic_political_discourse
 		cost = 25
 		state_target = yes
-		targets = { 6 8 9 10 11 12 13 16 17 20 21 22 28 34 44 45 47 49 53 58 64 68 75 76 79 80 81 82 83 224 225 90 96 98 137 104 110 111 120 123 124 125 126 127 128 129 130 131 132 133 134 }
+		targets = { 6 8 9 10 11 12 13 16 17 20 21 22 28 34 44 45 47 230 231 49 53 58 64 68 75 76 79 80 81 82 83 224 225 90 96 98 137 104 110 111 120 123 124 125 126 127 128 129 130 131 132 133 134 }
 		allowed = { original_tag = CHE }
 		visible = { has_country_flag = CHE_caucasian_caliphate_proclaimed }
 		target_trigger = {
@@ -1748,7 +1754,10 @@ CHE_islamic_republic_stability_decision = {
 				209 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				210 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				211 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				229 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				47 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				230 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				231 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				174 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				175 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
 				176 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
@@ -1831,17 +1840,23 @@ CHE_islamic_republic_stability_decision = {
 			owns_state = 209
 			owns_state = 210
 			owns_state = 211
+			owns_state = 229
 			has_full_control_of_state = 44
 			has_full_control_of_state = 207
 			has_full_control_of_state = 208
 			has_full_control_of_state = 209
 			has_full_control_of_state = 210
 			has_full_control_of_state = 211
+			has_full_control_of_state = 229
 			owns_state = 47
+			owns_state = 230
+			owns_state = 231
 			owns_state = 174
 			owns_state = 175
 			owns_state = 176
 			has_full_control_of_state = 47
+			has_full_control_of_state = 230
+			has_full_control_of_state = 231
 			has_full_control_of_state = 174
 			has_full_control_of_state = 175
 			has_full_control_of_state = 176
@@ -1993,7 +2008,10 @@ CHE_islamic_republic_stability_decision = {
 			209 = { add_core_of = ROOT }
 			210 = { add_core_of = ROOT }
 			211 = { add_core_of = ROOT }
+			229 = { add_core_of = ROOT }
 			47 = { add_core_of = ROOT }
+			230 = { add_core_of = ROOT }
+			231 = { add_core_of = ROOT }
 			174 = { add_core_of = ROOT }
 			175 = { add_core_of = ROOT }
 			176 = { add_core_of = ROOT }
