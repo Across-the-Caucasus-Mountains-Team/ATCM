@@ -1,0 +1,29 @@
+state = {
+	id = 173
+	name = "STATE_173"
+	provinces = { 4796 12497 }
+
+	resources = {
+		oil = 6
+	}
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		add_extra_state_shared_building_slots = 1
+
+		buildings = {
+			infrastructure = 4
+			industrial_complex = 1
+			arms_factory = 1
+			synthetic_refinery = 1
+		}
+
+		victory_points = { 12497 9 }
+	}
+
+	manpower = 61361
+	buildings_max_level_factor = 1.000
+	state_category = town
+	local_supplies = 0.000
+}

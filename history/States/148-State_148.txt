@@ -1,0 +1,22 @@
+state = {
+	id = 148
+	name = "STATE_148"
+	provinces = { 863 1220 1779 2170 3546 3805 4894 5154 5328 5501 7227 7732 8886 9051 9142 9313 9429 9460 11973 12007 12014 12086 12087 12098 12137 12143 12163 12171 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
+
+		victory_points = { 12098 10 }
+	}
+
+	manpower = 111228
+	buildings_max_level_factor = 1.000
+	state_category = town
+	local_supplies = 0.000
+}

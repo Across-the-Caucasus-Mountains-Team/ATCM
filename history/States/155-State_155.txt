@@ -1,0 +1,21 @@
+state = {
+	id = 155
+	name = "STATE_155"
+	provinces = { 308 470 1569 1624 1825 2468 3035 3467 4254 5052 5243 6211 6232 6524 6755 6848 7076 7480 7852 8043 8314 9508 11580 11586 11633 11666 11677 11730 11790 15444 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+
+		buildings = {
+			infrastructure = 3
+		}
+
+		victory_points = { 6755 3 }
+	}
+
+	manpower = 36924
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
+}

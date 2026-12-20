@@ -1,0 +1,21 @@
+state = {
+	id = 199
+	name = "STATE_199"
+	provinces = { 2492 2573 4096 4414 5206 5669 6534 8447 9417 11815 11825 11839 11920 }
+
+	history = {
+		owner = ARM
+		add_core_of = ARM
+
+		buildings = {
+			infrastructure = 2
+		}
+
+		victory_points = { 11839 2 }
+	}
+
+	manpower = 13834
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.000
+}

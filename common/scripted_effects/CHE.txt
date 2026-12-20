@@ -363,14 +363,14 @@ CHE_start_azerbaijan_operation_effect = {
 						limit = {
 							is_fully_controlled_by = AZR
 							OR = {
-								OR = { state = 47 state = 44 }
-								AND = { state = 53 CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.2 compare = greater_than_or_equals } } }
-								AND = { state = 58 CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.3 compare = greater_than_or_equals } } }
-								AND = { state = 64 CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.4 compare = greater_than_or_equals } } }
-								AND = { state = 68 CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.5 compare = greater_than_or_equals } } }
+								CHE_northern_azerbaijan_state = yes
+								AND = { OR = { state = 53 state = 156 state = 157 state = 158 state = 159 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.2 compare = greater_than_or_equals } } }
+								AND = { OR = { state = 58 state = 150 state = 151 state = 152 state = 153 state = 154 state = 155 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.3 compare = greater_than_or_equals } } }
+								AND = { OR = { state = 64 state = 218 state = 219 state = 220 state = 221 state = 222 state = 223 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.4 compare = greater_than_or_equals } } }
+								AND = { OR = { state = 68 state = 212 state = 213 state = 214 state = 215 state = 216 state = 217 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.5 compare = greater_than_or_equals } } }
 								AND = { OR = { state = 75 state = 80 state = 79 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.6 compare = greater_than_or_equals } } }
-								AND = { OR = { state = 76 state = 90 state = 82 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.7 compare = greater_than_or_equals } } }
-								AND = { OR = { state = 83 state = 104 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.8 compare = greater_than_or_equals } } }
+								AND = { OR = { state = 76 state = 146 state = 147 state = 148 state = 149 state = 90 state = 204 state = 205 state = 206 state = 82 state = 170 state = 171 state = 172 state = 173 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.7 compare = greater_than_or_equals } } }
+								AND = { OR = { state = 83 state = 142 state = 143 state = 144 state = 145 state = 104 state = 165 state = 166 state = 167 state = 168 state = 169 } CHE = { check_variable = { var = CHE_azerbaijan_support_at_war value = 0.8 compare = greater_than_or_equals } } }
 							}
 						}
 						CHE = { set_state_controller = PREV }
@@ -385,8 +385,19 @@ CHE_start_azerbaijan_operation_effect = {
 				47 = { CHE_spawn_azerbaijan_volunteers_effect = yes }
 			}
 			else_if = {
-				limit = { 44 = { has_state_flag = CHE_azerbaijan_prewar_state is_core_of = AZR is_fully_controlled_by = CHE } }
-				44 = { CHE_spawn_azerbaijan_volunteers_effect = yes }
+				limit = { 209 = { has_state_flag = CHE_azerbaijan_prewar_state is_core_of = AZR is_fully_controlled_by = CHE } }
+				209 = { CHE_spawn_azerbaijan_volunteers_effect = yes }
+			}
+			else = {
+				random_controlled_state = {
+					limit = {
+						CHE_northern_azerbaijan_state = yes
+						has_state_flag = CHE_azerbaijan_prewar_state
+						is_core_of = AZR
+						is_fully_controlled_by = CHE
+					}
+					CHE_spawn_azerbaijan_volunteers_effect = yes
+				}
 			}
 			if = {
 				limit = { has_completed_focus = CHE_send_basayev has_character = CHE_shamil_basayev NOT = { has_country_flag = SmailBasayevKilled } }
@@ -504,11 +515,19 @@ CHE_spawn_azerbaijan_volunteers_effect = {
 		}
 	}
 	else_if = {
-		limit = { state = 44 }
+		limit = { state = 209 }
 		create_unit = {
 			division = "name = \"Азербайджанские добровольцы\" division_template = \"CHE_azerbaijan_underground_division\" start_experience_factor = 0.2 start_equipment_factor = 0.5"
 			owner = CHE
 			prioritize_location = 8811
+			allow_spawning_on_enemy_provs = no
+			count = var:CHE.CHE_azerbaijan_underground_divisions
+		}
+	}
+	else = {
+		create_unit = {
+			division = "name = \"Азербайджанские добровольцы\" division_template = \"CHE_azerbaijan_underground_division\" start_experience_factor = 0.2 start_equipment_factor = 0.5"
+			owner = CHE
 			allow_spawning_on_enemy_provs = no
 			count = var:CHE.CHE_azerbaijan_underground_divisions
 		}

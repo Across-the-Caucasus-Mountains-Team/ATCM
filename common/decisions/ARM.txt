@@ -36,7 +36,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 71 } }
+		highlight_states = { highlight_state_targets = { state = 71 state = 179 state = 180 state = 181 state = 182 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -69,7 +69,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 56 } }
+		highlight_states = { highlight_state_targets = { state = 56 state = 189 state = 190 state = 191 state = 192 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -102,7 +102,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 59 } }
+		highlight_states = { highlight_state_targets = { state = 59 state = 193 state = 194 state = 195 state = 196 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -135,7 +135,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 70 } }
+		highlight_states = { highlight_state_targets = { state = 70 state = 197 state = 198 state = 199 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -168,7 +168,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 72 } }
+		highlight_states = { highlight_state_targets = { state = 72 state = 200 state = 201 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -201,7 +201,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 55 } }
+		highlight_states = { highlight_state_targets = { state = 55 state = 177 state = 178 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -234,7 +234,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 89 } }
+		highlight_states = { highlight_state_targets = { state = 89 state = 187 state = 188 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -267,7 +267,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 93 } }
+		highlight_states = { highlight_state_targets = { state = 93 state = 186 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
@@ -300,7 +300,7 @@ ARM_Recruitment_category = {
 
 		icon = GFX_decision_generic_soldier
 		on_map_mode = map_only
-		highlight_states = { highlight_state_targets = { state = 95 } }
+		highlight_states = { highlight_state_targets = { state = 95 state = 183 state = 184 state = 185 } }
 		# CONDITIONS TO MAKE THIS DECISION/MISSION APPEAR AND EXECUTE
 		
 		available = {		#Conditions that will allow the player/AI to click the decision and execute its effect.
