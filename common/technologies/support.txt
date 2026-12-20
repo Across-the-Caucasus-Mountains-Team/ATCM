@@ -1,20 +1,15 @@
 technologies = {
 
 	@1960 = 0
-	@1970 = 2
-	@1980 = 4
+	@1980 = 3
 	@1990 = 6
-	@1993 = 8
-	@1996 = 10
+	@1995 = 9
 	@2000 = 12
-	@2002 = 14
-	@2005 = 16
-	@2008 = 18
-	@2010 = 20
+	@2005 = 15
 
-	@field_hospital_x = 11
-	@logistic_x = 13
-	@signal_x = 16
+	@field_hospital_x = 10
+	@logistic_x = 12
+	@signal_x = 14
 
 	tech_support = {
 
@@ -99,10 +94,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = 0 y = @1970 }
+			position = { x = 0 y = @1980 }
 		}
 
 		categories = {
@@ -120,12 +115,12 @@ technologies = {
 
 			modifier = {
 				factor = 2
-				date > "1970.1.1"
+				date > "1980.1.1"
 			}
 
 			modifier = {
 				factor = 2
-				date > "1980.1.1"
+				date > "1985.1.1"
 			}
 
 			modifier = {
@@ -193,9 +188,6 @@ technologies = {
 
 	tech_engineers3 = {
 
-		enable_equipment_modules = {
-		}
-
 		engineer = {
 			entrenchment = 0.50
 			river = {
@@ -206,6 +198,58 @@ technologies = {
 
 		path = {
 			leads_to_tech = tech_engineers4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = 0 y = @1995 }
+		}
+
+		categories = {
+			support_tech
+			engineers_tech
+		}
+
+		ai_will_do = {
+			base = 4
+
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+
+			modifier = {
+				factor = 2
+				date > "1997.1.1"
+			}
+
+			modifier = {
+				factor = 2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 2
+				date > "2003.1.1"
+			}
+		}
+	}
+
+	tech_engineers4 = {
+
+		engineer = {
+			entrenchment = 0.50
+			urban = {
+				attack = 0.1
+				defence = 0.1
+			}
+		}
+
+		path = {
+			leads_to_tech = tech_engineers5
 			research_cost_coeff = 1
 		}
 
@@ -246,21 +290,21 @@ technologies = {
 		}
 	}
 
-	tech_engineers4 = {
+	tech_engineers5 = {
 
 		engineer = {
 			entrenchment = 0.50
-			urban = {
+			hills = {
 				attack = 0.1
 				defence = 0.1
 			}
 		}
 
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = 0 y = @2008 }
+			position = { x = 0 y = @2005 }
 		}
 
 		categories = {
@@ -278,17 +322,17 @@ technologies = {
 
 			modifier = {
 				factor = 2
+				date > "2007.1.1"
+			}
+
+			modifier = {
+				factor = 2
 				date > "2010.1.1"
 			}
 
 			modifier = {
 				factor = 2
-				date > "2014.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2017.1.1"
+				date > "2013.1.1"
 			}
 		}
 	}
@@ -306,10 +350,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = 2 y = @1970 }
+			position = { x = 2 y = @1980 }
 		}
 
 		categories = {
@@ -327,12 +371,12 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "1980.1.1"
 			}
 
 			modifier = {
 				factor = 2
-				date > "1980.1.1"
+				date > "1985.1.1"
 			}
 
 			modifier = {
@@ -401,6 +445,48 @@ technologies = {
 		}
 
 		research_cost = 2.0
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = 2 y = @1995 }
+		}
+
+		categories = {
+			support_tech
+			recon_tech
+		}
+
+		ai_will_do = {
+			base = 1
+
+			modifier = {
+				factor = 1.2
+				date > "1997.1.1"
+			}
+
+			modifier = {
+				factor = 2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 2
+				date > "2003.1.1"
+			}
+		}
+	}
+	tech_recon4 = {
+
+		category_recon = {
+			recon = 2
+		}
+
+		path = {
+			leads_to_tech = tech_recon5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
 		start_year = 2000
 		folder = {
 			name = support_folder
@@ -431,17 +517,18 @@ technologies = {
 			}
 		}
 	}
-	tech_recon4 = {
+
+	tech_recon5 = {
 
 		category_recon = {
 			recon = 2
 		}
 
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = 2 y = @2008 }
+			position = { x = 2 y = @2005 }
 		}
 
 		categories = {
@@ -454,17 +541,17 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
+				date > "2007.1.1"
+			}
+
+			modifier = {
+				factor = 2
 				date > "2010.1.1"
 			}
 
 			modifier = {
 				factor = 2
-				date > "2014.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2017.1.1"
+				date > "2013.1.1"
 			}
 		}
 	}
@@ -481,10 +568,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = 4 y = @1970 }
+			position = { x = 4 y = @1980 }
 		}
 
 		categories = {
@@ -563,10 +650,10 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2000
+		start_year = 1995
 		folder = {
 			name = support_folder
-			position = { x = 4 y = @2000 }
+			position = { x = 4 y = @1995 }
 		}
 
 		categories = {
@@ -597,11 +684,52 @@ technologies = {
 			}
 		}
 
+		path = {
+			leads_to_tech = tech_military_police5
+			research_cost_coeff = 1
+		}
+
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2000
 		folder = {
 			name = support_folder
-			position = { x = 4 y = @2008 }
+			position = { x = 4 y = @2000 }
+		}
+
+		categories = {
+			support_tech
+			military_police_tech
+		}
+
+		ai_will_do = {
+			base = 0.5
+
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+	}
+
+	tech_military_police5 = {
+
+		military_police = {
+			suppression_factor = 0.1
+		}
+
+		motorized_military_police = {
+			suppression_factor = 0.1
+			battalion_mult = {
+				category = category_vehicle_infantry
+				default_morale = 0.05
+			}
+		}
+
+		research_cost = 2.0
+		start_year = 2005
+		folder = {
+			name = support_folder
+			position = { x = 4 y = @2005 }
 		}
 
 		categories = {
@@ -626,12 +754,11 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = 8 y = @1970 }
+			position = { x = 8 y = @1980 }
 		}
-
 
 		path = {
 			leads_to_tech = sniper_company_2
@@ -640,7 +767,6 @@ technologies = {
 
 		categories = {
 			support_tech
-
 		}
 
 		ai_will_do = {
@@ -648,12 +774,12 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "1980.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1980.1.1"
+				date > "1985.1.1"
 			}
 
 			modifier = {
@@ -665,10 +791,6 @@ technologies = {
 
 	sniper_company_2 = {
 
-		enable_subunits = {
-
-		}
-
 		sniper_company = {
 			soft_attack = 0.05
 			recon = 0.025
@@ -678,7 +800,7 @@ technologies = {
 		start_year = 1990
 		folder = {
 			name = support_folder
-			position = { x = 8 y = 6 }
+			position = { x = 8 y = @1990 }
 		}
 		path = {
 			leads_to_tech = sniper_company_3
@@ -687,7 +809,6 @@ technologies = {
 
 		categories = {
 			support_tech
-
 		}
 
 		ai_will_do = {
@@ -695,26 +816,22 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "1980.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
 				date > "1990.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "1993.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "1995.1.1"
 			}
 		}
 	}
 
 	sniper_company_3 = {
-
-		enable_subunits = {
-
-		}
 
 		sniper_company = {
 			soft_attack = 0.05
@@ -722,10 +839,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 2000
+		start_year = 1995
 		folder = {
 			name = support_folder
-			position = { x = 8 y = 12 }
+			position = { x = 8 y = @1995 }
 		}
 		path = {
 			leads_to_tech = sniper_company_4
@@ -734,7 +851,6 @@ technologies = {
 
 		categories = {
 			support_tech
-
 		}
 
 		ai_will_do = {
@@ -742,26 +858,64 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "1995.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1980.1.1"
+				date > "1998.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1990.1.1"
+				date > "2000.1.1"
 			}
 		}
 	}
 
 	sniper_company_4 = {
 
-		enable_subunits = {
-
+		sniper_company = {
+			soft_attack = 0.075
+			recon = 0.035
 		}
+
+		path = {
+			leads_to_tech = sniper_company_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 2000
+		folder = {
+			name = support_folder
+			position = { x = 8 y = @2000 }
+		}
+		categories = {
+			support_tech
+		}
+
+		ai_will_do = {
+			base = 1
+
+			modifier = {
+				factor = 1.2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2003.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	sniper_company_5 = {
 
 		sniper_company = {
 			soft_attack = 0.075
@@ -769,14 +923,13 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = 8 y = 18 }
+			position = { x = 8 y = @2005 }
 		}
 		categories = {
 			support_tech
-
 		}
 
 		ai_will_do = {
@@ -784,17 +937,17 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "2005.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1980.1.1"
+				date > "2008.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1990.1.1"
+				date > "2010.1.1"
 			}
 		}
 	}
@@ -811,10 +964,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = 6 y = @1970 }
+			position = { x = 6 y = @1980 }
 		}
 
 		categories = {
@@ -827,12 +980,12 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "1980.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1980.1.1"
+				date > "1985.1.1"
 			}
 
 			modifier = {
@@ -847,10 +1000,6 @@ technologies = {
 		maintenance_company = {
 			reliability_factor = 0.05
 			equipment_capture_factor = 0.05
-		}
-
-
-		enable_equipment_modules = {
 		}
 
 		path = {
@@ -904,9 +1053,51 @@ technologies = {
 
 		}
 
-
 		path = {
 			leads_to_tech = tech_maintenance_company4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = 6 y = @1995 }
+		}
+
+		categories = {
+			support_tech
+			maintenance_company_tech
+		}
+
+		ai_will_do = {
+			base = 1
+
+			modifier = {
+				factor = 1.2
+				date > "1997.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2003.1.1"
+			}
+		}
+	}
+	tech_maintenance_company4 = {
+
+		maintenance_company = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+
+		path = {
+			leads_to_tech = tech_maintenance_company5
 			research_cost_coeff = 1
 		}
 
@@ -941,19 +1132,19 @@ technologies = {
 			}
 		}
 	}
-	tech_maintenance_company4 = {
+
+	tech_maintenance_company5 = {
 
 		maintenance_company = {
 			reliability_factor = 0.05
 			equipment_capture_factor = 0.05
 		}
 
-
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = 6 y = @2008 }
+			position = { x = 6 y = @2005 }
 		}
 
 		categories = {
@@ -966,17 +1157,17 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
+				date > "2007.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
 				date > "2010.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "2014.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2017.1.1"
+				date > "2013.1.1"
 			}
 		}
 	}
@@ -997,10 +1188,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = @field_hospital_x y = @1970 }
+			position = { x = @field_hospital_x y = @1980 }
 		}
 
 		categories = {
@@ -1015,12 +1206,12 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "1980.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1980.1.1"
+				date > "1985.1.1"
 			}
 
 			modifier = {
@@ -1089,6 +1280,51 @@ technologies = {
 		}
 
 		research_cost = 2.0
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = @field_hospital_x y = @1995 }
+		}
+
+		categories = {
+			support_tech
+			hospital_tech
+			motorized_equipment
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			base = 1
+
+			modifier = {
+				factor = 1.2
+				date > "1997.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2003.1.1"
+			}
+		}
+	}
+	tech_field_hospital4 = {
+
+		field_hospital = {
+			casualty_trickleback = 0.1
+			experience_loss_factor = -0.10
+		}
+
+		path = {
+			leads_to_tech = tech_field_hospital5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
 		start_year = 2000
 		folder = {
 			name = support_folder
@@ -1121,7 +1357,8 @@ technologies = {
 			}
 		}
 	}
-	tech_field_hospital4 = {
+
+	tech_field_hospital5 = {
 
 		field_hospital = {
 			casualty_trickleback = 0.1
@@ -1129,10 +1366,10 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = @field_hospital_x y = @2008 }
+			position = { x = @field_hospital_x y = @2005 }
 		}
 
 		categories = {
@@ -1147,17 +1384,17 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
+				date > "2007.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
 				date > "2010.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "2014.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2017.1.1"
+				date > "2013.1.1"
 			}
 		}
 	}
@@ -1178,10 +1415,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = @logistic_x y = @1970 }
+			position = { x = @logistic_x y = @1980 }
 		}
 
 		categories = {
@@ -1196,12 +1433,12 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
+				date > "1980.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "1980.1.1"
+				date > "1985.1.1"
 			}
 
 			modifier = {
@@ -1274,6 +1511,51 @@ technologies = {
 		}
 
 		research_cost = 2.0
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = @logistic_x y = @1995 }
+		}
+
+		categories = {
+			support_tech
+			logistics_tech
+			motorized_equipment
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			base = 1
+
+			modifier = {
+				factor = 1.2
+				date > "1997.1.1"
+			}
+
+			modifier = {
+				factor = 2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 2
+				date > "2003.1.1"
+			}
+		}
+	}
+	tech_logistics_company4 = {
+
+		logistics_company = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+
+		path = {
+			leads_to_tech = tech_logistics_company5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
 		start_year = 2000
 		folder = {
 			name = support_folder
@@ -1306,7 +1588,8 @@ technologies = {
 			}
 		}
 	}
-	tech_logistics_company4 = {
+
+	tech_logistics_company5 = {
 
 		logistics_company = {
 			supply_consumption_factor = -0.1
@@ -1314,10 +1597,10 @@ technologies = {
 		}
 
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = @logistic_x y = @2008 }
+			position = { x = @logistic_x y = @2005 }
 		}
 
 		categories = {
@@ -1332,17 +1615,17 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
+				date > "2007.1.1"
+			}
+
+			modifier = {
+				factor = 2
 				date > "2010.1.1"
 			}
 
 			modifier = {
 				factor = 2
-				date > "2014.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2017.1.1"
+				date > "2013.1.1"
 			}
 		}
 	}
@@ -1364,10 +1647,10 @@ technologies = {
 		}
 
 		research_cost = 1.25
-		start_year = 1970
+		start_year = 1980
 		folder = {
 			name = support_folder
-			position = { x = @signal_x y = @1970 }
+			position = { x = @signal_x y = @1980 }
 		}
 
 		categories = {
@@ -1416,17 +1699,17 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
-				date > "1970.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "1980.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
 				date > "1990.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "1993.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "1995.1.1"
 			}
 		}
 	}
@@ -1439,6 +1722,49 @@ technologies = {
 
 		path = {
 			leads_to_tech = tech_signal_company4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = @signal_x y = @1995 }
+		}
+
+		categories = {
+			support_tech
+			signal_company_tech
+			electronics
+		}
+
+		ai_will_do = {
+			base = 1
+
+			modifier = {
+				factor = 1.2
+				date > "1997.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2003.1.1"
+			}
+		}
+	}
+	tech_signal_company4 = {
+
+		signal_company = {
+			initiative = 0.12
+		}
+
+		path = {
+			leads_to_tech = tech_signal_company5
 			research_cost_coeff = 1
 		}
 
@@ -1474,17 +1800,18 @@ technologies = {
 			}
 		}
 	}
-	tech_signal_company4 = {
+
+	tech_signal_company5 = {
 
 		signal_company = {
 			initiative = 0.12
 		}
 
 		research_cost = 2.0
-		start_year = 2008
+		start_year = 2005
 		folder = {
 			name = support_folder
-			position = { x = @signal_x y = @2008 }
+			position = { x = @signal_x y = @2005 }
 		}
 
 		categories = {
@@ -1498,17 +1825,101 @@ technologies = {
 
 			modifier = {
 				factor = 1.2
+				date > "2007.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
 				date > "2010.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "2014.1.1"
+				date > "2013.1.1"
+			}
+		}
+	}
+
+	basic_train = {
+		enable_equipments = {
+			train_equipment_1
+		}
+
+		research_cost = 1.5
+		start_year = 1990
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 0 }
+		}
+
+		path = {
+			leads_to_tech = wartime_train
+			research_cost_coeff = 1
+		}
+
+		categories = {
+			train_tech
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				num_of_factories > 25
+				factor = 100
+			}
+			modifier = {
+				factor = 1.2
+				date > "1990.1.1"
 			}
 
 			modifier = {
 				factor = 1.2
-				date > "2017.1.1"
+				date > "1994.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "1992.1.1"
+			}
+		}
+	}
+
+	wartime_train = {
+		enable_equipments = {
+			train_equipment_2
+		}
+
+		research_cost = 1.5
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = 0 y = 3 }
+		}
+
+		categories = {
+			train_tech
+		}
+
+		ai_will_do = {
+			base = 2
+
+			modifier = {
+				has_war = yes
+				factor = 20
+			}
+			modifier = {
+				factor = 1.2
+				date > "1995.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "2000.1.1"
+			}
+
+			modifier = {
+				factor = 1.2
+				date > "1999.1.1"
 			}
 		}
 	}
