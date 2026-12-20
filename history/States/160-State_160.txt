@@ -1,0 +1,21 @@
+state = {
+	id = 160
+	name = "STATE_160"
+	provinces = { 3202 3478 4905 5704 7180 8383 9078 12727 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+
+		buildings = {
+			infrastructure = 2
+		}
+
+		victory_points = { 3478 3 }
+	}
+
+	manpower = 10541
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.100
+}

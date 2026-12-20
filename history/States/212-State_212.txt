@@ -1,0 +1,22 @@
+state = {
+	id = 212
+	name = "STATE_212"
+	provinces = { 9272 11722 11753 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+
+		buildings = {
+			infrastructure = 4
+			industrial_complex = 1
+		}
+
+		victory_points = { 11753 12 }
+	}
+
+	manpower = 85800
+	buildings_max_level_factor = 1.000
+	state_category = large_town
+	local_supplies = 0.000
+}

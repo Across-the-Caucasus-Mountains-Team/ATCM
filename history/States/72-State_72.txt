@@ -1,32 +1,26 @@
-state={
-	id=72
-	name="STATE_72"
-	provinces={
-		1146 1598 1734 1834 2253 2365 2663 3018 3119 3453 3886 4029 4401 4473 4854 5152 5942 6112 6161 6419 6485 6763 6961 7129 7133 7346 7754 8471 8605 8685 8726 8779 8867 9091 9253 9452 9514 11833 11854 11861 11879 11931 11947 11980 11988 11994 12012 12026 12069 12070 12107 12110 12126 12146 12151 12159 12183 12191 12212 12218 12221 12248 12291 
-	}
-	resources = {
-		steel = 5
-	}
-	history={
-		add_extra_state_shared_building_slots = 2
-	owner = ARM
-	add_core_of = ARM
-	
+state = {
+	id = 72
+	name = "STATE_72"
+	provinces = { 1734 2253 2663 3018 3119 3886 4029 6112 6763 6961 7133 7754 8685 8779 9091 9253 12107 12126 12146 12151 12183 12212 12218 12221 12248 12291 }
+
+	history = {
+		owner = ARM
+		add_core_of = ARM
+		add_extra_state_shared_building_slots = 1
+
 		buildings = {
 			infrastructure = 4
-			industrial_complex = 3
-			arms_factory = 3			air_base = 2
+			industrial_complex = 1
+			arms_factory = 2
+			air_base = 1
 		}
+
 		victory_points = { 4029 20 }
-		victory_points = { 5152 3 }
-		victory_points = { 7129 10 }
 		victory_points = { 7754 10 }
-		victory_points = { 9514 20 }
-		victory_points = { 12012 15 }
-		victory_points = { 12069 3 }
-		victory_points = { 12159 10 }
 	}
-	buildings_max_level_factor=1.000
-        manpower=302000
-        state_category = town
+
+	manpower = 121916
+	buildings_max_level_factor = 1.000
+	state_category = large_town
+	local_supplies = 0.000
 }

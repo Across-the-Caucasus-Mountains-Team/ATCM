@@ -1,3 +1,20 @@
+# Independence outside the national events. Leave later cosmetic tags intact.
+ATCM_drop_soviet_republic_cosmetic = {
+	if = {
+		limit = {
+			OR = {
+				AND = { tag = ARM has_cosmetic_tag = SOV_ARM }
+				AND = { tag = ARS has_cosmetic_tag = SOV_ARS }
+				AND = { tag = AZR has_cosmetic_tag = SOV_AZR }
+				AND = { tag = CHE has_cosmetic_tag = SOV_CHE }
+				AND = { tag = DAG has_cosmetic_tag = DAG_communism }
+				AND = { tag = SAK has_cosmetic_tag = SOV_SAK }
+			}
+		}
+		drop_cosmetic_tag = yes
+	}
+}
+
 ## CHE separatism value
 
 SOV_CHE_separatism_clamp_and_update_ui_effect = {
