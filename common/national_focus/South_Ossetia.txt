@@ -81,9 +81,41 @@ focus_tree = {
 			33 = {
 				add_building_construction = {
 					type = bunker
-					level = 2
+					level = 3
 					province = {
 						id = 545
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 13363
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 13308
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 11071
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					province = {
+						id = 11076
 					}
 					instant_build = yes
 				}
@@ -120,7 +152,7 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
-			add_manpower = 2500
+			add_manpower = 1000
 			army_experience = 25
 		}
 	}
@@ -157,7 +189,7 @@ focus_tree = {
 			SAK = {
 				add_timed_idea = {
 					idea = SAK_disrupted_supply_lines
-					days = 180
+					days = 150
 				}
 			}
 		}
@@ -195,9 +227,25 @@ focus_tree = {
 			33 = {
 				add_building_construction = {
 					type = bunker
-					level = 2
+					level = 3
 					province = {
 						id = 3719
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					province = {
+						id = 6543
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					province = {
+						id = 10989
 					}
 					instant_build = yes
 				}
@@ -236,9 +284,17 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
-			add_equipment_to_stockpile = { 
+			add_equipment_to_stockpile = {
 				type = infantry_equipment_1 
-				amount = 750 
+				amount = 400 
+			}
+			add_equipment_to_stockpile = {
+				type = bulletproof_vests_equipment_0 
+				amount = 200
+			}
+			add_equipment_to_stockpile = {
+				type = uniform_equipment_0 
+				amount = 1000
 			}
 		}
 	}
@@ -272,10 +328,26 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
-			add_manpower = 500
-			add_equipment_to_stockpile = { 
+			add_manpower = 300
+			add_equipment_to_stockpile = {
 				type = infantry_equipment_1 
-				amount = 250 
+				amount = 100 
+			}
+			add_equipment_to_stockpile = {
+				type = bulletproof_vests_equipment_0 
+				amount = 100
+			}
+			add_equipment_to_stockpile = {
+				type = uniform_equipment_0 
+				amount = 300
+			}
+			add_equipment_to_stockpile = {
+				type = grenade_launcher_equipment_0 
+				amount = 10
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment 
+				amount = 20
 			}
 		}
 	}
