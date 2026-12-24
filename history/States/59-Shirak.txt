@@ -1,28 +1,25 @@
-state={
-	id=59
-	name="STATE_59"
-	provinces={
-		25 149 483 698 956 1070 1280 1599 2116 2329 2454 2551 2627 3319 3953 4801 4970 5016 5093 5103 5312 5327 5603 5629 5806 5943 6070 6080 6180 6443 6480 6505 6578 6600 6800 6892 7378 7791 7956 7968 8142 8209 8515 8557 8713 8881 8949 9118 9128 9251 9512 11558 11566 11571 11579 11581 11606 11611 11616 11621 11636 11643 11670 11754 11758 11772 11773 11776 11822 11828 11830 11844 11860 11912 11925 11961
-	}
-	history={
-	owner = ARM
-	add_core_of = ARM
-				buildings = {
+state = {
+	id = 59
+	name = "STATE_59"
+	provinces = { 483 1599 2116 2551 3319 3953 5093 5312 5629 6578 11670 11754 11758 11772 11773 11776 11828 }
+
+	history = {
+		owner = ARM
+		add_core_of = ARM
+
+		buildings = {
 			infrastructure = 4
-			industrial_complex = 3
-			arms_factory = 4
+			industrial_complex = 2
+			arms_factory = 3
 			air_base = 2
 		}
+
 		victory_points = { 3953 25 }
-		victory_points = { 6443 2 }
-		victory_points = { 7791 8 }
-		victory_points = { 8209 3 }
-		victory_points = { 8881 15 }
 		victory_points = { 11758 6 }
-		victory_points = { 11860 3 }
 	}
-	manpower=335200
-	buildings_max_level_factor=1.000
-	state_category=large_city
-	local_supplies=0.000
+
+	manpower = 220823
+	buildings_max_level_factor = 1.000
+	state_category = city
+	local_supplies = 0.000
 }

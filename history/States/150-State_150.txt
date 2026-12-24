@@ -1,0 +1,27 @@
+state = {
+	id = 150
+	name = "STATE_150"
+	provinces = { 116 437 1096 1222 1223 1840 2203 4137 4542 4784 4844 5538 6274 6804 7202 7283 7300 7433 7816 9450 9511 11846 11859 11942 11944 11952 11962 11981 12018 12051 12064 12097 12112 12133 }
+
+	resources = {
+		steel = 55
+		aluminium = 20
+	}
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+
+		victory_points = { 9511 5 }
+	}
+
+	manpower = 28365
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
+}

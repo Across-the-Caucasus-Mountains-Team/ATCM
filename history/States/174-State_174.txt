@@ -1,0 +1,22 @@
+state = {
+	id = 174
+	name = "STATE_174"
+	provinces = { 739 1099 1566 1683 2451 2544 3002 3226 4123 5023 5225 5958 6061 7120 7260 8294 8929 9210 9515 11400 11447 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		add_core_of = LZG
+
+		buildings = {
+			infrastructure = 2
+		}
+
+		victory_points = { 2544 6 }
+	}
+
+	manpower = 69093
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
+}

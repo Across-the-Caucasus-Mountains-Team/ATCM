@@ -1,0 +1,22 @@
+state = {
+	id = 229
+	name = "STATE_229"
+	provinces = { 679 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		add_core_of = NID
+
+		buildings = {
+			infrastructure = 2
+		}
+
+		victory_points = { 679 2 }
+	}
+
+	manpower = 6000
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.000
+}

@@ -740,6 +740,13 @@ CHE_georgia_peace_offer_valid = {
 	CHE_georgia_pair_can_be_ceded = yes
 }
 
+CHE_northern_azerbaijan_state = {
+	OR = {
+		state = 47 state = 230 state = 231 state = 174 state = 175 state = 176
+		state = 44 state = 207 state = 208 state = 209 state = 210 state = 211 state = 229
+	}
+}
+
 CHE_azerbaijan_operation_available = {
 	tag = CHE
 	has_completed_focus = CHE_islamic_uprising_in_azerbaijan
@@ -752,7 +759,7 @@ CHE_azerbaijan_operation_available = {
 		is_subject = no
 		custom_trigger_tooltip = { tooltip = CHE_azerbaijan_support_required_tt check_variable = { var = party_popularity@islam value = 0.1 compare = greater_than_or_equals } }
 		custom_trigger_tooltip = { tooltip = CHE_azerbaijan_underground_required_tt check_variable = { var = CHE_azerbaijan_underground value = 10 compare = greater_than_or_equals } }
-		hidden_trigger = { any_owned_state = { OR = { state = 47 state = 44 } is_fully_controlled_by = AZR } }
+		hidden_trigger = { any_owned_state = { CHE_northern_azerbaijan_state = yes is_fully_controlled_by = AZR } }
 	}
 }
 

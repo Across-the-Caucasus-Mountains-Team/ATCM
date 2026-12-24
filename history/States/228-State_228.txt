@@ -1,0 +1,22 @@
+state = {
+	id = 228
+	name = "STATE_228"
+	provinces = { 693 1851 1921 1940 2918 3519 3671 4774 5566 5796 6194 6253 6591 6710 7175 7546 7808 7834 8785 8932 8998 11335 11346 11350 11354 11365 11368 11383 11389 11390 11405 11409 11414 }
+
+	history = {
+		owner = SAK
+		add_core_of = SAK
+		add_core_of = TLK
+
+		buildings = {
+			infrastructure = 2
+		}
+
+		victory_points = { 6710 3 }
+	}
+
+	manpower = 44438
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
+}

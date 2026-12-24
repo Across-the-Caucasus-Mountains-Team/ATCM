@@ -1,0 +1,22 @@
+state = {
+	id = 165
+	name = "STATE_165"
+	provinces = { 1464 2353 3076 3203 4206 5811 6753 8126 8703 13408 13418 13420 13424 13428 13438 13446 13448 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		add_core_of = TLY
+
+		buildings = {
+			infrastructure = 3
+		}
+
+		victory_points = { 13438 6 }
+	}
+
+	manpower = 71203
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
+}

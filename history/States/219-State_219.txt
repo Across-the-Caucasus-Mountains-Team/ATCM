@@ -1,0 +1,25 @@
+state = {
+	id = 219
+	name = "STATE_219"
+	provinces = { 95 317 415 1008 1249 1773 1784 2652 2983 3295 3677 4550 5460 5479 6073 6615 6945 7080 7091 7221 7253 7474 7881 8741 9033 9288 11679 11689 11691 11699 11708 11731 11749 11752 11762 11767 11774 11781 11786 11819 11843 11904 }
+
+	resources = {
+		oil = 8
+	}
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+
+		buildings = {
+			infrastructure = 2
+		}
+
+		victory_points = { 11689 2 }
+	}
+
+	manpower = 6042
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.000
+}

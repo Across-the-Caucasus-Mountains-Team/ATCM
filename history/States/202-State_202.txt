@@ -1,0 +1,21 @@
+state = {
+	id = 202
+	name = "STATE_202"
+	provinces = { 368 1234 3358 4025 4248 7797 12203 12208 12242 12319 12325 }
+
+	history = {
+		owner = ARM
+		add_core_of = ARM
+
+		buildings = {
+			infrastructure = 3
+		}
+
+		victory_points = { 368 2 }
+	}
+
+	manpower = 20393
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
+}

@@ -1,0 +1,23 @@
+state = {
+	id = 231
+	name = "STATE_231"
+	provinces = { 15808 }
+
+	history = {
+		owner = AZR
+		add_core_of = AZR
+		add_core_of = LZG
+		add_core_of = QSL
+
+		buildings = {
+			infrastructure = 3
+		}
+
+		victory_points = { 15808 2 }
+	}
+
+	manpower = 4524
+	buildings_max_level_factor = 1.000
+	state_category = enclave
+	local_supplies = 0.000
+}

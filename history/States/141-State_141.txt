@@ -1,0 +1,23 @@
+state = {
+	id = 141
+	name = "STATE_141"
+	provinces = { 1778 4541 6885 8062 8232 8520 8647 8844 12608 12667 12702 12706 12733 12734 12771 }
+
+	history = {
+		owner = ARS
+		add_core_of = AZR
+		add_core_of = ARM
+		add_core_of = ARS
+
+		buildings = {
+			infrastructure = 1
+		}
+
+		victory_points = { 6885 1 }
+	}
+
+	manpower = 3702
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.000
+}
