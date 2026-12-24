@@ -2,6 +2,14 @@ capital = 129
 
 set_research_slots = 2
 
+recruit_character = ARS_samvel_babayan
+recruit_character = ARS_monte_melkonian
+recruit_character = ARS_kristapor_ivanyan
+
+1996.1.1 = {
+	retire_character = ARS_monte_melkonian
+}
+
 1991.1.1 = {
 	set_cosmetic_tag = SOV_ARS
 }

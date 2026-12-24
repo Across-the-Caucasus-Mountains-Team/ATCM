@@ -1,0 +1,55 @@
+characters={
+	ARS_samvel_babayan = {
+		name = ARS_samvel_babayan
+		portraits = {
+			army = {
+				large = "gfx/leaders/ARM/portrait_ARS_Samvel_Babayan.png"
+			}
+		}
+		corps_commander = {
+			traits = { hill_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 1223
+		}
+	}
+
+	ARS_monte_melkonian = {
+		name = ARS_monte_melkonian
+		portraits = {
+			army = {
+				large = "gfx/leaders/ARM/portrait_ARS_Monte_Melkonian.png"
+			}
+		}
+		corps_commander = {
+			traits = { trickster trait_mountaineer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1224
+		}
+	}
+
+	ARS_kristapor_ivanyan = {
+		name = ARS_kristapor_ivanyan
+		portraits = {
+			army = {
+				large = "gfx/leaders/ARM/portrait_ARS_Kristapor_Ivanyan.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1225
+		}
+	}
+}

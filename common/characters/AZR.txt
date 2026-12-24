@@ -50,4 +50,111 @@ characters={
 		}
 	}
 
+	AZR_suret_huseynov = {
+		name = AZR_suret_huseynov
+		portraits = {
+			army = {
+				large = "gfx/leaders/AZR/portrait_AZR_Suret_Huseynov.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = 1226
+		}
+	}
+
+	AZR_valeh_barshadly = {
+		name = AZR_valeh_barshadly
+		portraits = {
+			army = {
+				large = "gfx/leaders/AZR/portrait_AZR_Valeh_Barshadly.png"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = 1227
+		}
+	}
+
+	AZR_dadash_rzayev = {
+		name = AZR_dadash_rzayev
+		portraits = {
+			army = {
+				large = "gfx/leaders/AZR/portrait_AZR_Dadash_Rzayev.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer commando }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 1228
+		}
+	}
+
+	AZR_najmaddin_sadigov = {
+		name = AZR_najmaddin_sadigov
+		portraits = {
+			army = {
+				large = "gfx/leaders/AZR/portrait_AZR_Najmaddin_Sadigov.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = 1229
+		}
+	}
+
+	AZR_safar_abiyev = {
+		name = AZR_safar_abiyev
+		portraits = {
+			army = {
+				large = "gfx/leaders/AZR/portrait_AZR_Safar_Abiyev.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer infantry_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = 1230
+		}
+	}
+
+	AZR_mammadrafi_mammadov = {
+		name = AZR_mammadrafi_mammadov
+		portraits = {
+			army = {
+				large = "gfx/leaders/AZR/portrait_AZR_Mammadrafi_Mammadov.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = 1231
+		}
+	}
 }

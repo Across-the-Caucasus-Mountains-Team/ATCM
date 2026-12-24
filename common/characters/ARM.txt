@@ -13,4 +13,58 @@ characters={
 			id=-1
 		}
 	}
+
+	ARM_arkady_ter_tadevosyan = {
+		name = ARM_arkady_ter_tadevosyan
+		portraits = {
+			army = {
+				large = "gfx/leaders/ARM/portrait_ARM_Arkady_Ter_Tadevosyan.png"
+			}
+		}
+		corps_commander = {
+			traits = { commando trait_mountaineer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 1220
+		}
+	}
+
+	ARM_gurgen_dalibaltayan = {
+		name = ARM_gurgen_dalibaltayan
+		portraits = {
+			army = {
+				large = "gfx/leaders/ARM/portrait_ARM_Gurgen_Dalibaltayan.png"
+			}
+		}
+		corps_commander = {
+			traits = { organizer skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 1221
+		}
+	}
+
+	ARM_norat_ter_grigoryants = {
+		name = ARM_norat_ter_grigoryants
+		portraits = {
+			army = {
+				large = "gfx/leaders/ARM/portrait_ARM_Norat_Ter_Grigoryants.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer skilled_staffer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = 1222
+		}
+	}
 }
