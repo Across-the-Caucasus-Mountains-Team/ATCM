@@ -734,3 +734,18 @@ country_event = {
 		add_political_power = 5
 	}
 }
+
+# Операция кольцо 30 апреля
+country_event = {
+	id = soviet_union.30
+	title = soviet_union.30.t
+	desc = soviet_union.30.d
+	picture = GFX_Report_event_operation_ring
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = soviet_union.30.a
+		add_political_power = 15
+	}
+}

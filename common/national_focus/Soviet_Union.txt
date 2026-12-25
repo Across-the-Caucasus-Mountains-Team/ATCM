@@ -533,7 +533,7 @@ focus_tree = {
 		y = 4
 		prerequisite = { focus = RAS_problems_in_the_south }
 
-		cost = 5
+		cost = 2
 
 		ai_will_do = {
 			factor = 100
@@ -560,11 +560,43 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_counduct_operation_ring
+		icon = GFX_RAS_counduct_operation_ring
+		x = 20
+		y = 5
+		prerequisite = { focus = RAS_Karabakh_issue }
+
+		cost = 3
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { }
+
+		completion_reward = {
+			country_event = soviet_union.30
+		}
+	}
+
+	focus = {
 		id = RAS_Protest_in_Chechnya
 		icon = GFX_RAS_Chechen_protest
 		x = 20
 		y = 6
-		prerequisite = { focus = RAS_Karabakh_issue }
+		prerequisite = { focus = RAS_counduct_operation_ring }
 
 		cost = 8
 
