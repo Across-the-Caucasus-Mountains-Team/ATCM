@@ -23,7 +23,7 @@ focus_tree = {
 	focus = {
 		id = RAS_lessons_of_the_first_chechen_war
 		icon = GFX_focus_generic_modernize_industry
-		x = 18
+		x = 17
 		y = 0
 
 		cost = 25
@@ -249,7 +249,7 @@ focus_tree = {
 		id = RAS_series_of_military_reforms
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_strengthening_vertical_of_power }
-		x = 6
+		x = 5
 		y = 3
 
 		cost = 25
@@ -286,7 +286,7 @@ focus_tree = {
 		id = RAS_combat_military_disloyalty
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_series_of_military_reforms }
-		x = 6
+		x = 5
 		y = 4
 
 		cost = 25
@@ -373,7 +373,7 @@ focus_tree = {
 		id = RAS_failed_blitz
 		icon = GFX_RAS_failed_blitz
 		prerequisite = { focus = RAS_blitz_chechnya }
-		x = 27
+		x = 28
 		y = 9
 
 		cost = 15
@@ -406,7 +406,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = -0.075
 			add_war_support = -0.15
-			add_political_power = -150
+			add_political_power = -75
 		}
 	}
 
@@ -2431,7 +2431,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_sign_with_tatarstan_treaty
-		icon = GFX_RAS_Accept_new_constitution
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_accept_new_constitution }
 		x = 2
 		y = 3
@@ -2819,7 +2819,7 @@ focus_tree = {
 	focus = {
 		id = RAS_new_forgein_politic
 		icon = GFX_RAS_new_forigne_policy
-		x = 26
+		x = 36
 		y = 0
 
 		cost = 25
@@ -2856,7 +2856,7 @@ focus_tree = {
 		icon = GFX_RAS_Intervantion
 		prerequisite = { focus = RAS_return_influence_on_postsoviet_area }
 		relative_position_id = RAS_new_forgein_politic
-		x = 0
+		x = -8
 		y = 2
 
 		cost = 15
@@ -2890,7 +2890,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_relationship_with_the_west
-		icon = GFX_RAS_sing_the_snv_two
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_new_forgein_politic }
 		relative_position_id = RAS_new_forgein_politic
 		x = 7
@@ -2969,7 +2969,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_nuclear_disarmament_of_Ukraine
-		icon = GFX_RAS_sing_the_snv_two
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_sign_snv }
 		relative_position_id = RAS_relationship_with_the_west
 		x = -1
@@ -3005,7 +3005,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_join_to_mvf
-		icon = GFX_RAS_sing_the_snv_two
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_relationship_with_the_west }
 		relative_position_id = RAS_relationship_with_the_west
 		x = 2
@@ -3047,7 +3047,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_participation_in_the_g7
-		icon = GFX_RAS_sing_the_snv_two
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_join_to_mvf }
 		relative_position_id = RAS_relationship_with_the_west
 		x = 1
@@ -3083,7 +3083,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_join_to_europe_council
-		icon = GFX_RAS_sing_the_snv_two
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_join_to_mvf }
 		relative_position_id = RAS_relationship_with_the_west
 		x = 3
@@ -3122,7 +3122,7 @@ focus_tree = {
 		icon = GFX_RAS_Influence_on_post_soviet_lands
 		prerequisite = { focus = RAS_new_forgein_politic }
 		relative_position_id = RAS_new_forgein_politic
-		x = 0
+		x = -8
 		y = 1
 
 		cost = 20
@@ -3190,11 +3190,447 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_karabakh_war_issue
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_intervantions }
+		relative_position_id = RAS_intervantions
+		x = 6
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {
+		id = RAS_support_armenia
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_karabakh_war_issue }
+		relative_position_id = RAS_karabakh_war_issue
+		x = -2
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_give_weapons_to_armenia
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_support_armenia }
+		relative_position_id = RAS_support_armenia
+		x = -1
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_deploy_troops_in_armenia
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_support_armenia }
+		relative_position_id = RAS_support_armenia
+		x = 1
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_protect_border_with_iran_and_turkey
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_give_weapons_to_armenia }
+		prerequisite = { focus = RAS_deploy_troops_in_armenia }
+		relative_position_id = RAS_support_armenia
+		x = 0
+		y = 2
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_support_azerbaijan
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_karabakh_war_issue }
+		relative_position_id = RAS_karabakh_war_issue
+		x = 2
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}
+
+    focus = {
+		id = RAS_give_soviet_weapons_to_azerbaijan
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_support_azerbaijan }
+		relative_position_id = RAS_support_azerbaijan
+		x = -1
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_give_combat_aircraft_to_azerbaijan
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_support_azerbaijan }
+		relative_position_id = RAS_support_azerbaijan
+		x = 1
+		y = 1
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_russian_mercenaries
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_give_soviet_weapons_to_azerbaijan }
+		prerequisite = { focus = RAS_give_combat_aircraft_to_azerbaijan }
+		relative_position_id = RAS_support_azerbaijan
+		x = 0
+		y = 2
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {
+		id = RAS_collective_security_treaty
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_russian_mercenaries }
+		prerequisite = { focus = RAS_protect_border_with_iran_and_turkey }
+		relative_position_id = RAS_support_azerbaijan
+		x = -2
+		y = 3
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_bishkeksy_protocol
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_collective_security_treaty }
+		relative_position_id = RAS_support_azerbaijan
+		x = -2
+		y = 4
+
+		cost = 10
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}	
+
+	focus = {
+		id = RAS_protect_border_with_iran_and_turkey
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_give_weapons_to_armenia }
+		prerequisite = { focus = RAS_deploy_troops_in_armenia }
+		relative_position_id = RAS_support_armenia
+		x = 0
+		y = 2
+
+		cost = 15
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {
 		id = RAS_georgia_civil_war
 		icon = GFX_RAS_Georgian_civil_war
 		prerequisite = { focus = RAS_intervantions }
 		relative_position_id = RAS_intervantions
-		x = -3
+		x = -5
 		y = 1
 
 		cost = 15
@@ -3364,7 +3800,7 @@ focus_tree = {
 		icon = GFX_RAS_Support_transinistria
 		prerequisite = { focus = RAS_intervantions }
 		relative_position_id = RAS_intervantions
-		x = 0
+		x = -9
 		y = 1
 
 		cost = 20
@@ -3405,7 +3841,7 @@ focus_tree = {
 		icon = GFX_RAS_Support_Chechen_oppositon
 		prerequisite = { focus = RAS_intervantions }
 		relative_position_id = RAS_intervantions
-		x = 3
+		x = 0
 		y = 1
 
 		cost = 15
@@ -5272,7 +5708,7 @@ focus_tree = {
 	focus = {
 		id = RAS_second_presidency_of_eltsin
 		icon = GFX_goal_unknown
-		x = 11
+		x = 10
 		y = 0
 
 		cost = 25
@@ -5832,7 +6268,7 @@ focus_tree = {
 	focus = {
 		id = RAS_chechnya_still_hostile_state
 		icon = GFX_goal_unknown
-		x = 18
+		x = 17
 		y = 4
 
 		cost = 25
