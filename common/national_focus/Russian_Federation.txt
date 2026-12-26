@@ -412,7 +412,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_attack_grozny
-		icon = GFX_RAS_attack_grozny
+		icon = GFX_RAS_attack_grozny 
 		prerequisite = { focus = RAS_failed_blitz }
 		relative_position_id = RAS_failed_blitz
 		x = 0
@@ -1753,13 +1753,13 @@ focus_tree = {
 
 	focus = {
 		id = RAS_emergency_powers
-		icon = GFX_RAS_Emergency
+		icon = GFX_RAS_Emergency 
 		prerequisite = { focus = RAS_presidency_of_eltsin }
 		relative_position_id = RAS_presidency_of_eltsin
 		x = 0
 		y = 1
 
-		cost = 30
+		cost = 1
 
 		ai_will_do = {
 			base = 5
@@ -1793,7 +1793,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_updated_federal_treaty
-		icon = GFX_RAS_federal_law
+		icon = GFX_RAS_federal_law 
 		prerequisite = { focus = RAS_emergency_powers }
 		x = 0
 		y = 1
@@ -2426,6 +2426,42 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.10
 			add_political_power = 65
+		}
+	}
+
+	focus = {
+		id = RAS_sign_with_tatarstan_treaty
+		icon = GFX_RAS_Accept_new_constitution
+		prerequisite = { focus = RAS_accept_new_constitution }
+		x = 2
+		y = 3
+		relative_position_id = RAS_supporty_eltcin
+
+		cost = 35
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
 		}
 	}
 

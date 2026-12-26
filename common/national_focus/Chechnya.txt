@@ -1774,10 +1774,7 @@ focus_tree = {
 					}
 				}
 				NOT = {
-					OR = {
-						has_completed_focus = CHE_build_islamic_state
-						has_global_flag = AfterFirstChechenWar
-					}
+					has_completed_focus = CHE_build_islamic_state
 				}
 			}
 		}
@@ -1835,7 +1832,7 @@ focus_tree = {
 
 	focus = {
 		id = CHE_The_Battle_is_in_here
-		icon = GFX_CHE_Report
+		icon = GFX_RAS_attack_grozny
 		x = 38
 		y = 0
 		mutually_exclusive = { focus = CHE_Surrender }
@@ -1850,7 +1847,6 @@ focus_tree = {
 			has_global_flag = FirstChechenWar
 			NOT = {
 				has_completed_focus = CHE_build_islamic_state
-				
 			}
 		}
 
@@ -2351,7 +2347,7 @@ completion_reward = {
 		relative_position_id = CHE_The_Battle_is_in_here
 		prerequisite = { focus = CHE_call_Everyone }
 
-		cost = 8
+		cost = 1
 
 		ai_will_do = {
 			factor = 80
@@ -2831,7 +2827,7 @@ completion_reward = {
 		relative_position_id = CHE_call_Everyone
 		prerequisite = { focus = CHE_call_Everyone }
 
-		cost = 10
+		cost = 2
 
 		ai_will_do = {
 			factor = 110
@@ -3713,8 +3709,8 @@ completion_reward = {
 
 	focus = {
 		id = CHE_The_Fanatical_Resistance
-		icon = GFX_CHE_Fanatical_Resistance
-		x = 0
+		icon = GFX_CHE_Fanatical_Resistance 
+		x = 0 
 		y = 2
 		relative_position_id = CHE_Aftermath_of_First_wave
 		prerequisite = { focus = CHE_Hold_The_Line }
@@ -5196,7 +5192,7 @@ completion_reward = {
 	focus = {
 		id = CHE_irregular_forces
 		icon = GFX_CHE_irregular_forces
-		x = -2
+		x = -3
 		y = 1
 		relative_position_id = CHE_Weak_military
 		prerequisite = { focus = CHE_Weak_military }
@@ -5580,7 +5576,7 @@ completion_reward = {
 	focus = {
 		id = CHE_elite_chechen_armed_forces
 		icon = GFX_CHE_Elite_armed_forces
-		x = 2
+		x = 3
 		y = 1
 		relative_position_id = CHE_Weak_military
 		prerequisite = { focus = CHE_Weak_military }
