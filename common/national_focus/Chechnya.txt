@@ -2457,10 +2457,10 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			add_manpower = 1450
+			add_manpower = 1400
 			add_equipment_to_stockpile = { 
 				type = infantry_equipment_1 
-				amount = 300
+				amount = 350
 			}
 			add_equipment_to_stockpile = { 
 				type = uniform_equipment_0 
@@ -2863,7 +2863,7 @@ completion_reward = {
 		relative_position_id = CHE_General_Staff_of_Chechnya
 		prerequisite = { focus = CHE_General_Staff_of_Chechnya }
 
-		cost = 15
+		cost = 14
 
 		ai_will_do = {
 			factor = 120
@@ -2918,7 +2918,7 @@ completion_reward = {
 		relative_position_id = CHE_establish_engineer_squads
 		prerequisite = { focus = CHE_establish_engineer_squads }
 
-		cost = 15
+		cost = 14
 
 		ai_will_do = {
 			factor = 120
@@ -2986,7 +2986,7 @@ completion_reward = {
 		relative_position_id = CHE_The_Battle_is_in_here
 		prerequisite = { focus = CHE_General_Staff_of_Chechnya }
 
-		cost = 2
+		cost = 1
 
 		ai_will_do = {
 			factor = 100
@@ -3317,7 +3317,7 @@ completion_reward = {
 		relative_position_id = CHE_operations_outside_of_chechnya
 		prerequisite = { focus = CHE_operations_outside_of_chechnya }
 
-		cost = 1
+		cost = 7
 
 		ai_will_do = {
 			factor = 100
@@ -3842,7 +3842,7 @@ completion_reward = {
 		relative_position_id = CHE_handicraft_production
 		prerequisite = { focus = CHE_handicraft_production }
 
-		cost = 10
+		cost = 7
 
 		ai_will_do = {
 			base = 1
@@ -4156,7 +4156,7 @@ completion_reward = {
 		relative_position_id = CHE_inside_remaining_lands
 		prerequisite = { focus = CHE_inside_remaining_lands }
 
-		cost = 9
+		cost = 10
 
 		ai_will_do = {
 			factor = 100
@@ -4192,7 +4192,7 @@ completion_reward = {
 		relative_position_id = CHE_inside_remaining_lands
 		prerequisite = { focus = CHE_inside_remaining_lands }
 
-		cost = 15
+		cost = 14
 
 		ai_will_do = {
 			factor = 100
@@ -4579,7 +4579,7 @@ completion_reward = {
 		relative_position_id = CHE_The_Battle_is_in_here
 		prerequisite = { focus = CHE_Information_war }
 
-		cost = 15
+		cost = 14
 
 		ai_will_do = {
 			factor = 98
@@ -5419,7 +5419,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.1 }
+			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.15 }
 			army_experience = 25
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.1 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0025 }
@@ -5462,7 +5462,7 @@ completion_reward = {
 		search_filters = { }
 
 		completion_reward = {
-			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.1 }
+			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.15 }
 			army_experience = 25
 			add_to_variable = { CHE_wcaf_army_attack_factor = 0.03 }
 			add_to_variable = { CHE_wcaf_army_defence_factor = 0.02 }
@@ -5516,13 +5516,248 @@ completion_reward = {
 			add_to_variable = { CHE_wcaf_war_stability_factor = 0.06 }
 			add_to_variable = { CHE_wcaf_army_org_regain = 0.05 }
 			custom_effect_tooltip = 3_CHE_tt
-			custom_effect_tooltip = cash_balance_minus_15_tt
+			custom_effect_tooltip = 30_CHE_tt
+			custom_effect_tooltip = cash_balance_minus_50_tt
 			army_experience = -25
 			subtract_from_variable = {
 				var = cash
-				value = 15
+				value = 50
+			}
+			hidden_effect = {
+			128 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 10640
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15596
+					}
+					instant_build = yes
+				}
+			}
+			126 = {
+				add_building_construction = {
+					type = bunker
+					level = 5
+					province = {
+						id = 6457
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 9165
+					}
+					instant_build = yes
+				}
+			}
+			132 = {
+				add_building_construction = {
+					type = bunker
+					level = 5
+					province = {
+						id = 10792
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 2646
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 960
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 10739
+					}
+					instant_build = yes
+				}
+			}
+			133 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 8778
+					}
+					instant_build = yes
+				}
+			}
+			134 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 6744
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15639
+					}
+					instant_build = yes
+				}
+			}
+			16 = {
+				add_building_construction = {
+					type = bunker
+					level = 6
+					province = {
+						id = 7335
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 10684
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 10661
+					}
+					instant_build = yes
+				}
+			}
+			21 = {
+				add_building_construction = {
+					type = bunker
+					level = 6
+					province = {
+						id = 15515
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 8281
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 9186
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 9129
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 10609
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 9119
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15561
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 6006
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 8919
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15575
+					}
+					instant_build = yes
+				}
+			}
+			20 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15521
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 7018
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15582
+					}
+					instant_build = yes
+				}
 			}
 		}
+	}
 	}
 
 	focus = {
@@ -5595,7 +5830,6 @@ completion_reward = {
 		}
 
 		bypass = {
-
 		}
 
 		cancel_if_invalid = yes
@@ -5655,15 +5889,16 @@ completion_reward = {
 
 		completion_reward = {
 			custom_effect_tooltip = 3_CHE_tt
+			add_to_variable = { CHE_wcaf_out_of_supply_factor = -0.15 }
 			add_to_variable = { CHE_wcaf_war_support_factor = 0.05 }
 			add_to_variable = { CHE_wcaf_Conscription = 0.0005 }
 			add_to_variable = { CHE_wcaf_army_attack_factor = 0.05 }
 			add_to_variable = { CHE_wcaf_army_defence_factor = 0.05 }
-			add_to_variable = { CHE_wcaf_army_org_factor = 0.1 }
+			add_to_variable = { CHE_wcaf_army_org_factor = 0.12 }
 			add_to_variable = { CHE_wcaf_army_speed_factor = 0.05 }
 			add_to_variable = { CHE_wcaf_war_stability_factor = 0.05 }
-			add_to_variable = { CHE_wcaf_army_org_regain = 0.05 }
-			army_experience = -25
+			add_to_variable = { CHE_wcaf_army_org_regain = 0.07 }
+			army_experience = -30
 			add_timed_idea = {
 				idea = CHE_Military_Training
 				days = 90
@@ -5765,7 +6000,6 @@ completion_reward = {
 		}
 
 		bypass = {
-
 		}
 
 		cancel_if_invalid = yes
@@ -5929,7 +6163,7 @@ completion_reward = {
 		cost = 70
 
 		ai_will_do = {
-			factor = 100
+			factor = 99
 		}
 
 		available = {

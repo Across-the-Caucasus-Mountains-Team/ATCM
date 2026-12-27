@@ -1274,6 +1274,104 @@ CHE_stability_of_republic_decision = {
 		complete_effect = {
 			custom_effect_tooltip = 9_CHE_tt
 			set_country_flag = PreparedDefenceGrozny
+			21 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15520
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15514
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 15563
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 8281
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 10593
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 6384
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 5368
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 15562
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 10609
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 9129
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 9186
+					}
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					province = {
+						id = 15577
+					}
+					instant_build = yes
+				}
+			}
 		}
 
 		ai_will_do = {
