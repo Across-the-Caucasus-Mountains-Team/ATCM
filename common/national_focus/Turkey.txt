@@ -53,26 +53,30 @@ focus_tree = {
 
 		allow_branch = { original_tag = TUR }
 		available = {
-			country_exists = AZR
-			AZR = { is_subject = no }
-			NOT = { has_war_with = AZR }
+			any_country = {
+				TUR_is_turkic_summit_participant = yes
+				NOT = { tag = TUR }
+			}
 		}
 		cancel_if_invalid = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 8 }
 
 		completion_reward = {
-			add_stability = 0.025
-			every_country = {
-				limit = {
-					OR = { tag = AZR tag = KAZ tag = TKM }
-					is_subject = no
-					NOT = { has_war_with = TUR }
+			custom_effect_tooltip = TUR_turkic_summit_rewards_tt
+			hidden_effect = {
+				every_country = {
+					limit = { TUR_is_turkic_summit_participant = yes }
+					add_war_support = 0.03
+					every_country = {
+						limit = {
+							TUR_is_turkic_summit_participant = yes
+							NOT = { tag = PREV }
+						}
+						add_opinion_modifier = { target = PREV modifier = ATCM_TUR_summit_cooperation }
+					}
 				}
-				add_opinion_modifier = { target = TUR modifier = ATCM_TUR_summit_cooperation }
-				TUR = {
-					add_opinion_modifier = { target = PREV modifier = ATCM_TUR_summit_cooperation }
-				}
+				news_event = { id = news.43 hours = 1 }
 			}
 		}
 	}
@@ -82,7 +86,7 @@ focus_tree = {
 		icon = GFX_ATCM_TUR_historical_denial
 		prerequisite = { focus = TUR_rapprochement_with_baku }
 		relative_position_id = TUR_rapprochement_with_baku
-		x = 0
+		x = 3
 		y = 1
 		cost = 5
 
@@ -105,7 +109,7 @@ focus_tree = {
 		icon = GFX_ATCM_TUR_close_armenian_border
 		prerequisite = { focus = TUR_rapprochement_with_baku }
 		relative_position_id = TUR_rapprochement_with_baku
-		x = 3
+		x = 0
 		y = 1
 		cost = 5
 
@@ -170,7 +174,10 @@ focus_tree = {
 			is_subject = no
 			is_neighbor_of = ARM
 			is_embargoing = ARM
-			ATCM_TUR_nakhchivan_ultimatum_unfulfilled = yes
+			custom_trigger_tooltip = {
+				tooltip = TUR_armenian_troops_in_nakhchivan_tt
+				TUR_armenian_troops_in_nakhchivan = yes
+			}
 			NOT = { has_war_with = ARM }
 			NOT = { is_in_faction_with = ARM }
 		}

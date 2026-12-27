@@ -1312,22 +1312,26 @@ ATCM_TUR_is_nakhchivan_state = {
 	}
 }
 
+TUR_armenian_troops_in_nakhchivan = {
+	country_exists = ARM
+	ARM = {
+		OR = {
+			divisions_in_state = { state = 98 size > 0 }
+			divisions_in_state = { state = 137 size > 0 }
+			divisions_in_state = { state = 160 size > 0 }
+			divisions_in_state = { state = 161 size > 0 }
+			divisions_in_state = { state = 162 size > 0 }
+			divisions_in_state = { state = 163 size > 0 }
+			divisions_in_state = { state = 164 size > 0 }
+		}
+	}
+}
+
 ATCM_TUR_nakhchivan_ultimatum_unfulfilled = {
 	country_exists = ARM
 	country_exists = AZR
 	OR = {
-		ARM = {
-			OR = {
-				has_war_with = AZR
-				divisions_in_state = { state = 98 size > 0 }
-				divisions_in_state = { state = 137 size > 0 }
-				divisions_in_state = { state = 160 size > 0 }
-				divisions_in_state = { state = 161 size > 0 }
-				divisions_in_state = { state = 162 size > 0 }
-				divisions_in_state = { state = 163 size > 0 }
-				divisions_in_state = { state = 164 size > 0 }
-			}
-		}
+		TUR_armenian_troops_in_nakhchivan = yes
 		any_state = {
 			ATCM_TUR_is_nakhchivan_state = yes
 			OR = {
@@ -1339,4 +1343,8 @@ ATCM_TUR_nakhchivan_ultimatum_unfulfilled = {
 			}
 		}
 	}
+}
+
+TUR_is_turkic_summit_participant = {
+	OR = { tag = TUR tag = AZR tag = KAZ tag = TKM tag = BRC tag = KBK tag = KCC }
 }

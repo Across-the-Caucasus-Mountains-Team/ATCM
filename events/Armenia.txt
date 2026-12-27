@@ -61,7 +61,7 @@ country_event = {
 	}
 }
 
-# Turkish ultimatum to end the Armenian-Azerbaijani war and leave Nakhchivan.
+# Turkish ultimatum to withdraw from Nakhchivan.
 country_event = {
 	id = armenia.4
 	title = armenia.4.t
@@ -72,10 +72,6 @@ country_event = {
 	option = {
 		name = armenia.4.a
 		ai_chance = { factor = 35 }
-		if = {
-			limit = { has_war_with = AZR }
-			white_peace = AZR
-		}
 
 		# Prefer the capital, with a fallback if it is still under occupation.
 		if = {
@@ -164,7 +160,7 @@ country_event = {
 }
 
 
-# Let the map update the ceasefire and relocated divisions before checking compliance.
+# Let the map update control and relocated divisions before checking compliance.
 country_event = {
 	id = armenia.7
 	hidden = yes

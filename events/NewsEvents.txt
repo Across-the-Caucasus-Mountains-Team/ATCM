@@ -836,3 +836,15 @@ news_event = {
 		}
 	}
 }
+
+# Summit of Turkic Peoples
+news_event = {
+	id = news.43
+	title = news.43.t
+	desc = news.43.d
+	picture = GFX_news_event_generic_sign_treaty1
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = news.43.a }
+}
