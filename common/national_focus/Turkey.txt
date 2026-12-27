@@ -1,0 +1,217 @@
+focus_tree = {
+	id = Turkey_focus_tree
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 10
+			original_tag = TUR
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = { focus = TUR_rapprochement_with_baku }
+	continuous_focus_position = { x = 70 y = 620 }
+
+	# Turkey's Caucasus policy.
+	focus = {
+		id = TUR_rapprochement_with_baku
+		icon = GFX_ATCM_TUR_rapprochement_with_baku
+		x = 6
+		y = 0
+		cost = 7
+
+		allow_branch = { original_tag = TUR }
+		available = {
+			country_exists = AZR
+			NOT = { has_war_with = AZR }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_political_power = 40
+			add_opinion_modifier = { target = AZR modifier = ATCM_TUR_baku_cooperation }
+			AZR = {
+				add_opinion_modifier = { target = TUR modifier = ATCM_TUR_baku_cooperation }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_turkic_summit
+		icon = GFX_ATCM_TUR_turkic_summit
+		prerequisite = { focus = TUR_rapprochement_with_baku }
+		relative_position_id = TUR_rapprochement_with_baku
+		x = -3
+		y = 1
+		cost = 7
+
+		allow_branch = { original_tag = TUR }
+		available = {
+			country_exists = AZR
+			AZR = { is_subject = no }
+			NOT = { has_war_with = AZR }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+
+		completion_reward = {
+			add_stability = 0.025
+			every_country = {
+				limit = {
+					OR = { tag = AZR tag = KAZ tag = TKM }
+					is_subject = no
+					NOT = { has_war_with = TUR }
+				}
+				add_opinion_modifier = { target = TUR modifier = ATCM_TUR_summit_cooperation }
+				TUR = {
+					add_opinion_modifier = { target = PREV modifier = ATCM_TUR_summit_cooperation }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_reaffirm_official_denial
+		icon = GFX_ATCM_TUR_historical_denial
+		prerequisite = { focus = TUR_rapprochement_with_baku }
+		relative_position_id = TUR_rapprochement_with_baku
+		x = 0
+		y = 1
+		cost = 5
+
+		allow_branch = { original_tag = TUR }
+		available = { country_exists = ARM }
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+
+		completion_reward = {
+			add_stability = -0.02
+			ARM = {
+				add_opinion_modifier = { target = TUR modifier = ATCM_TUR_genocide_denial }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_close_armenian_border
+		icon = GFX_ATCM_TUR_close_armenian_border
+		prerequisite = { focus = TUR_rapprochement_with_baku }
+		relative_position_id = TUR_rapprochement_with_baku
+		x = 3
+		y = 1
+		cost = 5
+
+		allow_branch = { original_tag = TUR }
+		available = {
+			country_exists = ARM
+			is_neighbor_of = ARM
+			NOT = { has_war_with = ARM }
+			NOT = { is_in_faction_with = ARM }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 0
+				OR = {
+					date < 1993.4.3
+					NOT = { country_exists = AZR }
+					AZR = { NOT = { has_war_with = ARM } }
+				}
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { NOT = { is_embargoing = ARM } }
+				send_embargo = ARM
+				set_country_flag = TUR_armenian_border_embargo
+			}
+			diplomatic_relation = {
+				country = ARM
+				relation = military_access
+				active = no
+			}
+			ARM = {
+				diplomatic_relation = {
+					country = TUR
+					relation = military_access
+					active = no
+				}
+				add_opinion_modifier = { target = TUR modifier = ATCM_TUR_border_closure }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_ultimatum_to_armenia
+		icon = GFX_ATCM_TUR_ultimatum_to_armenia
+		prerequisite = { focus = TUR_close_armenian_border }
+		relative_position_id = TUR_close_armenian_border
+		x = 0
+		y = 1
+		cost = 5
+
+		allow_branch = { original_tag = TUR }
+		available = {
+			country_exists = ARM
+			country_exists = AZR
+			ARM = { is_subject = no }
+			AZR = { is_subject = no }
+			is_subject = no
+			is_neighbor_of = ARM
+			is_embargoing = ARM
+			ATCM_TUR_nakhchivan_ultimatum_unfulfilled = yes
+			NOT = { has_war_with = ARM }
+			NOT = { is_in_faction_with = ARM }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+
+		completion_reward = {
+			ARM = { country_event = { id = armenia.4 } }
+		}
+	}
+
+	focus = {
+		id = TUR_invasion_of_armenia
+		icon = GFX_ATCM_TUR_invasion_of_armenia
+		prerequisite = { focus = TUR_ultimatum_to_armenia }
+		relative_position_id = TUR_ultimatum_to_armenia
+		x = 0
+		y = 1
+		cost = 7
+
+		allow_branch = { original_tag = TUR }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TUR_nakhchivan_ultimatum_failed_tt
+				has_country_flag = TUR_nakhchivan_ultimatum_failed
+				ATCM_TUR_nakhchivan_ultimatum_unfulfilled = yes
+			}
+			country_exists = ARM
+			ARM = { is_subject = no }
+			is_subject = no
+			is_neighbor_of = ARM
+			NOT = { has_war_with = ARM }
+			NOT = { is_in_faction_with = ARM }
+		}
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+
+		completion_reward = {
+			declare_war_on = { target = ARM type = annex_everything }
+		}
+	}
+}
