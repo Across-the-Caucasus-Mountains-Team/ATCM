@@ -1422,3 +1422,618 @@ country_event = {
 		complete_national_focus = RAS_save_the_russian_economy
 	}
 }
+
+# Domestic affairs in the Russian Federation
+# 1992-03-25
+country_event = {
+	id = russia.85
+	title = russia.85.t
+	desc = russia.85.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.85.a
+		trigger = { NOT = { check_variable = { cash < 120 } } }
+		ai_chance = { factor = 60 }
+		add_stability = 0.01
+		custom_effect_tooltip = russia.85.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -120 }
+			add_to_variable = { RAS_parliament_support = 3 }
+			set_country_flag = RAS_history_orbit
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.85.b
+		ai_chance = { factor = 40 }
+		add_political_power = 20
+		custom_effect_tooltip = russia.85.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_president_support = -2 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1993-07-26
+country_event = {
+	id = russia.86
+	title = russia.86.t
+	desc = russia.86.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.86.a
+		trigger = { NOT = { check_variable = { cash < 80 } } }
+		ai_chance = { factor = 70 }
+		add_political_power = -10
+		add_stability = 0.02
+		custom_effect_tooltip = russia.86.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -80 }
+			add_to_variable = { RAS_constitutional_crisis = -3 }
+			set_country_flag = RAS_history_exchange
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.86.b
+		ai_chance = { factor = 30 }
+		add_political_power = 20
+		add_stability = -0.02
+		custom_effect_tooltip = russia.86.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -4 }
+			add_to_variable = { RAS_constitutional_crisis = 4 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1994-10-11
+country_event = {
+	id = russia.87
+	title = russia.87.t
+	desc = russia.87.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.87.a
+		trigger = { NOT = { check_variable = { ATCM_cash_reserve < 180 } } }
+		ai_chance = { factor = 55 }
+		add_political_power = -10
+		custom_effect_tooltip = russia.87.a_tt
+		hidden_effect = {
+			add_to_variable = { ATCM_cash_reserve = -180 }
+			add_to_variable = { RAS_president_support = 3 }
+			add_to_variable = { RAS_parliament_support = 2 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.87.b
+		ai_chance = { factor = 45 }
+		add_political_power = 15
+		add_stability = -0.02
+		custom_effect_tooltip = russia.87.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_constitutional_crisis = 5 }
+			add_to_variable = { RAS_parliament_support = -4 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.87.c
+		trigger = { has_country_flag = RAS_history_exchange NOT = { check_variable = { cash < 60 } } }
+		ai_chance = { factor = 70 }
+		add_political_power = -15
+		add_stability = -0.01
+		custom_effect_tooltip = russia.87.c_tt
+		hidden_effect = {
+			add_to_variable = { cash = -60 }
+			add_to_variable = { RAS_constitutional_crisis = -3 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1995-03-01
+country_event = {
+	id = russia.88
+	title = russia.88.t
+	desc = russia.88.d
+	picture = GFX_Report_event_RAS_fsb_report
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.88.a
+		trigger = { NOT = { check_variable = { cash < 45 } } }
+		ai_chance = { factor = 55 }
+		add_political_power = -10
+		add_stability = 0.01
+		custom_effect_tooltip = russia.88.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -45 }
+			add_to_variable = { ATCM_crime = -2 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.88.b
+		ai_chance = { factor = 45 }
+		add_political_power = -20
+		custom_effect_tooltip = russia.88.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = 5 }
+			add_to_variable = { RAS_constitutional_crisis = -2 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1996-02-01
+country_event = {
+	id = russia.89
+	title = russia.89.t
+	desc = russia.89.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.89.a
+		trigger = { NOT = { check_variable = { cash < 260 } } }
+		ai_chance = { factor = 65 }
+		add_stability = 0.02
+		custom_effect_tooltip = russia.89.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -260 }
+			add_to_variable = { RAS_parliament_support = 3 }
+			set_country_flag = RAS_history_miners
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.89.b
+		ai_chance = { factor = 35 }
+		add_political_power = 15
+		add_stability = -0.02
+		custom_effect_tooltip = russia.89.b_tt
+		hidden_effect = {
+			add_to_variable = { ATCM_domestic = 300 }
+			add_to_variable = { RAS_president_support = -4 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1997-03-27
+country_event = {
+	id = russia.90
+	title = russia.90.t
+	desc = russia.90.d
+	picture = GFX_Report_event_mass_protest
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.90.a
+		trigger = { NOT = { check_variable = { cash < 320 } } }
+		ai_chance = { factor = 55 }
+		add_political_power = -10
+		add_stability = 0.02
+		custom_effect_tooltip = russia.90.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -320 }
+			add_to_variable = { RAS_constitutional_crisis = -4 }
+			set_country_flag = RAS_history_wages
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.90.b
+		ai_chance = { factor = 35 }
+		add_political_power = 20
+		add_stability = -0.02
+		custom_effect_tooltip = russia.90.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -4 }
+			add_to_variable = { RAS_constitutional_crisis = 5 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.90.c
+		trigger = { has_country_flag = RAS_history_miners NOT = { check_variable = { cash < 210 } } }
+		ai_chance = { factor = 85 }
+		add_political_power = -5
+		add_stability = 0.02
+		custom_effect_tooltip = russia.90.c_tt
+		hidden_effect = {
+			add_to_variable = { cash = -210 }
+			add_to_variable = { RAS_parliament_support = 5 }
+			add_to_variable = { RAS_constitutional_crisis = -4 }
+			set_country_flag = RAS_history_wages
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1997-08-04
+country_event = {
+	id = russia.91
+	title = russia.91.t
+	desc = russia.91.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.91.a
+		trigger = { NOT = { check_variable = { cash < 55 } } }
+		ai_chance = { factor = 65 }
+		add_political_power = -10
+		custom_effect_tooltip = russia.91.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -55 }
+			add_to_variable = { RAS_president_support = 2 }
+			set_country_flag = RAS_history_prices
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.91.b
+		ai_chance = { factor = 35 }
+		add_political_power = 15
+		custom_effect_tooltip = russia.91.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -2 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1998-01-01
+country_event = {
+	id = russia.92
+	title = russia.92.t
+	desc = russia.92.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.92.a
+		trigger = { NOT = { check_variable = { cash < 40 } } }
+		ai_chance = { factor = 45 }
+		add_political_power = -10
+		add_stability = 0.01
+		custom_effect_tooltip = russia.92.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -40 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.92.b
+		ai_chance = { factor = 35 }
+		add_political_power = 10
+		add_stability = -0.01
+		custom_effect_tooltip = russia.92.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_president_support = -3 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.92.c
+		trigger = { has_country_flag = RAS_history_prices }
+		ai_chance = { factor = 90 }
+		add_political_power = 10
+		add_stability = 0.02
+		custom_effect_tooltip = russia.92.c_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = 3 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1998-05-15
+country_event = {
+	id = russia.93
+	title = russia.93.t
+	desc = russia.93.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.93.a
+		trigger = { NOT = { check_variable = { cash < 380 } } }
+		ai_chance = { factor = 50 }
+		add_political_power = -15
+		add_stability = 0.01
+		custom_effect_tooltip = russia.93.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -380 }
+			add_to_variable = { RAS_constitutional_crisis = -4 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.93.b
+		ai_chance = { factor = 30 }
+		add_political_power = 10
+		add_stability = -0.03
+		custom_effect_tooltip = russia.93.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -6 }
+			add_to_variable = { RAS_constitutional_crisis = 7 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.93.c
+		trigger = { has_country_flag = RAS_history_wages NOT = { check_variable = { cash < 215 } } }
+		ai_chance = { factor = 85 }
+		add_political_power = -5
+		add_stability = 0.02
+		custom_effect_tooltip = russia.93.c_tt
+		hidden_effect = {
+			add_to_variable = { cash = -215 }
+			add_to_variable = { RAS_constitutional_crisis = -5 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1998-08-17
+country_event = {
+	id = russia.94
+	title = russia.94.t
+	desc = russia.94.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.94.a
+		trigger = { NOT = { check_variable = { ATCM_domestic < 450 } } }
+		ai_chance = { factor = 65 }
+		add_political_power = -30
+		add_stability = -0.06
+		custom_effect_tooltip = russia.94.a_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -9 }
+			add_to_variable = { RAS_constitutional_crisis = 12 }
+			add_to_variable = { RAS_president_support = -8 }
+			add_to_variable = { ATCM_domestic = -450 }
+			set_country_flag = RAS_history_default
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.94.b
+		ai_chance = { factor = 25 }
+		add_political_power = -45
+		add_stability = -0.03
+		custom_effect_tooltip = russia.94.b_tt
+		hidden_effect = {
+			add_to_variable = { ATCM_external = 850 }
+			add_to_variable = { RAS_parliament_support = -5 }
+			add_to_variable = { RAS_constitutional_crisis = 6 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.94.c
+		trigger = { NOT = { check_variable = { ATCM_cash_reserve < 600 } } NOT = { check_variable = { ATCM_domestic < 600 } } }
+		ai_chance = { factor = 90 }
+		add_political_power = -20
+		add_stability = -0.01
+		custom_effect_tooltip = russia.94.c_tt
+		hidden_effect = {
+			add_to_variable = { ATCM_cash_reserve = -600 }
+			add_to_variable = { ATCM_domestic = -600 }
+			add_to_variable = { RAS_constitutional_crisis = 3 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1998-09-03
+country_event = {
+	id = russia.95
+	title = russia.95.t
+	desc = russia.95.d
+	picture = GFX_report_event_generic_stock_traders
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.95.a
+		trigger = { NOT = { check_variable = { cash < 200 } } }
+		ai_chance = { factor = 60 }
+		add_political_power = -10
+		add_stability = 0.02
+		custom_effect_tooltip = russia.95.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -200 }
+			add_to_variable = { RAS_president_support = 4 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.95.b
+		ai_chance = { factor = 35 }
+		add_political_power = 10
+		add_stability = -0.01
+		custom_effect_tooltip = russia.95.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -3 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.95.c
+		trigger = { has_country_flag = RAS_history_default }
+		ai_chance = { factor = 65 }
+		add_political_power = -20
+		add_stability = 0.03
+		custom_effect_tooltip = russia.95.c_tt
+		hidden_effect = {
+			add_to_variable = { ATCM_domestic = 280 }
+			add_to_variable = { RAS_constitutional_crisis = -5 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
+
+# 1999-02-28
+country_event = {
+	id = russia.96
+	title = russia.96.t
+	desc = russia.96.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = RAS has_global_flag = USSR_Colapsed }
+
+	option = {
+		name = russia.96.a
+		trigger = { NOT = { check_variable = { cash < 100 } } }
+		ai_chance = { factor = 50 }
+		add_political_power = -10
+		add_stability = 0.01
+		add_tech_bonus = { name = RAS_mir_1999 bonus = 0.25 uses = 1 category = electronics }
+		custom_effect_tooltip = russia.96.a_tt
+		hidden_effect = {
+			add_to_variable = { cash = -100 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.96.b
+		ai_chance = { factor = 35 }
+		add_political_power = 15
+		custom_effect_tooltip = russia.96.b_tt
+		hidden_effect = {
+			add_to_variable = { RAS_parliament_support = -2 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+
+	option = {
+		name = russia.96.c
+		trigger = { has_country_flag = RAS_history_orbit NOT = { check_variable = { cash < 65 } } }
+		ai_chance = { factor = 85 }
+		add_political_power = 5
+		add_stability = 0.02
+		add_tech_bonus = { name = RAS_mir_1999 bonus = 0.25 uses = 1 category = electronics }
+		custom_effect_tooltip = russia.96.c_tt
+		hidden_effect = {
+			add_to_variable = { cash = -65 }
+			ATCM_economy_setup = yes
+			rp_count = yes
+			rp_institutions = yes
+		}
+	}
+}
