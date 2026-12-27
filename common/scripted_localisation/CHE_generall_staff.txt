@@ -993,3 +993,20 @@ defined_text = {
 	}
 	text = { localization_key = "CHE_ops_scout_info" }
 }
+
+defined_text = {
+	name = GetCHEIWStatus
+	text = {
+		trigger = { has_country_flag = CHE_iw_invasion }
+		localization_key = "CHE_iw_crisis_status"
+	}
+	text = {
+		trigger = { has_country_flag = CHE_iw_invasion_used }
+		localization_key = "CHE_iw_crisis_over"
+	}
+	text = {
+		trigger = { check_variable = { CHE_iw_jamaat_count < 1 } }
+		localization_key = "CHE_iw_border_quiet"
+	}
+	text = { localization_key = "CHE_iw_border_risk" }
+}

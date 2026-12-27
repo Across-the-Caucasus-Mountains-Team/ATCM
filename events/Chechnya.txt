@@ -2662,3 +2662,113 @@ country_event = {
 	trigger = { tag = CHE NOT = { has_war_with = RAS } }
 	option = { name = chechnya.102.a add_stability = 0.025 }
 }
+
+country_event = {
+	id = chechnya.103
+	title = chechnya.103.t
+	desc = chechnya.103.d
+	picture = GFX_Report_event_chechen_national_congress
+	is_triggered_only = yes
+	trigger = { tag = CHE has_country_flag = CHE_iw_active }
+	option = { name = chechnya.103.a }
+}
+
+country_event = {
+	id = chechnya.104
+	title = chechnya.104.t
+	desc = chechnya.104.d
+	picture = GFX_Report_event_CHE_shamil_basayev_2
+	is_triggered_only = yes
+	trigger = { tag = CHE CHE = { has_country_flag = CHE_iw_invasion } }
+	option = {
+		name = chechnya.104.a
+		trigger = { has_political_power > 19 CHE = { has_country_flag = CHE_iw_invasion check_variable = { CHE_iw_aid < 2 } } }
+		ai_chance = { factor = 60 }
+		add_political_power = -20
+		CHE = { add_to_variable = { CHE_iw_aid = 1 } }
+	}
+	option = {
+		name = chechnya.104.b
+		ai_chance = { factor = 40 }
+	}
+}
+
+country_event = {
+	id = chechnya.105
+	title = chechnya.105.t
+	desc = chechnya.105.d
+	picture = GFX_Report_event_chechen_and_russian_soldier
+	is_triggered_only = yes
+	trigger = { tag = RAS CHE = { has_country_flag = CHE_iw_invasion } }
+	option = {
+		name = chechnya.105.a
+		trigger = { has_political_power > 34 CHE = { has_country_flag = CHE_iw_invasion check_variable = { CHE_iw_aid < 2 } } }
+		ai_chance = { factor = 55 }
+		add_political_power = -35
+		CHE = { add_to_variable = { CHE_iw_aid = 1 } }
+	}
+	option = {
+		name = chechnya.105.b
+		ai_chance = { factor = 45 }
+	}
+}
+
+country_event = {
+	id = chechnya.106
+	title = chechnya.106.t
+	desc = chechnya.106.d
+	picture = GFX_Report_event_protests_in_ingushetia_and_dagestan
+	is_triggered_only = yes
+	trigger = { tag = DAG CHE = { has_country_flag = CHE_iw_invasion } }
+	option = {
+		name = chechnya.106.a
+		trigger = { has_political_power > 14 CHE = { has_country_flag = CHE_iw_invasion check_variable = { CHE_iw_aid < 2 } } }
+		ai_chance = { factor = 75 }
+		add_political_power = -15
+		CHE = { add_to_variable = { CHE_iw_aid = 1 } }
+	}
+	option = {
+		name = chechnya.106.b
+		ai_chance = { factor = 25 }
+	}
+}
+
+country_event = {
+	id = chechnya.107
+	title = chechnya.107.t
+	desc = chechnya.107.d
+	picture = GFX_Report_event_protests_in_ingushetia_and_dagestan
+	is_triggered_only = yes
+	trigger = { OR = { tag = CHE tag = RAS tag = DAG } }
+	option = { name = chechnya.107.a }
+}
+
+country_event = {
+	id = chechnya.108
+	title = chechnya.108.t
+	desc = chechnya.108.d
+	picture = GFX_Report_event_chechen_and_russian_soldier
+	is_triggered_only = yes
+	trigger = { OR = { tag = CHE tag = RAS tag = DAG } }
+	option = { name = chechnya.108.a }
+}
+
+country_event = {
+	id = chechnya.109
+	title = chechnya.109.t
+	desc = chechnya.109.d
+	picture = GFX_Report_event_protests_in_ingushetia_and_dagestan
+	is_triggered_only = yes
+	trigger = { OR = { tag = CHE tag = RAS tag = DAG } }
+	option = { name = chechnya.109.a }
+}
+
+country_event = {
+	id = chechnya.110
+	title = chechnya.110.t
+	desc = chechnya.110.d
+	picture = GFX_Report_event_CHE_chechen_speech
+	is_triggered_only = yes
+	trigger = { tag = CHE }
+	option = { name = chechnya.110.a }
+}

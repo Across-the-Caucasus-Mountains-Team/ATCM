@@ -2889,3 +2889,136 @@ CHE_rebuilding_country = {
 		ai_will_do = { factor = 4 }
 	}
 }
+
+CHE_iw_category = {
+	CHE_iw_reclaim_jamaat = {
+		icon = generic_political_address
+		state_target = yes
+		targets = { 11 16 124 125 126 127 128 130 131 132 133 134 }
+		on_map_mode = map_and_decisions_view
+		cost = 35
+		target_trigger = {
+			FROM = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_jamaat } }
+		}
+		available = {
+			has_country_flag = CHE_iw_active
+			CHE_iw_peace = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_iw_ready_tt
+				check_variable = { CHE_iw_wait < 1 }
+			}
+			FROM = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_jamaat } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CHE_iw_restore_tt
+			hidden_effect = {
+				FROM = { CHE_iw_restore = yes }
+				set_variable = { CHE_iw_wait = 45 }
+				CHE_iw_count = yes
+				CHE_iw_unity = yes
+			}
+		}
+		ai_will_do = {
+			factor = 6
+			# Historical AI settles other disputes first, leaving a risk on the border.
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				NOT = { has_country_flag = CHE_iw_invasion_used }
+				check_variable = { CHE_iw_jamaat_count < 3 }
+				CHE_iw_can_invade = yes
+			}
+		}
+	}
+
+	CHE_iw_reclaim_clan = {
+		icon = generic_political_discourse
+		state_target = yes
+		targets = { 11 16 124 125 126 127 128 130 131 132 133 134 }
+		on_map_mode = map_and_decisions_view
+		cost = 20
+		target_trigger = {
+			FROM = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_clan } }
+		}
+		available = {
+			has_country_flag = CHE_iw_active
+			CHE_iw_peace = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_iw_ready_tt
+				check_variable = { CHE_iw_wait < 1 }
+			}
+			FROM = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_clan } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CHE_iw_restore_tt
+			hidden_effect = {
+				FROM = { CHE_iw_restore = yes }
+				set_variable = { CHE_iw_wait = 45 }
+				CHE_iw_count = yes
+				CHE_iw_unity = yes
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	CHE_iw_reclaim_chief = {
+		icon = GFX_decision_generic_soldier
+		state_target = yes
+		targets = { 11 16 124 125 126 127 128 130 131 132 133 134 }
+		on_map_mode = map_and_decisions_view
+		cost = 30
+		target_trigger = {
+			FROM = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_chief } }
+		}
+		available = {
+			has_country_flag = CHE_iw_active
+			CHE_iw_peace = yes
+			custom_trigger_tooltip = {
+				tooltip = CHE_iw_ready_tt
+				check_variable = { CHE_iw_wait < 1 }
+			}
+			FROM = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_chief } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = CHE_iw_restore_tt
+			hidden_effect = {
+				FROM = { CHE_iw_restore = yes }
+				set_variable = { CHE_iw_wait = 45 }
+				CHE_iw_count = yes
+				CHE_iw_unity = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	CHE_iw_allow_incursion = {
+		icon = generic_political_address
+		visible = { NOT = { has_country_flag = CHE_iw_invasion_used } }
+		available = {
+			CHE_iw_can_invade = yes
+			check_variable = { CHE_iw_jamaat_count > 1 }
+		}
+		highlight_states = { highlight_state_targets = { state = 246 state = 248 } }
+		complete_effect = {
+			custom_effect_tooltip = CHE_iw_invasion_tt
+			hidden_effect = { CHE_iw_invade = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	CHE_iw_relief = {
+		icon = generic_political_discourse
+		cost = 40
+		visible = { has_country_flag = CHE_iw_invasion NOT = { has_country_flag = CHE_iw_relief_sent } }
+		available = {
+			has_country_flag = CHE_iw_invasion
+			check_variable = { CHE_iw_aid < 2 }
+		}
+		highlight_states = { highlight_state_targets = { state = 246 state = 248 state = 238 } }
+		complete_effect = {
+			set_country_flag = CHE_iw_relief_sent
+			add_to_variable = { CHE_iw_aid = 1 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

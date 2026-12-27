@@ -35,6 +35,7 @@ finish_first_chechen_war = {
 			white_peace = CHE
 		}
 	}
+	CHE = { CHE_iw_begin = yes }
 }
 
 
@@ -467,5 +468,312 @@ ATCM_fcw_ras_partial_mobilization_effect = {
 			load_oob = RAS_infantry_battalions_first_chechen_war
 			load_oob = RAS_infantry_battalions_first_chechen_war
 		}
+	}
+}
+
+# State scope. The modifier is the sole source of truth for district control.
+CHE_iw_clear_district = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = CHE_iw_jamaat } }
+		remove_dynamic_modifier = { modifier = CHE_iw_jamaat }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = CHE_iw_clan } }
+		remove_dynamic_modifier = { modifier = CHE_iw_clan }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = CHE_iw_chief } }
+		remove_dynamic_modifier = { modifier = CHE_iw_chief }
+	}
+}
+
+CHE_iw_restore = {
+	CHE_iw_clear_district = yes
+	set_state_flag = { flag = CHE_iw_accord days = 120 }
+}
+
+# CHE scope
+CHE_iw_count = {
+	set_variable = { CHE_iw_gov_count = 0 }
+	set_variable = { CHE_iw_jamaat_count = 0 }
+	set_variable = { CHE_iw_clan_count = 0 }
+	set_variable = { CHE_iw_chief_count = 0 }
+	every_owned_state = {
+		limit = { CHE_iw_local = yes }
+		if = {
+			limit = { has_dynamic_modifier = { modifier = CHE_iw_jamaat } }
+			CHE = { add_to_variable = { CHE_iw_jamaat_count = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = CHE_iw_clan } }
+			CHE = { add_to_variable = { CHE_iw_clan_count = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = CHE_iw_chief } }
+			CHE = { add_to_variable = { CHE_iw_chief_count = 1 } }
+		}
+		else = { CHE = { add_to_variable = { CHE_iw_gov_count = 1 } } }
+	}
+}
+
+CHE_iw_begin = {
+	if = {
+		limit = {
+			CHE_iw_peace = yes
+			NOT = { has_country_flag = CHE_iw_started }
+			any_owned_state = { CHE_iw_local = yes }
+		}
+		set_country_flag = CHE_iw_started
+		set_country_flag = CHE_iw_active
+		set_variable = { CHE_iw_wait = 0 }
+		set_variable = { CHE_iw_round = 30 }
+		set_variable = { CHE_iw_days = 0 }
+		set_variable = { CHE_iw_aid = 0 }
+		127 = {
+			if = {
+				limit = { CHE_iw_local = yes }
+				add_dynamic_modifier = { modifier = CHE_iw_jamaat }
+			}
+		}
+		124 = {
+			if = {
+				limit = { CHE_iw_local = yes }
+				add_dynamic_modifier = { modifier = CHE_iw_jamaat }
+			}
+		}
+		125 = {
+			if = {
+				limit = { CHE_iw_local = yes }
+				add_dynamic_modifier = { modifier = CHE_iw_clan }
+			}
+		}
+		131 = {
+			if = {
+				limit = { CHE_iw_local = yes }
+				add_dynamic_modifier = { modifier = CHE_iw_clan }
+			}
+		}
+		130 = {
+			if = {
+				limit = { CHE_iw_local = yes }
+				add_dynamic_modifier = { modifier = CHE_iw_chief }
+			}
+		}
+		CHE_iw_count = yes
+		country_event = { id = chechnya.103 hours = 1 }
+	}
+}
+
+CHE_iw_end_incursion = {
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = CHE_iw_incursion } }
+		remove_dynamic_modifier = { modifier = CHE_iw_incursion }
+	}
+	clr_country_flag = CHE_iw_invasion
+	set_variable = { CHE_iw_days = 0 }
+}
+
+CHE_iw_stop = {
+	if = {
+		limit = { has_country_flag = CHE_iw_invasion }
+		CHE_iw_end_incursion = yes
+	}
+	every_state = {
+		limit = { CHE_iw_district = yes }
+		CHE_iw_clear_district = yes
+		clr_state_flag = CHE_iw_accord
+	}
+	clr_country_flag = CHE_iw_active
+}
+
+CHE_iw_unity = {
+	if = {
+		limit = {
+			has_country_flag = CHE_iw_active
+			NOT = { has_country_flag = CHE_iw_invasion }
+			check_variable = { CHE_iw_gov_count > 0 }
+			NOT = { any_owned_state = { CHE_iw_local = yes CHE_iw_contested = yes } }
+		}
+		CHE_iw_stop = yes
+		add_stability = 0.06
+		add_political_power = 50
+		country_event = { id = chechnya.110 hours = 1 }
+	}
+}
+
+# Adjacent districts can change hands, including between rival groups.
+CHE_iw_expand = {
+	random_owned_state = {
+		limit = {
+			CHE_iw_local = yes
+			NOT = { has_state_flag = CHE_iw_accord }
+			NOT = { has_dynamic_modifier = { modifier = CHE_iw_$SIDE$ } }
+			any_neighbor_state = {
+				CHE_iw_local = yes
+				has_dynamic_modifier = { modifier = CHE_iw_$SIDE$ }
+			}
+		}
+		CHE_iw_clear_district = yes
+		add_dynamic_modifier = { modifier = CHE_iw_$SIDE$ }
+	}
+}
+
+CHE_iw_month = {
+	random_list = {
+		40 = {
+			modifier = { factor = 0 check_variable = { CHE_iw_jamaat_count < 1 } }
+			modifier = { factor = 0.5 has_completed_focus = CHE_wahhabism_outlawed }
+			modifier = { factor = 1.5 has_variable = CHE_the_radicalism_of_islamists_value check_variable = { CHE_the_radicalism_of_islamists_value > 69 } }
+			CHE_iw_expand = { SIDE = jamaat }
+		}
+		20 = {
+			modifier = { factor = 0 check_variable = { CHE_iw_clan_count < 1 } }
+			modifier = { factor = 0.5 has_completed_focus = CHE_community_accord }
+			CHE_iw_expand = { SIDE = clan }
+		}
+		15 = {
+			modifier = { factor = 0 check_variable = { CHE_iw_chief_count < 1 } }
+			modifier = { factor = 0.5 has_completed_focus = CHE_fulfill_their_demands }
+			CHE_iw_expand = { SIDE = chief }
+		}
+		25 = {
+			modifier = { factor = 2 has_completed_focus = CHE_district_congress }
+			add_political_power = 5
+		}
+	}
+	CHE_iw_count = yes
+	if = {
+		limit = { check_variable = { CHE_iw_jamaat_count > 2 } }
+		add_stability = -0.01
+	}
+	if = {
+		limit = { check_variable = { CHE_iw_clan_count > 2 } }
+		add_political_power = -10
+	}
+	if = {
+		limit = { check_variable = { CHE_iw_chief_count > 2 } }
+		add_war_support = -0.01
+	}
+}
+
+# Two waves, no diplomatic war or transfer of territory.
+CHE_iw_invade = {
+	if = {
+		limit = { CHE_iw_can_invade = yes }
+		set_country_flag = CHE_iw_invasion_used
+		set_country_flag = CHE_iw_invasion
+		set_variable = { CHE_iw_days = 60 }
+		set_variable = { CHE_iw_aid = 0 }
+		every_state = {
+			limit = { CHE_iw_border = yes NOT = { state = 238 } }
+			add_dynamic_modifier = { modifier = CHE_iw_incursion days = 61 }
+		}
+		country_event = { id = chechnya.104 hours = 1 }
+		if = {
+			limit = { country_exists = RAS }
+			RAS = { country_event = { id = chechnya.105 hours = 1 } }
+		}
+		if = {
+			limit = { country_exists = DAG }
+			DAG = { country_event = { id = chechnya.106 hours = 1 } }
+		}
+	}
+}
+
+CHE_iw_bulletin = {
+	country_event = { id = chechnya.$NEWS$ hours = 1 }
+	if = {
+		limit = { country_exists = RAS }
+		RAS = { country_event = { id = chechnya.$NEWS$ hours = 1 } }
+	}
+	if = {
+		limit = { country_exists = DAG }
+		DAG = { country_event = { id = chechnya.$NEWS$ hours = 1 } }
+	}
+}
+
+CHE_iw_progress = {
+	subtract_from_variable = { CHE_iw_days = 1 }
+	if = {
+		limit = {
+			check_variable = { CHE_iw_days = 30 }
+			check_variable = { CHE_iw_aid < 2 }
+			238 = { CHE_iw_border = yes }
+		}
+		238 = { add_dynamic_modifier = { modifier = CHE_iw_incursion days = 31 } }
+		CHE_iw_bulletin = { NEWS = 107 }
+	}
+	if = {
+		limit = { check_variable = { CHE_iw_days < 1 } }
+		if = {
+			limit = { check_variable = { CHE_iw_aid > 1 } }
+			random_owned_state = {
+				limit = { CHE_iw_local = yes has_dynamic_modifier = { modifier = CHE_iw_jamaat } }
+				CHE_iw_restore = yes
+			}
+			add_stability = 0.03
+			CHE_iw_bulletin = { NEWS = 108 }
+		}
+		else = {
+			CHE_iw_expand = { SIDE = jamaat }
+			add_stability = -0.05
+			if = { limit = { country_exists = DAG } DAG = { add_stability = -0.04 } }
+			if = { limit = { country_exists = RAS } RAS = { add_political_power = -30 } }
+			CHE_iw_bulletin = { NEWS = 109 }
+		}
+		CHE_iw_end_incursion = yes
+		CHE_iw_count = yes
+	}
+}
+
+CHE_iw_daily = {
+	if = {
+		limit = { has_country_flag = CHE_iw_active }
+		if = {
+			limit = { CHE_iw_peace = no }
+			CHE_iw_stop = yes
+		}
+		else = {
+			if = {
+				limit = { check_variable = { CHE_iw_wait > 0 } }
+				subtract_from_variable = { CHE_iw_wait = 1 }
+			}
+			if = {
+				limit = { has_country_flag = CHE_iw_invasion }
+				CHE_iw_progress = yes
+			}
+			subtract_from_variable = { CHE_iw_round = 1 }
+			if = {
+				limit = { check_variable = { CHE_iw_round < 1 } }
+				set_variable = { CHE_iw_round = 30 }
+				CHE_iw_month = yes
+			}
+			if = {
+				limit = {
+					CHE_iw_can_invade = yes
+					OR = {
+						check_variable = { CHE_iw_jamaat_count > 3 }
+						AND = {
+							check_variable = { CHE_iw_jamaat_count > 1 }
+							has_global_flag = { flag = AfterFirstChechenWar days > 539 }
+						}
+						date > 1999.8.6
+					}
+				}
+				CHE_iw_invade = yes
+			}
+			if = {
+				limit = { NOT = { any_owned_state = { CHE_iw_local = yes } } }
+				CHE_iw_stop = yes
+			}
+			else = { CHE_iw_unity = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = AfterFirstChechenWar
+			NOT = { has_country_flag = CHE_iw_started }
+		}
+		CHE_iw_begin = yes
 	}
 }

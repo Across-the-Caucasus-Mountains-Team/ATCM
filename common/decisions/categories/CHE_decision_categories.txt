@@ -181,3 +181,32 @@ CHE_azerbaijan_influence_decision = {
 	}
 	visible_when_empty = yes
 }
+
+CHE_iw_category = {
+	allowed = { original_tag = CHE }
+	icon = SOV_propaganda
+	priority = 100
+	visible = {
+		has_country_flag = CHE_iw_active
+		CHE_iw_peace = yes
+	}
+	visible_when_empty = yes
+	on_map_area = {
+		state = 11
+		state = 16
+		state = 124
+		state = 125
+		state = 126
+		state = 127
+		state = 128
+		state = 130
+		state = 131
+		state = 132
+		state = 133
+		state = 134
+		state = 21
+		state = 246
+		state = 248
+		state = 238
+	}
+}

@@ -253,3 +253,35 @@ CHE_chechen_insurgency = {
 	resistance_activity = 0.5	
 	compliance_growth = -0.3
 }
+
+CHE_iw_jamaat = {
+	icon = GFX_idea_CHE_Army_islam
+	enable = { always = yes }
+	state_production_speed_buildings_factor = -0.4
+	local_manpower = -0.45
+	local_resources_factor = -0.25
+}
+
+CHE_iw_clan = {
+	icon = GFX_idea_CHE_opposition_power_idea
+	enable = { always = yes }
+	state_production_speed_buildings_factor = -0.2
+	local_manpower = -0.15
+	local_resources_factor = -0.35
+}
+
+CHE_iw_chief = {
+	icon = GFX_idea_CHE_weak_army
+	enable = { always = yes }
+	state_production_speed_buildings_factor = -0.3
+	local_manpower = -0.35
+	local_resources_factor = -0.15
+}
+
+CHE_iw_incursion = {
+	icon = GFX_idea_CHE_weak_army
+	enable = { always = yes }
+	state_production_speed_buildings_factor = -0.5
+	local_manpower = -0.4
+	local_resources_factor = -0.5
+}

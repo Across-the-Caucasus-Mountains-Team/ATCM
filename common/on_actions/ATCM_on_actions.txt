@@ -26,7 +26,13 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { FROM = { tag = CHE } }
-				FROM = { CHE_end_hq_effect = yes }
+				FROM = {
+					CHE_end_hq_effect = yes
+					if = {
+						limit = { has_country_flag = CHE_iw_active }
+						CHE_iw_stop = yes
+					}
+				}
 			}
 		}
 	}
@@ -120,6 +126,7 @@ on_actions = {
 
 	on_daily_CHE = {
 		effect = {
+			CHE_iw_daily = yes
 			if = {
 				limit = {
 					country_exists = RAS
@@ -215,6 +222,21 @@ on_actions = {
 
 	on_state_control_changed = {
 		effect = {
+			if = {
+				limit = {
+					OR = { tag = CHE FROM = { tag = CHE } }
+					CHE = { has_country_flag = CHE_iw_active }
+					FROM.FROM = { CHE_iw_district = yes }
+				}
+				FROM.FROM = {
+					if = {
+						limit = { CHE_iw_local = no }
+						CHE_iw_clear_district = yes
+						clr_state_flag = CHE_iw_accord
+					}
+				}
+				CHE = { CHE_iw_count = yes }
+			}
 			if = {
 				limit = {
 					has_global_flag = FirstChechenWar

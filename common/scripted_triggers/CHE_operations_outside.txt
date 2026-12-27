@@ -262,3 +262,61 @@ CHE_ops_can_break_border = {
 		}
 	}
 }
+
+# Interwar authority is local. Grozny and installations remain outside the contest.
+CHE_iw_peace = {
+	tag = CHE
+	has_global_flag = AfterFirstChechenWar
+	NOT = { has_global_flag = FirstChechenWar }
+	NOT = { has_global_flag = SecondChechenWar }
+	NOT = { has_global_flag = ATCM_second_war_announced }
+	NOT = { has_war_with = RAS }
+	NOT = { has_war_with = DAG }
+}
+
+CHE_iw_district = {
+	OR = {
+		state = 11
+		state = 16
+		state = 124
+		state = 125
+		state = 126
+		state = 127
+		state = 128
+		state = 130
+		state = 131
+		state = 132
+		state = 133
+		state = 134
+	}
+}
+
+CHE_iw_local = {
+	CHE_iw_district = yes
+	is_owned_by = CHE
+	is_controlled_by = CHE
+}
+
+CHE_iw_contested = {
+	OR = {
+		has_dynamic_modifier = { modifier = CHE_iw_jamaat }
+		has_dynamic_modifier = { modifier = CHE_iw_clan }
+		has_dynamic_modifier = { modifier = CHE_iw_chief }
+	}
+}
+
+CHE_iw_border = {
+	OR = { state = 246 state = 248 state = 238 }
+	OR = { is_controlled_by = DAG is_controlled_by = RAS }
+}
+
+CHE_iw_can_invade = {
+	CHE_iw_peace = yes
+	has_country_flag = CHE_iw_active
+	NOT = { has_country_flag = CHE_iw_invasion_used }
+	check_variable = { CHE_iw_jamaat_count > 0 }
+	OR = {
+		246 = { CHE_iw_border = yes }
+		248 = { CHE_iw_border = yes }
+	}
+}
