@@ -1,7 +1,7 @@
 state = {
 	id = 53
 	name = "STATE_53"
-	provinces = { 619 2252 3183 4647 5070 5409 5594 5756 6291 6359 6677 7285 7527 8870 9053 11497 11510 11526 11556 11572 11585 }
+	provinces = { 619 2252 3183 4647 5070 5409 5594 5756 6291 6359 6677 7285 7527 8870 9053 11497 11510 11526 11556 11572 11585 15840 15856 }
 
 	history = {
 		owner = AZR
@@ -10,6 +10,8 @@ state = {
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
+			2252 = { dam_mountain = 1 } # Aghstafachay Dam
+			7285 = { dam = 1 } # GDW 16116 Dam
 		}
 
 		victory_points = { 11572 7 }

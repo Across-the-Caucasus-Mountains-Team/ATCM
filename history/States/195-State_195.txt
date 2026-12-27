@@ -1,7 +1,7 @@
 state = {
 	id = 195
 	name = "STATE_195"
-	provinces = { 25 698 956 2454 2627 5016 6180 6443 7968 8713 9128 9251 9512 11558 11571 11579 11616 12494 }
+	provinces = { 25 698 956 2454 2627 5016 6180 6443 7968 8713 9128 9251 9512 11558 11571 11579 11616 12494 15852 }
 
 	history = {
 		owner = ARM
@@ -9,6 +9,7 @@ state = {
 
 		buildings = {
 			infrastructure = 2
+			5016 = { dam = 1 } # Arpi Dam
 		}
 
 		victory_points = { 6443 2 }

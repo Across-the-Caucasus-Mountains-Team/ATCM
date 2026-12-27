@@ -1,7 +1,7 @@
 state = {
 	id = 165
 	name = "STATE_165"
-	provinces = { 1464 2353 3076 3203 4206 5811 6753 8126 8703 13408 13418 13420 13424 13428 13438 13446 13448 }
+	provinces = { 1464 2353 3076 3203 4206 5811 6753 8126 8703 13408 13418 13420 13424 13428 13438 13446 13448 15833 }
 
 	history = {
 		owner = AZR
@@ -10,6 +10,7 @@ state = {
 
 		buildings = {
 			infrastructure = 3
+			13428 = { dam = 1 } # Lovain Dam
 		}
 
 		victory_points = { 13438 6 }

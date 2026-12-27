@@ -1,7 +1,7 @@
 state = {
 	id = 194
 	name = "STATE_194"
-	provinces = { 1280 5327 5806 6480 6800 7791 8515 8949 9118 11912 }
+	provinces = { 1280 5327 5806 6480 6800 7791 8515 8949 9118 11912 15815 }
 
 	history = {
 		owner = ARM
@@ -9,6 +9,7 @@ state = {
 
 		buildings = {
 			infrastructure = 3
+			8515 = { dam = 1 } # Akhuryan Dam
 		}
 
 		victory_points = { 7791 8 }
