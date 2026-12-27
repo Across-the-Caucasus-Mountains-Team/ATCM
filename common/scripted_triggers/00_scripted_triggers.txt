@@ -1282,3 +1282,45 @@ ATCM_staff_battle_Shatoisky_District = {
 		}
 	}
 }
+
+# The seven states in strategic region 35. Karki is a separate enclave in the mod.
+ATCM_TUR_is_nakhchivan_state = {
+	OR = {
+		state = 98
+		state = 137
+		state = 160
+		state = 161
+		state = 162
+		state = 163
+		state = 164
+	}
+}
+
+ATCM_TUR_nakhchivan_ultimatum_unfulfilled = {
+	country_exists = ARM
+	country_exists = AZR
+	OR = {
+		ARM = {
+			OR = {
+				has_war_with = AZR
+				divisions_in_state = { state = 98 size > 0 }
+				divisions_in_state = { state = 137 size > 0 }
+				divisions_in_state = { state = 160 size > 0 }
+				divisions_in_state = { state = 161 size > 0 }
+				divisions_in_state = { state = 162 size > 0 }
+				divisions_in_state = { state = 163 size > 0 }
+				divisions_in_state = { state = 164 size > 0 }
+			}
+		}
+		any_state = {
+			ATCM_TUR_is_nakhchivan_state = yes
+			OR = {
+				is_owned_by = ARM
+				AND = {
+					is_owned_by = AZR
+					is_controlled_by = ARM
+				}
+			}
+		}
+	}
+}

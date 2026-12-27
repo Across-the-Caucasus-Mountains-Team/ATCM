@@ -60,3 +60,140 @@ country_event = {
 		complete_national_focus = ARM_Nagarno_karabakh_problem
 	}
 }
+
+# Turkish ultimatum to end the Armenian-Azerbaijani war and leave Nakhchivan.
+country_event = {
+	id = armenia.4
+	title = armenia.4.t
+	desc = armenia.4.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = armenia.4.a
+		ai_chance = { factor = 35 }
+		if = {
+			limit = { has_war_with = AZR }
+			white_peace = AZR
+		}
+
+		# Prefer the capital, with a fallback if it is still under occupation.
+		if = {
+			limit = {
+				capital_scope = {
+					is_owned_by = ARM
+					is_fully_controlled_by = ARM
+					NOT = { ATCM_TUR_is_nakhchivan_state = yes }
+				}
+			}
+			capital_scope = { save_event_target_as = ATCM_TUR_withdrawal_destination }
+		}
+		else = {
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ARM
+					NOT = { ATCM_TUR_is_nakhchivan_state = yes }
+				}
+				save_event_target_as = ATCM_TUR_withdrawal_destination
+			}
+		}
+
+		every_state = {
+			limit = { ATCM_TUR_is_nakhchivan_state = yes }
+			if = {
+				limit = { has_event_target = ATCM_TUR_withdrawal_destination }
+				teleport_armies = {
+					limit = { tag = ARM }
+					to_state = event_target:ATCM_TUR_withdrawal_destination
+				}
+			}
+			if = {
+				limit = { is_owned_by = ARM }
+				AZR = { transfer_state = PREV }
+			}
+			else_if = {
+				limit = { is_owned_by = AZR }
+				set_state_province_controller = {
+					controller = AZR
+					limit = { tag = ARM }
+				}
+			}
+		}
+
+		country_event = { id = armenia.7 hours = 12 }
+	}
+
+	option = {
+		name = armenia.4.b
+		ai_chance = { factor = 65 }
+		if = {
+			limit = { ATCM_TUR_nakhchivan_ultimatum_unfulfilled = yes }
+			TUR = {
+				set_country_flag = TUR_nakhchivan_ultimatum_failed
+				country_event = { id = armenia.6 }
+			}
+		}
+		else = {
+			TUR = { clr_country_flag = TUR_nakhchivan_ultimatum_failed }
+		}
+	}
+}
+
+country_event = {
+	id = armenia.5
+	title = armenia.5.t
+	desc = armenia.5.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = armenia.5.a
+	}
+}
+
+country_event = {
+	id = armenia.6
+	title = armenia.6.t
+	desc = armenia.6.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = armenia.6.a
+	}
+}
+
+
+# Let the map update the ceasefire and relocated divisions before checking compliance.
+country_event = {
+	id = armenia.7
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { country_exists = TUR country_exists = AZR }
+			if = {
+				limit = { ATCM_TUR_nakhchivan_ultimatum_unfulfilled = yes }
+				TUR = {
+					set_country_flag = TUR_nakhchivan_ultimatum_failed
+					country_event = { id = armenia.6 }
+				}
+			}
+			else = {
+				TUR = {
+					clr_country_flag = TUR_nakhchivan_ultimatum_failed
+					if = {
+						limit = { has_country_flag = TUR_armenian_border_embargo }
+						if = {
+							limit = { is_embargoing = ARM }
+							break_embargo = ARM
+						}
+						clr_country_flag = TUR_armenian_border_embargo
+					}
+					country_event = { id = armenia.5 }
+				}
+			}
+		}
+	}
+}
