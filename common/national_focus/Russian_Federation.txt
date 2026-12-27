@@ -323,7 +323,7 @@ focus_tree = {
 		x = 10
 		y = 0
 
-		cost = 25
+		cost = 1
 
 		ai_will_do = {
 			base = 5
@@ -363,7 +363,7 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = russia.3
-					days = 612
+					days = 645
 				}
 			}
 		}
@@ -1783,9 +1783,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_stability = 0.075
-			add_war_support = 0.05
-			add_political_power = 25
+			country_event = russia.84
 			custom_effect_tooltip = 12_RAS_tt
 			custom_effect_tooltip = 3_RAS_tt
 		}
@@ -2060,11 +2058,85 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_introduce_special_administration
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_the_eighth_congress_of_deputies }
+		x = 0
+		y = 5
+		relative_position_id = RAS_emergency_powers
+
+		cost = 35
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		   add_political_power = 25
+		   add_stability = 0.075
+		}
+	}
+
+	focus = {
+		id = RAS_prepare_new_constitution
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_the_eighth_congress_of_deputies }
+		x = 0
+		y = 6
+		relative_position_id = RAS_emergency_powers
+
+		cost = 35
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		   add_political_power = 25
+		   add_stability = 0.075
+		}
+	}
+
+	focus = {
 		id = RAS_black_october
 		icon = GFX_RAS_Black_october
 		prerequisite = { focus = RAS_the_eighth_congress_of_deputies }
 		x = 0
-		y = 5
+		y = 7
 		relative_position_id = RAS_emergency_powers
 
 		cost = 25
@@ -2101,7 +2173,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_black_october }
 		mutually_exclusive = { focus = RAS_supporty_eltcin }
 		x = -2
-		y = 6
+		y = 8
 		relative_position_id = RAS_emergency_powers
 
 		cost = 4
@@ -2285,7 +2357,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_black_october }
 		mutually_exclusive = { focus = RAS_parliamentary_resistance }
 		x = 2
-		y = 6
+		y = 8
 		relative_position_id = RAS_emergency_powers
 
 		cost = 4
@@ -4518,7 +4590,7 @@ focus_tree = {
 		x = -1
 		y = 0
 
-		cost = 7
+		cost = 2
 
 		ai_will_do = {
 			base = 5
@@ -4550,9 +4622,9 @@ focus_tree = {
 	focus = {
 		id = RAS_deal_with_debt
 		icon = GFX_RAS_deal_with_debt
-		prerequisite = { focus = RAS_save_the_russian_economy }
+		prerequisite = { focus = RAS_decree_on_price_liberalization }
 		x = 2
-		y = 1
+		y = 3
 		relative_position_id = RAS_save_the_russian_economy
 
 		cost = 40
@@ -4592,7 +4664,7 @@ focus_tree = {
 		x = -1
 		y = 1
 
-		cost = 30
+		cost = 2
 
 		ai_will_do = {
 			base = 5
@@ -4616,7 +4688,6 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_stability = 0.10
 			custom_effect_tooltip = 4_RAS_tt
 		}
 	}
@@ -4624,9 +4695,9 @@ focus_tree = {
 	focus = {
 		id = RAS_voucher_privatization
 		icon = GFX_RAS_Vouchers
-		prerequisite = { focus = RAS_shock_economic_reforms }
+		prerequisite = { focus = RAS_decree_on_price_liberalization }
 		x = -2
-		y = 1
+		y = 2
 		relative_position_id = RAS_shock_economic_reforms
 
 		cost = 30
@@ -4670,7 +4741,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = RAS_shock_economic_reforms
 
-		cost = 30
+		cost = 1
 
 		ai_will_do = {
 			base = 5
@@ -4709,9 +4780,9 @@ focus_tree = {
 	focus = {
 		id = RAS_free_trade_decree
 		icon = GFX_RAS_Free_trade_marketing
-		prerequisite = { focus = RAS_shock_economic_reforms }
-		x = 2
-		y = 1
+		prerequisite = { focus = RAS_decree_on_price_liberalization }
+		x = 0
+		y = 2
 		relative_position_id = RAS_shock_economic_reforms
 
 		cost = 30
@@ -4757,10 +4828,10 @@ focus_tree = {
 		id = RAS_reduction_of_government_spending
 		icon = GFX_RAS_Reduction_of_government_Spending
 		prerequisite = { focus = RAS_free_trade_decree }
-		prerequisite = { focus = RAS_decree_on_price_liberalization }
+		prerequisite = { focus = RAS_deal_with_debt }
 		prerequisite = { focus = RAS_voucher_privatization }
 		x = 0
-		y = 2
+		y = 3
 		relative_position_id = RAS_shock_economic_reforms
 
 		cost = 30
@@ -4806,7 +4877,7 @@ focus_tree = {
 		icon = GFX_RAS_in_progress_of_economic_reforms
 		prerequisite = { focus = RAS_reduction_of_government_spending }
 		x = 0
-		y = 3
+		y = 4
 		relative_position_id = RAS_shock_economic_reforms
 
 		cost = 30
@@ -4842,11 +4913,11 @@ focus_tree = {
 
 	focus = {
 		id = RAS_collateral_auction_program
-		icon = GFX_RAS_in_progress_of_economic_reforms
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_on_the_progress_of_economic_reforms }
 		relative_position_id = RAS_shock_economic_reforms
 		x = 0
-		y = 4
+		y = 5
 
 		cost = 30
 
@@ -4878,11 +4949,11 @@ focus_tree = {
 
 	focus = {
 		id = RAS_central_bank_tough_policy
-		icon = GFX_RAS_in_progress_of_economic_reforms
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_collateral_auction_program }
 		relative_position_id = RAS_shock_economic_reforms
 		x = 0
-		y = 5
+		y = 6
 
 		cost = 30
 
@@ -4914,11 +4985,11 @@ focus_tree = {
 
 	focus = {
 		id = RAS_support_south_russian_economy
-		icon = GFX_RAS_in_progress_of_economic_reforms
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_on_the_progress_of_economic_reforms }
 		relative_position_id = RAS_shock_economic_reforms
 		x = 3
-		y = 4
+		y = 5
 
 		cost = 30
 
@@ -4949,7 +5020,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_expand_factories_in_krasondar
-		icon = GFX_RAS_in_progress_of_economic_reforms
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_support_south_russian_economy }
 		relative_position_id = RAS_support_south_russian_economy
 		x = 0
@@ -4985,7 +5056,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_support_dagestani_industry
-		icon = GFX_RAS_in_progress_of_economic_reforms
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_support_south_russian_economy }
 		relative_position_id = RAS_support_south_russian_economy
 		x = 2

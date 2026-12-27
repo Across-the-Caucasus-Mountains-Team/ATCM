@@ -1398,3 +1398,19 @@ country_event = {
 		custom_effect_tooltip = RAS_CHE_ops_support_tt
 	}
 }
+
+# Чрезвычайные полномочия
+country_event = {
+	id = russia.84
+	title = russia.84.t
+	desc = russia.84.d
+	picture = GFX_Report_event_eltsin_waving
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = russia.84.a
+		complete_national_focus = RAS_save_the_russian_economy
+	}
+}
