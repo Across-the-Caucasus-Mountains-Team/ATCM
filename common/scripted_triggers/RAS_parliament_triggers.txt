@@ -1,37 +1,38 @@
 rp_check_can1 = {
-	NOT = { has_country_flag = rp_law1 } has_country_flag = rp_filed1 NOT = { has_country_flag = rp_retry1 } NOT = { has_political_power < 45 }
+	NOT = { has_country_flag = rp_law1 } has_country_flag = rp_filed1 NOT = { has_political_power < 45 }
 }
 rp_check_can2 = {
-	NOT = { has_country_flag = rp_law2 } has_country_flag = rp_filed2 NOT = { has_country_flag = rp_retry2 } NOT = { has_political_power < 35 }
+	NOT = { has_country_flag = rp_law2 } has_country_flag = rp_filed2 NOT = { has_political_power < 35 }
 }
 rp_check_can3 = {
-	NOT = { has_country_flag = rp_law3 } NOT = { has_country_flag = rp_retry3 } NOT = { has_political_power < 25 }
+	NOT = { has_country_flag = rp_law3 } NOT = { has_political_power < 25 }
 }
 rp_check_can4 = {
-	NOT = { has_country_flag = rp_law4 } NOT = { has_country_flag = rp_retry4 } NOT = { has_political_power < 30 }
+	NOT = { has_country_flag = rp_law4 } NOT = { has_political_power < 30 }
 }
 rp_check_can5 = {
-	NOT = { has_country_flag = rp_law5 } has_country_flag = rp_filed5 NOT = { has_country_flag = rp_retry5 } NOT = { has_political_power < 35 }
+	NOT = { has_country_flag = rp_law5 } has_country_flag = rp_filed5 NOT = { has_political_power < 35 }
 }
 rp_check_can6 = {
-	NOT = { has_country_flag = rp_law6 } NOT = { has_country_flag = rp_retry6 } NOT = { has_political_power < 20 }
+	NOT = { has_country_flag = rp_law6 } NOT = { has_political_power < 20 }
 }
 rp_check_can7 = {
-	NOT = { has_country_flag = rp_law7 } NOT = { has_country_flag = rp_retry7 } NOT = { has_political_power < 30 }
+	NOT = { has_country_flag = rp_law7 } NOT = { has_political_power < 30 }
 }
 rp_check_can8 = {
-	NOT = { has_country_flag = rp_law8 } has_country_flag = rp_filed8 NOT = { has_country_flag = rp_retry8 } NOT = { has_political_power < 40 }
+	NOT = { has_country_flag = rp_law8 } has_country_flag = rp_filed8 NOT = { has_political_power < 40 }
 }
 rp_check_can9 = {
-	NOT = { has_country_flag = rp_law9 } NOT = { has_country_flag = rp_retry9 } NOT = { has_political_power < 35 }
+	NOT = { has_country_flag = rp_law9 } NOT = { has_political_power < 35 }
 }
 rp_check_can10 = {
-	NOT = { has_country_flag = rp_law10 } has_country_flag = rp_filed10 NOT = { has_country_flag = rp_retry10 } NOT = { has_political_power < 25 }
+	NOT = { has_country_flag = rp_law10 } has_country_flag = rp_filed10 NOT = { has_political_power < 25 }
 }
 rp_check_can11 = {
-	NOT = { has_country_flag = rp_law11 } NOT = { has_country_flag = rp_retry11 } NOT = { has_political_power < 50 } NOT = { has_country_flag = rp_emergency }
+	NOT = { has_country_flag = rp_law11 } NOT = { has_political_power < 50 } NOT = { has_country_flag = rp_emergency }
 }
 rp_check_vote = {
+	NOT = { check_variable = { rp_vote_days > 0 } }
 	OR = { AND = { check_variable = { rp_bill = 1 } rp_check_can1 = yes } AND = { check_variable = { rp_bill = 2 } rp_check_can2 = yes } AND = { check_variable = { rp_bill = 3 } rp_check_can3 = yes } AND = { check_variable = { rp_bill = 4 } rp_check_can4 = yes } AND = { check_variable = { rp_bill = 5 } rp_check_can5 = yes } AND = { check_variable = { rp_bill = 6 } rp_check_can6 = yes } AND = { check_variable = { rp_bill = 7 } rp_check_can7 = yes } AND = { check_variable = { rp_bill = 8 } rp_check_can8 = yes } AND = { check_variable = { rp_bill = 9 } rp_check_can9 = yes } AND = { check_variable = { rp_bill = 10 } rp_check_can10 = yes } AND = { check_variable = { rp_bill = 11 } rp_check_can11 = yes } }
 }
 rp_check_early = {

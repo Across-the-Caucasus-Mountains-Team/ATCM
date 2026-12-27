@@ -173,4 +173,124 @@ spriteTypes = {
 		name = "GFX_Achoi_Martanovsky_Captured"
 		textureFile = "gfx/interface/scripted_guis/CHE/Chechen_States_Captured/Achoi_Martanovsky_Captured.png"
 	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_North_Chechnya"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/North_Chechnya_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_South_Chechnya"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/South_Chechnya_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Shalinsky_District"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Shalinsky_District_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Urus_Martonovsky"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Urus_Martonovsky_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Vedensky_District"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Vedensky_District_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Gudemersky_District"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Gudemersky_District_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Grozny"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Grozny_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Groznensky_District"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Groznensky_District_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Achoi_Martanovsky"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Achoi_Martanovsky_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_staff_battle_Shatoisky_District"
+		texturefile = "gfx/interface/scripted_guis/CHE/Chechen_States/Shatoisky_District_State_battle.tga"
+		noOfFrames = 2
+		animation_rate_fps = 1.5
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
 }

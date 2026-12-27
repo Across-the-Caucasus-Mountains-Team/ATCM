@@ -57,7 +57,7 @@ defined_text = {
 
 	text = {
 		trigger = {
-			132 = {
+			133 = {
 				is_fully_controlled_by = CHE
 			}
 		}
@@ -67,7 +67,7 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				132 = {
+				133 = {
 					is_fully_controlled_by = CHE
 				}
 			}
@@ -81,7 +81,7 @@ defined_text = {
 
 	text = {
 		trigger = {
-			126 = {
+			132 = {
 				is_fully_controlled_by = CHE
 			}
 		}
@@ -91,7 +91,7 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				126 = {
+				132 = {
 					is_fully_controlled_by = CHE
 				}
 			}
@@ -201,7 +201,7 @@ defined_text = {
 
 	text = {
 		trigger = {
-			132 = {
+			126 = {
 				is_fully_controlled_by = CHE
 			}
 		}
@@ -211,7 +211,7 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				132 = {
+				126 = {
 					is_fully_controlled_by = CHE
 				}
 			}
@@ -329,7 +329,7 @@ defined_text = {
 
 	text = {
 		trigger = {
-			132 = {
+			133 = {
 				is_fully_controlled_by = CHE
 			}
 		}
@@ -339,7 +339,7 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				132 = {
+				133 = {
 					is_fully_controlled_by = CHE
 				}
 			}
@@ -353,7 +353,7 @@ defined_text = {
 
 	text = {
 		trigger = {
-			126 = {
+			132 = {
 				is_fully_controlled_by = CHE
 			}
 		}
@@ -363,7 +363,7 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				126 = {
+				132 = {
 					is_fully_controlled_by = CHE
 				}
 			}
@@ -421,7 +421,7 @@ defined_text = {
 }
 
 defined_text = {
-	name = button_groznensky_district
+	name = get_button_groznensky_district
 
 	text = {
 		trigger = {
@@ -449,7 +449,7 @@ defined_text = {
 
 	text = {
 		trigger = {
-			132 = {
+			126 = {
 				is_fully_controlled_by = CHE
 			}
 		}
@@ -459,7 +459,7 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				132 = {
+				126 = {
 					is_fully_controlled_by = CHE
 				}
 			}
