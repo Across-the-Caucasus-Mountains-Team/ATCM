@@ -276,6 +276,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = rp_submit8
+			hidden_effect = { rp_file8 = yes }
 			add_war_support = 0.025
 			army_experience = 50
 
@@ -359,12 +361,6 @@ focus_tree = {
 			set_variable = {
 				var = RAS_eltsin_support_value
 				value = 75
-			}
-			hidden_effect = {
-				country_event = {
-					id = russia.3
-					days = 645
-				}
 			}
 		}
 	}
@@ -2183,7 +2179,7 @@ focus_tree = {
 		}
 
 		available = {
-			has_country_flag = OpenAccessInNextUpdates
+			custom_trigger_tooltip = { tooltip = rp_need_opposition has_country_flag = rp_opposition }
 		}
 
 		bypass = {
@@ -2368,7 +2364,7 @@ focus_tree = {
 		}
 
 		available = {
-		
+			custom_trigger_tooltip = { tooltip = rp_need_settled has_country_flag = rp_settled }
 		}
 
 		offset = {
@@ -2480,7 +2476,8 @@ focus_tree = {
 		}
 
 		available = {
-		
+			custom_trigger_tooltip = { tooltip = rp_need_settled has_country_flag = rp_settled }
+			OR = { has_completed_focus = RAS_declare_emergency_state has_completed_focus = RAS_parliamentary_resistance has_country_flag = rp_compromise has_country_flag = rp_duma }
 		}
 
 		bypass = {
@@ -4707,9 +4704,6 @@ focus_tree = {
 			factor = 100
 		}
 
-		available = {
-		
-		}
 
 		bypass = {
 
@@ -4724,12 +4718,11 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = rp_submit1
+			hidden_effect = { rp_file1 = yes }
 			add_stability = 0.075
 			add_political_power = 50
 			custom_effect_tooltip = 4_RAS_tt
-			hidden_effect = {
-				
-			}
 		}
 	}
 
@@ -4748,9 +4741,6 @@ focus_tree = {
 			factor = 100
 		}
 
-		available = {
-		
-		}
 
 		bypass = {
 
@@ -4765,14 +4755,10 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = rp_submit2
+			hidden_effect = { rp_file2 = yes }
 			add_political_power = 25
 			add_stability = -0.05
-			hidden_effect = {
-				country_event = {
-					id = russia.23
-					days = 3
-				}
-			}
 			custom_effect_tooltip = 4_RAS_tt
 		}
 	}
@@ -5926,6 +5912,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = rp_submit10
+			hidden_effect = { rp_file10 = yes }
 
 		}
 
@@ -6086,6 +6074,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = rp_submit5
+			hidden_effect = { rp_file5 = yes }
 
 		}
 
