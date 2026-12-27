@@ -58,6 +58,10 @@ ATCM_order_init = {
 		set_variable = { ATCM_corruption_days_left = 0 }
 	}
 	if = {
+		limit = { NOT = { has_variable = ATCM_anticorruption_days_left } }
+		set_variable = { ATCM_anticorruption_days_left = 0 }
+	}
+	if = {
 		limit = { NOT = { has_variable = ATCM_crime_days_left } }
 		set_variable = { ATCM_crime_days_left = 0 }
 	}
