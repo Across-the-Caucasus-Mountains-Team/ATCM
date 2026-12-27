@@ -1,0 +1,180 @@
+add_namespace = raschamber
+country_event = {
+	id = raschamber.1
+	title = raschamber.1.t
+	desc = raschamber.1.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.1.0
+		ai_chance = { factor = 45 }
+		add_to_variable = { cash = -500 }
+		add_to_variable = { RAS_parliament_support = 12 }
+		add_to_variable = { RAS_constitutional_crisis = -6 }
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.1.1
+		ai_chance = { factor = 55 }
+		add_to_variable = { RAS_constitutional_crisis = 13 }
+		add_to_variable = { RAS_president_support = 6 }
+		add_political_power = 35
+		rp_count = yes
+	}
+}
+country_event = {
+	id = raschamber.2
+	title = raschamber.2.t
+	desc = raschamber.2.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.2.0
+		ai_chance = { factor = 35 }
+		set_country_flag = rp_rutskoy
+		add_to_variable = { RAS_parliament_support = 12 }
+		add_to_variable = { RAS_president_support = -9 }
+		add_to_variable = { RAS_constitutional_crisis = -5 }
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.2.1
+		ai_chance = { factor = 65 }
+		add_to_variable = { RAS_president_support = 8 }
+		add_to_variable = { RAS_constitutional_crisis = 22 }
+		add_to_variable = { RAS_parliament_support = -9 }
+		rp_count = yes
+	}
+}
+country_event = {
+	id = raschamber.3
+	title = raschamber.3.t
+	desc = raschamber.3.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.3.0
+		ai_chance = { factor = 65 }
+		set_country_flag = rp_decree
+		add_to_variable = { RAS_constitutional_crisis = 20 }
+		country_event = russia.3
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.3.1
+		trigger = { OR = { has_country_flag = rp_rutskoy NOT = { check_variable = { RAS_opposition_strength < 45 } } } }
+		ai_chance = { factor = 13 }
+		set_variable = { rp_regime = 2 }
+		add_to_variable = { RAS_president_support = -20 }
+		add_to_variable = { RAS_parliament_support = 19 }
+		set_country_flag = rp_opposition
+		country_event = raschamber.4
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.3.2
+		trigger = { NOT = { has_political_power < 35 } }
+		ai_chance = { factor = 17 }
+		set_country_flag = rp_compromise
+		set_variable = { rp_regime = 3 }
+		add_political_power = -35
+		add_to_variable = { RAS_constitutional_crisis = -15 }
+		add_to_variable = { RAS_coalition_stability = 17 }
+		country_event = raschamber.4
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.3.3
+		ai_chance = { factor = 5 }
+		set_variable = { rp_regime = 4 }
+		clr_country_flag = rp_republic
+		add_stability = -0.045
+		rp_settle = yes
+		if = {
+			limit = { NOT = { has_country_flag = rp_duma } }
+			rp_early = yes
+		}
+		rp_count = yes
+	}
+}
+country_event = {
+	id = raschamber.4
+	title = raschamber.4.t
+	desc = raschamber.4.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.4.0
+		trigger = { NOT = { has_country_flag = rp_opposition } NOT = { has_country_flag = rp_compromise } }
+		ai_chance = { factor = 75 }
+		set_variable = { rp_regime = 1 }
+		clr_country_flag = rp_republic
+		add_to_variable = { RAS_president_support = 9 }
+		rp_settle = yes
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.4.1
+		trigger = { NOT = { has_country_flag = rp_decree } }
+		ai_chance = { factor = 20 }
+		set_country_flag = rp_republic
+		add_to_variable = { RAS_parliament_support = 10 }
+		rp_settle = yes
+		rp_count = yes
+	}
+	option = {
+		name = raschamber.4.2
+		trigger = { NOT = { has_country_flag = rp_opposition } }
+		ai_chance = { factor = 5 }
+		set_country_flag = rp_compromise
+		set_variable = { rp_regime = 3 }
+		clr_country_flag = rp_republic
+		add_to_variable = { RAS_coalition_stability = 12 }
+		add_to_variable = { RAS_president_support = -5 }
+		rp_settle = yes
+		rp_count = yes
+	}
+}
+country_event = {
+	id = raschamber.6
+	title = raschamber.6.t
+	desc = raschamber.6.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.6.0
+		ai_chance = { factor = 1 }
+		rp_count = yes
+	}
+}
+country_event = {
+	id = raschamber.9
+	title = raschamber.9.t
+	desc = raschamber.9.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.9.0
+		ai_chance = { factor = 1 }
+		rp_count = yes
+	}
+}
+country_event = {
+	id = raschamber.5
+	title = raschamber.5.t
+	desc = raschamber.5.d
+	picture = GFX_Report_event_congress
+	is_triggered_only = yes
+	trigger = { tag = RAS }
+	option = {
+		name = raschamber.5.0
+		ai_chance = { factor = 1 }
+		rp_count = yes
+	}
+}

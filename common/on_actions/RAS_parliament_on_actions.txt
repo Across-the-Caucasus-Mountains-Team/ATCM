@@ -1,0 +1,11 @@
+on_actions = {
+	on_startup = {
+		effect = { RAS = { rp_init = yes } }
+	}
+	on_daily_RAS = {
+		effect = { rp_daily = yes }
+	}
+	on_monthly = {
+		effect = { if = { limit = { tag = RAS } rp_month = yes } }
+	}
+}

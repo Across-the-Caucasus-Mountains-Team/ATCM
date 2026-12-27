@@ -795,3 +795,490 @@ CHE_opposition_takes_north = {
 	check_variable = { CHE_power_of_opposition_value > 60 }
 	11 = { is_owned_by = CHE }
 }
+
+# Staff overlays: defending army fighting in the sector, enemy in or adjacent to it.
+# Unit leader combat counts are army-wide, so these are estimates.
+ATCM_staff_battle_North_Chechnya = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@11 > 0 }
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 3 size > 0 }
+						divisions_in_state = { state = 8 size > 0 }
+						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 131 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@11 > 0 }
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 3 size > 0 }
+						divisions_in_state = { state = 8 size > 0 }
+						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 131 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_South_Chechnya = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@124 > 0 }
+						check_variable = { num_units_in_state@125 > 0 }
+					}
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 17 size > 0 }
+						divisions_in_state = { state = 32 size > 0 }
+						divisions_in_state = { state = 34 size > 0 }
+						divisions_in_state = { state = 124 size > 0 }
+						divisions_in_state = { state = 125 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@124 > 0 }
+						check_variable = { num_units_in_state@125 > 0 }
+					}
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 17 size > 0 }
+						divisions_in_state = { state = 32 size > 0 }
+						divisions_in_state = { state = 34 size > 0 }
+						divisions_in_state = { state = 124 size > 0 }
+						divisions_in_state = { state = 125 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Shalinsky_District = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@133 > 0 }
+						check_variable = { num_units_in_state@134 > 0 }
+					}
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 22 size > 0 }
+						divisions_in_state = { state = 110 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+						divisions_in_state = { state = 134 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@133 > 0 }
+						check_variable = { num_units_in_state@134 > 0 }
+					}
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 22 size > 0 }
+						divisions_in_state = { state = 110 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+						divisions_in_state = { state = 134 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Urus_Martonovsky = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@132 > 0 }
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 21 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@132 > 0 }
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 21 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Vedensky_District = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@127 > 0 }
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 124 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@127 > 0 }
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 124 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Gudemersky_District = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@16 > 0 }
+						check_variable = { num_units_in_state@22 > 0 }
+					}
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 22 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+						divisions_in_state = { state = 134 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@16 > 0 }
+						check_variable = { num_units_in_state@22 > 0 }
+					}
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 13 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 22 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+						divisions_in_state = { state = 134 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Grozny = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@21 > 0 }
+						check_variable = { num_units_in_state@20 > 0 }
+						check_variable = { num_units_in_state@110 > 0 }
+						check_variable = { num_units_in_state@111 > 0 }
+					}
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 21 size > 0 }
+						divisions_in_state = { state = 110 size > 0 }
+						divisions_in_state = { state = 111 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+						divisions_in_state = { state = 134 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@21 > 0 }
+						check_variable = { num_units_in_state@20 > 0 }
+						check_variable = { num_units_in_state@110 > 0 }
+						check_variable = { num_units_in_state@111 > 0 }
+					}
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 21 size > 0 }
+						divisions_in_state = { state = 110 size > 0 }
+						divisions_in_state = { state = 111 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+						divisions_in_state = { state = 134 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Groznensky_District = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@128 > 0 }
+						check_variable = { num_units_in_state@131 > 0 }
+					}
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 3 size > 0 }
+						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 14 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 17 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 21 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 131 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					OR = {
+						check_variable = { num_units_in_state@128 > 0 }
+						check_variable = { num_units_in_state@131 > 0 }
+					}
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 3 size > 0 }
+						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 14 size > 0 }
+						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 17 size > 0 }
+						divisions_in_state = { state = 20 size > 0 }
+						divisions_in_state = { state = 21 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 131 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Achoi_Martanovsky = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@126 > 0 }
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 17 size > 0 }
+						divisions_in_state = { state = 125 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@126 > 0 }
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 17 size > 0 }
+						divisions_in_state = { state = 125 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 128 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+					}
+			}
+		}
+	}
+}
+ATCM_staff_battle_Shatoisky_District = {
+	RAS = { has_war_with = CHE }
+	OR = {
+		AND = {
+			RAS = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@130 > 0 }
+				}
+			}
+			CHE = {
+				OR = {
+						divisions_in_state = { state = 124 size > 0 }
+						divisions_in_state = { state = 125 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+					}
+			}
+		}
+		AND = {
+			CHE = {
+				any_army_leader = {
+					check_variable = { num_units_defensive_combats > 0 }
+					check_variable = { num_units_in_state@130 > 0 }
+				}
+			}
+			RAS = {
+				OR = {
+						divisions_in_state = { state = 124 size > 0 }
+						divisions_in_state = { state = 125 size > 0 }
+						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 127 size > 0 }
+						divisions_in_state = { state = 130 size > 0 }
+						divisions_in_state = { state = 132 size > 0 }
+						divisions_in_state = { state = 133 size > 0 }
+					}
+			}
+		}
+	}
+}

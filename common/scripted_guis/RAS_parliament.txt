@@ -1,0 +1,357 @@
+scripted_gui = {
+	rp_launch_gui = {
+		window_name = "rp_launcher"
+		context_type = player_context
+		parent_window_token = top_bar
+		visible = { tag = RAS }
+		effects = { rp_toggle_click = {
+				rp_init = yes
+				if = {
+					limit = { has_country_flag = rp_open }
+					clr_country_flag = rp_open
+				}
+				else = {
+					clr_country_flag = economy_tab_on
+					set_country_flag = rp_open
+					rp_count = yes
+				}
+			} }
+	}
+	rp_house_gui = {
+		window_name = "rp_house"
+		context_type = player_context
+		visible = { tag = RAS NOT = { has_country_flag = rp_popup } NOT = { has_country_flag = rp_focus_notice } has_country_flag = rp_open NOT = { has_country_flag = economy_tab_on } }
+		properties = {
+			rp_d0 = { frame = rp_dot0 }
+			rp_d1 = { frame = rp_dot1 }
+			rp_d2 = { frame = rp_dot2 }
+			rp_d3 = { frame = rp_dot3 }
+			rp_d4 = { frame = rp_dot4 }
+			rp_d5 = { frame = rp_dot5 }
+			rp_d6 = { frame = rp_dot6 }
+			rp_d7 = { frame = rp_dot7 }
+			rp_d8 = { frame = rp_dot8 }
+			rp_d9 = { frame = rp_dot9 }
+			rp_d10 = { frame = rp_dot10 }
+			rp_d11 = { frame = rp_dot11 }
+			rp_d12 = { frame = rp_dot12 }
+			rp_d13 = { frame = rp_dot13 }
+			rp_d14 = { frame = rp_dot14 }
+			rp_d15 = { frame = rp_dot15 }
+			rp_d16 = { frame = rp_dot16 }
+			rp_d17 = { frame = rp_dot17 }
+			rp_d18 = { frame = rp_dot18 }
+			rp_d19 = { frame = rp_dot19 }
+			rp_d20 = { frame = rp_dot20 }
+			rp_d21 = { frame = rp_dot21 }
+			rp_d22 = { frame = rp_dot22 }
+			rp_d23 = { frame = rp_dot23 }
+			rp_d24 = { frame = rp_dot24 }
+			rp_d25 = { frame = rp_dot25 }
+			rp_d26 = { frame = rp_dot26 }
+			rp_d27 = { frame = rp_dot27 }
+			rp_d28 = { frame = rp_dot28 }
+			rp_d29 = { frame = rp_dot29 }
+			rp_d30 = { frame = rp_dot30 }
+			rp_d31 = { frame = rp_dot31 }
+			rp_d32 = { frame = rp_dot32 }
+			rp_d33 = { frame = rp_dot33 }
+			rp_d34 = { frame = rp_dot34 }
+			rp_d35 = { frame = rp_dot35 }
+			rp_d36 = { frame = rp_dot36 }
+			rp_d37 = { frame = rp_dot37 }
+			rp_d38 = { frame = rp_dot38 }
+			rp_d39 = { frame = rp_dot39 }
+			rp_d40 = { frame = rp_dot40 }
+			rp_d41 = { frame = rp_dot41 }
+			rp_d42 = { frame = rp_dot42 }
+			rp_d43 = { frame = rp_dot43 }
+			rp_d44 = { frame = rp_dot44 }
+			rp_d45 = { frame = rp_dot45 }
+			rp_d46 = { frame = rp_dot46 }
+			rp_d47 = { frame = rp_dot47 }
+			rp_d48 = { frame = rp_dot48 }
+			rp_d49 = { frame = rp_dot49 }
+			rp_d50 = { frame = rp_dot50 }
+			rp_d51 = { frame = rp_dot51 }
+			rp_d52 = { frame = rp_dot52 }
+			rp_d53 = { frame = rp_dot53 }
+			rp_d54 = { frame = rp_dot54 }
+			rp_d55 = { frame = rp_dot55 }
+			rp_d56 = { frame = rp_dot56 }
+			rp_d57 = { frame = rp_dot57 }
+			rp_d58 = { frame = rp_dot58 }
+			rp_d59 = { frame = rp_dot59 }
+			rp_d60 = { frame = rp_dot60 }
+			rp_d61 = { frame = rp_dot61 }
+			rp_d62 = { frame = rp_dot62 }
+			rp_d63 = { frame = rp_dot63 }
+			rp_d64 = { frame = rp_dot64 }
+			rp_d65 = { frame = rp_dot65 }
+			rp_d66 = { frame = rp_dot66 }
+			rp_d67 = { frame = rp_dot67 }
+			rp_d68 = { frame = rp_dot68 }
+			rp_d69 = { frame = rp_dot69 }
+			rp_d70 = { frame = rp_dot70 }
+			rp_d71 = { frame = rp_dot71 }
+			rp_d72 = { frame = rp_dot72 }
+			rp_d73 = { frame = rp_dot73 }
+			rp_d74 = { frame = rp_dot74 }
+			rp_d75 = { frame = rp_dot75 }
+			rp_d76 = { frame = rp_dot76 }
+			rp_d77 = { frame = rp_dot77 }
+			rp_d78 = { frame = rp_dot78 }
+			rp_d79 = { frame = rp_dot79 }
+			rp_d80 = { frame = rp_dot80 }
+			rp_d81 = { frame = rp_dot81 }
+			rp_d82 = { frame = rp_dot82 }
+			rp_d83 = { frame = rp_dot83 }
+			rp_d84 = { frame = rp_dot84 }
+			rp_d85 = { frame = rp_dot85 }
+			rp_d86 = { frame = rp_dot86 }
+			rp_d87 = { frame = rp_dot87 }
+			rp_d88 = { frame = rp_dot88 }
+			rp_d89 = { frame = rp_dot89 }
+		}
+		triggers = {
+			rp_select0_click_enabled = { NOT = { check_variable = { rp_s0 < 1 } } }
+			rp_select1_click_enabled = { NOT = { check_variable = { rp_s1 < 1 } } }
+			rp_select2_click_enabled = { NOT = { check_variable = { rp_s2 < 1 } } }
+			rp_select3_click_enabled = { NOT = { check_variable = { rp_s3 < 1 } } }
+			rp_select4_click_enabled = { NOT = { check_variable = { rp_s4 < 1 } } }
+			rp_select5_click_enabled = { NOT = { check_variable = { rp_s5 < 1 } } }
+			rp_select6_click_enabled = { NOT = { check_variable = { rp_s6 < 1 } } }
+			rp_select7_click_enabled = { NOT = { check_variable = { rp_s7 < 1 } } }
+			rp_bill1_visible = { NOT = { check_variable = { rp_slot1 < 1 } } }
+			rp_bill2_visible = { NOT = { check_variable = { rp_slot2 < 1 } } }
+			rp_bill3_visible = { NOT = { check_variable = { rp_slot3 < 1 } } }
+			rp_bill4_visible = { NOT = { check_variable = { rp_slot4 < 1 } } }
+			rp_bill5_visible = { NOT = { check_variable = { rp_slot5 < 1 } } }
+			rp_bill6_visible = { NOT = { check_variable = { rp_slot6 < 1 } } }
+			rp_empty1_visible = { check_variable = { rp_slot1 = 0 } }
+			rp_bill7_visible = { NOT = { check_variable = { rp_slot7 < 1 } } }
+			rp_bill8_visible = { NOT = { check_variable = { rp_slot8 < 1 } } }
+			rp_bill9_visible = { NOT = { check_variable = { rp_slot9 < 1 } } }
+			rp_bill10_visible = { NOT = { check_variable = { rp_slot10 < 1 } } }
+			rp_bill11_visible = { NOT = { check_variable = { rp_slot11 < 1 } } }
+			rp_empty7_visible = { check_variable = { rp_slot7 = 0 } }
+			rp_line_visible = { check_variable = { rp_bill > 0 } }
+			rp_public_visible = { check_variable = { rp_bill > 0 } }
+			rp_price_visible = { check_variable = { rp_bill > 0 } }
+			rp_procedure_visible = { check_variable = { rp_bill > 0 } }
+			rp_forecast_visible = { check_variable = { rp_bill > 0 } }
+			rp_absent_visible = { check_variable = { rp_bill > 0 } }
+			rp_adopt_visible = { check_variable = { rp_bill > 0 } }
+			rp_undo_visible = { check_variable = { rp_bill > 0 } }
+			rp_adopt_click_enabled = { rp_check_vote = yes }
+			rp_act_talk_click_enabled = { rp_check_talk = yes }
+			rp_act_office_click_enabled = { rp_check_office = yes }
+			rp_act_yield_click_enabled = { rp_check_yield = yes }
+			rp_act_coal_click_enabled = { rp_check_coal = yes }
+			rp_act_edit_click_enabled = { rp_check_edit = yes }
+			rp_act_speech_click_enabled = { rp_check_speech = yes }
+			rp_act_campaign_click_enabled = { rp_check_campaign = yes }
+			rp_act_poll_click_enabled = { rp_check_poll = yes }
+		}
+		effects = {
+			rp_close_click = { clr_country_flag = rp_open }
+			rp_select0_click = {
+				set_variable = { rp_selected = 1 }
+			}
+			rp_select1_click = {
+				set_variable = { rp_selected = 2 }
+			}
+			rp_select2_click = {
+				set_variable = { rp_selected = 3 }
+			}
+			rp_select3_click = {
+				set_variable = { rp_selected = 4 }
+			}
+			rp_select4_click = {
+				set_variable = { rp_selected = 5 }
+			}
+			rp_select5_click = {
+				set_variable = { rp_selected = 6 }
+			}
+			rp_select6_click = {
+				set_variable = { rp_selected = 7 }
+			}
+			rp_select7_click = {
+				set_variable = { rp_selected = 8 }
+			}
+			rp_bill1_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot1 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot1 } } }
+					set_variable = { rp_bill = var:rp_slot1 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill2_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot2 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot2 } } }
+					set_variable = { rp_bill = var:rp_slot2 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill3_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot3 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot3 } } }
+					set_variable = { rp_bill = var:rp_slot3 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill4_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot4 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot4 } } }
+					set_variable = { rp_bill = var:rp_slot4 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill5_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot5 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot5 } } }
+					set_variable = { rp_bill = var:rp_slot5 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill6_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot6 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot6 } } }
+					set_variable = { rp_bill = var:rp_slot6 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill7_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot7 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot7 } } }
+					set_variable = { rp_bill = var:rp_slot7 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill8_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot8 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot8 } } }
+					set_variable = { rp_bill = var:rp_slot8 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill9_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot9 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot9 } } }
+					set_variable = { rp_bill = var:rp_slot9 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill10_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot10 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot10 } } }
+					set_variable = { rp_bill = var:rp_slot10 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_bill11_click = {
+				if = {
+					limit = { NOT = { check_variable = { rp_slot11 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot11 } } }
+					set_variable = { rp_bill = var:rp_slot11 }
+					rp_reset = yes
+					rp_count = yes
+				}
+			}
+			rp_adopt_click = {
+				rp_vote = yes
+			}
+			rp_undo_click = {
+				rp_reset = yes
+				rp_count = yes
+			}
+			rp_act_talk_click = {
+				rp_talk = yes
+			}
+			rp_act_office_click = {
+				rp_office = yes
+			}
+			rp_act_yield_click = {
+				rp_yield = yes
+			}
+			rp_act_coal_click = {
+				rp_coal = yes
+			}
+			rp_act_edit_click = {
+				rp_edit = yes
+			}
+			rp_act_speech_click = {
+				rp_speech = yes
+			}
+			rp_act_campaign_click = {
+				rp_campaign = yes
+			}
+			rp_act_poll_click = {
+				rp_poll = yes
+			}
+		}
+	}
+	rp_notice_gui = {
+		window_name = "rp_notice"
+		context_type = player_context
+		visible = { tag = RAS OR = { has_country_flag = rp_popup has_country_flag = rp_focus_notice } }
+		effects = {
+			rp_back_click = { if = {
+					limit = { has_country_flag = rp_popup }
+					clr_country_flag = rp_popup
+				}
+				else = {
+					clr_country_flag = rp_focus_notice
+				}
+				set_country_flag = rp_open
+				clr_country_flag = economy_tab_on
+				rp_count = yes
+			}
+			rp_dismiss_click = { if = {
+					limit = { has_country_flag = rp_popup }
+					clr_country_flag = rp_popup
+				}
+				else = {
+					clr_country_flag = rp_focus_notice
+				}
+				clr_country_flag = rp_open
+			}
+		}
+	}
+	rp_che_launcher_gui = {
+		window_name = "rp_che_launcher"
+		context_type = player_context
+		parent_window_token = top_bar
+		visible = { rp_check_che_house = yes }
+		effects = {
+			rp_che_toggle_click = { if = {
+					limit = { has_country_flag = rp_che_open }
+					clr_country_flag = rp_che_open
+				}
+				else = {
+					set_country_flag = rp_che_open
+					clr_country_flag = CHE_market_open
+					clr_country_flag = economy_tab_on
+				}
+			}
+		}
+	}
+	rp_che_gui = {
+		window_name = "rp_che"
+		context_type = player_context
+		visible = { rp_check_che_house = yes has_country_flag = rp_che_open NOT = { has_country_flag = CHE_market_open } NOT = { has_country_flag = economy_tab_on } }
+		effects = {
+			rp_che_close_click = { clr_country_flag = rp_che_open
+			}
+		}
+	}
+}

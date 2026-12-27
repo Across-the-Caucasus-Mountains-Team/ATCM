@@ -1,0 +1,278 @@
+guiTypes = {
+	containerWindowType = { name = "rp_launcher" position = { x = 1209 y = 5 } size = { width = 107 height = 29 }
+		buttonType = { name = "rp_toggle" position = { x = 0 y = 0 } spriteType = "GFX_rp_top" buttonText = "rp_toggle_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_toggle_tt" clicksound = click_ok }
+	}
+	containerWindowType = {
+		name = "rp_house"
+		position = { x = 0 y = 0 }
+		size = { width = 1030 height = 636 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		background = { name = "Background" spriteType = "GFX_rp_board" }
+		buttonType = { name = "rp_close" position = { x = 975 y = 15 } spriteType = "GFX_Startgui_close_btn" shortcut = "ESCAPE" clicksound = click_close }
+		instantTextBoxType = { name = "rp_title" position = { x = 74 y = 10 } font = "hoi_18mbs" maxWidth = 510 maxHeight = 21 format = left text = "rp_title" }
+		instantTextBoxType = { name = "rp_form" position = { x = 74 y = 34 } font = "hoi_16mbs" maxWidth = 490 maxHeight = 21 format = left text = "rp_form" }
+		instantTextBoxType = { name = "rp_chair" position = { x = 590 y = 10 } font = "hoi_16mbs" maxWidth = 370 maxHeight = 21 format = left text = "rp_chair" }
+		instantTextBoxType = { name = "rp_next" position = { x = 590 y = 34 } font = "hoi_16mbs" maxWidth = 370 maxHeight = 21 format = left text = "rp_next" pdx_tooltip = "rp_next_tt" }
+		instantTextBoxType = { name = "rp_chart_title" position = { x = 20 y = 74 } font = "hoi_16mbs" maxWidth = 332 maxHeight = 21 format = center text = "rp_chart_title" }
+		iconType = { name = "rp_d0" position = { x = 52 y = 226 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d1" position = { x = 71 y = 226 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d2" position = { x = 90 y = 226 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d3" position = { x = 53 y = 215 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d4" position = { x = 72 y = 215 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d5" position = { x = 92 y = 215 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d6" position = { x = 55 y = 203 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d7" position = { x = 75 y = 204 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d8" position = { x = 58 y = 192 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d9" position = { x = 94 y = 204 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d10" position = { x = 78 y = 193 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d11" position = { x = 62 y = 181 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d12" position = { x = 99 y = 193 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d13" position = { x = 83 y = 182 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d14" position = { x = 67 y = 171 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d15" position = { x = 104 y = 183 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d16" position = { x = 89 y = 172 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d17" position = { x = 73 y = 161 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d18" position = { x = 80 y = 152 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d19" position = { x = 96 y = 163 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d20" position = { x = 111 y = 174 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d21" position = { x = 88 y = 143 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d22" position = { x = 103 y = 154 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d23" position = { x = 119 y = 166 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d24" position = { x = 96 y = 135 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d25" position = { x = 112 y = 147 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d26" position = { x = 128 y = 158 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d27" position = { x = 105 y = 128 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d28" position = { x = 121 y = 140 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d29" position = { x = 115 y = 121 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d30" position = { x = 137 y = 152 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d31" position = { x = 131 y = 134 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d32" position = { x = 125 y = 116 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d33" position = { x = 148 y = 147 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d34" position = { x = 142 y = 129 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d35" position = { x = 136 y = 111 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d36" position = { x = 147 y = 108 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d37" position = { x = 153 y = 126 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d38" position = { x = 158 y = 144 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d39" position = { x = 158 y = 105 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d40" position = { x = 164 y = 123 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d41" position = { x = 170 y = 142 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d42" position = { x = 169 y = 104 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d43" position = { x = 175 y = 122 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d44" position = { x = 181 y = 103 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d45" position = { x = 181 y = 141 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d46" position = { x = 187 y = 122 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d47" position = { x = 193 y = 104 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d48" position = { x = 192 y = 142 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d49" position = { x = 198 y = 123 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d50" position = { x = 204 y = 105 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d51" position = { x = 204 y = 144 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d52" position = { x = 209 y = 126 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d53" position = { x = 215 y = 108 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d54" position = { x = 226 y = 111 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d55" position = { x = 220 y = 129 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d56" position = { x = 214 y = 147 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d57" position = { x = 237 y = 116 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d58" position = { x = 231 y = 134 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d59" position = { x = 225 y = 152 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d60" position = { x = 247 y = 121 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d61" position = { x = 241 y = 140 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d62" position = { x = 234 y = 158 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d63" position = { x = 257 y = 128 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d64" position = { x = 250 y = 147 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d65" position = { x = 266 y = 135 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d66" position = { x = 243 y = 166 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d67" position = { x = 259 y = 154 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d68" position = { x = 274 y = 143 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d69" position = { x = 251 y = 174 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d70" position = { x = 266 y = 163 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d71" position = { x = 282 y = 152 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d72" position = { x = 289 y = 161 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d73" position = { x = 273 y = 172 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d74" position = { x = 258 y = 183 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d75" position = { x = 295 y = 171 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d76" position = { x = 279 y = 182 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d77" position = { x = 263 y = 193 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d78" position = { x = 300 y = 181 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d79" position = { x = 284 y = 193 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d80" position = { x = 268 y = 204 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d81" position = { x = 304 y = 192 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d82" position = { x = 287 y = 204 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d83" position = { x = 307 y = 203 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d84" position = { x = 270 y = 215 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d85" position = { x = 290 y = 215 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d86" position = { x = 309 y = 215 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d87" position = { x = 272 y = 226 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d88" position = { x = 291 y = 226 } spriteType = "GFX_rp_dot" }
+		iconType = { name = "rp_d89" position = { x = 310 y = 226 } spriteType = "GFX_rp_dot" }
+		instantTextBoxType = { name = "rp_total" position = { x = 109 y = 170 } font = "hoi_18mbs" maxWidth = 155 maxHeight = 21 format = center text = "rp_total" pdx_tooltip = "rp_total_tt" }
+		instantTextBoxType = { name = "rp_th" position = { x = 109 y = 194 } font = "hoi_16mbs" maxWidth = 155 maxHeight = 21 format = center text = "rp_th" }
+		instantTextBoxType = { name = "rp_turn" position = { x = 108 y = 215 } font = "hoi_16mbs" maxWidth = 156 maxHeight = 21 format = center text = "rp_turn" }
+		instantTextBoxType = { name = "rp_stat0" position = { x = 25 y = 245 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat0" }
+		instantTextBoxType = { name = "rp_stat1" position = { x = 189 y = 245 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat1" }
+		instantTextBoxType = { name = "rp_stat2" position = { x = 25 y = 265 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat2" }
+		instantTextBoxType = { name = "rp_stat3" position = { x = 189 y = 265 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat3" }
+		instantTextBoxType = { name = "rp_stat4" position = { x = 25 y = 285 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat4" }
+		instantTextBoxType = { name = "rp_stat5" position = { x = 189 y = 285 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat5" }
+		instantTextBoxType = { name = "rp_ledger" position = { x = 25 y = 323 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = left text = "rp_ledger" }
+		iconType = { name = "rp_seal0" position = { x = 24 y = 355 } spriteType = "GFX_rp_seal" frame = 1 }
+		instantTextBoxType = { name = "rp_group0" position = { x = 51 y = 357 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group0" pdx_tooltip = "rp_group0_tt" }
+		instantTextBoxType = { name = "rp_seats0" position = { x = 216 y = 357 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats0" }
+		instantTextBoxType = { name = "rp_for0" position = { x = 269 y = 357 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for0" }
+		buttonType = { name = "rp_select0" position = { x = 325 y = 355 } spriteType = "GFX_rp_pick" buttonText = "rp_select0_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select0_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal1" position = { x = 24 y = 384 } spriteType = "GFX_rp_seal" frame = 2 }
+		instantTextBoxType = { name = "rp_group1" position = { x = 51 y = 386 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group1" pdx_tooltip = "rp_group1_tt" }
+		instantTextBoxType = { name = "rp_seats1" position = { x = 216 y = 386 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats1" }
+		instantTextBoxType = { name = "rp_for1" position = { x = 269 y = 386 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for1" }
+		buttonType = { name = "rp_select1" position = { x = 325 y = 384 } spriteType = "GFX_rp_pick" buttonText = "rp_select1_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select1_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal2" position = { x = 24 y = 413 } spriteType = "GFX_rp_seal" frame = 3 }
+		instantTextBoxType = { name = "rp_group2" position = { x = 51 y = 415 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group2" pdx_tooltip = "rp_group2_tt" }
+		instantTextBoxType = { name = "rp_seats2" position = { x = 216 y = 415 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats2" }
+		instantTextBoxType = { name = "rp_for2" position = { x = 269 y = 415 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for2" }
+		buttonType = { name = "rp_select2" position = { x = 325 y = 413 } spriteType = "GFX_rp_pick" buttonText = "rp_select2_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select2_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal3" position = { x = 24 y = 442 } spriteType = "GFX_rp_seal" frame = 4 }
+		instantTextBoxType = { name = "rp_group3" position = { x = 51 y = 444 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group3" pdx_tooltip = "rp_group3_tt" }
+		instantTextBoxType = { name = "rp_seats3" position = { x = 216 y = 444 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats3" }
+		instantTextBoxType = { name = "rp_for3" position = { x = 269 y = 444 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for3" }
+		buttonType = { name = "rp_select3" position = { x = 325 y = 442 } spriteType = "GFX_rp_pick" buttonText = "rp_select3_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select3_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal4" position = { x = 24 y = 471 } spriteType = "GFX_rp_seal" frame = 5 }
+		instantTextBoxType = { name = "rp_group4" position = { x = 51 y = 473 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group4" pdx_tooltip = "rp_group4_tt" }
+		instantTextBoxType = { name = "rp_seats4" position = { x = 216 y = 473 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats4" }
+		instantTextBoxType = { name = "rp_for4" position = { x = 269 y = 473 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for4" }
+		buttonType = { name = "rp_select4" position = { x = 325 y = 471 } spriteType = "GFX_rp_pick" buttonText = "rp_select4_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select4_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal5" position = { x = 24 y = 500 } spriteType = "GFX_rp_seal" frame = 6 }
+		instantTextBoxType = { name = "rp_group5" position = { x = 51 y = 502 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group5" pdx_tooltip = "rp_group5_tt" }
+		instantTextBoxType = { name = "rp_seats5" position = { x = 216 y = 502 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats5" }
+		instantTextBoxType = { name = "rp_for5" position = { x = 269 y = 502 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for5" }
+		buttonType = { name = "rp_select5" position = { x = 325 y = 500 } spriteType = "GFX_rp_pick" buttonText = "rp_select5_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select5_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal6" position = { x = 24 y = 529 } spriteType = "GFX_rp_seal" frame = 7 }
+		instantTextBoxType = { name = "rp_group6" position = { x = 51 y = 531 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group6" pdx_tooltip = "rp_group6_tt" }
+		instantTextBoxType = { name = "rp_seats6" position = { x = 216 y = 531 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats6" }
+		instantTextBoxType = { name = "rp_for6" position = { x = 269 y = 531 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for6" }
+		buttonType = { name = "rp_select6" position = { x = 325 y = 529 } spriteType = "GFX_rp_pick" buttonText = "rp_select6_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select6_tt" clicksound = click_ok }
+		iconType = { name = "rp_seal7" position = { x = 24 y = 558 } spriteType = "GFX_rp_seal" frame = 8 }
+		instantTextBoxType = { name = "rp_group7" position = { x = 51 y = 560 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group7" pdx_tooltip = "rp_group7_tt" }
+		instantTextBoxType = { name = "rp_seats7" position = { x = 216 y = 560 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats7" }
+		instantTextBoxType = { name = "rp_for7" position = { x = 269 y = 560 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for7" }
+		buttonType = { name = "rp_select7" position = { x = 325 y = 558 } spriteType = "GFX_rp_pick" buttonText = "rp_select7_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select7_tt" clicksound = click_ok }
+		instantTextBoxType = { name = "rp_target" position = { x = 22 y = 590 } font = "hoi_16mbs" maxWidth = 326 maxHeight = 21 format = center text = "rp_target" }
+		instantTextBoxType = { name = "rp_agenda" position = { x = 370 y = 74 } font = "hoi_16mbs" maxWidth = 294 maxHeight = 21 format = center text = "rp_agenda" }
+		instantTextBoxType = { name = "rp_section1" position = { x = 378 y = 109 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_section1" }
+		buttonType = { name = "rp_bill1" position = { x = 378 y = 135 } spriteType = "GFX_rp_bill" buttonText = "rp_bill1_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill1_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill2" position = { x = 378 y = 169 } spriteType = "GFX_rp_bill" buttonText = "rp_bill2_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill2_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill3" position = { x = 378 y = 203 } spriteType = "GFX_rp_bill" buttonText = "rp_bill3_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill3_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill4" position = { x = 378 y = 237 } spriteType = "GFX_rp_bill" buttonText = "rp_bill4_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill4_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill5" position = { x = 378 y = 271 } spriteType = "GFX_rp_bill" buttonText = "rp_bill5_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill5_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill6" position = { x = 378 y = 305 } spriteType = "GFX_rp_bill" buttonText = "rp_bill6_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill6_tt" clicksound = click_ok }
+		instantTextBoxType = { name = "rp_empty1" position = { x = 378 y = 137 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_empty1" }
+		instantTextBoxType = { name = "rp_section7" position = { x = 378 y = 352 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_section7" }
+		buttonType = { name = "rp_bill7" position = { x = 378 y = 378 } spriteType = "GFX_rp_bill" buttonText = "rp_bill7_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill7_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill8" position = { x = 378 y = 412 } spriteType = "GFX_rp_bill" buttonText = "rp_bill8_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill8_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill9" position = { x = 378 y = 446 } spriteType = "GFX_rp_bill" buttonText = "rp_bill9_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill9_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill10" position = { x = 378 y = 480 } spriteType = "GFX_rp_bill" buttonText = "rp_bill10_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill10_tt" clicksound = click_ok }
+		buttonType = { name = "rp_bill11" position = { x = 378 y = 514 } spriteType = "GFX_rp_bill" buttonText = "rp_bill11_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill11_tt" clicksound = click_ok }
+		instantTextBoxType = { name = "rp_empty7" position = { x = 378 y = 380 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_empty7" }
+		instantTextBoxType = { name = "rp_hint1" position = { x = 376 y = 561 } font = "hoi_16mbs" maxWidth = 282 maxHeight = 21 format = center text = "rp_hint1" }
+		instantTextBoxType = { name = "rp_hint2" position = { x = 376 y = 584 } font = "hoi_16mbs" maxWidth = 282 maxHeight = 21 format = center text = "rp_hint2" }
+		instantTextBoxType = { name = "rp_proposal" position = { x = 681 y = 74 } font = "hoi_18mbs" maxWidth = 331 maxHeight = 21 format = center text = "rp_proposal" }
+		instantTextBoxType = { name = "rp_line" position = { x = 690 y = 119 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_line" pdx_tooltip = "rp_line_tt" }
+		instantTextBoxType = { name = "rp_public" position = { x = 690 y = 140 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_public" }
+		instantTextBoxType = { name = "rp_price" position = { x = 690 y = 161 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_price" }
+		instantTextBoxType = { name = "rp_procedure" position = { x = 690 y = 182 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_procedure" pdx_tooltip = "rp_procedure_tt" }
+		instantTextBoxType = { name = "rp_forecast" position = { x = 684 y = 209 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_forecast" }
+		instantTextBoxType = { name = "rp_absent" position = { x = 684 y = 228 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_absent" }
+		instantTextBoxType = { name = "rp_status" position = { x = 684 y = 247 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_status" }
+		buttonType = { name = "rp_adopt" position = { x = 690 y = 269 } spriteType = "GFX_rp_vote" buttonText = "rp_adopt_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_adopt_tt" clicksound = click_ok }
+		buttonType = { name = "rp_undo" position = { x = 899 y = 269 } spriteType = "GFX_rp_reset" buttonText = "rp_undo_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_undo_tt" clicksound = click_ok }
+		instantTextBoxType = { name = "rp_dialog" position = { x = 685 y = 311 } font = "hoi_16mbs" maxWidth = 322 maxHeight = 21 format = center text = "rp_dialog" }
+		buttonType = { name = "rp_act_talk" position = { x = 690 y = 336 } spriteType = "GFX_rp_act" buttonText = "rp_act_talk_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_talk_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_office" position = { x = 849 y = 336 } spriteType = "GFX_rp_act" buttonText = "rp_act_office_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_office_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_yield" position = { x = 690 y = 368 } spriteType = "GFX_rp_act" buttonText = "rp_act_yield_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_yield_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_coal" position = { x = 849 y = 368 } spriteType = "GFX_rp_act" buttonText = "rp_act_coal_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_coal_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_edit" position = { x = 690 y = 400 } spriteType = "GFX_rp_act" buttonText = "rp_act_edit_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_edit_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_speech" position = { x = 849 y = 400 } spriteType = "GFX_rp_act" buttonText = "rp_act_speech_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_speech_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_campaign" position = { x = 690 y = 432 } spriteType = "GFX_rp_act" buttonText = "rp_act_campaign_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_campaign_tt" clicksound = click_ok }
+		buttonType = { name = "rp_act_poll" position = { x = 849 y = 432 } spriteType = "GFX_rp_act" buttonText = "rp_act_poll_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_poll_tt" clicksound = click_ok }
+		instantTextBoxType = { name = "rp_last" position = { x = 686 y = 472 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_last" }
+		instantTextBoxType = { name = "rp_verdict" position = { x = 686 y = 491 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_verdict" pdx_tooltip = "rp_verdict_tt" }
+		instantTextBoxType = { name = "rp_tally" position = { x = 686 y = 510 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_tally" }
+		instantTextBoxType = { name = "rp_other" position = { x = 686 y = 528 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_other" }
+		instantTextBoxType = { name = "rp_econ" position = { x = 686 y = 554 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_econ" }
+		instantTextBoxType = { name = "rp_help" position = { x = 686 y = 577 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_help" }
+		instantTextBoxType = { name = "rp_help2" position = { x = 686 y = 597 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = center text = "rp_help2" }
+	}
+	containerWindowType = { name = "rp_notice" position = { x = 0 y = 0 } size = { width = 488 height = 264 } orientation = center origo = center click_to_front = yes moveable = yes background = { name = "Background" spriteType = "GFX_rp_notice" }
+		instantTextBoxType = { name = "rp_noticehead" position = { x = 10 y = 18 } font = "hoi_18mbs" maxWidth = 468 maxHeight = 21 format = center text = "rp_noticehead" }
+		instantTextBoxType = { name = "rp_noticename" position = { x = 15 y = 66 } font = "hoi_18mbs" maxWidth = 458 maxHeight = 21 format = center text = "rp_noticename" }
+		instantTextBoxType = { name = "rp_noticewhy" position = { x = 14 y = 94 } font = "hoi_16mbs" maxWidth = 460 maxHeight = 21 format = center text = "rp_noticewhy" }
+		instantTextBoxType = { name = "rp_noticevotes" position = { x = 12 y = 133 } font = "hoi_16mbs" maxWidth = 464 maxHeight = 21 format = center text = "rp_noticevotes" }
+		instantTextBoxType = { name = "rp_noticeother" position = { x = 12 y = 156 } font = "hoi_16mbs" maxWidth = 464 maxHeight = 21 format = center text = "rp_noticeother" }
+		instantTextBoxType = { name = "rp_noticenext" position = { x = 10 y = 179 } font = "hoi_16mbs" maxWidth = 468 maxHeight = 21 format = center text = "rp_noticenext" }
+		buttonType = { name = "rp_back" position = { x = 79 y = 219 } spriteType = "GFX_rp_vote" buttonText = "rp_btn_back" buttonFont = "hoi_16mbs" clicksound = click_ok }
+		buttonType = { name = "rp_dismiss" position = { x = 299 y = 219 } spriteType = "GFX_rp_reset" buttonText = "rp_btn_dismiss" buttonFont = "hoi_16mbs" clicksound = click_ok }
+	}
+	containerWindowType = { name = "rp_che_launcher" position = { x = 1285 y = 5 } size = { width = 78 height = 29 }
+		buttonType = { name = "rp_che_toggle" position = { x = 0 y = 0 } spriteType = "GFX_rp_che_top" buttonText = "rp_btn_che_toggle" buttonFont = "hoi_16mbs" clicksound = click_ok }
+	}
+	containerWindowType = { name = "rp_che" position = { x = 0 y = 0 } size = { width = 672 height = 376 } orientation = center origo = center click_to_front = yes moveable = yes background = { name = "Background" spriteType = "GFX_rp_che" }
+		instantTextBoxType = { name = "rp_chetitle" position = { x = 78 y = 18 } font = "hoi_18mbs" maxWidth = 538 maxHeight = 21 format = left text = "rp_chetitle" }
+		instantTextBoxType = { name = "rp_chedate" position = { x = 23 y = 68 } font = "hoi_16mbs" maxWidth = 263 maxHeight = 21 format = center text = "rp_chedate" }
+		instantTextBoxType = { name = "rp_chegroups" position = { x = 319 y = 68 } font = "hoi_18mbs" maxWidth = 337 maxHeight = 21 format = center text = "rp_chegroups" }
+		iconType = { name = "che_seal0" spriteType = "GFX_rp_seal" frame = 3 position = { x = 323 y = 107 } }
+		instantTextBoxType = { name = "rp_che_group0" position = { x = 349 y = 110 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group0" }
+		instantTextBoxType = { name = "rp_che_num0" position = { x = 625 y = 110 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num0" }
+		iconType = { name = "che_seal1" spriteType = "GFX_rp_seal" frame = 6 position = { x = 323 y = 141 } }
+		instantTextBoxType = { name = "rp_che_group1" position = { x = 349 y = 144 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group1" }
+		instantTextBoxType = { name = "rp_che_num1" position = { x = 625 y = 144 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num1" }
+		iconType = { name = "che_seal2" spriteType = "GFX_rp_seal" frame = 4 position = { x = 323 y = 175 } }
+		instantTextBoxType = { name = "rp_che_group2" position = { x = 349 y = 178 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group2" }
+		instantTextBoxType = { name = "rp_che_num2" position = { x = 625 y = 178 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num2" }
+		iconType = { name = "che_seal3" spriteType = "GFX_rp_seal" frame = 2 position = { x = 323 y = 209 } }
+		instantTextBoxType = { name = "rp_che_group3" position = { x = 349 y = 212 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group3" }
+		instantTextBoxType = { name = "rp_che_num3" position = { x = 625 y = 212 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num3" }
+		iconType = { name = "che_seal4" spriteType = "GFX_rp_seal" frame = 7 position = { x = 323 y = 243 } }
+		instantTextBoxType = { name = "rp_che_group4" position = { x = 349 y = 246 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group4" }
+		instantTextBoxType = { name = "rp_che_num4" position = { x = 625 y = 246 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num4" }
+		iconType = { name = "che_dot0" spriteType = "GFX_rp_dot" frame = 3 position = { x = 30 y = 227 } }
+		iconType = { name = "che_dot1" spriteType = "GFX_rp_dot" frame = 3 position = { x = 61 y = 227 } }
+		iconType = { name = "che_dot2" spriteType = "GFX_rp_dot" frame = 3 position = { x = 34 y = 207 } }
+		iconType = { name = "che_dot3" spriteType = "GFX_rp_dot" frame = 3 position = { x = 65 y = 207 } }
+		iconType = { name = "che_dot4" spriteType = "GFX_rp_dot" frame = 3 position = { x = 40 y = 188 } }
+		iconType = { name = "che_dot5" spriteType = "GFX_rp_dot" frame = 3 position = { x = 74 y = 189 } }
+		iconType = { name = "che_dot6" spriteType = "GFX_rp_dot" frame = 3 position = { x = 50 y = 171 } }
+		iconType = { name = "che_dot7" spriteType = "GFX_rp_dot" frame = 3 position = { x = 62 y = 155 } }
+		iconType = { name = "che_dot8" spriteType = "GFX_rp_dot" frame = 6 position = { x = 87 y = 173 } }
+		iconType = { name = "che_dot9" spriteType = "GFX_rp_dot" frame = 6 position = { x = 77 y = 142 } }
+		iconType = { name = "che_dot10" spriteType = "GFX_rp_dot" frame = 6 position = { x = 103 y = 160 } }
+		iconType = { name = "che_dot11" spriteType = "GFX_rp_dot" frame = 6 position = { x = 93 y = 131 } }
+		iconType = { name = "che_dot12" spriteType = "GFX_rp_dot" frame = 6 position = { x = 121 y = 151 } }
+		iconType = { name = "che_dot13" spriteType = "GFX_rp_dot" frame = 6 position = { x = 112 y = 123 } }
+		iconType = { name = "che_dot14" spriteType = "GFX_rp_dot" frame = 4 position = { x = 131 y = 118 } }
+		iconType = { name = "che_dot15" spriteType = "GFX_rp_dot" frame = 4 position = { x = 141 y = 147 } }
+		iconType = { name = "che_dot16" spriteType = "GFX_rp_dot" frame = 2 position = { x = 151 y = 116 } }
+		iconType = { name = "che_dot17" spriteType = "GFX_rp_dot" frame = 7 position = { x = 161 y = 147 } }
+		iconType = { name = "che_dot18" spriteType = "GFX_rp_dot" frame = 7 position = { x = 171 y = 118 } }
+		iconType = { name = "che_dot19" spriteType = "GFX_rp_dot" frame = 7 position = { x = 190 y = 123 } }
+		iconType = { name = "che_dot20" spriteType = "GFX_rp_dot" frame = 7 position = { x = 181 y = 151 } }
+		iconType = { name = "che_dot21" spriteType = "GFX_rp_dot" frame = 7 position = { x = 209 y = 131 } }
+		iconType = { name = "che_dot22" spriteType = "GFX_rp_dot" frame = 7 position = { x = 199 y = 160 } }
+		iconType = { name = "che_dot23" spriteType = "GFX_rp_dot" frame = 7 position = { x = 225 y = 142 } }
+		iconType = { name = "che_dot24" spriteType = "GFX_rp_dot" frame = 7 position = { x = 215 y = 173 } }
+		iconType = { name = "che_dot25" spriteType = "GFX_rp_dot" frame = 7 position = { x = 240 y = 155 } }
+		iconType = { name = "che_dot26" spriteType = "GFX_rp_dot" frame = 7 position = { x = 252 y = 171 } }
+		iconType = { name = "che_dot27" spriteType = "GFX_rp_dot" frame = 7 position = { x = 228 y = 189 } }
+		iconType = { name = "che_dot28" spriteType = "GFX_rp_dot" frame = 7 position = { x = 262 y = 188 } }
+		iconType = { name = "che_dot29" spriteType = "GFX_rp_dot" frame = 7 position = { x = 237 y = 207 } }
+		iconType = { name = "che_dot30" spriteType = "GFX_rp_dot" frame = 7 position = { x = 268 y = 207 } }
+		iconType = { name = "che_dot31" spriteType = "GFX_rp_dot" frame = 7 position = { x = 241 y = 227 } }
+		iconType = { name = "che_dot32" spriteType = "GFX_rp_dot" frame = 7 position = { x = 272 y = 227 } }
+		instantTextBoxType = { name = "rp_chesize" position = { x = 57 y = 189 } font = "hoi_18mbs" maxWidth = 201 maxHeight = 21 format = center text = "rp_chesize" }
+		instantTextBoxType = { name = "rp_chemajority" position = { x = 52 y = 215 } font = "hoi_16mbs" maxWidth = 211 maxHeight = 21 format = center text = "rp_chemajority" }
+		instantTextBoxType = { name = "rp_cheopp" position = { x = 14 y = 269 } font = "hoi_16mbs" maxWidth = 282 maxHeight = 21 format = center text = "rp_cheopp" }
+		instantTextBoxType = { name = "rp_chelaw" position = { x = 316 y = 282 } font = "hoi_16mbs" maxWidth = 342 maxHeight = 21 format = center text = "rp_chelaw" }
+		instantTextBoxType = { name = "rp_chefoot" position = { x = 24 y = 337 } font = "hoi_16mbs" maxWidth = 489 maxHeight = 21 format = left text = "rp_chefoot" }
+		buttonType = { name = "rp_che_close" position = { x = 542 y = 331 } spriteType = "GFX_rp_reset" buttonText = "rp_btn_che_close" buttonFont = "hoi_16mbs" clicksound = click_ok }
+	}
+}

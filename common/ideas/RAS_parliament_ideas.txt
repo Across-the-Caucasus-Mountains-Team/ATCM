@@ -1,0 +1,8 @@
+ideas = {
+	country = {
+		rp_industry = { allowed = { original_tag = RAS } removal_cost = -1 picture = RAS_resources_beyond_caucasus modifier = { industrial_capacity_factory = 0.08 } }
+		rp_deadlock = { allowed = { original_tag = RAS } removal_cost = -1 picture = RAS_Hardliners_protest modifier = { political_power_gain = -0.3 stability_factor = -0.04 } }
+		rp_cabinet = { allowed = { original_tag = RAS } removal_cost = -1 picture = RAS_Boris_yeltsin_idea modifier = { political_power_gain = 0.2 stability_factor = 0.02 } }
+		rp_republic = { allowed = { original_tag = RAS } removal_cost = -1 picture = RAS_Hardliners_protest modifier = { political_power_gain = -0.1 stability_factor = 0.05 } }
+	}
+}

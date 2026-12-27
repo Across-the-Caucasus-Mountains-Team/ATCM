@@ -80,6 +80,7 @@ country_event = {
 country_event = {
 	id = russia.3
 	title = russia.3.t
+	trigger = { has_country_flag = rp_decree NOT = { has_country_flag = rp_settled } }
 	desc = russia.3.d
 	picture = GFX_Report_event_congress
 
@@ -202,6 +203,7 @@ country_event = {
 country_event = {
 	id = russia.8
 	title = russia.8.t
+	trigger = { has_country_flag = rp_decree NOT = { has_country_flag = rp_settled } }
 	desc = russia.8.d
 	picture = GFX_Report_event_mass_protest
 
@@ -227,6 +229,7 @@ country_event = {
 country_event = {
 	id = russia.9
 	title = russia.9.t
+	trigger = { has_country_flag = rp_decree NOT = { has_country_flag = rp_settled } }
 	desc = russia.9.d
 	picture = GFX_Report_event_first_clashes
 
@@ -252,6 +255,7 @@ country_event = {
 country_event = {
 	id = russia.10
 	title = russia.10.t
+	trigger = { has_country_flag = rp_decree NOT = { has_country_flag = rp_settled } }
 	desc = russia.10.d
 	picture = GFX_Report_event_Barricades
 
@@ -272,6 +276,7 @@ country_event = {
 country_event = {
 	id = russia.11
 	title = russia.11.t
+	trigger = { has_country_flag = rp_decree NOT = { has_country_flag = rp_settled } }
 	desc = russia.11.d
 	picture = GFX_Report_event_police_cordon
 
@@ -292,6 +297,7 @@ country_event = {
 country_event = {
 	id = russia.12
 	title = russia.12.t
+	trigger = { has_country_flag = rp_decree NOT = { has_country_flag = rp_settled } }
 	desc = russia.12.d
 	picture = GFX_Report_event_RAS_shooting_at_parliament
 
@@ -306,6 +312,8 @@ country_event = {
 
 	option = {
 		name = russia.12.a
+		set_variable = { rp_regime = 1 }
+		country_event = raschamber.4
 		add_political_power = -250
 		add_stability = -0.30
 		add_war_support = -0.25

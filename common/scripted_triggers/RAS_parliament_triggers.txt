@@ -1,0 +1,67 @@
+rp_check_can1 = {
+	NOT = { has_country_flag = rp_law1 } has_country_flag = rp_filed1 NOT = { has_political_power < 45 }
+}
+rp_check_can2 = {
+	NOT = { has_country_flag = rp_law2 } has_country_flag = rp_filed2 NOT = { has_political_power < 35 }
+}
+rp_check_can3 = {
+	NOT = { has_country_flag = rp_law3 } NOT = { has_political_power < 25 }
+}
+rp_check_can4 = {
+	NOT = { has_country_flag = rp_law4 } NOT = { has_political_power < 30 }
+}
+rp_check_can5 = {
+	NOT = { has_country_flag = rp_law5 } has_country_flag = rp_filed5 NOT = { has_political_power < 35 }
+}
+rp_check_can6 = {
+	NOT = { has_country_flag = rp_law6 } NOT = { has_political_power < 20 }
+}
+rp_check_can7 = {
+	NOT = { has_country_flag = rp_law7 } NOT = { has_political_power < 30 }
+}
+rp_check_can8 = {
+	NOT = { has_country_flag = rp_law8 } has_country_flag = rp_filed8 NOT = { has_political_power < 40 }
+}
+rp_check_can9 = {
+	NOT = { has_country_flag = rp_law9 } NOT = { has_political_power < 35 }
+}
+rp_check_can10 = {
+	NOT = { has_country_flag = rp_law10 } has_country_flag = rp_filed10 NOT = { has_political_power < 25 }
+}
+rp_check_can11 = {
+	NOT = { has_country_flag = rp_law11 } NOT = { has_political_power < 50 } NOT = { has_country_flag = rp_emergency }
+}
+rp_check_vote = {
+	NOT = { check_variable = { rp_vote_days > 0 } }
+	OR = { AND = { check_variable = { rp_bill = 1 } rp_check_can1 = yes } AND = { check_variable = { rp_bill = 2 } rp_check_can2 = yes } AND = { check_variable = { rp_bill = 3 } rp_check_can3 = yes } AND = { check_variable = { rp_bill = 4 } rp_check_can4 = yes } AND = { check_variable = { rp_bill = 5 } rp_check_can5 = yes } AND = { check_variable = { rp_bill = 6 } rp_check_can6 = yes } AND = { check_variable = { rp_bill = 7 } rp_check_can7 = yes } AND = { check_variable = { rp_bill = 8 } rp_check_can8 = yes } AND = { check_variable = { rp_bill = 9 } rp_check_can9 = yes } AND = { check_variable = { rp_bill = 10 } rp_check_can10 = yes } AND = { check_variable = { rp_bill = 11 } rp_check_can11 = yes } }
+}
+rp_check_early = {
+	has_country_flag = rp_duma NOT = { has_country_flag = rp_emergency } NOT = { has_country_flag = rp_early_lock } OR = { NOT = { check_variable = { RAS_constitutional_crisis < 60 } } check_variable = { RAS_parliament_support < 32 } }
+}
+rp_check_talk = {
+	NOT = { has_political_power < 10 } NOT = { has_country_flag = rp_lock_talk }  OR = { AND = { check_variable = { rp_selected = 1 } NOT = { check_variable = { rp_s0 < 1 } } } AND = { check_variable = { rp_selected = 2 } NOT = { check_variable = { rp_s1 < 1 } } } AND = { check_variable = { rp_selected = 3 } NOT = { check_variable = { rp_s2 < 1 } } } AND = { check_variable = { rp_selected = 4 } NOT = { check_variable = { rp_s3 < 1 } } } AND = { check_variable = { rp_selected = 5 } NOT = { check_variable = { rp_s4 < 1 } } } AND = { check_variable = { rp_selected = 6 } NOT = { check_variable = { rp_s5 < 1 } } } AND = { check_variable = { rp_selected = 7 } NOT = { check_variable = { rp_s6 < 1 } } } AND = { check_variable = { rp_selected = 8 } NOT = { check_variable = { rp_s7 < 1 } } } } NOT = { check_variable = { rp_bill < 1 } }
+}
+rp_check_office = {
+	NOT = { has_political_power < 30 } NOT = { has_country_flag = rp_lock_office }  OR = { AND = { check_variable = { rp_selected = 1 } NOT = { check_variable = { rp_s0 < 1 } } } AND = { check_variable = { rp_selected = 2 } NOT = { check_variable = { rp_s1 < 1 } } } AND = { check_variable = { rp_selected = 3 } NOT = { check_variable = { rp_s2 < 1 } } } AND = { check_variable = { rp_selected = 4 } NOT = { check_variable = { rp_s3 < 1 } } } AND = { check_variable = { rp_selected = 5 } NOT = { check_variable = { rp_s4 < 1 } } } AND = { check_variable = { rp_selected = 6 } NOT = { check_variable = { rp_s5 < 1 } } } AND = { check_variable = { rp_selected = 7 } NOT = { check_variable = { rp_s6 < 1 } } } AND = { check_variable = { rp_selected = 8 } NOT = { check_variable = { rp_s7 < 1 } } } } NOT = { check_variable = { rp_bill < 1 } }
+}
+rp_check_yield = {
+	NOT = { has_political_power < 20 } NOT = { has_country_flag = rp_lock_yield }  OR = { AND = { check_variable = { rp_selected = 1 } NOT = { check_variable = { rp_s0 < 1 } } } AND = { check_variable = { rp_selected = 2 } NOT = { check_variable = { rp_s1 < 1 } } } AND = { check_variable = { rp_selected = 3 } NOT = { check_variable = { rp_s2 < 1 } } } AND = { check_variable = { rp_selected = 4 } NOT = { check_variable = { rp_s3 < 1 } } } AND = { check_variable = { rp_selected = 5 } NOT = { check_variable = { rp_s4 < 1 } } } AND = { check_variable = { rp_selected = 6 } NOT = { check_variable = { rp_s5 < 1 } } } AND = { check_variable = { rp_selected = 7 } NOT = { check_variable = { rp_s6 < 1 } } } AND = { check_variable = { rp_selected = 8 } NOT = { check_variable = { rp_s7 < 1 } } } } NOT = { check_variable = { rp_bill < 1 } }
+}
+rp_check_coal = {
+	NOT = { has_political_power < 45 } NOT = { has_country_flag = rp_lock_coal } OR = { AND = { check_variable = { rp_selected = 1 } NOT = { has_country_flag = rp_coal0 } } AND = { check_variable = { rp_selected = 2 } NOT = { has_country_flag = rp_coal1 } } AND = { check_variable = { rp_selected = 3 } NOT = { has_country_flag = rp_coal2 } } AND = { check_variable = { rp_selected = 4 } NOT = { has_country_flag = rp_coal3 } } AND = { check_variable = { rp_selected = 5 } NOT = { has_country_flag = rp_coal4 } } AND = { check_variable = { rp_selected = 6 } NOT = { has_country_flag = rp_coal5 } } AND = { check_variable = { rp_selected = 7 } NOT = { has_country_flag = rp_coal6 } } AND = { check_variable = { rp_selected = 8 } NOT = { has_country_flag = rp_coal7 } } } OR = { AND = { check_variable = { rp_selected = 1 } NOT = { check_variable = { rp_s0 < 1 } } } AND = { check_variable = { rp_selected = 2 } NOT = { check_variable = { rp_s1 < 1 } } } AND = { check_variable = { rp_selected = 3 } NOT = { check_variable = { rp_s2 < 1 } } } AND = { check_variable = { rp_selected = 4 } NOT = { check_variable = { rp_s3 < 1 } } } AND = { check_variable = { rp_selected = 5 } NOT = { check_variable = { rp_s4 < 1 } } } AND = { check_variable = { rp_selected = 6 } NOT = { check_variable = { rp_s5 < 1 } } } AND = { check_variable = { rp_selected = 7 } NOT = { check_variable = { rp_s6 < 1 } } } AND = { check_variable = { rp_selected = 8 } NOT = { check_variable = { rp_s7 < 1 } } } }
+}
+rp_check_edit = {
+	NOT = { has_political_power < 15 } NOT = { has_country_flag = rp_lock_edit } NOT = { has_country_flag = rp_amended } NOT = { check_variable = { rp_bill < 1 } }
+}
+rp_check_speech = {
+	NOT = { has_political_power < 20 } NOT = { has_country_flag = rp_lock_speech } NOT = { has_country_flag = rp_appeal } NOT = { check_variable = { rp_bill < 1 } }
+}
+rp_check_campaign = {
+	NOT = { has_political_power < 25 } NOT = { has_country_flag = rp_lock_campaign } has_country_flag = rp_duma OR = { AND = { check_variable = { rp_selected = 1 } NOT = { has_country_flag = rp_campaign0 } } AND = { check_variable = { rp_selected = 2 } NOT = { has_country_flag = rp_campaign1 } } AND = { check_variable = { rp_selected = 3 } NOT = { has_country_flag = rp_campaign2 } } AND = { check_variable = { rp_selected = 4 } NOT = { has_country_flag = rp_campaign3 } } AND = { check_variable = { rp_selected = 5 } NOT = { has_country_flag = rp_campaign4 } } AND = { check_variable = { rp_selected = 6 } NOT = { has_country_flag = rp_campaign5 } } AND = { check_variable = { rp_selected = 7 } NOT = { has_country_flag = rp_campaign6 } } AND = { check_variable = { rp_selected = 8 } NOT = { has_country_flag = rp_campaign7 } } } OR = { AND = { check_variable = { rp_selected = 1 } NOT = { check_variable = { rp_s0 < 1 } } } AND = { check_variable = { rp_selected = 2 } NOT = { check_variable = { rp_s1 < 1 } } } AND = { check_variable = { rp_selected = 3 } NOT = { check_variable = { rp_s2 < 1 } } } AND = { check_variable = { rp_selected = 4 } NOT = { check_variable = { rp_s3 < 1 } } } AND = { check_variable = { rp_selected = 5 } NOT = { check_variable = { rp_s4 < 1 } } } AND = { check_variable = { rp_selected = 6 } NOT = { check_variable = { rp_s5 < 1 } } } AND = { check_variable = { rp_selected = 7 } NOT = { check_variable = { rp_s6 < 1 } } } AND = { check_variable = { rp_selected = 8 } NOT = { check_variable = { rp_s7 < 1 } } } }
+}
+rp_check_poll = {
+	NOT = { has_political_power < 75 } NOT = { has_country_flag = rp_lock_poll } rp_check_early = yes
+}
+rp_check_che_house = {
+	tag = CHE has_global_flag = USSR_Colapsed NOT = { date < 1991.10.27 } date < 1993.6.6
+}
