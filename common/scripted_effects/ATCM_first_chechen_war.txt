@@ -108,3 +108,364 @@ RAS_thunder_damage_state_effect = {
 		damage_building = { type = rocket_site damage = 20 }
 	}
 }
+
+# First Chechen War: scale each reinforcement wave in its own country scope.
+# Define missing templates once, even when a decision calls a wave repeatedly.
+
+ATCM_fcw_ras_infantry_template_effect = {
+	if = {
+		limit = { NOT = { has_template = "Pekhotniy-batalyon 2" } }
+		division_template = {
+			name = "Pekhotniy-batalyon 2"
+			division_names_group = RAS_Inf_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				mortar = { x = 0 y = 1 }
+				ags_platoon = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+
+ATCM_fcw_ras_infantry_effect = {
+	ATCM_fcw_ras_infantry_template_effect = yes
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } }
+		load_oob = RAS_infantry_battalions_first_chechen_war_half
+	}
+	else = {
+		load_oob = RAS_infantry_battalions_first_chechen_war
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_infantry_battalions_first_chechen_war_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_infantry_battalions_first_chechen_war
+		}
+	}
+}
+
+ATCM_fcw_ras_armour_effect = {
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } }
+		load_oob = RAS_armour_reinforcements_first_chechen_war_half
+	}
+	else = {
+		load_oob = RAS_armour_reinforcements_first_chechen_war
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_armour_reinforcements_first_chechen_war_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_armour_reinforcements_first_chechen_war
+		}
+	}
+}
+
+ATCM_fcw_ras_omon_effect = {
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } }
+		load_oob = RAS_omon_first_chechen_war_half
+	}
+	else = {
+		load_oob = RAS_omon_first_chechen_war
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_omon_first_chechen_war_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_omon_first_chechen_war
+		}
+	}
+}
+
+ATCM_fcw_ras_front_effect = {
+	if = {
+		limit = { NOT = { has_template = "Motstelkovy-Batalyon 2" } }
+		division_template = {
+			name = "Motstelkovy-Batalyon 2"
+			division_names_group = RAS_Mot_01
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				mortar = { x = 0 y = 1 }
+				ags_platoon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } }
+		load_oob = RAS_reorganize_frontline_first_chechen_war_half
+	}
+	else = {
+		load_oob = RAS_reorganize_frontline_first_chechen_war
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_reorganize_frontline_first_chechen_war_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_reorganize_frontline_first_chechen_war
+		}
+	}
+}
+
+ATCM_fcw_ras_reserves_effect = {
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } }
+		load_oob = RAS_reinforcements_first_chechen_war_half
+	}
+	else = {
+		load_oob = RAS_reinforcements_first_chechen_war
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_reinforcements_first_chechen_war_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_reinforcements_first_chechen_war
+		}
+	}
+}
+
+ATCM_fcw_ras_gru_effect = {
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } }
+		load_oob = RAS_gru_battalions_half
+	}
+	else = {
+		load_oob = RAS_gru_battalions
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_gru_battalions_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_gru_battalions
+		}
+	}
+}
+
+ATCM_fcw_che_grozny_effect = {
+	if = {
+		limit = { NOT = { has_template = "Ġaşloyn bataljon" } }
+		division_template = {
+			name = "Ġaşloyn bataljon"
+			division_names_group = CHE_inf_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				ags_platoon = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Nizam docu bataljon" } }
+		division_template = {
+			name = "Nizam docu bataljon"
+			override_model = CHE_militia_entity
+			division_names_group = CHE_inf_02
+			regiments = {
+				irregular_infantry = { x = 0 y = 0 }
+				irregular_infantry = { x = 0 y = 1 }
+				irregular_infantry = { x = 0 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Artillerin bataljon (rezerv)" } }
+		division_template = {
+			name = "Artillerin bataljon (rezerv)"
+			division_names_group = CHE_Art_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				artillery_brigade  = { x = 1 y = 0 }
+				artillery_brigade  = { x = 1 y = 1 }
+			}
+			support = {
+				recon = { x = 0 y = 0 }
+				ags_platoon = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_50 } }
+		load_oob = CHE_war_1991_1_half
+	}
+	else = {
+		load_oob = CHE_war_1991_1
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_150 } }
+			load_oob = CHE_war_1991_1_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_200 } }
+			load_oob = CHE_war_1991_1
+		}
+	}
+}
+
+ATCM_fcw_che_grozny_improved_effect = {
+	if = {
+		limit = { NOT = { has_template = "Ġaşloyn bataljon (usilennyy)" } }
+		division_template = {
+			name = "Ġaşloyn bataljon (usilennyy)"
+			division_names_group = CHE_inf_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				mortar = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				ags_platoon = { x = 0 y = 3 }
+				sniper_company = { x = 0 y = 4 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Nizam docu bataljon (usilennyy)" } }
+		division_template = {
+			name = "Nizam docu bataljon (usilennyy)"
+			override_model = CHE_militia_entity
+			division_names_group = CHE_inf_02
+			regiments = {
+				irregular_infantry = { x = 0 y = 0 }
+				irregular_infantry = { x = 0 y = 1 }
+				irregular_infantry = { x = 0 y = 2 }
+				irregular_infantry = { x = 1 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				mortar = { x = 0 y = 1 }
+				ags_platoon = { x = 0 y = 2 }
+				sniper_company = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Artillerin bataljon 2" } }
+		division_template = {
+			name = "Artillerin bataljon 2"
+			division_names_group = CHE_Art_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				artillery_brigade  = { x = 1 y = 0 }
+				artillery_brigade  = { x = 1 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				maintenance_company = { x = 0 y = 2 }
+				manpads_platoon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_50 } }
+		load_oob = CHE_war_1991_1_improved_half
+	}
+	else = {
+		load_oob = CHE_war_1991_1_improved
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_150 } }
+			load_oob = CHE_war_1991_1_improved_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_200 } }
+			load_oob = CHE_war_1991_1_improved
+		}
+	}
+}
+
+ATCM_fcw_che_mobilization_effect = {
+	if = {
+		limit = { NOT = { has_template = "Policia" } }
+		division_template = {
+			name = "Policia"
+			override_model = CHE_militia_entity
+			division_names_group = CHE_pol_01
+			regiments = {
+				militia = { x = 0 y = 0 }
+				militia = { x = 0 y = 1 }
+			}
+			support = {
+				military_police = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Volunteers" } }
+		division_template = {
+			name = "Volunteers"
+			override_model = CHE_militia_entity
+			division_names_group = CHE_vol_01
+			regiments = {
+				irregular_infantry = { x = 0 y = 0 }
+				irregular_infantry = { x = 0 y = 1 }
+			}
+			support = {
+			}
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_50 } }
+		load_oob = CHE_war_1991_2_half
+	}
+	else = {
+		load_oob = CHE_war_1991_2
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_150 } }
+			load_oob = CHE_war_1991_2_half
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_che_troops option = ATCM_FCW_CHE_200 } }
+			load_oob = CHE_war_1991_2
+		}
+	}
+}
+
+# This decision normally brings two eleven-division waves. Scale their combined total.
+ATCM_fcw_ras_partial_mobilization_effect = {
+	ATCM_fcw_ras_infantry_template_effect = yes
+	load_oob = RAS_infantry_battalions_first_chechen_war
+	if = {
+		limit = { NOT = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_50 } } }
+		load_oob = RAS_infantry_battalions_first_chechen_war
+		if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_150 } }
+			load_oob = RAS_infantry_battalions_first_chechen_war
+		}
+		else_if = {
+			limit = { has_game_rule = { rule = ATCM_fcw_ras_troops option = ATCM_FCW_RAS_200 } }
+			load_oob = RAS_infantry_battalions_first_chechen_war
+			load_oob = RAS_infantry_battalions_first_chechen_war
+		}
+	}
+}

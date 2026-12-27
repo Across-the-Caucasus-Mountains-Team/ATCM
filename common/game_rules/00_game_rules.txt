@@ -41,6 +41,72 @@ ATCM_multiplayer = {
 	}
 }
 
+ATCM_fcw_ras_troops = {
+	name = "ATCM_FCW_RAS_TROOPS"
+	group = "RULE_MOD_SETTINGS"
+
+	default = {
+		name = "ATCM_FCW_RAS_100"
+		text = "ATCM_FCW_RAS_100"
+		desc = "ATCM_FCW_RAS_100_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_FCW_RAS_50"
+		text = "ATCM_FCW_RAS_50"
+		desc = "ATCM_FCW_RAS_50_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_FCW_RAS_150"
+		text = "ATCM_FCW_RAS_150"
+		desc = "ATCM_FCW_RAS_150_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_FCW_RAS_200"
+		text = "ATCM_FCW_RAS_200"
+		desc = "ATCM_FCW_RAS_200_DESC"
+		allow_achievements = yes
+	}
+}
+
+ATCM_fcw_che_troops = {
+	name = "ATCM_FCW_CHE_TROOPS"
+	group = "RULE_MOD_SETTINGS"
+
+	default = {
+		name = "ATCM_FCW_CHE_100"
+		text = "ATCM_FCW_CHE_100"
+		desc = "ATCM_FCW_CHE_100_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_FCW_CHE_50"
+		text = "ATCM_FCW_CHE_50"
+		desc = "ATCM_FCW_CHE_50_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_FCW_CHE_150"
+		text = "ATCM_FCW_CHE_150"
+		desc = "ATCM_FCW_CHE_150_DESC"
+		allow_achievements = yes
+	}
+
+	option = {
+		name = "ATCM_FCW_CHE_200"
+		text = "ATCM_FCW_CHE_200"
+		desc = "ATCM_FCW_CHE_200_DESC"
+		allow_achievements = yes
+	}
+}
+
 allow_wargoals = {
 	name = "RULE_ALLOW_WARGOALS"
 	group = "RULE_GROUP_GENERAL_FOREIGN_POLICY"

@@ -1,22 +1,3 @@
-division_template = {
-	name = "Pekhotniy-batalyon 2"
-
-	division_names_group = RAS_Inf_01
-
-	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-        infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-	}
-	
-	support = {
-		engineer = { x = 0 y = 0 }
-		mortar = { x = 0 y = 1 }
-		ags_platoon = { x = 0 y = 2 }
-	}
-}
-
 units = {
 	division = {	
 		division_name = {

@@ -1799,8 +1799,7 @@ RAS_first_chechen_war_decision = {
 
 		complete_effect = {
 			custom_effect_tooltip = 18_RAS_tt
-			load_oob = RAS_infantry_battalions_first_chechen_war
-			load_oob = RAS_infantry_battalions_first_chechen_war
+			ATCM_fcw_ras_partial_mobilization_effect = yes
 		}
 
 		ai_will_do = {

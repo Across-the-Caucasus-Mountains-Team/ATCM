@@ -1976,10 +1976,10 @@ completion_reward = {
 				has_completed_focus = CHE_irregular_forces
 			}
 		}
-		load_oob = CHE_war_1991_1
+		ATCM_fcw_che_grozny_effect = yes
 	}
 	else = {
-		load_oob = CHE_war_1991_1_improved
+		ATCM_fcw_che_grozny_improved_effect = yes
 	}
 			21 = {
 				add_building_construction = {
@@ -2079,7 +2079,7 @@ completion_reward = {
 
 		completion_reward = {
 			custom_effect_tooltip = 1_CHE_tt
-			load_oob = CHE_war_1991_2
+			ATCM_fcw_che_mobilization_effect = yes
 			hidden_effect = {
 				21 = {
 					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }

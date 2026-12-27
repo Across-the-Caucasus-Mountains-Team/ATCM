@@ -1,0 +1,47 @@
+units = {
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 4787
+		division_template = "Batalyon-OMON"
+		start_experience_factor = 0.8
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 4787
+		division_template = "Batalyon-OMON"
+		start_experience_factor = 0.35
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 5258
+		division_template = "Batalyon-OMON"
+		start_experience_factor = 0.8
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 7
+		}
+		location = 5258
+		division_template = "Batalyon-OMON"
+		start_experience_factor = 0.45
+	}
+	division = {
+		division_name = {
+			is_name_ordered = yes
+			name_order = 9
+		}
+		location = 7315
+		division_template = "Batalyon-OMON"
+		start_experience_factor = 0.25
+	}
+}
