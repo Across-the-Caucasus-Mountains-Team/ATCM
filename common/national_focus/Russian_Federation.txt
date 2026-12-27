@@ -4446,15 +4446,7 @@ focus_tree = {
 					target = CHI
 					end_wars = no
 				}
-				if = {
-					limit = { CHE = { NOT = { has_completed_focus = CHE_Chechnya_Daghestan } } }
-					13 = {
-						add_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
-					}
-					8 = {
-						add_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
-					}
-				}
+				CHE = { CHE_ops_apply_dagestan_penalty = yes }
 				3 = {
 					add_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE  }
 				}

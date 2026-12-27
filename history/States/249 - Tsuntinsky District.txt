@@ -1,0 +1,19 @@
+state = {
+	id = 249
+	name = "STATE_249"
+	provinces = {
+		70 1490 1505 2909 5696 5783 5982
+	}
+	history = {
+		owner = DAG
+		add_core_of = DAG
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 2
+		}
+	}
+	manpower = 5006
+	buildings_max_level_factor = 0.500
+	state_category = pastoral
+	local_supplies = 0.000
+}

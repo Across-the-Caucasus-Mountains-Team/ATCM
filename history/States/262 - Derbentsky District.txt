@@ -1,0 +1,32 @@
+state = {
+	id = 262
+	name = "STATE_262"
+	provinces = {
+		64 398 707 820 6954 7392 8368 9055 11130 11156 15737 15777 15789 15803 15804
+	}
+	history = {
+		owner = DAG
+		add_core_of = DAG
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+		}
+		victory_points = { 64 10 }
+		victory_points = { 398 3 }
+		victory_points = { 6954 25 }
+		victory_points = { 8368 15 }
+		victory_points = { 9055 2 }
+		victory_points = { 11130 6 }
+		victory_points = { 11156 4 }
+		victory_points = { 15737 3 }
+		victory_points = { 15777 2 }
+		victory_points = { 15789 3 }
+		victory_points = { 15803 2 }
+		victory_points = { 15804 2 }
+	}
+	manpower = 105130
+	buildings_max_level_factor = 1.000
+	state_category = town
+	local_supplies = 0.000
+}

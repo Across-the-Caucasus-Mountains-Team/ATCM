@@ -1,0 +1,24 @@
+state = {
+	id = 233
+	name = "STATE_233"
+	provinces = {
+		429 652 658 716 979 1277 1402 2249 2310 2906 2958 3281 3859 3935 4094 4564
+		4587 4686 4959 5509 5590 5602 5820 5836 6186 6276 6684 7167 7443 7463 7494 8018
+		8309 9491 9931 9940 10026 10058 10096 10131 10205 10237 10279 14873 14897 15356
+	}
+	resources = { oil = 4 }
+	history = {
+		owner = DAG
+		add_core_of = DAG
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 2
+		}
+		victory_points = { 10237 4 }
+		victory_points = { 14897 10 }
+	}
+	manpower = 138000
+	buildings_max_level_factor = 0.500
+	state_category = rural
+	local_supplies = 0.000
+}

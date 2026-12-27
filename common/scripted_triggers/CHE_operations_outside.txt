@@ -34,12 +34,69 @@ CHE_ops_selected = {
 	}
 }
 
+# Fixed geography including Makhachkala and Chechen Island, regardless of controller.
+ATCM_is_dagestan = {
+	OR = {
+		state = 8
+		state = 12
+		state = 13
+		state = 28
+		state = 232
+		state = 233
+		state = 234
+		state = 235
+		state = 236
+		state = 237
+		state = 238
+		state = 239
+		state = 240
+		state = 241
+		state = 242
+		state = 243
+		state = 244
+		state = 245
+		state = 246
+		state = 247
+		state = 248
+		state = 249
+		state = 250
+		state = 251
+		state = 252
+		state = 253
+		state = 254
+		state = 255
+		state = 256
+		state = 257
+		state = 258
+		state = 259
+		state = 260
+		state = 261
+		state = 262
+		state = 263
+		state = 264
+		state = 265
+		state = 266
+		state = 267
+		state = 268
+		state = 269
+		state = 270
+		state = 271
+	}
+}
+
 # State scope. Use the same filter for eligibility and for the actual modifier.
 CHE_ops_target_state = {
-	is_controlled_by = RAS
+	OR = {
+		is_controlled_by = RAS
+		AND = {
+			ATCM_is_dagestan = yes
+			is_controlled_by = DAG
+			DAG = { is_subject_of = RAS }
+		}
+	}
 	OR = {
 		AND = { # dagestan
-			OR = { state = 8 state = 13 state = 28 }
+			ATCM_is_dagestan = yes
 			CHE = { check_variable = { CHE_ops_region = 1 } }
 		}
 		AND = { # ingushetia
@@ -169,10 +226,7 @@ CHE_ops_border_has_penalty = {
 	OR = {
 		AND = {
 			check_variable = { CHE_ops_region = 1 }
-			OR = {
-				8 = { CHE_ops_has_penalty = yes }
-				13 = { CHE_ops_has_penalty = yes }
-			}
+			any_state = { ATCM_is_dagestan = yes CHE_ops_has_penalty = yes }
 		}
 		AND = {
 			check_variable = { CHE_ops_region = 2 }

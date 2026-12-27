@@ -3450,7 +3450,9 @@ completion_reward = {
 
 		completion_reward = {
 			army_experience = 25
-			13 = {
+			every_state = {
+				limit = { ATCM_is_dagestan = yes }
+				CHE_ops_remove_border_penalty = yes
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 60 }
 			}
 		}

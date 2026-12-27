@@ -1,0 +1,27 @@
+state = {
+	id = 239
+	name = "STATE_239"
+	provinces = {
+		237 1370 2354 4014 4468 5497 7917 9035 9139 15522 15751 15787 15788 15846
+	}
+	history = {
+		owner = DAG
+		add_core_of = DAG
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 2
+			4468 = { dam_mountain = 1 }
+			15751 = { dam_mountain = 1 }
+		}
+		victory_points = { 2354 7 }
+		victory_points = { 7917 4 }
+		victory_points = { 9035 5 }
+		victory_points = { 15751 3 }
+		victory_points = { 15787 3 }
+		victory_points = { 15788 5 }
+	}
+	manpower = 18147
+	buildings_max_level_factor = 0.500
+	state_category = pastoral
+	local_supplies = 0.000
+}

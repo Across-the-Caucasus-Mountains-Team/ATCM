@@ -299,6 +299,20 @@ CHE_ops_remove_border_penalty = {
 	}
 }
 
+# CHE scope. Both the war focus and the wartime bookmark use this effect.
+CHE_ops_apply_dagestan_penalty = {
+	if = {
+		limit = {
+			NOT = { has_completed_focus = CHE_Chechnya_Daghestan }
+			NOT = { has_country_flag = CHE_ops_dagestan_breached }
+		}
+		every_state = {
+			limit = { ATCM_is_dagestan = yes NOT = { CHE_ops_has_penalty = yes } }
+			add_dynamic_modifier = { modifier = CHE_unprepared_attack scope = CHE }
+		}
+	}
+}
+
 CHE_ops_break_border = {
 	if = {
 		limit = { CHE_ops_can_break_border = yes }
@@ -313,8 +327,10 @@ CHE_ops_break_border = {
 		if = {
 			limit = { check_variable = { CHE_ops_region = 1 } }
 			set_country_flag = CHE_ops_dagestan_breached
-			8 = { CHE_ops_remove_border_penalty = yes }
-			13 = { CHE_ops_remove_border_penalty = yes }
+			every_state = {
+				limit = { ATCM_is_dagestan = yes }
+				CHE_ops_remove_border_penalty = yes
+			}
 		}
 		else_if = {
 			limit = { check_variable = { CHE_ops_region = 2 } }

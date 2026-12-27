@@ -1,0 +1,32 @@
+state = {
+	id = 237
+	name = "STATE_237"
+	provinces = {
+		607 946 1798 2027 2243 2884 3371 4039 5401 6077 6520 6732 7856 7889 8275 8280
+		8319 10598 10697 10733 15509 15748 15758 15766 15768 15783
+	}
+	history = {
+		owner = DAG
+		add_core_of = DAG
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 2
+		}
+		victory_points = { 607 3 }
+		victory_points = { 2243 4 }
+		victory_points = { 4039 4 }
+		victory_points = { 5401 6 }
+		victory_points = { 6077 5 }
+		victory_points = { 8275 2 }
+		victory_points = { 8319 3 }
+		victory_points = { 15748 7 }
+		victory_points = { 15758 4 }
+		victory_points = { 15766 8 }
+		victory_points = { 15768 2 }
+		victory_points = { 15783 4 }
+	}
+	manpower = 28786
+	buildings_max_level_factor = 0.500
+	state_category = pastoral
+	local_supplies = 0.000
+}
