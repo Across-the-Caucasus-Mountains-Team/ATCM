@@ -1,26 +1,17 @@
-##############################
-# 1.
-##############################
 RAS_chechen_war_is_going = {
-	allowed = {
-		original_tag = RAS
-	}
-
+	allowed = { original_tag = RAS }
 	enable = {
+		is_ai = yes
 		has_war_with = CHE
+		NOT = { AND = { has_global_flag = FirstChechenWar controls_state = 21 } }
 	}
-
-	abort = {
-		NOT = {
-			has_war_with = CHE
-		}
-	}
+	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = garrison
 		value = -1500
 	}
-	
+
 	ai_strategy = {
 		type = front_unit_request
 		tag = CHE
@@ -33,33 +24,80 @@ RAS_chechen_war_is_going = {
 		ordertype = front
 		execution_type = rush
 		manual_attack = yes
-		execute_order = yes	
+		execute_order = yes
+	}
+}
+
+# Keep the plan running after Grozny falls, without opportunistic attacks.
+RAS_first_war_after_grozny = {
+	allowed = { original_tag = RAS }
+	enable = {
+		is_ai = yes
+		has_war_with = CHE
+		has_global_flag = FirstChechenWar
+		controls_state = 21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = garrison
+		value = -1500
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = CHE
+		value = 150
+	}
+	ai_strategy = {
+		type = front_control
+		tag = CHE
+		ordertype = front
+		priority = 150
+		execution_type = careful
+		manual_attack = no
+		execute_order = yes
+	}
+}
+
+RAS_prepare_chechen_front = {
+	allowed = { original_tag = RAS }
+	enable = { RAS_ai_first_war_buildup = yes }
+	abort_when_not_enabled = yes
+
+	# Stavropol, North Ossetia and (when friendly) Ingushetia.
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 1
+		area = europe
+		states = { 3 14 17 }
+		ratio = 0.40
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = CHE
+		value = 150
 	}
 }
 
 RAS_prepare_dagestan_front = {
 	allowed = { original_tag = RAS }
 	enable = {
-		is_ai = yes
-		has_war = no
-		country_exists = CHE
+		RAS_ai_first_war_buildup = yes
 		is_ally_with = DAG
 		DAG = { exists = yes has_war = no }
-		NOT = { is_ally_with = CHE }
-		NOT = { has_completed_focus = RAS_blitz_chechnya }
-		NOT = { has_global_flag = AfterFirstChechenWar }
-		OR = {
-			focus_progress = { focus = RAS_send_an_ultimatum_to_dudayev progress > 0 }
-			has_completed_focus = RAS_send_an_ultimatum_to_dudayev
-		}
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = put_unit_buffers
+		order_id = 2
+		area = europe
 		states = { 8 232 233 234 235 238 239 245 246 248 }
-		ratio = 0.12
-		subtract_fronts_from_need = yes
+		ratio = 0.18
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
 	}
 }
 

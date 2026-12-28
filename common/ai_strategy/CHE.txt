@@ -1,58 +1,86 @@
-##############################
-# 1.
-##############################
 CHE_GROZNY_CONTROL = {
+	allowed = { original_tag = CHE }
+	enable = { CHE_ai_opening_defence = yes }
 	abort_when_not_enabled = yes
-	allowed = {
-		original_tag = CHE
+
+	# Keep reserves behind the front even before it reaches the city.
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 1
+		area = europe
+		states = { 21 20 134 }
+		ratio = 0.35
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
 	}
-	enable = {
-		has_country_flag = CHE_preparation_in_grozny
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 2
+		area = europe
+		states = { 132 133 130 127 125 124 }
+		ratio = 0.25
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
 	}
 
+	# Front strategies evaluate the enemy side. Deprioritize the northern
+	# border, not strategic region 4, which includes Grozny District (128).
 	ai_strategy = {
 		type = front_unit_request
-		area = grozny
-		value = 300
+		country_trigger = { OR = { tag = RAS tag = DAG } }
+		state_trigger = {
+			OR = { state = 3 state = 8 state = 14 state = 232 state = 233 state = 234 }
+		}
+		value = -100
 	}
-
 	ai_strategy = {
-		type  = force_concentration_front_factor
-		area = grozny
-		value = 30
+		type = front_unit_request
+		country_trigger = { OR = { tag = RAS tag = DAG } }
+		state_trigger = {
+			OR = {
+				state = 21 state = 20 state = 128 state = 134
+				state = 110 state = 111 state = 132 state = 133
+			}
+		}
+		value = 180
+	}
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = { OR = { tag = RAS tag = DAG } }
+		state_trigger = {
+			OR = {
+				state = 124 state = 125 state = 126 state = 127 state = 130
+				state = 245 state = 246 state = 248
+			}
+		}
+		value = 90
 	}
 
-	#ai_strategy = {
-	#	type = front_control
-	#	tag = CHE
-	#	ordertype = front
-	#	execution_type = balanced
-	#	execute_order = yes
-	#	manual_attack = yes
-	#	priority = 140
-	#}
+	# Defend the approaches instead of launching counterattacks north.
+	ai_strategy = {
+		type = front_control
+		country_trigger = { OR = { tag = RAS tag = DAG } }
+		ordertype = front
+		priority = 150
+		execution_type = careful
+		manual_attack = no
+		execute_order = no
+	}
 }
 
 CHE_chechen_war_is_going = {
-	allowed = {
-		original_tag = CHE
-	}
-
+	allowed = { original_tag = CHE }
 	enable = {
 		has_war_with = RAS
+		CHE_ai_opening_defence = no
 	}
-
-	abort = {
-		NOT = {
-			has_war_with = RAS
-		}
-	}
+	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = garrison
 		value = -1500
 	}
-	
+
 	ai_strategy = {
 		type = front_unit_request
 		tag = RAS
@@ -67,30 +95,4 @@ CHE_chechen_war_is_going = {
 		manual_attack = yes
 		execute_order = yes
 	}
-}
-
-CHE_northern_chechnya = {
-	abort_when_not_enabled = yes
-	allowed = {
-		original_tag = CHE
-	}
-	enable = {
-		has_country_flag = CHE_preparation_in_grozny
-	}
-
-	ai_strategy = {
-		type = front_unit_request
-		area = north_chechnya
-		value = -300
-	}
-
-	#ai_strategy = {
-	#	type = front_control
-	#	tag = CHE
-	#	ordertype = front
-	#	execution_type = balanced
-	#	execute_order = yes
-	#	manual_attack = yes
-	#	priority = 140
-	#}
 }

@@ -4370,6 +4370,42 @@ focus_tree = {
 				idea = RAS_blitz_chechnya_idea
 				days = 25
 			}
+			# One-time pre-war deployment. Leave the player's army and all
+			# foreign units in place, and never move troops out of combat.
+			hidden_effect = {
+				CHE = {
+					if = {
+						limit = {
+							is_ai = yes
+							has_war = no
+							NOT = { has_global_flag = AfterFirstChechenWar }
+							NOT = { has_global_flag = SecondChechenWar }
+							21 = { is_fully_controlled_by = CHE }
+						}
+						11 = {
+							teleport_armies = {
+								limit = { tag = CHE is_ai = yes }
+								to_state = 21
+							}
+						}
+						131 = {
+							if = {
+								limit = { 132 = { is_fully_controlled_by = CHE } }
+								teleport_armies = {
+									limit = { tag = CHE is_ai = yes }
+									to_state = 132
+								}
+							}
+							else = {
+								teleport_armies = {
+									limit = { tag = CHE is_ai = yes }
+									to_state = 21
+								}
+							}
+						}
+					}
+				}
+			}
 			declare_war_on = {
 				target = CHE
 				type = annex_everything

@@ -789,6 +789,56 @@ RAS_grozny_airborne_operation_active = {
 	NOT = { has_country_flag = RAS_airport_landing_failed }
 }
 
+# Stage for either the ground or the airborne route, including a bypassed ultimatum.
+RAS_ai_first_war_buildup = {
+	is_ai = yes
+	has_war = no
+	country_exists = CHE
+	NOT = { is_ally_with = CHE }
+	NOT = { has_completed_focus = RAS_blitz_chechnya }
+	NOT = { has_global_flag = FirstChechenWar }
+	NOT = { has_global_flag = AfterFirstChechenWar }
+	NOT = { has_global_flag = SecondChechenWar }
+	OR = {
+		focus_progress = { focus = RAS_transport_troops_to_the_chehcen_border progress > 0 }
+		has_completed_focus = RAS_transport_troops_to_the_chehcen_border
+		focus_progress = { focus = RAS_vdv_operation progress > 0 }
+		has_completed_focus = RAS_vdv_operation
+		focus_progress = { focus = RAS_send_an_ultimatum_to_dudayev progress > 0 }
+		has_completed_focus = RAS_send_an_ultimatum_to_dudayev
+		focus_progress = { focus = RAS_shell_chechnya progress > 0 }
+		focus_progress = { focus = RAS_blitz_chechnya progress > 0 }
+	}
+}
+
+# The ultimatum flag can expire before the Russian invasion focus finishes.
+CHE_ai_opening_defence = {
+	is_ai = yes
+	controls_state = 21
+	NOT = { has_global_flag = AfterFirstChechenWar }
+	NOT = { has_global_flag = SecondChechenWar }
+	OR = {
+		AND = {
+			has_war = no
+			NOT = { has_global_flag = FirstChechenWar }
+			OR = {
+				has_country_flag = CHE_preparation_in_grozny
+				RAS = {
+					OR = {
+						focus_progress = { focus = RAS_shell_chechnya progress > 0 }
+						focus_progress = { focus = RAS_blitz_chechnya progress > 0 }
+					}
+				}
+			}
+		}
+		AND = {
+			has_war_with = RAS
+			has_global_flag = FirstChechenWar
+			NOT = { has_global_flag = { flag = FirstChechenWar days > 59 } }
+		}
+	}
+}
+
 # Use the same threshold for the event description and the actual transfer.
 CHE_opposition_takes_north = {
 	tag = CHE
