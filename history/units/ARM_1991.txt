@@ -1,90 +1,391 @@
 division_template = {
-	name = "Hatuk gndi gumartak"
-	localization_key = ARM_1991_special_template
+	name = "Motostrelkovaya diviziya"
 	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
+		modern_armor = { x = 0 y = 0 }
+		modern_armor = { x = 0 y = 1 }
+		infantry_fighting_vehicle = { x = 1 y = 0 }
+		infantry_fighting_vehicle = { x = 1 y = 1 }
+		infantry_fighting_vehicle = { x = 1 y = 2 }
+		armoured_personnel_carrier = { x = 2 y = 0 }
+		armoured_personnel_carrier = { x = 2 y = 1 }
+		armoured_personnel_carrier = { x = 2 y = 2 }
+		infantry = { x = 3 y = 0 }
+		infantry = { x = 3 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		field_hospital = { x = 0 y = 3 }
+		mortar = { x = 0 y = 4 }
 	}
 }
 
 division_template = {
-	name = "Taratskayin jok"
-	localization_key = ARM_1991_district_template
+	name = "Tankovyy polk"
+	regiments = {
+		modern_armor = { x = 0 y = 0 }
+		modern_armor = { x = 0 y = 1 }
+		modern_armor = { x = 0 y = 2 }
+		infantry_fighting_vehicle = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "MSP na BMP"
+	regiments = {
+		infantry_fighting_vehicle = { x = 0 y = 0 }
+		infantry_fighting_vehicle = { x = 0 y = 1 }
+		infantry_fighting_vehicle = { x = 0 y = 2 }
+		infantry_fighting_vehicle = { x = 1 y = 0 }
+		modern_armor = { x = 2 y = 0 }		
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		mortar = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "MSP na BTR"
+	regiments = {
+		armoured_personnel_carrier = { x = 0 y = 0 }
+		armoured_personnel_carrier = { x = 0 y = 1 }
+		armoured_personnel_carrier = { x = 0 y = 2 }
+		armoured_personnel_carrier = { x = 1 y = 0 }
+		modern_armor = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Hatuk gundi gumartak"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		mortar = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "Kamavorakan gund"
+	regiments = {
+		irregular_infantry = { x = 0 y = 0 }
+		irregular_infantry = { x = 0 y = 1 }
+		irregular_infantry = { x = 0 y = 2 }
+		irregular_infantry = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Kamavorakan otryad"
+	regiments = {
+		irregular_infantry = { x = 0 y = 0 }
+		irregular_infantry = { x = 0 y = 1 }
+		irregular_infantry = { x = 0 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Taratskayin rota"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
 }
 
 units = {
-	# Yerevan
+
 	division = {
-		name = "Yerevani hatuk gund / 1"
+		name = "15-ya motostrelkovaya diviziya"
+		location = 11668					# север (Кировакан)
+		division_template = "Motostrelkovaya diviziya"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
+	}
+
+	division = {
+		name = "127-ya motostrelkovaya diviziya"
+		location = 9838						# северо-запад
+		division_template = "Motostrelkovaya diviziya"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.95
+	}
+
+	division = {
+		name = "164-ya motostrelkovaya diviziya"
 		location = 12249
-		division_template = "Hatuk gndi gumartak"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.75
-		start_manpower_factor = 0.85
+		division_template = "Motostrelkovaya diviziya"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.95
 	}
 
-	# Kanaker
 	division = {
-		name = "Yerevani hatuk gund / 2"
-		location = 9838
-		division_template = "Hatuk gndi gumartak"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.75
-		start_manpower_factor = 0.85
-	}
-
-	# Erebuni
-	division = {
-		name = "Yerevani hatuk gund / 3"
-		location = 5607
-		division_template = "Hatuk gndi gumartak"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.75
-		start_manpower_factor = 0.85
-	}
-
-	# Territorial detachments
-	division = {
-		name = "Ararati jok"
-		location = 2241
-		division_template = "Taratskayin jok"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.55
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Gorisi jok"
-		location = 4703
-		division_template = "Taratskayin jok"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.55
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Vardenisi jok"
-		location = 12243
-		division_template = "Taratskayin jok"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.55
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Ijevani jok"
+		name = "132-y tankovyy polk (15 MSD)"
 		location = 11668
-		division_template = "Taratskayin jok"
+		division_template = "Tankovyy polk"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
+	}
+	division = {
+		name = "120-y tankovyy polk (127 MSD)"
+		location = 9838
+		division_template = "Tankovyy polk"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.95
+	}
+	division = {
+		name = "117-y otdelnyy tankovyy batalyon (164 MSD)"
+		location = 5607						# Эчмиадзин
+		division_template = "Tankovyy polk"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
+	}
+
+	division = {
+		name = "128-y motostrelkovyy polk (127 MSD)"
+		location = 9838
+		division_template = "MSP na BMP"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.95
+	}
+	division = {
+		name = "349-y motostrelkovyy polk (164 MSD)"
+		location = 5607
+		division_template = "MSP na BMP"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
+	}
+	division = {
+		name = "343-y motostrelkovyy polk (15 MSD)"
+		location = 11668
+		division_template = "MSP na BMP"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.85
+	}
+
+	division = {
+		name = "344-y motostrelkovyy polk (164 MSD)"
+		location = 12249
+		division_template = "MSP na BTR"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
+	}
+	division = {
+		name = "124-y motostrelkovyy polk (127 MSD)"
+		location = 9838
+		division_template = "MSP na BTR"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "227-y motostrelkovyy polk (164 MSD)"
+		location = 12249
+		division_template = "MSP na BTR"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
+	}
+	division = {
+		name = "353-y motostrelkovyy polk (15 MSD) - kadrirovannyy"
+		location = 11668
+		division_template = "MSP na BTR"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.50
+		start_manpower_factor = 0.40
+	}
+
+	division = {
+		name = "Yerevani hatuk gund"
+		location = 12249
+		division_template = "Hatuk gundi gumartak"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.90
+	}
+
+	division = {
+		name = "Artsiv-5 («Otryad smertnikov»)"
+		location = 12249
+		division_template = "Kamavorakan gund"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.70
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "David Sasuntsi"
+		location = 9838
+		division_template = "Kamavorakan gund"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "Tigran Mets"
+		location = 5607
+		division_template = "Kamavorakan gund"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "Andranik Zoravar"
+		location = 12249
+		division_template = "Kamavorakan gund"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "Yegnikner"
+		location = 9838
+		division_template = "Kamavorakan gund"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "Artsiv"
+		location = 5607
+		division_template = "Kamavorakan gund"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.75
+	}
+
+	division = {
+		name = "Mush"
+		location = 4703
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.70
+	}
+	division = {
+		name = "Slavnye boitsy"
+		location = 12243
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.70
+	}
+	division = {
+		name = "Osvoboditelnaya armiya"
+		location = 11668
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.70
+	}
+	division = {
+		name = "Ashot Erkat"
+		location = 2241
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.70
+	}
+	division = {
+		name = "Dashnaktsakanner"
+		location = 9838
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.50
+		start_manpower_factor = 0.65
+	}
+	division = {
+		name = "Mstiteli (Vrijharuner)"
+		location = 4703
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.50
+		start_manpower_factor = 0.65
+	}
+	division = {
+		name = "Shushi"
+		location = 12571
+		division_template = "Kamavorakan otryad"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.50
+		start_manpower_factor = 0.65
+	}
+
+	division = {
+		name = "Ararati rota"
+		location = 2241
+		division_template = "Taratskayin rota"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.55
 		start_manpower_factor = 0.65
 	}
 	division = {
-		name = "Meghrii jok"
+		name = "Gorisi rota"
+		location = 4703
+		division_template = "Taratskayin rota"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.65
+	}
+	division = {
+		name = "Vardenisi rota"
+		location = 12243
+		division_template = "Taratskayin rota"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.65
+	}
+	division = {
+		name = "Ijevani rota"
+		location = 11668
+		division_template = "Taratskayin rota"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.55
+		start_manpower_factor = 0.65
+	}
+	division = {
+		name = "Meghrii rota"
 		location = 13289
-		division_template = "Taratskayin jok"
+		division_template = "Taratskayin rota"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.55
 		start_manpower_factor = 0.65
