@@ -1,5 +1,5 @@
 division_template = {
-	name = "Khankala-VDV"
+	name = "Desantnaya gruppa 'Khankala'"
 	override_model = RAS_ATCM_airborne_vehicle_entity
 	division_names_group = RAS_Par_03
 
@@ -17,57 +17,39 @@ division_template = {
 
 units = {
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "3-ya desantnaya gruppa 'Khankala'"
 		location = 10612
-		division_template = "Khankala-VDV"
+		division_template = "Desantnaya gruppa 'Khankala'"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "4-ya desantnaya gruppa 'Khankala'"
 		location = 10612
-		division_template = "Khankala-VDV"
+		division_template = "Desantnaya gruppa 'Khankala'"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "5-ya desantnaya gruppa 'Khankala'"
 		location = 10612
-		division_template = "Khankala-VDV"
+		division_template = "Desantnaya gruppa 'Khankala'"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "6-ya desantnaya gruppa 'Khankala'"
 		location = 10612
-		division_template = "Khankala-VDV"
+		division_template = "Desantnaya gruppa 'Khankala'"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "7-ya desantnaya gruppa 'Khankala'"
 		location = 10612
-		division_template = "Khankala-VDV"
+		division_template = "Desantnaya gruppa 'Khankala'"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "8-ya desantnaya gruppa 'Khankala'"
 		location = 10612
-		division_template = "Khankala-VDV"
+		division_template = "Desantnaya gruppa 'Khankala'"
 		start_experience_factor = 0.5
 	}
 }

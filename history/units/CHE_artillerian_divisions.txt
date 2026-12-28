@@ -1,5 +1,5 @@
 division_template = {
-	name = "Artillerin bataljon"
+	name = "Artilleriyskiy divizion"
 	division_names_group = CHE_Art_01
 
 	regiments = {
@@ -18,56 +18,41 @@ division_template = {
 units = {
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Divizion samokhodnykh orudiy"
 		location = 15515
-		division_template = "Artillerin bataljon"
+		division_template = "Artilleriyskiy divizion"
 		start_experience_factor = 0.15
 		start_equipment_factor = 0.5
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "Groznenskiy gaubichnyy divizion"
 		location = 15515
-		division_template = "Artillerin bataljon"
+		division_template = "Artilleriyskiy divizion"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.5
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "Artdivizion Zapadnogo fronta"
 		location = 15515
-		division_template = "Artillerin bataljon"
+		division_template = "Artilleriyskiy divizion"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "Artdivizion Vostochnogo fronta"
 		location = 15515
-		division_template = "Artillerin bataljon"
+		division_template = "Artilleriyskiy divizion"
 		start_experience_factor = 0.125
 		start_equipment_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 5
-		}
+		name = "Svodnyy minomyotnyy divizion"
 		location = 10609
-		division_template = "Artillerin bataljon"
+		division_template = "Artilleriyskiy divizion"
 		start_experience_factor = 0.125
 		start_equipment_factor = 0.5
 	}

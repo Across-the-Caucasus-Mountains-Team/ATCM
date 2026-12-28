@@ -1,7 +1,7 @@
 division_template = {
-	name = "Povstanzi"
+	name = "Povstancheskiy otryad"
 	override_model = CHE_militia_entity
-	division_names_group = CHE_inf_02
+	division_names_group = CHE_Uprising
 
 	regiments = {
 		irregular_infantry = { x = 0 y = 0 }
@@ -13,22 +13,16 @@ division_template = {
 units = {
 
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1-y povstancheskiy otryad Pankisi"
 		location = 2151
-		division_template = "Povstanzi"
+		division_template = "Povstancheskiy otryad"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.5
 	}
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "2-y povstancheskiy otryad Pankisi"
 		location = 2550
-		division_template = "Povstanzi"
+		division_template = "Povstancheskiy otryad"
 		start_experience_factor = 0.3
 		start_equipment_factor = 0.5
 	}

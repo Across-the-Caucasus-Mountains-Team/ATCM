@@ -1,7 +1,7 @@
 division_template = {
-	name = "Gorny-desant"
+	name = "Gornaya desantnaya gruppa"
 	override_model = RAS_light_paratrooper_entity
-	division_names_group = RAS_Par_03
+	division_names_group = RAS_VDV_Mnt
 
 	regiments = {
 		light_paratrooper = { x = 0 y = 0 }
@@ -16,12 +16,9 @@ division_template = {
 
 units = {
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Gornaya gruppa VDV 'Sharoy'"
 		location = 2964
-		division_template = "Gorny-desant"
+		division_template = "Gornaya desantnaya gruppa"
 		start_experience_factor = 0.5
 	}
 }

@@ -1,8 +1,8 @@
 division_template = {
-	name = "Nizam docu bataljon"
+	name = "Batalyon narodnogo opolcheniya"
 	override_model = CHE_militia_entity
 	#Note: precursor to Gebirgs-Divisions
-	division_names_group = CHE_inf_02
+	division_names_group = CHE_Militia
 
 	regiments = {
 		irregular_infantry = { x = 0 y = 0 }
@@ -17,45 +17,33 @@ division_template = {
 units = {
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Podpolnaya gruppa Zavodskogo rayona"
 		location = 15565
-		division_template = "Nizam docu bataljon"
+		division_template = "Batalyon narodnogo opolcheniya"
 		start_experience_factor = 0.4
 		start_equipment_factor = 0.5
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "Podpolnaya gruppa Leninskogo rayona"
 		location = 10596
-		division_template = "Nizam docu bataljon"
+		division_template = "Batalyon narodnogo opolcheniya"
 		start_experience_factor = 0.45
 		start_equipment_factor = 0.7
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "Podpolnaya gruppa Oktyabrskogo rayona"
 		location = 6384
-		division_template = "Nizam docu bataljon"
+		division_template = "Batalyon narodnogo opolcheniya"
 		start_experience_factor = 0.65
 		start_equipment_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "Podpolnaya gruppa Staropromyslovskogo rayona"
 		location = 10633
-		division_template = "Nizam docu bataljon"
+		division_template = "Batalyon narodnogo opolcheniya"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.5
 	}

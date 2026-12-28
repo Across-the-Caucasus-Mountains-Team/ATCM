@@ -1,7 +1,7 @@
 division_template = {
-	name = "light_VDV"
+	name = "Lyogkaya gruppa VDV"
 	override_model = RAS_light_paratrooper_entity
-	division_names_group = RAS_Par_03
+	division_names_group = RAS_Par_02
 
 	regiments = {
 		light_paratrooper = { x = 0 y = 0 }
@@ -16,39 +16,27 @@ division_template = {
 
 units = {
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1-ya desantnaya gruppa 'Terek'"
 		location = 6000
-		division_template = "light_VDV"
+		division_template = "Lyogkaya gruppa VDV"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2-ya desantnaya gruppa 'Terek'"
 		location = 10530
-		division_template = "light_VDV"
+		division_template = "Lyogkaya gruppa VDV"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "3-ya desantnaya gruppa 'Terek'"
 		location = 15688
-		division_template = "light_VDV"
+		division_template = "Lyogkaya gruppa VDV"
 		start_experience_factor = 0.5
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "4-ya desantnaya gruppa 'Terek'"
 		location = 885
-		division_template = "light_VDV"
+		division_template = "Lyogkaya gruppa VDV"
 		start_experience_factor = 0.5
 	}
 }

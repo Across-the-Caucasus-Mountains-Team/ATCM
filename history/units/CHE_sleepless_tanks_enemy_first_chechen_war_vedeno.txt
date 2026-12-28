@@ -1,7 +1,7 @@
 division_template = {
-	name = "Tanks-hunters"
+	name = "Protivotankovaya gruppa"
 
-	division_names_group = CHE_Inf_01
+	division_names_group = CHE_AT
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -23,44 +23,32 @@ division_template = {
 units = {
 
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Protivotankovaya gruppa Vedeno"
 		location = 5622
-		division_template = "Tanks-hunters"
+		division_template = "Protivotankovaya gruppa"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.4
 	}
 
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "Protivotankovaya gruppa Gudermesa"
 		location = 5622
-		division_template = "Tanks-hunters"
+		division_template = "Protivotankovaya gruppa"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.8
 	}
 
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "Protivotankovaya gruppa Shali"
 		location = 5622
-		division_template = "Tanks-hunters"
+		division_template = "Protivotankovaya gruppa"
 		start_experience_factor = 0.5
 	}
 
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "Protivotankovaya gruppa Arguna"
 		location = 5622
-		division_template = "Tanks-hunters"
+		division_template = "Protivotankovaya gruppa"
 		start_experience_factor = 0.5
 	}
 }

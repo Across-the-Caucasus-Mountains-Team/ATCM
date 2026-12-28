@@ -1,5 +1,5 @@
 division_template = {
-	name = "Podrazdelenie GRU"
+	name = "Otryad spetsialnogo naznacheniya GRU"
 
 	division_names_group = RAS_Omo_01
 
@@ -22,7 +22,7 @@ division_template = {
 	is_locked = yes
 }
 division_template = {
-	name = "Mekhanizirovanaya Rota"
+	name = "Motostrelkovyy batalyon na BMP"
 
 	division_names_group = RAS_Mech_01
 
@@ -43,7 +43,7 @@ division_template = {
 	is_locked = no
 }
 division_template = {
-	name = "Pekhotniy-batalyon"
+	name = "Strelkovyy batalyon"
 
 	division_names_group = RAS_Inf_01
 
@@ -63,103 +63,70 @@ division_template = {
 }
 units = {
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Razvedotryad GRU 'Severnyy'"
 		location = 10569
-		division_template = "Podrazdelenie GRU"
+		division_template = "Otryad spetsialnogo naznacheniya GRU"
 		start_experience_factor = 0.75
 		start_equipment_factor = 1
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 12
-		}
+		name = "1-y batalyon okhrany aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Pekhotniy-batalyon"
+		division_template = "Strelkovyy batalyon"
 		start_experience_factor = 0.15
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 12
-		}
+		name = "2-y batalyon okhrany aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Pekhotniy-batalyon"
+		division_template = "Strelkovyy batalyon"
 		start_experience_factor = 0.15
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 12
-		}
+		name = "3-y batalyon okhrany aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Pekhotniy-batalyon"
+		division_template = "Strelkovyy batalyon"
 		start_experience_factor = 0.15
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 12
-		}
+		name = "4-y batalyon okhrany aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Pekhotniy-batalyon"
+		division_template = "Strelkovyy batalyon"
 		start_experience_factor = 0.15
 	}
 	division = {
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 12
-		}
+		name = "5-y batalyon okhrany aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Pekhotniy-batalyon"
+		division_template = "Strelkovyy batalyon"
 		start_experience_factor = 0.15
 	}
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Tankovaya gruppa 'Severnyy'"
 		location = 10569
-		division_template = "Tankoviy-batalyon"
+		division_template = "Tankovyy batalyon"
 		start_experience_factor = 0.3
 	}
 	division = {	
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 13
-		}
+		name = "1-ya bronegruppa aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Mekhanizirovanaya Rota"
+		division_template = "Motostrelkovyy batalyon na BMP"
 		start_experience_factor = 0.15
 	}
 	division = {	
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 13
-		}
+		name = "2-ya bronegruppa aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Mekhanizirovanaya Rota"
+		division_template = "Motostrelkovyy batalyon na BMP"
 		start_experience_factor = 0.15
 	}
 	division = {	
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 13
-		}
+		name = "3-ya bronegruppa aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Mekhanizirovanaya Rota"
+		division_template = "Motostrelkovyy batalyon na BMP"
 		start_experience_factor = 0.15
 	}
 	division = {	
-	    division_name = {
-			is_name_ordered = yes
-			name_order = 13
-		}
+		name = "4-ya bronegruppa aerodroma 'Severnyy'"
 		location = 10569
-		division_template = "Mekhanizirovanaya Rota"
+		division_template = "Motostrelkovyy batalyon na BMP"
 		start_experience_factor = 0.15
 	}
 }

@@ -1,5 +1,5 @@
 division_template = {
-	name = "Podrazdelenie GRU"
+	name = "Otryad spetsialnogo naznacheniya GRU"
 
 	division_names_group = RAS_Omo_01
 
@@ -23,7 +23,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Pekhotniy-batalyon"
+	name = "Strelkovyy batalyon"
 
 	division_names_group = RAS_Inf_01
 
@@ -43,7 +43,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Vzvod reaktivnoy artilleryy"
+	name = "Reaktivnyy artilleriyskiy divizion"
 
 	division_names_group = RAS_RArt_01
 
@@ -63,7 +63,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Tankoviy-batalyon"
+	name = "Tankovyy batalyon"
 
 	division_names_group = RAS_Arm_01
 
@@ -83,7 +83,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Mekhanizirovanaya Rota"
+	name = "Motostrelkovyy batalyon na BMP"
 
 	division_names_group = RAS_Mech_01
 
@@ -105,7 +105,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Gornostrelkoviy-batalyon"
+	name = "Gornostrelkovyy batalyon"
 	override_model = RAS_mountaineers_entity
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mnt_01
@@ -123,7 +123,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Batalyon-OMON"
+	name = "Otryad militsii osobogo naznacheniya"
 
 	division_names_group = RAS_OMON_01
 
@@ -139,7 +139,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Motstelkovy-Batalyon"
+	name = "Motostrelkovyy batalyon na BTR"
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mot_01
 
@@ -158,7 +158,7 @@ division_template = {
 }
 
 division_template = {
-	name = "Marine-Divizia"
+	name = "Batalyon morskoy pekhoty"
 	override_model = RAS_marine_entity
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mar_01
@@ -175,7 +175,7 @@ division_template = {
 }
 
 division_template = {
-	name = "VDV"
+	name = "Parashyutno-desantnyy batalyon"
 	override_model = RAS_ATCM_airborne_vehicle_entity
 	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Par_01
@@ -192,7 +192,7 @@ division_template = {
 }
 
 division_template = {
-	name = "VDV 2"
+	name = "Svodnyy batalyon VDV"
 	override_model = RAS_ATCM_airborne_vehicle_entity
 	division_names_group = RAS_Par_03
 
@@ -208,7 +208,7 @@ division_template = {
 }
 
 division_template = {
-	name = "VDV 3"
+	name = "Lyogkiy desantno-shturmovoy batalyon"
 	override_model = RAS_light_paratrooper_entity
 	division_names_group = RAS_Par_02
 
@@ -224,9 +224,9 @@ division_template = {
 }
 
 division_template = {
-	name = "Pekhotniy-batalyon 2"
+	name = "Svodnyy motostrelkovyy batalyon"
 
-	division_names_group = RAS_Inf_01
+	division_names_group = RAS_Inf_02
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -243,9 +243,9 @@ division_template = {
 }
 
 division_template = {
-	name = "Motstelkovy-Batalyon 2"
+	name = "Motostrelkovyy batalyon na avtomobilyakh"
 	#Note: precursor to Gebirgs-Divisions
-	division_names_group = RAS_Mot_01
+	division_names_group = RAS_Mot_02
 
 	regiments = {
 		motorized = { x = 0 y = 0 }
@@ -262,42 +262,30 @@ division_template = {
 
 units = {
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 10
-			}
+			name = "1-y batalyon okhrany poberezhya"
 			location = 10761
-			division_template = "Pekhotniy-batalyon"
+			division_template = "Strelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 11
-			}
+			name = "2-y batalyon okhrany poberezhya"
 			location = 10753
-			division_template = "Pekhotniy-batalyon"
+			division_template = "Strelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 12
-			}
+			name = "3-y batalyon okhrany poberezhya"
 			location = 10740
-			division_template = "Pekhotniy-batalyon"
+			division_template = "Strelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 13
-			}
+			name = "4-y batalyon okhrany poberezhya"
 			location = 506
-			division_template = "Pekhotniy-batalyon"
+			division_template = "Strelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
@@ -307,7 +295,7 @@ units = {
 				name_order = 1
 			}
 			location = 10730
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
@@ -317,7 +305,7 @@ units = {
 				name_order = 2
 			}
 			location = 12117
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
@@ -327,7 +315,7 @@ units = {
 				name_order = 3
 			}
 			location = 12188
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
@@ -337,179 +325,27 @@ units = {
 				name_order = 4
 			}
 			location = 9382
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 4
+				name_order = 5
 			}
 			location = 1278
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 5
+				name_order = 6
 			}
 			location = 545
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
-			location = 3719
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
-			location = 10911
-			division_template = "Marine-Divizia"
-			start_experience_factor = 0.15
-			start_equipment_factor = 0.8
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
-			location = 10911
-			division_template = "Marine-Divizia"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
-			location = 9055
-			division_template = "Marine-Divizia"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
-			location = 8732
-			division_template = "Podrazdelenie GRU"
-			start_experience_factor = 0.75
-			start_equipment_factor = 1
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
-			location = 4881
-			division_template = "Podrazdelenie GRU"
-			start_experience_factor = 0.65
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
-			location = 9165
-			division_template = "Podrazdelenie GRU"
-			start_experience_factor = 0.55
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
-			location = 10672
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
-			location = 1009
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
-			location = 8098
-			division_template = "Pekhotniy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
-			location = 10648
-			division_template = "Pekhotniy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
-			location = 5674
-			division_template = "Pekhotniy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
-			location = 10679
-			division_template = "Pekhotniy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
-			location = 7134
-			division_template = "Pekhotniy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
-			location = 10627
-			division_template = "Pekhotniy-batalyon"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
@@ -518,18 +354,144 @@ units = {
 				is_name_ordered = yes
 				name_order = 7
 			}
-			location = 10594
-			division_template = "Pekhotniy-batalyon"
+			location = 3719
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
+			name = "Svodnyy batalyon 61-y obrmp"
+			location = 10911
+			division_template = "Batalyon morskoy pekhoty"
+			start_experience_factor = 0.15
+			start_equipment_factor = 0.8
+		}
+
+	division = {	
+			name = "Svodnyy batalyon 336-y gv. obrmp"
+			location = 10911
+			division_template = "Batalyon morskoy pekhoty"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "Svodnyy batalyon 165-go polka morskoy pekhoty"
+			location = 9055
+			division_template = "Batalyon morskoy pekhoty"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			division_name = {
+				is_name_ordered = yes
+				name_order = 22
+			}
+			location = 8732
+			division_template = "Otryad spetsialnogo naznacheniya GRU"
+			start_experience_factor = 0.75
+			start_equipment_factor = 1
+		}
+
+	division = {	
+			division_name = {
+				is_name_ordered = yes
+				name_order = 16
+			}
+			location = 4881
+			division_template = "Otryad spetsialnogo naznacheniya GRU"
+			start_experience_factor = 0.65
+		}
+
+	division = {	
+			division_name = {
+				is_name_ordered = yes
+				name_order = 2
+			}
+			location = 9165
+			division_template = "Otryad spetsialnogo naznacheniya GRU"
+			start_experience_factor = 0.55
+		}
+
+	division = {	
+			division_name = {
 				is_name_ordered = yes
 				name_order = 8
 			}
+			location = 10672
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			division_name = {
+				is_name_ordered = yes
+				name_order = 81
+			}
+			location = 1009
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "1-y strelkovyy batalyon Severnoy gruppy"
+			location = 8098
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "2-y strelkovyy batalyon Severnoy gruppy"
+			location = 10648
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "3-y strelkovyy batalyon Severnoy gruppy"
+			location = 5674
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "1-y strelkovyy batalyon Vostochnoy gruppy"
+			location = 10679
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "2-y strelkovyy batalyon Vostochnoy gruppy"
+			location = 7134
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "3-y strelkovyy batalyon Vostochnoy gruppy"
+			location = 10627
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "1-y strelkovyy batalyon Zapadnoy gruppy"
+			location = 10594
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "2-y strelkovyy batalyon Zapadnoy gruppy"
 			location = 9332
-			division_template = "Pekhotniy-batalyon"
+			division_template = "Strelkovyy batalyon"
+			start_experience_factor = 0.15
+		}
+
+	division = {	
+			name = "3-y strelkovyy batalyon Zapadnoy gruppy"
+			location = 6891
+			division_template = "Strelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
@@ -538,88 +500,57 @@ units = {
 				is_name_ordered = yes
 				name_order = 9
 			}
-			location = 6891
-			division_template = "Pekhotniy-batalyon"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 7
-			}
 			location = 2646
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "1-y batalyon na BTR 205-y omsbr"
 			location = 10643
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "2-y batalyon na BTR 205-y omsbr"
 			location = 5695
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
+			name = "1-y batalyon na BTR 136-y omsbr"
 			location = 6920
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
+			name = "2-y batalyon na BTR 136-y omsbr"
 			location = 6686
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
+			name = "1-y batalyon na BTR 166-y gv. omsbr"
 			location = 5160
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
+			name = "2-y batalyon na BTR 166-y gv. omsbr"
 			location = 10613
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 7
-			}
+			name = "Svodnyy batalyon na BTR 58-y armii"
 			location = 7836
-			division_template = "Motstelkovy-Batalyon"
+			division_template = "Motostrelkovyy batalyon na BTR"
 			start_experience_factor = 0.15
 		}
 
@@ -629,7 +560,7 @@ units = {
 				name_order = 131
 			}
 			location = 10536
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
@@ -637,10 +568,10 @@ units = {
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 2
+				name_order = 276
 			}
 			location = 3571
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
@@ -648,10 +579,10 @@ units = {
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 3
+				name_order = 129
 			}
 			location = 5869
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
@@ -659,10 +590,10 @@ units = {
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 4
+				name_order = 245
 			}
 			location = 2801
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
@@ -670,10 +601,10 @@ units = {
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 5
+				name_order = 324
 			}
 			location = 5827
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
@@ -681,10 +612,10 @@ units = {
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 9
+				name_order = 166
 			}
 			location = 8565
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
@@ -692,506 +623,374 @@ units = {
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 10
+				name_order = 205
 			}
 			location = 10494
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "Svodnyy batalyon 106-go polka morskoy pekhoty"
 			location = 5606
-			division_template = "Marine-Divizia"
+			division_template = "Batalyon morskoy pekhoty"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "Otryad morskoy pekhoty Kaspiyskoy flotilii"
 			location = 6342
-			division_template = "Marine-Divizia"
+			division_template = "Batalyon morskoy pekhoty"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
+			name = "Svodnyy otryad 810-y obrmp"
 			location = 15587
-			division_template = "Marine-Divizia"
+			division_template = "Batalyon morskoy pekhoty"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "Gornyy otryad 19-y msd"
 			location = 10505
-			division_template = "Gornostrelkoviy-batalyon"
+			division_template = "Gornostrelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "Gornyy otryad 20-y gv. msd"
 			location = 377
-			division_template = "Gornostrelkoviy-batalyon"
+			division_template = "Gornostrelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
+			name = "Gornyy otryad 58-y armii"
 			location = 2036
-			division_template = "Gornostrelkoviy-batalyon"
+			division_template = "Gornostrelkovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.65
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
+			name = "Gornyy otryad 8-go gv. armeyskogo korpusa"
 			location = 8446
-			division_template = "Gornostrelkoviy-batalyon"
+			division_template = "Gornostrelkovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.76
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
+			name = "Gornyy otryad SKVO"
 			location = 7473
-			division_template = "Gornostrelkoviy-batalyon"
+			division_template = "Gornostrelkovyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.86
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "1-y parashyutno-desantnyy batalyon 104-go gv. pdp"
 			location = 3785
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.9
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "2-y parashyutno-desantnyy batalyon 104-go gv. pdp"
 			location = 6162
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.9
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
+			name = "1-y parashyutno-desantnyy batalyon 234-go gv. pdp"
 			location = 5300
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.9
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
+			name = "2-y parashyutno-desantnyy batalyon 234-go gv. pdp"
 			location = 4771
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.9
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
+			name = "1-y parashyutno-desantnyy batalyon 51-go gv. pdp"
 			location = 15597
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.9
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
+			name = "2-y parashyutno-desantnyy batalyon 51-go gv. pdp"
 			location = 10471
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.1
 			start_equipment_factor = 0.9
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "1-y batalyon na BMP 81-go gv. msp"
 			location = 5536
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "2-y batalyon na BMP 81-go gv. msp"
 			location = 15605
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.8
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
+			name = "1-y batalyon na BMP 276-go msp"
 			location = 10660
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.7
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
+			name = "2-y batalyon na BMP 276-go msp"
 			location = 10500
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.7
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
+			name = "1-y batalyon na BMP 129-go gv. msp"
 			location = 8892
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.7
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
+			name = "2-y batalyon na BMP 129-go gv. msp"
 			location = 10582
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.7
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 7
-			}
+			name = "1-y batalyon na BMP 131-y Maykopskoy omsbr"
 			location = 8875
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.7
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 8
-			}
+			name = "2-y batalyon na BMP 131-y Maykopskoy omsbr"
 			location = 15561
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.7
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 9
-			}
+			name = "1-y batalyon na BMP 245-go gv. msp"
 			location = 10507
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.5
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 10
-			}
+			name = "2-y batalyon na BMP 245-go gv. msp"
 			location = 5226
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.5
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 11
-			}
+			name = "1-y batalyon na BMP 324-go msp"
 			location = 5470
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.45
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 12
-			}
+			name = "2-y batalyon na BMP 324-go msp"
 			location = 15696
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.45
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 13
-			}
+			name = "Svodnyy batalyon na BMP 74-y gv. omsbr"
 			location = 8533
-			division_template = "Mekhanizirovanaya Rota"
+			division_template = "Motostrelkovyy batalyon na BMP"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.45
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "Reaktivnyy divizion 131-y Maykopskoy omsbr"
 			location = 10448
-			division_template = "Vzvod reaktivnoy artilleryy"
+			division_template = "Reaktivnyy artilleriyskiy divizion"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.45
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "Reaktivnyy divizion 19-y msd"
 			location = 15613
-			division_template = "Vzvod reaktivnoy artilleryy"
+			division_template = "Reaktivnyy artilleriyskiy divizion"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.45
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
+			name = "Reaktivnyy divizion 205-y omsbr"
 			location = 704
-			division_template = "Vzvod reaktivnoy artilleryy"
+			division_template = "Reaktivnyy artilleriyskiy divizion"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.45
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "Svodnyy batalyon 98-y gv. vdd"
 			location = 15627
-			division_template = "VDV 2"
+			division_template = "Svodnyy batalyon VDV"
 			start_experience_factor = 0.5
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "Svodnyy batalyon 104-y gv. vdd"
 			location = 5428
-			division_template = "VDV 2"
+			division_template = "Svodnyy batalyon VDV"
 			start_experience_factor = 0.5
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "1-y parashyutno-desantnyy batalyon 137-go gv. pdp"
 			location = 8883
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.5
 		}
 
 	division = {	
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "2-y parashyutno-desantnyy batalyon 137-go gv. pdp"
 			location = 15704
-			division_template = "VDV"
+			division_template = "Parashyutno-desantnyy batalyon"
 			start_experience_factor = 0.5
 		}
 
 	division = {
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
+			name = "1-y desantno-shturmovoy batalyon 21-y odshbr"
 			location = 10668
-			division_template = "VDV 3"
+			division_template = "Lyogkiy desantno-shturmovoy batalyon"
 			start_experience_factor = 0.35
 		}
 
 	division = {
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "2-y desantno-shturmovoy batalyon 21-y odshbr"
 			location = 15631
-			division_template = "VDV 3"
+			division_template = "Lyogkiy desantno-shturmovoy batalyon"
 			start_experience_factor = 0.35
 		}
 
 	division = {
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "1-y desantno-shturmovoy batalyon 56-y gv. odshbr"
 			location = 5753
-			division_template = "VDV 3"
+			division_template = "Lyogkiy desantno-shturmovoy batalyon"
 			start_experience_factor = 0.35
 		}
 
 	division = {
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "2-y desantno-shturmovoy batalyon 56-y gv. odshbr"
 			location = 7018
-			division_template = "VDV 3"
+			division_template = "Lyogkiy desantno-shturmovoy batalyon"
 			start_experience_factor = 0.35
 		}
 
 	division = {
-		    division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
+			name = "Desantno-shturmovoy otryad 7-y gv. vdd"
 			location = 6316
-			division_template = "VDV 3"
+			division_template = "Lyogkiy desantno-shturmovoy batalyon"
 			start_experience_factor = 0.35
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 1
+				name_order = 135
 			}
 			location = 2359
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.2
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 2
+				name_order = 429
 			}
 			location = 5484
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 3
+				name_order = 693
 			}
 			location = 10709
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.075
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
+			name = "Tankovyy batalyon 136-y omsbr"
 			location = 10666
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.3
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
+			name = "Tankovyy batalyon 20-y gv. msd"
 			location = 10729
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.2
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
+			name = "Tankovyy batalyon 19-y msd"
 			location = 10690
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.2
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 7
-			}
+			name = "Tankovyy batalyon 74-y gv. omsbr"
 			location = 5562
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.2
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 8
-			}
+			name = "Tankovyy batalyon 8-go gv. armeyskogo korpusa"
 			location = 7352
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.2
 		}
 
@@ -1199,311 +998,121 @@ units = {
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 1
+				name_order = 81
 			}
 			location = 15641
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.3
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 2
+				name_order = 276
 			}
 			location = 15666
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.2
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 3
+				name_order = 129
 			}
 			location = 7116
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.1
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 4
+				name_order = 131
 			}
 			location = 10618
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.1
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 5
+				name_order = 245
 			}
 			location = 1497
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 6
+				name_order = 324
 			}
 			location = 7580
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.15
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 7
+				name_order = 166
 			}
 			location = 15673
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 8
+				name_order = 205
 			}
 			location = 9403
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 9
+				name_order = 135
 			}
 			location = 1669
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 10
+				name_order = 693
 			}
 			location = 10472
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
 		    division_name = {
 				is_name_ordered = yes
-				name_order = 11
+				name_order = 429
 			}
 			location = 2319
-			division_template = "Pekhotniy-batalyon 2"
+			division_template = "Svodnyy motostrelkovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 1
+				name_order = 10
 			}
 			location = 10746
-			division_template = "Batalyon-OMON"
+			division_template = "Otryad militsii osobogo naznacheniya"
 			start_experience_factor = 0.8
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
-			location = 2845
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.8
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
-			location = 2106
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.35
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
-			location = 8778
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.8
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
-			location = 1672
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.15
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
-			location = 5506
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.25
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 7
-			}
-			location = 7335
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.45
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 8
-			}
-			location = 10717
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.35
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 9
-			}
-			location = 6106
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.25
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 10
-			}
-			location = 9339
-			division_template = "Batalyon-OMON"
-			start_experience_factor = 0.5
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 1
-			}
-			location = 4554
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.3
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
-			location = 10475
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.05
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
-			location = 10527
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.1
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
-			location = 6716
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.3
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 5
-			}
-			location = 10451
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 6
-			}
-			location = 9161
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 7
-			}
-			location = 3488
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 8
-			}
-			location = 5882
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.3
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 9
-			}
-			location = 3891
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.05
-		}
-
-	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 10
-			}
-			location = 2268
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.1
 		}
 
 	division = {	
@@ -1511,9 +1120,9 @@ units = {
 				is_name_ordered = yes
 				name_order = 11
 			}
-			location = 8832
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.3
+			location = 2845
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.8
 		}
 
 	division = {	
@@ -1521,9 +1130,9 @@ units = {
 				is_name_ordered = yes
 				name_order = 12
 			}
-			location = 1479
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
+			location = 2106
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.35
 		}
 
 	division = {	
@@ -1531,9 +1140,9 @@ units = {
 				is_name_ordered = yes
 				name_order = 13
 			}
-			location = 1232
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
+			location = 8778
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.8
 		}
 
 	division = {	
@@ -1541,9 +1150,9 @@ units = {
 				is_name_ordered = yes
 				name_order = 14
 			}
-			location = 5786
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
+			location = 1672
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.15
 		}
 
 	division = {	
@@ -1551,9 +1160,9 @@ units = {
 				is_name_ordered = yes
 				name_order = 15
 			}
-			location = 3796
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
+			location = 5506
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.25
 		}
 
 	division = {	
@@ -1561,9 +1170,9 @@ units = {
 				is_name_ordered = yes
 				name_order = 16
 			}
-			location = 10652
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.2
+			location = 7335
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.45
 		}
 
 	division = {	
@@ -1571,49 +1180,176 @@ units = {
 				is_name_ordered = yes
 				name_order = 17
 			}
-			location = 5678
-			division_template = "Tankoviy-batalyon"
-			start_experience_factor = 0.1
+			location = 10717
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.35
 		}
 
 	division = {	
 			division_name = {
 				is_name_ordered = yes
-				name_order = 1
+				name_order = 18
 			}
-			location = 7419
-			division_template = "Tankoviy-batalyon"
+			location = 6106
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.25
+		}
+
+	division = {	
+			division_name = {
+				is_name_ordered = yes
+				name_order = 19
+			}
+			location = 9339
+			division_template = "Otryad militsii osobogo naznacheniya"
+			start_experience_factor = 0.5
+		}
+
+	division = {	
+			name = "Tankovyy batalyon 58-y armii"
+			location = 4554
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.3
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 2
-			}
-			location = 10691
-			division_template = "Tankoviy-batalyon"
+			name = "1-y svodnyy tankovyy otryad Severnoy gruppy"
+			location = 10475
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.05
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 3
-			}
+			name = "2-y svodnyy tankovyy otryad Severnoy gruppy"
+			location = 10527
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.1
+		}
+
+	division = {	
+			name = "3-y svodnyy tankovyy otryad Severnoy gruppy"
+			location = 6716
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.3
+		}
+
+	division = {	
+			name = "4-y svodnyy tankovyy otryad Severnoy gruppy"
+			location = 10451
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "1-y svodnyy tankovyy otryad Vostochnoy gruppy"
+			location = 9161
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "2-y svodnyy tankovyy otryad Vostochnoy gruppy"
+			location = 3488
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "3-y svodnyy tankovyy otryad Vostochnoy gruppy"
+			location = 5882
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.3
+		}
+
+	division = {	
+			name = "4-y svodnyy tankovyy otryad Vostochnoy gruppy"
+			location = 3891
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.05
+		}
+
+	division = {	
+			name = "1-y svodnyy tankovyy otryad Zapadnoy gruppy"
+			location = 2268
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.1
+		}
+
+	division = {	
+			name = "2-y svodnyy tankovyy otryad Zapadnoy gruppy"
+			location = 8832
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.3
+		}
+
+	division = {	
+			name = "3-y svodnyy tankovyy otryad Zapadnoy gruppy"
+			location = 1479
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "4-y svodnyy tankovyy otryad Zapadnoy gruppy"
+			location = 1232
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "1-y svodnyy tankovyy otryad Yuzhnoy gruppy"
+			location = 5786
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "2-y svodnyy tankovyy otryad Yuzhnoy gruppy"
+			location = 3796
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "3-y svodnyy tankovyy otryad Yuzhnoy gruppy"
+			location = 10652
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.2
+		}
+
+	division = {	
+			name = "4-y svodnyy tankovyy otryad Yuzhnoy gruppy"
+			location = 5678
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.1
+		}
+
+	division = {	
+			name = "1-y svodnyy tankovyy otryad rezerva SKVO"
+			location = 7419
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.3
+		}
+
+	division = {	
+			name = "2-y svodnyy tankovyy otryad rezerva SKVO"
+			location = 10691
+			division_template = "Tankovyy batalyon"
+			start_experience_factor = 0.05
+		}
+
+	division = {	
+			name = "3-y svodnyy tankovyy otryad rezerva SKVO"
 			location = 10743
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.1
 	        start_equipment_factor = 0.6
 		}
 
 	division = {	
-			division_name = {
-				is_name_ordered = yes
-				name_order = 4
-			}
+			name = "4-y svodnyy tankovyy otryad rezerva SKVO"
 			location = 8019
-			division_template = "Tankoviy-batalyon"
+			division_template = "Tankovyy batalyon"
 			start_experience_factor = 0.2
 	        start_equipment_factor = 0.2
 		}
@@ -1624,7 +1360,7 @@ units = {
 				name_order = 1
 			}
 			location = 10706
-			division_template = "Motstelkovy-Batalyon 2"
+			division_template = "Motostrelkovyy batalyon na avtomobilyakh"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.6
 		}
@@ -1635,7 +1371,7 @@ units = {
 				name_order = 2
 			}
 			location = 10724
-			division_template = "Motstelkovy-Batalyon 2"
+			division_template = "Motostrelkovyy batalyon na avtomobilyakh"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.6
 		}
@@ -1646,7 +1382,7 @@ units = {
 				name_order = 3
 			}
 			location = 4000
-			division_template = "Motstelkovy-Batalyon 2"
+			division_template = "Motostrelkovyy batalyon na avtomobilyakh"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.6
 		}
@@ -1657,7 +1393,7 @@ units = {
 				name_order = 4
 			}
 			location = 1533
-			division_template = "Motstelkovy-Batalyon 2"
+			division_template = "Motostrelkovyy batalyon na avtomobilyakh"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.6
 		}
@@ -1668,7 +1404,7 @@ units = {
 				name_order = 5
 			}
 			location = 5622
-			division_template = "Motstelkovy-Batalyon 2"
+			division_template = "Motostrelkovyy batalyon na avtomobilyakh"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.6
 		}
@@ -1679,7 +1415,7 @@ units = {
 				name_order = 6
 			}
 			location = 9191
-			division_template = "Motstelkovy-Batalyon 2"
+			division_template = "Motostrelkovyy batalyon na avtomobilyakh"
 			start_experience_factor = 0.15
 			start_equipment_factor = 0.6
 		}

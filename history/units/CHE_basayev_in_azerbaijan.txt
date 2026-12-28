@@ -1,7 +1,7 @@
 division_template = {
-	name = "Basayev-otryad"
+	name = "Svodnyy otryad Basayeva"
 	
-	division_names_group = CHE_Mnt_01
+	division_names_group = CHE_Basayev
 
 	regiments = {
 		mountaineers = { x = 0 y = 0 }
@@ -20,62 +20,44 @@ division_template = {
 units = {
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1-ya gruppa otryada Shamilya Basayeva"
 		location = 8811
-		division_template = "Basayev-otryad"
+		division_template = "Svodnyy otryad Basayeva"
 		start_experience_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2-ya gruppa otryada Shamilya Basayeva"
 		location = 894
-		division_template = "Basayev-otryad"
+		division_template = "Svodnyy otryad Basayeva"
 		start_experience_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "3-ya gruppa otryada Shamilya Basayeva"
 		location = 384
-		division_template = "Basayev-otryad"
+		division_template = "Svodnyy otryad Basayeva"
 		start_experience_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "4-ya gruppa otryada Shamilya Basayeva"
 		location = 9292
-		division_template = "Basayev-otryad"
+		division_template = "Svodnyy otryad Basayeva"
 		start_experience_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "5-ya gruppa otryada Shamilya Basayeva"
 		location = 1069
-		division_template = "Basayev-otryad"
+		division_template = "Svodnyy otryad Basayeva"
 		start_experience_factor = 0.5
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "6-ya gruppa otryada Shamilya Basayeva"
 		location = 6394
-		division_template = "Basayev-otryad"
+		division_template = "Svodnyy otryad Basayeva"
 		start_experience_factor = 0.5
 	}
 }	

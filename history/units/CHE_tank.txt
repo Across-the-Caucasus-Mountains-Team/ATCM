@@ -1,5 +1,5 @@
 division_template = {
-	name = "Tank-batalyon"
+	name = "Svodnyy broneotryad"
 
 	division_names_group = CHE_Arm_02
 
@@ -19,12 +19,9 @@ division_template = {
 units = {
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "Svodnyy broneotryad Glavnogo shtaba"
 		location = 8778
-		division_template = "Tank-batalyon"
+		division_template = "Svodnyy broneotryad"
 		start_experience_factor = 0.5
 		start_manpower_factor = 1
 		start_equipment_factor = 1

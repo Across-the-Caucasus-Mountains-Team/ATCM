@@ -1,8 +1,8 @@
 
 division_template = {
-	name = "Q̇oman gvardi"
+	name = "Batalyon Natsionalnoy gvardii"
 
-	division_names_group = CHE_Inf_01
+	division_names_group = CHE_Guard
 
 	regiments = {
 		special_forces_infantry = { x = 0 y = 0 }
@@ -27,42 +27,30 @@ division_template = {
 units = {
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1-y batalyon Natsionalnoy gvardii"
 		location = 10609
-		division_template = "Q̇oman gvardi"
+		division_template = "Batalyon Natsionalnoy gvardii"
 		start_experience_factor = 0.6
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2-y batalyon Natsionalnoy gvardii"
 		location = 10609
-		division_template = "Q̇oman gvardi"
+		division_template = "Batalyon Natsionalnoy gvardii"
 		start_experience_factor = 0.6
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "3-y batalyon Natsionalnoy gvardii"
 		location = 10609
-		division_template = "Q̇oman gvardi"
+		division_template = "Batalyon Natsionalnoy gvardii"
 		start_experience_factor = 0.6
 	}
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "4-y batalyon Natsionalnoy gvardii"
 		location = 10609
-		division_template = "Q̇oman gvardi"
+		division_template = "Batalyon Natsionalnoy gvardii"
 		start_experience_factor = 0.6
 	}
 }	

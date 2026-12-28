@@ -115,10 +115,10 @@ RAS_thunder_damage_state_effect = {
 
 ATCM_fcw_ras_infantry_template_effect = {
 	if = {
-		limit = { NOT = { has_template = "Pekhotniy-batalyon 2" } }
+		limit = { NOT = { has_template = "Svodnyy motostrelkovyy batalyon" } }
 		division_template = {
-			name = "Pekhotniy-batalyon 2"
-			division_names_group = RAS_Inf_01
+			name = "Svodnyy motostrelkovyy batalyon"
+			division_names_group = RAS_Inf_02
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -191,10 +191,10 @@ ATCM_fcw_ras_omon_effect = {
 
 ATCM_fcw_ras_front_effect = {
 	if = {
-		limit = { NOT = { has_template = "Motstelkovy-Batalyon 2" } }
+		limit = { NOT = { has_template = "Motostrelkovyy batalyon na avtomobilyakh" } }
 		division_template = {
-			name = "Motstelkovy-Batalyon 2"
-			division_names_group = RAS_Mot_01
+			name = "Motostrelkovyy batalyon na avtomobilyakh"
+			division_names_group = RAS_Mot_02
 			regiments = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
@@ -263,10 +263,10 @@ ATCM_fcw_ras_gru_effect = {
 
 ATCM_fcw_che_grozny_effect = {
 	if = {
-		limit = { NOT = { has_template = "Ġaşloyn bataljon" } }
+		limit = { NOT = { has_template = "Lineynyy batalyon" } }
 		division_template = {
-			name = "Ġaşloyn bataljon"
-			division_names_group = CHE_inf_01
+			name = "Lineynyy batalyon"
+			division_names_group = CHE_Line_01
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -280,11 +280,11 @@ ATCM_fcw_che_grozny_effect = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_template = "Nizam docu bataljon" } }
+		limit = { NOT = { has_template = "Batalyon narodnogo opolcheniya" } }
 		division_template = {
-			name = "Nizam docu bataljon"
+			name = "Batalyon narodnogo opolcheniya"
 			override_model = CHE_militia_entity
-			division_names_group = CHE_inf_02
+			division_names_group = CHE_Militia
 			regiments = {
 				irregular_infantry = { x = 0 y = 0 }
 				irregular_infantry = { x = 0 y = 1 }
@@ -296,10 +296,10 @@ ATCM_fcw_che_grozny_effect = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_template = "Artillerin bataljon (rezerv)" } }
+		limit = { NOT = { has_template = "Rezervnyy artilleriyskiy divizion" } }
 		division_template = {
-			name = "Artillerin bataljon (rezerv)"
-			division_names_group = CHE_Art_01
+			name = "Rezervnyy artilleriyskiy divizion"
+			division_names_group = CHE_Art_02
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				artillery_brigade  = { x = 1 y = 0 }
@@ -330,10 +330,10 @@ ATCM_fcw_che_grozny_effect = {
 
 ATCM_fcw_che_grozny_improved_effect = {
 	if = {
-		limit = { NOT = { has_template = "Ġaşloyn bataljon (usilennyy)" } }
+		limit = { NOT = { has_template = "Usilennyy lineynyy batalyon" } }
 		division_template = {
-			name = "Ġaşloyn bataljon (usilennyy)"
-			division_names_group = CHE_inf_01
+			name = "Usilennyy lineynyy batalyon"
+			division_names_group = CHE_Line_01
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -350,11 +350,11 @@ ATCM_fcw_che_grozny_improved_effect = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_template = "Nizam docu bataljon (usilennyy)" } }
+		limit = { NOT = { has_template = "Usilennyy batalyon opolcheniya" } }
 		division_template = {
-			name = "Nizam docu bataljon (usilennyy)"
+			name = "Usilennyy batalyon opolcheniya"
 			override_model = CHE_militia_entity
-			division_names_group = CHE_inf_02
+			division_names_group = CHE_Militia
 			regiments = {
 				irregular_infantry = { x = 0 y = 0 }
 				irregular_infantry = { x = 0 y = 1 }
@@ -370,10 +370,10 @@ ATCM_fcw_che_grozny_improved_effect = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_template = "Artillerin bataljon 2" } }
+		limit = { NOT = { has_template = "Svodnyy artilleriyskiy divizion" } }
 		division_template = {
-			name = "Artillerin bataljon 2"
-			division_names_group = CHE_Art_01
+			name = "Svodnyy artilleriyskiy divizion"
+			division_names_group = CHE_Art_02
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -407,9 +407,9 @@ ATCM_fcw_che_grozny_improved_effect = {
 
 ATCM_fcw_che_mobilization_effect = {
 	if = {
-		limit = { NOT = { has_template = "Policia" } }
+		limit = { NOT = { has_template = "Otryad militsii" } }
 		division_template = {
-			name = "Policia"
+			name = "Otryad militsii"
 			override_model = CHE_militia_entity
 			division_names_group = CHE_pol_01
 			regiments = {
@@ -422,9 +422,9 @@ ATCM_fcw_che_mobilization_effect = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_template = "Volunteers" } }
+		limit = { NOT = { has_template = "Dobrovolcheskiy otryad" } }
 		division_template = {
-			name = "Volunteers"
+			name = "Dobrovolcheskiy otryad"
 			override_model = CHE_militia_entity
 			division_names_group = CHE_vol_01
 			regiments = {

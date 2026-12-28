@@ -6,7 +6,7 @@ units = {
 			name_order = 1
 		}
 		location = 10609
-		division_template = "Tankoviy-batalyon"
+		division_template = "Tankovyy batalyon"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.8
 	}
@@ -17,7 +17,7 @@ units = {
 			name_order = 2
 		}
 		location = 10609
-		division_template = "Tankoviy-batalyon"
+		division_template = "Tankovyy batalyon"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.8
 	}
@@ -28,18 +28,15 @@ units = {
 			name_order = 3
 		}
 		location = 10609
-		division_template = "Tankoviy-batalyon"
+		division_template = "Tankovyy batalyon"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.6
 	}
 
 	division = {
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "Svodnaya tankovaya gruppa 'Argun'"
 		location = 10609
-		division_template = "Tankoviy-batalyon"
+		division_template = "Tankovyy batalyon"
 		start_experience_factor = 0.5
 		start_equipment_factor = 0.4
 	}

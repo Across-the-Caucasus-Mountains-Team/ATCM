@@ -87,99 +87,240 @@ ARM_Mot_01 = {
 }
 
 CHE_Arm_01 = {
-	name = "Tankoviy-batalyon"
+	name = "Tankovyye batalyony"
 	for_countries = { CHE }
 	can_use = { always = yes }
-	division_types = { armoured_personnel_carrier modern_armor }
-	fallback_name = "%d. Tankoviy-batalyon"
+	division_types = { modern_armor armoured_personnel_carrier }
+	fallback_name = "Tankovyy otryad No. %d"
+	ordered = {
+		1 = { "%d-y tankovyy batalyon" }
+		2 = { "%d-y tankovyy batalyon" }
+		3 = { "%d-y tankovyy batalyon" }
+	}
 }
 
 CHE_Arm_02 = {
-	name = "Tank-batalyon"
+	name = "Svodnyye broneotryady"
 	for_countries = { CHE }
 	can_use = { always = yes }
-	division_types = { armoured_personnel_carrier modern_armor }
-	fallback_name = "%d. Tank-batalyon"
+	division_types = { modern_armor armoured_personnel_carrier }
+	fallback_name = "Svodnyy broneotryad No. %d"
 }
 
 CHE_Art_01 = {
-	name = "Artillerin bataljon"
+	name = "Artilleriyskiye diviziony"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { artillery_brigade infantry }
-	fallback_name = "%d. Artillerin bataljon"
+	fallback_name = "Artilleriyskiy divizion No. %d"
 }
 
 CHE_Elite_Divisions = {
-	name = "Elite Divisions"
+	name = "Spetsnaz"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { armoured_personnel_carrier }
-	fallback_name = "%d. Elite Divisions"
+	fallback_name = "Otryad spetsnaznacheniya No. %d"
 }
 
 CHE_Inf_01 = {
-	name = "Pekhotniy-batalyon"
-	for_countries = { CHE CHI }
+	name = "Strelkovyye batalyony"
+	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { infantry special_forces_infantry }
-	fallback_name = "%d. Pekhotniy-batalyon"
+	fallback_name = "Strelkovyy batalyon No. %d"
 }
 
 CHE_Mnt_01 = {
-	name = "Gornostrelkoviy-batalyon"
+	name = "Gornyye batalyony"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { mountaineers }
-	fallback_name = "%d. Gornostrelkoviy-batalyon"
+	fallback_name = "Gornyy batalyon No. %d"
 }
 
 CHE_Mot_01 = {
-	name = "Motorizebuli-danakofi"
+	name = "Mobilnyye otryady"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { armoured_personnel_carrier motorized }
-	fallback_name = "%d. Motorizebuli-danakofi"
+	fallback_name = "Mobilnyy otryad No. %d"
 }
 
 CHE_guard_of_allah = {
-	name = "Guard of allah"
+	name = "Gvardiya Allakha"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { special_forces_infantry }
-	fallback_name = "%d. Guard of allah"
+	fallback_name = "Otryad 'Gvardii Allakha' No. %d"
 }
 
-CHE_inf_01 = {
-	name = "Ġaşloyn bataljon"
+CHE_Line_01 = {
+	name = "Lineynyye batalyony"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { infantry }
-	fallback_name = "%d. Ġaşloyn bataljon"
+	fallback_name = "Lineynyy batalyon No. %d"
+	ordered = {
+		1 = { "%d-y batalyon Groznenskogo garnizona" }
+		2 = { "%d-y batalyon oborony Groznogo" }
+		3 = { "%d-y batalyon okhrany shtaba" }
+		4 = { "%d-y batalyon oborony Arguna" }
+		5 = { "%d-y batalyon Shalinskogo napravleniya" }
+		6 = { "%d-y batalyon Gudermesskogo napravleniya" }
+		7 = { "%d-y batalyon Yuzhnogo fronta" }
+		8 = { "%d-y batalyon Zapadnogo fronta" }
+	}
 }
 
 CHE_inf_02 = {
-	name = "Nizam docu bataljon"
-	for_countries = { CHE CHI }
+	name = "Irregulyarnyye chasti"
+	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { irregular_infantry }
-	fallback_name = "%d. Nizam docu bataljon"
+	fallback_name = "Irregulyarnyy batalyon No. %d"
 }
 
 CHE_pol_01 = {
-	name = "Policia"
+	name = "Rayonnaya militsiya"
 	for_countries = { CHE }
 	can_use = { always = yes }
-	division_types = { irregular_infantry }
-	fallback_name = "%d. Policia"
+	division_types = { militia }
+	fallback_name = "Svodnyy otryad militsii No. %d"
+	ordered = {
+		1 = { "Militsiya Groznogo, otryad No. %d" }
+		2 = { "Militsiya Zavodskogo rayona, otryad No. %d" }
+		3 = { "Militsiya Oktyabrskogo rayona, otryad No. %d" }
+		4 = { "Militsiya Urus-Martana, otryad No. %d" }
+		5 = { "Militsiya Arguna, otryad No. %d" }
+		6 = { "Militsiya Gudermesa, otryad No. %d" }
+		7 = { "Militsiya Shali, otryad No. %d" }
+		8 = { "Militsiya Avturov, otryad No. %d" }
+		9 = { "Militsiya Serzhen-Yurta, otryad No. %d" }
+		10 = { "Militsiya Achkhoy-Martana, otryad No. %d" }
+	}
 }
 
 CHE_vol_01 = {
-	name = "Volunteers"
+	name = "Dobrovolcheskiye otryady"
 	for_countries = { CHE }
 	can_use = { always = yes }
 	division_types = { irregular_infantry }
-	fallback_name = "%d. Volunteers"
+	fallback_name = "Dobrovolcheskiy otryad No. %d"
+	ordered = {
+		1 = { "Dobrovoltsy Itum-Kali, otryad No. %d" }
+		2 = { "Dobrovoltsy Vedeno, otryad No. %d" }
+		3 = { "Dobrovoltsy Dyshne-Vedeno, otryad No. %d" }
+		4 = { "Dobrovoltsy Sharoya, otryad No. %d" }
+		5 = { "Dobrovoltsy Shatoya, otryad No. %d" }
+		6 = { "Dobrovoltsy Argunskogo ushchelya, otryad No. %d" }
+		7 = { "Dobrovoltsy Samashek, otryad No. %d" }
+		8 = { "Dobrovoltsy Starykh Atagov, otryad No. %d" }
+		9 = { "Dobrovoltsy Urus-Martana, otryad No. %d" }
+		10 = { "Dobrovoltsy Alkhan-Kaly, otryad No. %d" }
+		11 = { "Dobrovoltsy Gudermesa, otryad No. %d" }
+		12 = { "Dobrovoltsy Kurchaloya, otryad No. %d" }
+		13 = { "Dobrovoltsy Naurskogo rayona, otryad No. %d" }
+		14 = { "Dobrovoltsy Groznogo, otryad No. %d" }
+		15 = { "Dobrovoltsy Chernorechya, otryad No. %d" }
+		16 = { "Dobrovoltsy Kavkaza, otryad No. %d" }
+		17 = { "Dobrovoltsy Staroy Sunzhi, otryad No. %d" }
+	}
+}
+
+CHE_Militia = {
+	name = "Narodnoye opolcheniye"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { irregular_infantry }
+	fallback_name = "Batalyon opolcheniya No. %d"
+	ordered = {
+		1 = { "Opolcheniye Leninskogo rayona, otryad No. %d" }
+		2 = { "Opolcheniye Zavodskogo rayona, otryad No. %d" }
+		3 = { "Opolcheniye Oktyabrskogo rayona, otryad No. %d" }
+		4 = { "Opolcheniye Staropromyslovskogo rayona, otryad No. %d" }
+		5 = { "Opolcheniye Chernorechya, otryad No. %d" }
+		6 = { "Opolcheniye Naurskoy, otryad No. %d" }
+		7 = { "Opolcheniye Shelkovskoy, otryad No. %d" }
+		8 = { "Opolcheniye Chervlyonnoy, otryad No. %d" }
+		9 = { "Opolcheniye Ishchyorskoy, otryad No. %d" }
+		10 = { "Opolcheniye Vedeno, otryad No. %d" }
+		11 = { "Opolcheniye Shatoya, otryad No. %d" }
+		12 = { "Opolcheniye Achkhoy-Martana, otryad No. %d" }
+		13 = { "Opolcheniye Samashek, otryad No. %d" }
+		14 = { "Opolcheniye Znamenskogo, otryad No. %d" }
+		15 = { "Opolcheniye Nadterechnogo rayona, otryad No. %d" }
+	}
+}
+
+CHE_Art_02 = {
+	name = "Artilleriyskiy rezerv"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { artillery_brigade infantry }
+	fallback_name = "Rezervnyy artdivizion No. %d"
+	ordered = {
+		1 = { "Artdivizion No. %d, gornaya gruppa" }
+		2 = { "Artdivizion No. %d, oborona Groznogo" }
+		3 = { "Artdivizion No. %d, vostochnoye napravleniye" }
+		4 = { "Artdivizion No. %d, zapadnoye napravleniye" }
+	}
+}
+
+CHE_Guard = {
+	name = "Natsionalnaya gvardiya"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { special_forces_infantry }
+	fallback_name = "Batalyon Natsionalnoy gvardii No. %d"
+}
+
+CHE_AT = {
+	name = "Protivotankovyye gruppy"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { infantry }
+	fallback_name = "Protivotankovaya gruppa No. %d"
+}
+
+CHE_Ghosts = {
+	name = "Prizraki gor"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { mountaineers }
+	fallback_name = "Gornyy otryad 'Prizraki gor' No. %d"
+}
+
+CHE_Heavy_groups = {
+	name = "Tyazhyolyye shturmovyye gruppy"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { infantry }
+	fallback_name = "Tyazhyolaya shturmovaya gruppa No. %d"
+}
+
+CHE_Basayev = {
+	name = "Otryady Basayeva"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { mountaineers }
+	fallback_name = "Gruppa otryada Basayeva No. %d"
+}
+
+CHE_Gelayev = {
+	name = "Otryady Gelayeva"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { mountaineers }
+	fallback_name = "Gruppa otryada Gelayeva No. %d"
+}
+
+CHE_Uprising = {
+	name = "Povstantsy"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { irregular_infantry }
+	fallback_name = "Povstancheskiy otryad No. %d"
 }
 
 GAM_Arm_01 = {
@@ -311,75 +452,137 @@ Otryad-basayva = {
 }
 
 RAS_Arm_01 = {
-	name = "Tankovaya-diviziya"
-	for_countries = { ABK CHI OST RAS }
+	name = "Tankovyye batalyony"
+	for_countries = { RAS }
 	can_use = { always = yes }
-	division_types = { armoured_personnel_carrier infantry_fighting_vehicle modern_armor }
-	fallback_name = "%d. Tankovaya-diviziya"
+	division_types = { modern_armor infantry_fighting_vehicle }
+	fallback_name = "Otdelnyy tankovyy batalyon No. %d"
+	ordered = {
+		81 = { "Tankovyy batalyon %d-go gv. msp" }
+		131 = { "Tankovyy batalyon %d-y Maykopskoy omsbr" }
+		276 = { "Tankovyy batalyon %d-go msp" }
+		129 = { "Tankovyy batalyon %d-go gv. msp" }
+		245 = { "Tankovyy batalyon %d-go gv. msp" }
+		324 = { "Tankovyy batalyon %d-go msp" }
+		166 = { "Tankovyy batalyon %d-y gv. omsbr" }
+		205 = { "Tankovyy batalyon %d-y omsbr" }
+		135 = { "Tankovyy batalyon %d-go msp" }
+		429 = { "Tankovyy batalyon %d-go msp" }
+		693 = { "Tankovyy batalyon %d-go gv. msp" }
+	}
 }
 
 RAS_Inf_01 = {
-	name = "Pekhotniy-batalyon"
+	name = "Strelkovyye batalyony"
 	for_countries = { RAS }
 	can_use = { always = yes }
-	division_types = { infantry motorized_rocket_brigade }
-	fallback_name = "%d. Pekhotniy-batalyon"
+	division_types = { infantry }
+	fallback_name = "Strelkovyy batalyon No. %d"
+	ordered = {
+		1 = { "%d-y strelkovyy batalyon SKVO" }
+		2 = { "%d-y strelkovyy batalyon Krasnodarskogo garnizona" }
+		3 = { "%d-y strelkovyy batalyon Chernomorskoy gruppy" }
+		4 = { "%d-y strelkovyy batalyon Severnoy gruppy" }
+	}
 }
 
 RAS_Mar_01 = {
-	name = "Marine-Divizia"
+	name = "Morskaya pekhota"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { marine }
-	fallback_name = "%d. Marine-Divizia"
+	fallback_name = "Batalyon morskoy pekhoty No. %d"
+	ordered = {
+		1 = { "Svodnyy batalyon morskoy pekhoty No. %d, CHF" }
+		2 = { "Svodnyy batalyon morskoy pekhoty No. %d, SF" }
+		3 = { "Svodnyy batalyon morskoy pekhoty No. %d, BF" }
+		4 = { "Svodnyy batalyon morskoy pekhoty No. %d, TOF" }
+	}
 }
 
 RAS_Mnt_01 = {
-	name = "Gornostrelkoviy-batalyon"
+	name = "Gornostrelkovyye chasti"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { mountaineers }
-	fallback_name = "%d. Gornostrelkoviy-batalyon"
+	fallback_name = "Gornostrelkovyy batalyon No. %d"
+	ordered = {
+		1 = { "%d-y gornostrelkovyy batalyon SKVO" }
+		2 = { "%d-y gornostrelkovyy batalyon Kubanskoy gruppy" }
+		3 = { "%d-y gornostrelkovyy batalyon Terskoy gruppy" }
+	}
 }
 
 RAS_Mot_01 = {
-	name = "Motstelkovy-Batalyon"
+	name = "Motostrelki na BTR"
 	for_countries = { RAS }
 	can_use = { always = yes }
-	division_types = { motorized armoured_personnel_carrier }
-	fallback_name = "%d. Motstelkovy-Batalyon"
+	division_types = { armoured_personnel_carrier }
+	fallback_name = "Motostrelkovyy batalyon No. %d (BTR)"
+	ordered = {
+		1 = { "%d-y batalyon na BTR, SKVO" }
+		2 = { "%d-y batalyon na BTR, MVO" }
+		3 = { "%d-y batalyon na BTR, PriVO" }
+	}
 }
 
 RAS_Omo_01 = {
-	name = "Podrazdelenie GRU"
+	name = "Spetsnaz GRU"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { special_forces_infantry }
-	fallback_name = "%d. Podrazdelenie GRU"
+	fallback_name = "Otryad spetsnaza GRU No. %d"
+	ordered = {
+		22 = { "Svodnyy otryad %d-y obrSpN" }
+		16 = { "Svodnyy otryad %d-y obrSpN" }
+		2 = { "Svodnyy otryad %d-y obrSpN" }
+		3 = { "Svodnyy otryad %d-y gv. obrSpN" }
+		14 = { "Svodnyy otryad %d-y obrSpN" }
+		12 = { "Svodnyy otryad %d-y obrSpN" }
+		67 = { "Svodnyy otryad %d-y obrSpN" }
+	}
 }
 
 RAS_Par_01 = {
-	name = "VDV"
+	name = "Parashyutno-desantnyye chasti"
 	for_countries = { RAS }
 	can_use = { always = yes }
-	division_types = { paratrooper light_paratrooper }
-	fallback_name = "%d. VDV"
+	division_types = { paratrooper }
+	fallback_name = "Parashyutno-desantnyy batalyon No. %d"
+	ordered = {
+		1 = { "Svodnyy PDB No. %d, 76-ya gv. vdd" }
+		2 = { "Svodnyy PDB No. %d, 98-ya gv. vdd" }
+		3 = { "Svodnyy PDB No. %d, 104-ya gv. vdd" }
+		4 = { "Svodnyy PDB No. %d, 106-ya gv. vdd" }
+	}
 }
 
 RAS_Par_02 = {
-	name = "VDV 3"
+	name = "Desantno-shturmovyye chasti"
 	for_countries = { RAS }
 	can_use = { always = yes }
-	division_types = { paratrooper light_paratrooper }
-	fallback_name = "%d. VDV 3"
+	division_types = { light_paratrooper }
+	fallback_name = "Desantno-shturmovoy batalyon No. %d"
+	ordered = {
+		1 = { "Svodnyy desantnyy batalyon No. %d, 21-ya odshbr" }
+		2 = { "Svodnyy desantnyy batalyon No. %d, 56-ya gv. odshbr" }
+		3 = { "Svodnyy desantnyy batalyon No. %d, 7-ya gv. vdd" }
+	}
 }
 
 RAS_Par_03 = {
-	name = "VDV 2"
+	name = "Svodnyye otryady VDV"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { paratrooper light_paratrooper }
-	fallback_name = "%d. VDV 2"
+	fallback_name = "Svodnyy otryad VDV No. %d"
+	ordered = {
+		1 = { "Desantnaya gruppa No. %d, 76-ya gv. vdd" }
+		2 = { "Desantnaya gruppa No. %d, 98-ya gv. vdd" }
+		3 = { "Desantnaya gruppa No. %d, 104-ya gv. vdd" }
+		4 = { "Desantnaya gruppa No. %d, 106-ya gv. vdd" }
+		5 = { "Desantnaya gruppa No. %d, 7-ya gv. vdd" }
+	}
 }
 
 SAK_Arm_01 = {
@@ -415,33 +618,133 @@ SAK_ngd_01 = {
 }
 
 RAS_Mech_01 = {
-	name = "Мотострелковый батальон на БМП"
+	name = "Motostrelki na BMP"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { infantry_fighting_vehicle }
-	fallback_name = "%d. Мотострелковый батальон на БМП"
+	fallback_name = "Motostrelkovyy batalyon No. %d (BMP)"
+	ordered = {
+		1 = { "%d-y batalyon na BMP, SKVO" }
+		2 = { "%d-y batalyon na BMP, MVO" }
+		3 = { "%d-y batalyon na BMP, UrVO" }
+		4 = { "%d-y batalyon na BMP, PriVO" }
+	}
 }
 
 RAS_RArt_01 = {
-	name = "Реактивный артиллерийский дивизион"
+	name = "Reaktivnaya artilleriya"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { motorized_rocket_brigade }
-	fallback_name = "%d. Реактивный артиллерийский дивизион"
+	fallback_name = "Reaktivnyy artdivizion No. %d"
+	ordered = {
+		1 = { "%d-y reaktivnyy artdivizion SKVO" }
+		2 = { "%d-y reaktivnyy artdivizion MVO" }
+		3 = { "%d-y reaktivnyy artdivizion PriVO" }
+	}
 }
 
 RAS_SAU_01 = {
-	name = "Divizion SAU"
+	name = "Samokhodnaya artilleriya"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { sau_brigade }
-	fallback_name = "%d. Divizion SAU"
+	fallback_name = "Samokhodnyy artdivizion No. %d"
+	ordered = {
+		1 = { "%d-y samokhodnyy artdivizion SKVO" }
+		2 = { "%d-y samokhodnyy artdivizion MVO" }
+		3 = { "%d-y samokhodnyy artdivizion UrVO" }
+	}
 }
 
 RAS_OMON_01 = {
-	name = "Отряд ОМОН"
+	name = "OMON MVD"
 	for_countries = { RAS }
 	can_use = { always = yes }
 	division_types = { law_enforcement_troops }
-	fallback_name = "%d. Отряд ОМОН"
+	fallback_name = "Svodnyy otryad OMON No. %d"
+	ordered = {
+		1 = { "OMON Moskvy, gruppa No. %d" }
+		2 = { "OMON Sankt-Peterburga, gruppa No. %d" }
+		3 = { "OMON Moskovskoy oblasti, gruppa No. %d" }
+		4 = { "OMON Permskoy oblasti, gruppa No. %d" }
+		5 = { "OMON Sverdlovskoy oblasti, gruppa No. %d" }
+		6 = { "OMON Novosibirskoy oblasti, gruppa No. %d" }
+		7 = { "OMON Nizhegorodskoy oblasti, gruppa No. %d" }
+		8 = { "OMON Rostovskoy oblasti, gruppa No. %d" }
+		9 = { "OMON Bashkortostana, gruppa No. %d" }
+		10 = { "OMON Tatarstana, gruppa No. %d" }
+		11 = { "OMON Samarskoy oblasti, gruppa No. %d" }
+		12 = { "OMON Voronezhskoy oblasti, gruppa No. %d" }
+		13 = { "OMON Ryazanskoy oblasti, gruppa No. %d" }
+		14 = { "OMON Tulskoy oblasti, gruppa No. %d" }
+		15 = { "OMON Chelyabinskoy oblasti, gruppa No. %d" }
+		16 = { "OMON Pskovskoy oblasti, gruppa No. %d" }
+		17 = { "OMON Krasnoyarskogo kraya, gruppa No. %d" }
+		18 = { "OMON Omskoy oblasti, gruppa No. %d" }
+		19 = { "OMON Tyumenskoy oblasti, gruppa No. %d" }
+	}
+}
+
+RAS_Inf_02 = {
+	name = "Svodnyye batalyony polkov i brigad"
+	for_countries = { RAS }
+	can_use = { always = yes }
+	division_types = { infantry }
+	fallback_name = "Svodnyy motostrelkovyy batalyon No. %d"
+	ordered = {
+		81 = { "Svodnyy batalyon %d-go gv. msp" }
+		276 = { "Svodnyy batalyon %d-go msp" }
+		129 = { "Svodnyy batalyon %d-go gv. msp" }
+		131 = { "Svodnyy batalyon %d-y Maykopskoy omsbr" }
+		245 = { "Svodnyy batalyon %d-go gv. msp" }
+		324 = { "Svodnyy batalyon %d-go msp" }
+		166 = { "Svodnyy batalyon %d-y gv. omsbr" }
+		205 = { "Svodnyy batalyon %d-y omsbr" }
+		135 = { "Svodnyy batalyon %d-go msp" }
+		693 = { "Svodnyy batalyon %d-go gv. msp" }
+		429 = { "Svodnyy batalyon %d-go msp" }
+	}
+}
+
+RAS_Mot_02 = {
+	name = "Motostrelki na avtomobilyakh"
+	for_countries = { RAS }
+	can_use = { always = yes }
+	division_types = { motorized }
+	fallback_name = "Motostrelkovyy batalyon No. %d (avto)"
+	ordered = {
+		1 = { "Svodnyy motobatalyon No. %d, SKVO" }
+		2 = { "Svodnyy motobatalyon No. %d, MVO" }
+		3 = { "Svodnyy motobatalyon No. %d, PriVO" }
+		4 = { "Svodnyy motobatalyon No. %d, UrVO" }
+		5 = { "Svodnyy motobatalyon No. %d, LenVO" }
+		6 = { "Svodnyy motobatalyon No. %d, SibVO" }
+		7 = { "Svodnyy motobatalyon No. %d, DVO" }
+		8 = { "Svodnyy motobatalyon No. %d, ZabVO" }
+	}
+}
+
+RAS_VDV_Recon = {
+	name = "Razvedka VDV"
+	for_countries = { RAS }
+	can_use = { always = yes }
+	division_types = { light_paratrooper }
+	fallback_name = "Razvedgruppa VDV No. %d"
+	ordered = {
+		1 = { "Razvedgruppa No. %d, 45-y polk VDV" }
+		2 = { "Razvedgruppa No. %d, 76-ya gv. vdd" }
+		3 = { "Razvedgruppa No. %d, 98-ya gv. vdd" }
+		4 = { "Razvedgruppa No. %d, 104-ya gv. vdd" }
+		5 = { "Razvedgruppa No. %d, 106-ya gv. vdd" }
+		6 = { "Razvedgruppa No. %d, 7-ya gv. vdd" }
+	}
+}
+
+RAS_VDV_Mnt = {
+	name = "Gornyy desant"
+	for_countries = { RAS }
+	can_use = { always = yes }
+	division_types = { light_paratrooper mountaineers }
+	fallback_name = "Gornaya gruppa VDV No. %d"
 }

@@ -1,5 +1,5 @@
 division_template = {
-	name = "Heavy_groups"
+	name = "Tyazhyolaya shturmovaya gruppa"
 
 	division_names_group = CHE_Heavy_groups
 
@@ -25,42 +25,26 @@ division_template = {
 units = {
 
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
 		location = 8617
-		division_template = "Heavy_groups"
+		division_template = "Tyazhyolaya shturmovaya gruppa"
 		start_experience_factor = 0.5
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
 		location = 8617
-		division_template = "Heavy_groups"
+		division_template = "Tyazhyolaya shturmovaya gruppa"
 		start_experience_factor = 0.5
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
 		location = 8617
-		division_template = "Heavy_groups"
+		division_template = "Tyazhyolaya shturmovaya gruppa"
 		start_experience_factor = 0.5
 	}
 	
 	division = {	
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
 		location = 8617
-		division_template = "Heavy_groups"
+		division_template = "Tyazhyolaya shturmovaya gruppa"
 		start_experience_factor = 0.5
 	}
 }	
