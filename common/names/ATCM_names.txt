@@ -449,3 +449,21 @@ QSL = {
 	defensive_operation_suffix = o_strat_defensive_default
 	naval_operation_suffix = o_strat_naval_default
 }
+
+BFR = {
+	male = {
+		names = { "A." "B." "C." }
+		surnames = { "01" "02" "03" "04" "05" "06" }
+	}
+	female = {
+		names = { "A." "B." "C." }
+		surnames = { "07" "08" "09" "10" "11" "12" }
+	}
+	callsigns = { "A1" "B1" "C1" }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+	use_geographical_default_operation_names = yes
+	offensive_operation_suffix = o_strat_offensive_default
+	defensive_operation_suffix = o_strat_defensive_default
+	naval_operation_suffix = o_strat_naval_default
+}

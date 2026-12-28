@@ -1,0 +1,22 @@
+state = {
+	id = 291
+	name = "STATE_291"
+	provinces = { 15975 15976 15977 15978 15979 15980 15981 15982 }
+
+	history = {
+		owner = BFR
+		add_core_of = BFR
+		buildings = { infrastructure = 3 }
+
+		# Bookmark history only. There is no timed handover in an ongoing game.
+		1996.1.1 = {
+			owner = AZR
+			remove_core_of = BFR
+			add_core_of = AZR
+		}
+	}
+
+	manpower = 0
+	state_category = wasteland
+	local_supplies = 0.000
+}

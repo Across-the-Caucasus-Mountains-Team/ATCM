@@ -1,0 +1,21 @@
+capital = 276
+set_research_slots = 0
+
+set_politics = {
+	ruling_party = conservatism
+	last_election = "1990.5.20"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = { conservatism = 100 }
+
+set_rule = {
+	can_not_declare_war = yes
+	can_create_factions = no
+	can_join_factions = no
+	can_be_called_to_war = no
+	can_send_volunteers = no
+	can_boost_other_ideologies = no
+	can_be_spymaster = no
+	can_access_market = no
+}

@@ -582,3 +582,453 @@ AZR_counter_islamist_influence_decision = {
 		ai_will_do = { factor = 100 }
 	}
 }
+
+BFR_frontier_sectors = {
+
+	BFR_open_sector_276 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 276 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			276 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			276 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					276 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				53 = { owner = { transfer_state = 276 } }
+				276 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_277 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 277 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			277 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			277 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					277 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				157 = { owner = { transfer_state = 277 } }
+				277 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_278 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 278 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			278 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			278 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					278 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				158 = { owner = { transfer_state = 278 } }
+				278 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_279 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 279 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			279 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			279 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					279 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				142 = { owner = { transfer_state = 279 } }
+				279 = { remove_core_of = BFR add_core_of = AZR add_core_of = RDK }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_280 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 280 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			280 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			280 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					280 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				83 = { owner = { transfer_state = 280 } }
+				280 = { remove_core_of = BFR add_core_of = AZR add_core_of = RDK }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_281 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 281 state = 289 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			281 = { is_owned_by = BFR is_controlled_by = BFR }
+			289 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			281 = { is_owned_by = BFR is_controlled_by = BFR }
+			289 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_lachin_info
+			if = {
+				limit = {
+					281 = { is_owned_by = BFR is_controlled_by = BFR }
+					289 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				224 = { owner = { transfer_state = 281 } }
+				281 = { remove_core_of = BFR add_core_of = AZR add_core_of = RDK }
+				141 = { owner = { transfer_state = 289 } }
+				289 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_282 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 282 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			282 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			282 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					282 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				143 = { owner = { transfer_state = 282 } }
+				282 = { remove_core_of = BFR add_core_of = AZR add_core_of = RDK }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_283 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 283 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			283 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			283 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					283 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				144 = { owner = { transfer_state = 283 } }
+				283 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_284 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 284 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			284 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			284 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					284 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				138 = { owner = { transfer_state = 284 } }
+				284 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_285 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 285 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			285 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			285 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					285 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				81 = { owner = { transfer_state = 285 } }
+				285 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_286 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 286 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			286 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			286 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					286 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				139 = { owner = { transfer_state = 286 } }
+				286 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_287 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 287 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			287 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			287 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					287 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				140 = { owner = { transfer_state = 287 } }
+				287 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_288 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 288 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			288 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			288 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					288 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				140 = { owner = { transfer_state = 288 } }
+				288 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_290 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 290 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			290 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			290 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					290 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				138 = { owner = { transfer_state = 290 } }
+				290 = { remove_core_of = BFR add_core_of = AZR add_core_of = ARM add_core_of = ARS }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_291 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 291 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			291 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			291 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					291 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				161 = { owner = { transfer_state = 291 } }
+				291 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_292 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 292 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			292 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			292 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					292 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				162 = { owner = { transfer_state = 292 } }
+				292 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	BFR_open_sector_293 = {
+		icon = GFX_decision_generic_soldier
+		highlight_states = { highlight_state_targets = { state = 293 } }
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			293 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		available = {
+			is_ai = no
+			293 = { is_owned_by = BFR is_controlled_by = BFR }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = BFR_open_sector_info
+			if = {
+				limit = {
+					293 = { is_owned_by = BFR is_controlled_by = BFR }
+				}
+				164 = { owner = { transfer_state = 293 } }
+				293 = { remove_core_of = BFR add_core_of = AZR }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

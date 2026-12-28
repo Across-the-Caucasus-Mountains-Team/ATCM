@@ -8,6 +8,7 @@ DIPLOMACY_GUARANTEE_ENABLE_TRIGGER_OVERRIDES_GAME_TRIGGER = {
 }
 
 DIPLOMACY_GUARANTEE_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
 	if = {
 		limit = {
 			has_game_rule = {
@@ -80,6 +81,7 @@ DIPLOMACY_RELEASE_NATION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_MILACC_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
 	if = {
 		limit = {
 			has_game_rule = {
@@ -116,6 +118,7 @@ DIPLOMACY_MILACC_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
 	if = {
 		limit = {
 			has_game_rule = {
@@ -386,6 +389,7 @@ DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
 	if = {
 		limit = {
 			has_game_rule = {
@@ -458,6 +462,7 @@ DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_BOOST_PARTY_POPULARITY_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
 	if = {
 		limit = {
 			has_game_rule = {
@@ -506,6 +511,7 @@ DIPLOMACY_BOOST_PARTY_POPULARITY_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_STAGE_COUP_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
 	if = {
 		limit = {
 			has_game_rule = {
@@ -587,6 +593,7 @@ DIPLOMACY_KICK_FROM_FACTION_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
     if = {
         limit = {
             has_game_rule = {
@@ -632,6 +639,7 @@ DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_JOIN_ALLY_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
     if = {
         limit = { FROM = { NOT = { has_war_with_non_exiled_country = yes } } }
         custom_trigger_tooltip = {
@@ -642,6 +650,7 @@ DIPLOMACY_JOIN_ALLY_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_CALL_ALLY_ENABLE_TRIGGER = {
+	hidden_trigger = { BFR_diplomatic_contact_allowed = yes }
     if = {
         limit = { NOT = { has_war_with_non_exiled_country = yes } }
         custom_trigger_tooltip = {
@@ -649,4 +658,9 @@ DIPLOMACY_CALL_ALLY_ENABLE_TRIGGER = {
             always = no
         }
     }
+}
+
+BFR_diplomatic_contact_allowed = {
+	NOT = { tag = BFR }
+	NOT = { FROM = { tag = BFR } }
 }

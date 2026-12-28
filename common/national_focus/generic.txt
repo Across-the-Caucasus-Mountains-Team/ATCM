@@ -2065,3 +2065,13 @@ focus_tree = {
 	}
 
 }
+
+focus_tree = {
+	id = BFR_neutral_zone
+	country = {
+		factor = 0
+		modifier = { add = 100 tag = BFR }
+	}
+	default = no
+	reset_on_civilwar = no
+}

@@ -1,5 +1,7 @@
 can_ROOT_get_wargoal_on_THIS = {
 	exists = yes
+	NOT = { tag = BFR }
+	NOT = { ROOT = { tag = BFR } }
 	NOT = { is_in_faction_with = ROOT }
 	NOT = { is_subject_of = ROOT }
 }
@@ -1442,6 +1444,10 @@ ATCM_TUR_is_nakhchivan_state = {
 		state = 162
 		state = 163
 		state = 164
+		AND = {
+			NOT = { is_owned_by = BFR }
+			OR = { state = 291 state = 292 state = 293 }
+		}
 	}
 }
 
@@ -1456,6 +1462,9 @@ TUR_armenian_troops_in_nakhchivan = {
 			divisions_in_state = { state = 162 size > 0 }
 			divisions_in_state = { state = 163 size > 0 }
 			divisions_in_state = { state = 164 size > 0 }
+			AND = { 291 = { NOT = { is_owned_by = BFR } } divisions_in_state = { state = 291 size > 0 } }
+			AND = { 292 = { NOT = { is_owned_by = BFR } } divisions_in_state = { state = 292 size > 0 } }
+			AND = { 293 = { NOT = { is_owned_by = BFR } } divisions_in_state = { state = 293 size > 0 } }
 		}
 	}
 }

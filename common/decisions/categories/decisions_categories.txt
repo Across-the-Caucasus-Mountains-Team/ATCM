@@ -114,3 +114,15 @@ AZR_counter_islamist_influence_decision = {
 	}
 	visible_when_empty = yes
 }
+
+BFR_frontier_sectors = {
+	icon = GFX_decision_category_military_operation
+	priority = 12
+	allowed = { OR = { tag = ARM tag = AZR } }
+	visible = {
+		OR = { tag = ARM tag = AZR }
+		is_ai = no
+		country_exists = BFR
+	}
+	visible_when_empty = no
+}

@@ -43,7 +43,7 @@ on_actions = {
 				set_global_flag = ATCM_starting_armies_1991_loaded
 			}
 			every_country = {
-				limit = { NOT = { tag = WAL } }
+				limit = { NOT = { tag = WAL } NOT = { tag = BFR } }
 				ATCM_economy_setup = yes
 			}
 			if = {
@@ -79,14 +79,17 @@ on_actions = {
 
 	on_monthly = {
 		effect = {
-			ATCM_order_init = yes
-			add_to_variable = { ATCM_crime = var:ATCM_crime_growth }
-			ATCM_economy_setup = yes
-			add_to_variable = { cash = var:income }
-			subtract_from_variable = { cash = var:expense }
-			ATCM_close_debt = yes
-			ATCM_ai_investments = yes
-			ATCM_close_prices = yes
+			if = {
+				limit = { NOT = { tag = BFR } }
+				ATCM_order_init = yes
+				add_to_variable = { ATCM_crime = var:ATCM_crime_growth }
+				ATCM_economy_setup = yes
+				add_to_variable = { cash = var:income }
+				subtract_from_variable = { cash = var:expense }
+				ATCM_close_debt = yes
+				ATCM_ai_investments = yes
+				ATCM_close_prices = yes
+			}
 		}
 	}
 
