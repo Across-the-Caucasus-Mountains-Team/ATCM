@@ -12,847 +12,864 @@ focus_tree = {
 
 	default = no
 
-	continuous_focus_position = { x = 3000 y = 500 }
+	continuous_focus_position = { x = 50 y = 1600 }
 
-	focus = {
-		id = SAK_Our_Actions
-		icon = GFX_Goal_SAK_Our_Actions
-		x = 8
-		y = 0
+	shared_focus = SAK_Our_Actions
+	shared_focus = SAK_Aftermath_of_Coup
+	shared_focus = SAK_status_of_the_army
+	shared_focus = SAK_status_of_the_Economy
+	shared_focus = SAK_Civil_war_is_started
+}
 
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
+shared_focus = {
+	id = SAK_Our_Actions
+	allow_branch = {
+		OR = {
+			has_country_flag = SAK_focus_conflict
+			has_focus_tree = Georgia_ethnicity_war
 		}
+		NOT = { has_country_flag = SAK_focus_post_coup }
+	}
+	icon = GFX_Goal_SAK_Our_Actions
+	x = 8
+	y = 0
 
-		available = {
-			
-		}
+	cost = 8
 
-		bypass = {
+	ai_will_do = {
+		factor = 100
+	}
 
-		}
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
 
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
+	bypass = {
 
-		search_filters = { }
+	}
 
-		completion_reward = {
-			hidden_effect = {
-				country_event = { 
-					id = Georgia.18
-					days = 88
-				}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		hidden_effect = {
+			country_event = { 
+				id = Georgia.18
+				days = 88
 			}
 		}
 	}
+}
 
-	focus = {
-		id = SAK_integration_of_south_ossetia
-		icon = GFX_SAK_integration_of_ossetia
-		prerequisite = { focus = SAK_Our_Actions }
-		x = 5
-		y = 1
+shared_focus = {
+	id = SAK_integration_of_south_ossetia
+	icon = GFX_SAK_integration_of_ossetia
+	prerequisite = { focus = SAK_Our_Actions }
+	x = 5
+	y = 1
 
-		cost = 8
+	cost = 8
 
-		ai_will_do = {
-			factor = 100
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+		OST = {
+			exists = no
 		}
+	}
 
-		available = {
+	bypass = {
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_stability = 0.05
+	}
+}
+
+shared_focus = {
+	id = SAK_equal_rights_to_ossetians
+	icon = GFX_SAK_equal_rights
+	prerequisite = { focus = SAK_integration_of_south_ossetia }
+	relative_position_id = SAK_integration_of_south_ossetia
+	x = 0
+	y = 1
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = 25
+		add_stability = 0.025
+		33 = {
+			add_compliance = 10
+		}
+		36 = {
+			add_compliance = 10
+		}
+		swap_ideas = {
+			remove_idea = SAK_Clashes_in_south_ossetia
+			add_idea = SAK_Clashes_in_south_ossetia_two
+		}
+	}
+}
+
+shared_focus = {
+	id = SAK_public_schools_for_everyone
+	icon = GFX_SAK_schools_for_everyone
+	prerequisite = { focus = SAK_equal_rights_to_ossetians }
+	relative_position_id = SAK_integration_of_south_ossetia
+	x = 0
+	y = 2
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = 25
+		add_stability = 0.025
+		33 = {
+			add_compliance = 10
+		}
+		36 = {
+			add_compliance = 10
+		}
+		swap_ideas = {
+			remove_idea = SAK_Clashes_in_south_ossetia_two
+			add_idea = SAK_Clashes_in_south_ossetia_three
+		}
+	}
+}
+
+shared_focus = {
+	id = SAK_more_autonomy
+	icon = GFX_SAK_more_autonomy
+	prerequisite = { focus = SAK_public_schools_for_everyone }
+	relative_position_id = SAK_integration_of_south_ossetia
+	x = 0
+	y = 3
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = -50
+		add_stability = 0.025
+		33 = {
+			add_compliance = 55
+		}
+		36 = {
+			add_compliance = 55
+		}
+		remove_ideas = SAK_Clashes_in_south_ossetia_three
+	}
+}
+
+shared_focus = {
+	id = SAK_Little_fish
+	icon = GFX_Goal_SAK_Little_Fish
+	prerequisite = { focus = SAK_Our_Actions }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Our_Actions
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+		OR = {
 			OST = {
 				exists = no
 			}
-		}
-
-		bypass = {
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_stability = 0.05
+			owns_state = 36
+			owns_state = 33
+			has_war_with = OST
 		}
 	}
 
-	focus = {
-		id = SAK_equal_rights_to_ossetians
-		icon = GFX_SAK_equal_rights
-		prerequisite = { focus = SAK_integration_of_south_ossetia }
-		relative_position_id = SAK_integration_of_south_ossetia
-		x = 0
-		y = 1
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
+	completion_reward = {
+		declare_war_on = {
+	 	   target = OST
+	 	   type = annex_everything
 		}
+		news_event = { id = news.15 }
+	}
+}
 
-		available = {
+shared_focus = {
+	id = SAK_Our_eyes_In_Tbilisi
+	icon = GFX_Goal_SAK_Eyes_On_Tbilisi
+	prerequisite = { focus = SAK_Our_Actions }
+	x = 4
+	y = 1
+	relative_position_id = SAK_Our_Actions
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_ideas = SAK_State_of_emergency
+		set_country_flag = SAK_Emergency
+		News_event = { id = news.2 }
+	}
+}
+
+shared_focus = {
+	id = SAK_Arrest_Oppositions
+	icon = GFX_Goal_Generic_Arresting
+	prerequisite = { focus = SAK_Our_eyes_In_Tbilisi }
+	x = -1
+	y = 1
+	relative_position_id = SAK_Our_eyes_In_Tbilisi
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_stability = -0.05
+	}
+}
+
+shared_focus = {
+	id = SAK_Raid_their_offices
+	icon = GFX_Goal_Generic_Raid
+	prerequisite = { focus = SAK_Our_eyes_In_Tbilisi }
+	x = 1
+	y = 1
+	relative_position_id = SAK_Our_eyes_In_Tbilisi
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = -75
+		add_stability = -0.1
+	}
+}
+
+shared_focus = {
+	id = Sak_Arrest_bandits
+	icon = GFX_Goal_Generic_Arrest_bandits
+	prerequisite = { focus = SAK_Arrest_Oppositions }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Arrest_Oppositions
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		remove_ideas = SAK_Mkhedrioni
+	}
+}
+
+shared_focus = {
+	id = SAK_Fortify_Political_Prisons
+	icon = GFX_SAK_fortify_Prisons
+	prerequisite = { focus = SAK_Raid_their_offices }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Raid_their_offices
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = 20
+		add_stability = 0.025
+	}
+}
+
+shared_focus = {
+	id = SAK_Crackdown_kitovani_national_guard
+	icon = GFX_SAK_crackdown_kitovani_ng
+	prerequisite = { focus = SAK_Fortify_Political_Prisons }
+	prerequisite = { focus = Sak_Arrest_bandits }
+	x = 1
+	y = 1
+	relative_position_id = Sak_Arrest_bandits
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_manpower = -300
+		add_stability = 0.05
+		add_war_support = -0.05
+		add_political_power = 50
+	}
+}
+
+shared_focus = {
+	id = SAK_Our_National_Speechs
+	icon = GFX_GOAL_GAM_Speec_for_zviadists
+	prerequisite = { focus = SAK_Crackdown_kitovani_national_guard }
+	x = -1
+	y = 1
+	relative_position_id = SAK_Crackdown_kitovani_national_guard
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = 50
+		add_stability = 0.15
+	}
+}
+
+shared_focus = {
+	id = SAK_Interview_with_foreign_journalists
+	icon = GFX_Goal_SAK_Interview_with_journalists
+	prerequisite = { focus = SAK_Crackdown_kitovani_national_guard }
+	x = 1
+	y = 1
+	relative_position_id = SAK_Crackdown_kitovani_national_guard
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_political_power = 50
+		add_stability = 0.05
+		add_war_support = 0.025
+	}
+}
+
+shared_focus = {
+	id = SAK_Ban_Communism
+	icon = GFX_Goal_Generic_Decommunization
+	prerequisite = { focus = SAK_Raid_their_offices }
+	x = 2
+	y = 1
+	relative_position_id = SAK_Raid_their_offices
+
+	cost = 8
+
+	ai_will_do = {
+		factor = 100
+	}
+
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+
+	}
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { }
+
+	completion_reward = {
+		add_stability = 0.15
+		add_war_support = 0.15
+		add_popularity = {
+			ideology = communism
+			popularity = -0.15
 		}
+	}
+}
 
-		bypass = {
-		}
+shared_focus = {
+	id = SAK_Send_National_Guard
+	icon = GFX_Goal_SAK_National_Guard
+	prerequisite = { focus = SAK_Little_fish }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Little_fish
 
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
+	cost = 8
 
-		search_filters = { }
+	ai_will_do = {
+		factor = 100
+	}
 
-		completion_reward = {
-			add_political_power = 25
-			add_stability = 0.025
-			33 = {
-				add_compliance = 10
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
+
+	bypass = {
+		OR = {
+			OST = {
+				exists = no
 			}
-			36 = {
-				add_compliance = 10
-			}
-			swap_ideas = {
-				remove_idea = SAK_Clashes_in_south_ossetia
-				add_idea = SAK_Clashes_in_south_ossetia_two
-			}
+			owns_state = 36
+			owns_state = 33
 		}
 	}
 
-	focus = {
-		id = SAK_public_schools_for_everyone
-		icon = GFX_SAK_schools_for_everyone
-		prerequisite = { focus = SAK_equal_rights_to_ossetians }
-		relative_position_id = SAK_integration_of_south_ossetia
-		x = 0
-		y = 2
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
-		}
+	completion_reward = {
+		load_oob = SAK_ng
+	}
+}
 
-		available = {
-		}
+shared_focus = {
+	id = SAK_Battle_of_tskhinvali
+	icon = GFX_Goal_SAK_Battle_of_tskhinvali
+	prerequisite = { focus = SAK_Send_National_Guard }
+	x = -1
+	y = 1
+	relative_position_id = SAK_Send_National_Guard
 
-		bypass = {
-		}
+	cost = 7
 
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
+	ai_will_do = {
+		factor = 100
+	}
 
-		search_filters = { }
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
 
-		completion_reward = {
-			add_political_power = 25
-			add_stability = 0.025
-			33 = {
-				add_compliance = 10
+	bypass = {
+		OR = {
+			OST = {
+				exists = no
 			}
-			36 = {
-				add_compliance = 10
-			}
-			swap_ideas = {
-				remove_idea = SAK_Clashes_in_south_ossetia_two
-				add_idea = SAK_Clashes_in_south_ossetia_three
-			}
+			owns_state = 36
+			owns_state = 33
 		}
 	}
 
-	focus = {
-		id = SAK_more_autonomy
-		icon = GFX_SAK_more_autonomy
-		prerequisite = { focus = SAK_public_schools_for_everyone }
-		relative_position_id = SAK_integration_of_south_ossetia
-		x = 0
-		y = 3
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
+	completion_reward = {
+		add_timed_idea = {
+			idea = SAK_Battle_of_Tskhinvali
+			days = 21
 		}
+	}
+}
 
-		available = {
-		}
+shared_focus = {
+	id = SAK_Close_Rock_mountain_pass
+	icon = GFX_SAK_Close_Roki_Tunnel
+	prerequisite = { focus = SAK_Send_National_Guard }
+	x = 1
+	y = 1
+	relative_position_id = SAK_Send_National_Guard
 
-		bypass = {
-		}
+	cost = 7
 
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
+	ai_will_do = {
+		factor = 100
+	}
 
-		search_filters = { }
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
+	}
 
-		completion_reward = {
-			add_political_power = -50
-			add_stability = 0.025
-			33 = {
-				add_compliance = 55
+	bypass = {
+		OR = {
+			OST = {
+				exists = no
 			}
-			36 = {
-				add_compliance = 55
-			}
-			remove_ideas = SAK_Clashes_in_south_ossetia_three
+			owns_state = 36
+			owns_state = 33
 		}
 	}
 
-	focus = {
-		id = SAK_Little_fish
-		icon = GFX_Goal_SAK_Little_Fish
-		prerequisite = { focus = SAK_Our_Actions }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Our_Actions
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
-		}
+	completion_reward = {
+		country_event = { id = Georgia.19 }
+	}
+}
 
-		available = {
-		   
-		}
+shared_focus = {
+	id = SAK_negotiate_with_Abkhazia
+	icon = GFX_SAK_Negotiation_with_abkhazian_officials
+	prerequisite = { focus = SAK_Battle_of_tskhinvali }
+	prerequisite = { focus = SAK_Close_Rock_mountain_pass }
+	mutually_exclusive = { focus = SAK_Crackdown_Abkhazians }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Close_Rock_mountain_pass
 
-		bypass = {
-			OR = {
-				OST = {
-					exists = no
-				}
-				owns_state = 36
-				owns_state = 33
-				has_war_with = OST
-			}
-		}
+	cost = 7
 
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			declare_war_on = {
-		 	   target = OST
-		 	   type = annex_everything
-			}
-			news_event = { id = news.15 }
-		}
+	ai_will_do = {
+		factor = 100
 	}
 
-	focus = {
-		id = SAK_Our_eyes_In_Tbilisi
-		icon = GFX_Goal_SAK_Eyes_On_Tbilisi
-		prerequisite = { focus = SAK_Our_Actions }
-		x = 4
-		y = 1
-		relative_position_id = SAK_Our_Actions
-
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-		   
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_ideas = SAK_State_of_emergency
-			set_country_flag = SAK_Emergency
-			News_event = { id = news.2 }
-		}
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
 	}
 
-	focus = {
-		id = SAK_Arrest_Oppositions
-		icon = GFX_Goal_Generic_Arresting
-		prerequisite = { focus = SAK_Our_eyes_In_Tbilisi }
-		x = -1
-		y = 1
-		relative_position_id = SAK_Our_eyes_In_Tbilisi
+	bypass = {
 
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-		   
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_stability = -0.05
-		}
 	}
 
-	focus = {
-		id = SAK_Raid_their_offices
-		icon = GFX_Goal_Generic_Raid
-		prerequisite = { focus = SAK_Our_eyes_In_Tbilisi }
-		x = 1
-		y = 1
-		relative_position_id = SAK_Our_eyes_In_Tbilisi
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
+	completion_reward = {
+		27 = {
+			add_compliance = 30
 		}
-
-		available = {
-   
+		25 = {
+			add_compliance = 30
 		}
-
-		bypass = {
-
+		19 = {
+			add_compliance = 30
 		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_political_power = -75
-			add_stability = -0.1
+		18 = {
+			add_compliance = 30
 		}
+		add_popularity = {
+			ideology = nationalism
+			popularity = -0.1
+		}
+		add_stability = 0.05
+	}
+}
+
+shared_focus = {
+	id = SAK_Crackdown_Abkhazians
+	icon = GFX_SAK_Crackdown_Abkhazia
+	prerequisite = { focus = SAK_Battle_of_tskhinvali }
+	prerequisite = { focus = SAK_Close_Rock_mountain_pass }
+	mutually_exclusive = { focus = SAK_negotiate_with_Abkhazia }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Battle_of_tskhinvali
+
+	cost = 7
+
+	ai_will_do = {
+		factor = 100
 	}
 
-	focus = {
-		id = Sak_Arrest_bandits
-		icon = GFX_Goal_Generic_Arrest_bandits
-		prerequisite = { focus = SAK_Arrest_Oppositions }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Arrest_Oppositions
-
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			remove_ideas = SAK_Mkhedrioni
-		}
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
 	}
 
-	focus = {
-		id = SAK_Fortify_Political_Prisons
-		icon = GFX_SAK_fortify_Prisons
-		prerequisite = { focus = SAK_Raid_their_offices }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Raid_their_offices
+	bypass = {
 
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-		 
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_political_power = 20
-			add_stability = 0.025
-		}
 	}
 
-	focus = {
-		id = SAK_Crackdown_kitovani_national_guard
-		icon = GFX_SAK_crackdown_kitovani_ng
-		prerequisite = { focus = SAK_Fortify_Political_Prisons }
-		prerequisite = { focus = Sak_Arrest_bandits }
-		x = 1
-		y = 1
-		relative_position_id = Sak_Arrest_bandits
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
+	completion_reward = {
+		add_popularity = {
+			ideology = nationalism
+			popularity = 0.1
 		}
-
-		available = {
-		 
+		27 = {
+			if = { limit = { has_resistance = yes } add_resistance = -30 }
+			add_manpower = -50
 		}
-
-		bypass = {
-
+		25 = {
+			if = { limit = { has_resistance = yes } add_resistance = -30 }
+			add_manpower = -50
 		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_manpower = -300
-			add_stability = 0.05
-			add_war_support = -0.05
-			add_political_power = 50
+		19 = {
+			if = { limit = { has_resistance = yes } add_resistance = -30 }
+			add_manpower = -50
 		}
+		18 = {
+			if = { limit = { has_resistance = yes } add_resistance = -30 }
+			add_manpower = -50
+		}
+		add_stability = -0.05
+	}
+}
+
+shared_focus = {
+	id = SAK_Take_Sukhumi
+	icon = GFX_SAK_control_sukhumi
+	prerequisite = { focus = SAK_Crackdown_Abkhazians }
+	x = 0
+	y = 1
+	relative_position_id = SAK_Crackdown_Abkhazians
+
+	cost = 7
+
+	ai_will_do = {
+		factor = 100
 	}
 
-	focus = {
-		id = SAK_Our_National_Speechs
-		icon = GFX_GOAL_GAM_Speec_for_zviadists
-		prerequisite = { focus = SAK_Crackdown_kitovani_national_guard }
-		x = -1
-		y = 1
-		relative_position_id = SAK_Crackdown_kitovani_national_guard
-
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-		
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.15
-		}
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
 	}
 
-	focus = {
-		id = SAK_Interview_with_foreign_journalists
-		icon = GFX_Goal_SAK_Interview_with_journalists
-		prerequisite = { focus = SAK_Crackdown_kitovani_national_guard }
-		x = 1
-		y = 1
-		relative_position_id = SAK_Crackdown_kitovani_national_guard
+	bypass = {
 
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-		
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.05
-			add_war_support = 0.025
-		}
 	}
 
-	focus = {
-		id = SAK_Ban_Communism
-		icon = GFX_Goal_Generic_Decommunization
-		prerequisite = { focus = SAK_Raid_their_offices }
-		x = 2
-		y = 1
-		relative_position_id = SAK_Raid_their_offices
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 8
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
-		}
+	completion_reward = {
+		custom_effect_tooltip = in_dev_focus_tt
+	}
+}
 
-		available = {
-		
-		}
+shared_focus = {
+	id = SAK_Integrate_Abkhazia
+	icon = GFX_SAK_integrate_Sukhumi
+	prerequisite = { focus = SAK_negotiate_with_Abkhazia }
+	x = 0
+	y = 1
+	relative_position_id = SAK_negotiate_with_Abkhazia
 
-		bypass = {
+	cost = 7
 
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_stability = 0.15
-			add_war_support = 0.15
-			add_popularity = {
-				ideology = communism
-				popularity = -0.15
-			}
-		}
+	ai_will_do = {
+		factor = 100
 	}
 
-	focus = {
-		id = SAK_Send_National_Guard
-		icon = GFX_Goal_SAK_National_Guard
-		prerequisite = { focus = SAK_Little_fish }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Little_fish
-
-		cost = 8
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-			OR = {
-				OST = {
-					exists = no
-				}
-				owns_state = 36
-				owns_state = 33
-			}
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			load_oob = SAK_ng
-		}
+	available = {
+		hidden_trigger = { NOT = { has_country_flag = SAK_focus_post_coup } }
 	}
 
-	focus = {
-		id = SAK_Battle_of_tskhinvali
-		icon = GFX_Goal_SAK_Battle_of_tskhinvali
-		prerequisite = { focus = SAK_Send_National_Guard }
-		x = -1
-		y = 1
-		relative_position_id = SAK_Send_National_Guard
+	bypass = {
 
-		cost = 7
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-			OR = {
-				OST = {
-					exists = no
-				}
-				owns_state = 36
-				owns_state = 33
-			}
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_timed_idea = {
-				idea = SAK_Battle_of_Tskhinvali
-				days = 21
-			}
-		}
 	}
 
-	focus = {
-		id = SAK_Close_Rock_mountain_pass
-		icon = GFX_SAK_Close_Roki_Tunnel
-		prerequisite = { focus = SAK_Send_National_Guard }
-		x = 1
-		y = 1
-		relative_position_id = SAK_Send_National_Guard
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
 
-		cost = 7
+	search_filters = { }
 
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-			OR = {
-				OST = {
-					exists = no
-				}
-				owns_state = 36
-				owns_state = 33
-			}
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			country_event = { id = Georgia.19 }
-		}
-	}
-
-	focus = {
-		id = SAK_negotiate_with_Abkhazia
-		icon = GFX_SAK_Negotiation_with_abkhazian_officials
-		prerequisite = { focus = SAK_Battle_of_tskhinvali }
-		prerequisite = { focus = SAK_Close_Rock_mountain_pass }
-		mutually_exclusive = { focus = SAK_Crackdown_Abkhazians }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Close_Rock_mountain_pass
-
-		cost = 7
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			27 = {
-				add_compliance = 30
-			}
-			25 = {
-				add_compliance = 30
-			}
-			19 = {
-				add_compliance = 30
-			}
-			18 = {
-				add_compliance = 30
-			}
-			add_popularity = {
-				ideology = nationalism
-				popularity = -0.1
-			}
-			add_stability = 0.05
-		}
-	}
-
-	focus = {
-		id = SAK_Crackdown_Abkhazians
-		icon = GFX_SAK_Crackdown_Abkhazia
-		prerequisite = { focus = SAK_Battle_of_tskhinvali }
-		prerequisite = { focus = SAK_Close_Rock_mountain_pass }
-		mutually_exclusive = { focus = SAK_negotiate_with_Abkhazia }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Battle_of_tskhinvali
-
-		cost = 7
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_popularity = {
-				ideology = nationalism
-				popularity = 0.1
-			}
-			27 = {
-				if = { limit = { has_resistance = yes } add_resistance = -30 }
-				add_manpower = -50
-			}
-			25 = {
-				if = { limit = { has_resistance = yes } add_resistance = -30 }
-				add_manpower = -50
-			}
-			19 = {
-				if = { limit = { has_resistance = yes } add_resistance = -30 }
-				add_manpower = -50
-			}
-			18 = {
-				if = { limit = { has_resistance = yes } add_resistance = -30 }
-				add_manpower = -50
-			}
-			add_stability = -0.05
-		}
-	}
-
-	focus = {
-		id = SAK_Take_Sukhumi
-		icon = GFX_SAK_control_sukhumi
-		prerequisite = { focus = SAK_Crackdown_Abkhazians }
-		x = 0
-		y = 1
-		relative_position_id = SAK_Crackdown_Abkhazians
-
-		cost = 7
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			custom_effect_tooltip = in_dev_focus_tt
-		}
-	}
-
-	focus = {
-		id = SAK_Integrate_Abkhazia
-		icon = GFX_SAK_integrate_Sukhumi
-		prerequisite = { focus = SAK_negotiate_with_Abkhazia }
-		x = 0
-		y = 1
-		relative_position_id = SAK_negotiate_with_Abkhazia
-
-		cost = 7
-
-		ai_will_do = {
-			factor = 100
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { }
-
-		completion_reward = {
-			add_stability = 0.05
-			add_war_support = -0.075
-		}
+	completion_reward = {
+		add_stability = 0.05
+		add_war_support = -0.075
 	}
 }

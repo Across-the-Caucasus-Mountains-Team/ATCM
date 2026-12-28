@@ -173,7 +173,8 @@ country_event = {
 		}
 		news_event = { id = news.1 }
 		hidden_effect = {
-			load_focus_tree = Independent_Georgia_focus
+			set_country_flag = SAK_focus_independence
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 	#option = {
@@ -214,7 +215,8 @@ country_event = {
 		name = Georgia.12.a
 		add_political_power = -15
 		hidden_effect = {
-			load_focus_tree = Georgia_ethnicity_war
+			set_country_flag = SAK_focus_conflict
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 }
@@ -322,7 +324,10 @@ country_event = {
 		add_to_variable = { SAK_aig_monthly_population = -0.25 }
 		add_to_variable = { SAK_aig_weekly_manpower = -25 }
 		add_to_variable = { SAK_aig_party_popularity_stability_factor = -0.3 }
-		load_focus_tree = Aftermath_of_Coup_Georgia
+		hidden_effect = {
+			set_country_flag = SAK_focus_post_coup
+			mark_focus_tree_layout_dirty = yes
+		}
 	}
 }
 

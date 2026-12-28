@@ -11,10 +11,24 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 900 }
+	continuous_focus_position = { x = 50 y = 1600 }
+
+	shared_focus = SAK_rise_from_the_dead
+	shared_focus = SAK_Our_Actions
+	shared_focus = SAK_Aftermath_of_Coup
+	shared_focus = SAK_status_of_the_army
+	shared_focus = SAK_status_of_the_Economy
+	shared_focus = SAK_Civil_war_is_started
 
 	focus = {
 		id = SAK_gamsakhurdia_speech
+		allow_branch = {
+			NOR = {
+				has_country_flag = SAK_focus_independence
+				has_country_flag = SAK_focus_conflict
+				has_country_flag = SAK_focus_post_coup
+			}
+		}
 		icon = GFX_Goal_SAK_Gamsakhurdia
 		x = 5
 		y = 0

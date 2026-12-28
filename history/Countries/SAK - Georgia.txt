@@ -28,6 +28,9 @@ recruit_character = SAK_Boris_Grigolashvili
 1996.1.1 = {
 	drop_cosmetic_tag = yes
 
+	set_country_flag = SAK_focus_conflict
+	mark_focus_tree_layout_dirty = yes
+
 	unlock_national_focus = SAK_Our_Actions
 	unlock_national_focus = SAK_integration_of_south_ossetia
 	unlock_national_focus = SAK_equal_rights_to_ossetians
@@ -50,10 +53,6 @@ recruit_character = SAK_Boris_Grigolashvili
 	unlock_national_focus = SAK_Crackdown_Abkhazians
 	unlock_national_focus = SAK_Take_Sukhumi
 	unlock_national_focus = SAK_Integrate_Abkhazia
-
-	load_focus_tree = {
-		tree = Georgia_ethnicity_war
-	}
 
 	set_politics = {
 		ruling_party = nationalism
