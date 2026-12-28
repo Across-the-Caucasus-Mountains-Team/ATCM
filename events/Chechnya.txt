@@ -667,9 +667,11 @@ country_event = {
 	picture = GFX_Report_event_CHE_khatab_arrived
 
 	is_triggered_only = yes
+	fire_only_once = yes
 
-	immediate = {
-
+	trigger = {
+		tag = CHE
+		NOT = { has_country_flag = CHE_Khattab_Arrived }
 	}
 
 	option = {

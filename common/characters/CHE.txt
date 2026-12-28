@@ -88,13 +88,13 @@ characters={
 		}
 	}
 	CHE_khatab = {
-		name = "Ibn al-Khattab"
+		name = CHE_khatab
 		portraits = {
 			army = {
 				large="gfx/leaders/CHE/portrait_CHE_khatab.png"
 			}
 		}
-		field_marshal = {
+		corps_commander = {
 			traits = { guerilla_fighter }
 			skill = 3
 			attack_skill = 2
@@ -103,7 +103,7 @@ characters={
 			logistics_skill = 2
 			legacy_id = 1210
 			visible = {
-				has_country_flag = CHE_Khattab_Arrived
+				CHE = { has_country_flag = CHE_Khattab_Arrived }
 			}
 		}
 	}	

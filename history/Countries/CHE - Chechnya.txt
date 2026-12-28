@@ -116,6 +116,8 @@ recruit_character = CHE_abalaev_khadzhievich
 recruit_character = CHE_vakha_arsanov
 recruit_character = CHE_aslambek_abdulkhadzhiev
 recruit_character = CHE_isa_astamirov
+recruit_character = CHE_khatab
+set_country_flag = CHE_khattab_roster_initialized
 
 add_ideas = {
 	limited_conscription
@@ -143,6 +145,7 @@ add_ideas = {
 	unlock_national_focus = CHE_call_for_help
 	unlock_national_focus = CHE_volunteers_from_ukraine
 	unlock_national_focus = CHE_volunteers_from_the_muslim_world
+	set_country_flag = CHE_Khattab_Arrived
 	unlock_national_focus = CHE_use_khattab_influence
 	unlock_national_focus = CHE_guns_for_everyone
 	unlock_national_focus = CHE_quantity_over_quality
