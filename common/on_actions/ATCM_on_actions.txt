@@ -166,6 +166,34 @@ on_actions = {
 
 	on_daily_CHE = {
 		effect = {
+			# Campaigns started before CHE_khatab was recruited in country history.
+			if = {
+				limit = {
+					NOT = { has_country_flag = CHE_khattab_roster_initialized }
+					OR = {
+						has_country_flag = CHE_Khattab_Arrived
+						has_completed_focus = CHE_use_khattab_influence
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = CHE_Khattab_Arrived } }
+					set_country_flag = CHE_Khattab_Arrived
+				}
+				if = {
+					limit = { NOT = { has_character = CHE_khatab } }
+					create_corps_commander = {
+						name = CHE_khatab
+						portrait_path = "gfx/leaders/CHE/portrait_CHE_khatab.png"
+						traits = { guerilla_fighter }
+						skill = 3
+						attack_skill = 2
+						defense_skill = 2
+						planning_skill = 1
+						logistics_skill = 2
+					}
+				}
+				set_country_flag = CHE_khattab_roster_initialized
+			}
 			CHE_iw_daily = yes
 			if = {
 				limit = {
