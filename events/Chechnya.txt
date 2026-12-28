@@ -522,8 +522,9 @@ country_event = {
 		131 = { transfer_state_to = CHI }
 		if = {
 			limit = { CHE_opposition_takes_north = yes }
-			CHI = { add_state_core = 11 }
+			CHI = { add_state_core = 11 add_state_core = 272 }
 			11 = { transfer_state_to = CHI }
+			272 = { transfer_state_to = CHI }
 		}
 	}
 }
@@ -838,12 +839,16 @@ country_event = {
 				factor = 25
 				NOT = {
 					controls_state = 126
+					controls_state = 275
 					controls_state = 125
 					controls_state = 124
 					controls_state = 130
 					controls_state = 127
 					controls_state = 16
+					controls_state = 273
+					controls_state = 274
 					controls_state = 11
+					controls_state = 272
 					controls_state = 20
 					controls_state = 21
 					controls_state = 131

@@ -1,0 +1,28 @@
+state = {
+	id = 274
+	name = "STATE_274"
+	provinces = {
+		1857 2300 2902 3027 5611 6702 6983 7102 7512 7949 9425 10691 10706 10724 10742 10747 10769 10774 10779 10783 10790 10800 10817 15799
+	}
+	resources = { oil = 4 }
+	history = {
+		owner = CHE
+		add_core_of = CHE
+		victory_points = { 6983 3 }
+		victory_points = { 10724 4 }
+		victory_points = { 2902 2 }
+		victory_points = { 10691 3 }
+		victory_points = { 10779 2 }
+		victory_points = { 15799 3 }
+		buildings = {
+			infrastructure = 3
+		}
+		1996.1.1 = {
+			controller = RAS
+		}
+	}
+	manpower = 36000
+	buildings_max_level_factor = 0.500
+	state_category = pastoral
+	local_supplies = 0.000
+}

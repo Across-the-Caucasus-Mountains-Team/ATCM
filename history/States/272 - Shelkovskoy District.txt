@@ -1,0 +1,33 @@
+state = {
+	id = 272
+	name = "STATE_272"
+	provinces = {
+		189 339 378 510 785 1204 1215 1497 1737 1743 1925 2106 2181 2319 2389 2455 2501 2569 2570 2610 2836 2845 3344 3633 3667 3817 3937 4207 4311 4459 4554 4639 4876 4913 5184 5506 5570 6075 6106 6264 6371 6414 6439 6797 6805 6897 6947 7306 7770 7825 7909 8042 8182 8213 8233 8263 8277 8287 8690 8705 8848 8993 9161 9180 9188 9239 9249 9308 9339 9403 9445 9465 10271 10291 10297 10304 10305 10309 10323 10325 10327 10344 10345 10347 10361 10368 10387 10388 10406 10410 10414 10427 10434 10449 10453 10461 10470 10472 10475 10483 10488 10509 10522 10527 10895 12224 13411 15187 15688 15689 15692 15698
+	}
+	resources = { oil = 8 }
+	history = {
+		owner = CHE
+		add_core_of = CHE
+		victory_points = { 10304 2 }
+		victory_points = { 4554 8 }
+		victory_points = { 15688 6 }
+		victory_points = { 10475 4 }
+		victory_points = { 5570 5 }
+		victory_points = { 1497 2 }
+		victory_points = { 1925 2 }
+		victory_points = { 2319 2 }
+		victory_points = { 8233 2 }
+		victory_points = { 10345 2 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+		1996.1.1 = {
+			controller = RAS
+		}
+	}
+	manpower = 81132
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.000
+}

@@ -844,6 +844,7 @@ CHE_opposition_takes_north = {
 	tag = CHE
 	check_variable = { CHE_power_of_opposition_value > 60 }
 	11 = { is_owned_by = CHE }
+	272 = { is_owned_by = CHE }
 }
 
 # Staff overlays: defending army fighting in the sector, enemy in or adjacent to it.
@@ -855,7 +856,10 @@ ATCM_staff_battle_North_Chechnya = {
 			RAS = {
 				any_army_leader = {
 					check_variable = { num_units_defensive_combats > 0 }
-					check_variable = { num_units_in_state@11 > 0 }
+					OR = {
+						check_variable = { num_units_in_state@11 > 0 }
+						check_variable = { num_units_in_state@272 > 0 }
+					}
 				}
 			}
 			CHE = {
@@ -863,11 +867,14 @@ ATCM_staff_battle_North_Chechnya = {
 						divisions_in_state = { state = 3 size > 0 }
 						divisions_in_state = { state = 8 size > 0 }
 						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 272 size > 0 }
 						divisions_in_state = { state = 232 size > 0 }
 						divisions_in_state = { state = 233 size > 0 }
 						divisions_in_state = { state = 234 size > 0 }
 						divisions_in_state = { state = 235 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 131 size > 0 }
 					}
@@ -877,7 +884,10 @@ ATCM_staff_battle_North_Chechnya = {
 			CHE = {
 				any_army_leader = {
 					check_variable = { num_units_defensive_combats > 0 }
-					check_variable = { num_units_in_state@11 > 0 }
+					OR = {
+						check_variable = { num_units_in_state@11 > 0 }
+						check_variable = { num_units_in_state@272 > 0 }
+					}
 				}
 			}
 			RAS = {
@@ -885,11 +895,14 @@ ATCM_staff_battle_North_Chechnya = {
 						divisions_in_state = { state = 3 size > 0 }
 						divisions_in_state = { state = 8 size > 0 }
 						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 272 size > 0 }
 						divisions_in_state = { state = 232 size > 0 }
 						divisions_in_state = { state = 233 size > 0 }
 						divisions_in_state = { state = 234 size > 0 }
 						divisions_in_state = { state = 235 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 131 size > 0 }
 					}
@@ -919,6 +932,7 @@ ATCM_staff_battle_South_Chechnya = {
 						divisions_in_state = { state = 124 size > 0 }
 						divisions_in_state = { state = 125 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 					}
@@ -943,6 +957,7 @@ ATCM_staff_battle_South_Chechnya = {
 						divisions_in_state = { state = 124 size > 0 }
 						divisions_in_state = { state = 125 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 					}
@@ -966,6 +981,8 @@ ATCM_staff_battle_Shalinsky_District = {
 			CHE = {
 				OR = {
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 22 size > 0 }
 						divisions_in_state = { state = 110 size > 0 }
@@ -990,6 +1007,8 @@ ATCM_staff_battle_Shalinsky_District = {
 			RAS = {
 				OR = {
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 22 size > 0 }
 						divisions_in_state = { state = 110 size > 0 }
@@ -1018,6 +1037,7 @@ ATCM_staff_battle_Urus_Martonovsky = {
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 21 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1037,6 +1057,7 @@ ATCM_staff_battle_Urus_Martonovsky = {
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 21 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1061,6 +1082,8 @@ ATCM_staff_battle_Vedensky_District = {
 						divisions_in_state = { state = 246 size > 0 }
 						divisions_in_state = { state = 248 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 124 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
@@ -1080,6 +1103,8 @@ ATCM_staff_battle_Vedensky_District = {
 						divisions_in_state = { state = 246 size > 0 }
 						divisions_in_state = { state = 248 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 124 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
@@ -1098,6 +1123,8 @@ ATCM_staff_battle_Gudemersky_District = {
 					check_variable = { num_units_defensive_combats > 0 }
 					OR = {
 						check_variable = { num_units_in_state@16 > 0 }
+						check_variable = { num_units_in_state@273 > 0 }
+						check_variable = { num_units_in_state@274 > 0 }
 						check_variable = { num_units_in_state@22 > 0 }
 					}
 				}
@@ -1105,12 +1132,15 @@ ATCM_staff_battle_Gudemersky_District = {
 			CHE = {
 				OR = {
 						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 272 size > 0 }
 						divisions_in_state = { state = 235 size > 0 }
 						divisions_in_state = { state = 238 size > 0 }
 						divisions_in_state = { state = 239 size > 0 }
 						divisions_in_state = { state = 245 size > 0 }
 						divisions_in_state = { state = 246 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 22 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
@@ -1126,6 +1156,8 @@ ATCM_staff_battle_Gudemersky_District = {
 					check_variable = { num_units_defensive_combats > 0 }
 					OR = {
 						check_variable = { num_units_in_state@16 > 0 }
+						check_variable = { num_units_in_state@273 > 0 }
+						check_variable = { num_units_in_state@274 > 0 }
 						check_variable = { num_units_in_state@22 > 0 }
 					}
 				}
@@ -1133,12 +1165,15 @@ ATCM_staff_battle_Gudemersky_District = {
 			RAS = {
 				OR = {
 						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 272 size > 0 }
 						divisions_in_state = { state = 235 size > 0 }
 						divisions_in_state = { state = 238 size > 0 }
 						divisions_in_state = { state = 239 size > 0 }
 						divisions_in_state = { state = 245 size > 0 }
 						divisions_in_state = { state = 246 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 22 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
@@ -1168,6 +1203,8 @@ ATCM_staff_battle_Grozny = {
 			CHE = {
 				OR = {
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 21 size > 0 }
 						divisions_in_state = { state = 110 size > 0 }
@@ -1194,6 +1231,8 @@ ATCM_staff_battle_Grozny = {
 			RAS = {
 				OR = {
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 21 size > 0 }
 						divisions_in_state = { state = 110 size > 0 }
@@ -1224,12 +1263,16 @@ ATCM_staff_battle_Groznensky_District = {
 				OR = {
 						divisions_in_state = { state = 3 size > 0 }
 						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 272 size > 0 }
 						divisions_in_state = { state = 14 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 17 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 21 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 131 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1250,12 +1293,16 @@ ATCM_staff_battle_Groznensky_District = {
 				OR = {
 						divisions_in_state = { state = 3 size > 0 }
 						divisions_in_state = { state = 11 size > 0 }
+						divisions_in_state = { state = 272 size > 0 }
 						divisions_in_state = { state = 14 size > 0 }
 						divisions_in_state = { state = 16 size > 0 }
+						divisions_in_state = { state = 273 size > 0 }
+						divisions_in_state = { state = 274 size > 0 }
 						divisions_in_state = { state = 17 size > 0 }
 						divisions_in_state = { state = 20 size > 0 }
 						divisions_in_state = { state = 21 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 131 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1271,7 +1318,10 @@ ATCM_staff_battle_Achoi_Martanovsky = {
 			RAS = {
 				any_army_leader = {
 					check_variable = { num_units_defensive_combats > 0 }
-					check_variable = { num_units_in_state@126 > 0 }
+					OR = {
+						check_variable = { num_units_in_state@126 > 0 }
+						check_variable = { num_units_in_state@275 > 0 }
+					}
 				}
 			}
 			CHE = {
@@ -1279,6 +1329,7 @@ ATCM_staff_battle_Achoi_Martanovsky = {
 						divisions_in_state = { state = 17 size > 0 }
 						divisions_in_state = { state = 125 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1289,7 +1340,10 @@ ATCM_staff_battle_Achoi_Martanovsky = {
 			CHE = {
 				any_army_leader = {
 					check_variable = { num_units_defensive_combats > 0 }
-					check_variable = { num_units_in_state@126 > 0 }
+					OR = {
+						check_variable = { num_units_in_state@126 > 0 }
+						check_variable = { num_units_in_state@275 > 0 }
+					}
 				}
 			}
 			RAS = {
@@ -1297,6 +1351,7 @@ ATCM_staff_battle_Achoi_Martanovsky = {
 						divisions_in_state = { state = 17 size > 0 }
 						divisions_in_state = { state = 125 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 128 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1320,6 +1375,7 @@ ATCM_staff_battle_Shatoisky_District = {
 						divisions_in_state = { state = 124 size > 0 }
 						divisions_in_state = { state = 125 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }
@@ -1339,6 +1395,7 @@ ATCM_staff_battle_Shatoisky_District = {
 						divisions_in_state = { state = 124 size > 0 }
 						divisions_in_state = { state = 125 size > 0 }
 						divisions_in_state = { state = 126 size > 0 }
+						divisions_in_state = { state = 275 size > 0 }
 						divisions_in_state = { state = 127 size > 0 }
 						divisions_in_state = { state = 130 size > 0 }
 						divisions_in_state = { state = 132 size > 0 }

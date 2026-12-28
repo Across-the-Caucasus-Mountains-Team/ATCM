@@ -452,6 +452,9 @@ focus_tree = {
 			11 = {
 				add_dynamic_modifier = { modifier = RAS_road_to_grozny scope = RAS days = 20 }
 			}
+			272 = {
+				add_dynamic_modifier = { modifier = RAS_road_to_grozny scope = RAS days = 20 }
+			}
 		}
 	}
 
@@ -493,6 +496,9 @@ focus_tree = {
 			126 = {
 				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
 			}
+			275 = {
+				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
+			}
 			132 = {
 				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
 			}
@@ -500,6 +506,12 @@ focus_tree = {
 				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
 			}
 			16 = {
+				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
+			}
+			273 = {
+				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
+			}
+			274 = {
 				add_dynamic_modifier = { modifier = RAS_road_to_south_chechnya scope = RAS days = 20 }
 			}
 			unlock_decision_tooltip = RAS_improve_logistic
@@ -523,6 +535,8 @@ focus_tree = {
 
 		available = {
 			has_full_control_of_state = 16
+			has_full_control_of_state = 273
+			has_full_control_of_state = 274
 			has_full_control_of_state = 133
 			has_full_control_of_state = 132
 			date > 1995.01.02
@@ -4297,6 +4311,12 @@ focus_tree = {
 						damage = 1
 					}
 				}
+				272 = {
+					damage_building = {
+						type = infrastructure
+						damage = 1
+					}
+				}
 				125 = {
 					damage_building = {
 						type = infrastructure
@@ -4383,6 +4403,12 @@ focus_tree = {
 							21 = { is_fully_controlled_by = CHE }
 						}
 						11 = {
+							teleport_armies = {
+								limit = { tag = CHE is_ai = yes }
+								to_state = 21
+							}
+						}
+						272 = {
 							teleport_armies = {
 								limit = { tag = CHE is_ai = yes }
 								to_state = 21
@@ -4545,6 +4571,9 @@ focus_tree = {
 					add_dynamic_modifier = { modifier = RAS_road_to_grozny scope = RAS days = 20 }
 				}
 				11 = {
+					add_dynamic_modifier = { modifier = RAS_road_to_grozny scope = RAS days = 20 }
+				}
+				272 = {
 					add_dynamic_modifier = { modifier = RAS_road_to_grozny scope = RAS days = 20 }
 				}
 				131 = {

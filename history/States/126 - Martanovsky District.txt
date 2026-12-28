@@ -1,35 +1,30 @@
-state={
-	id=126
-	name="STATE_126"
-
-	history={
-	    owner = CHE
+state = {
+	id = 126
+	name = "STATE_126"
+	provinces = {
+		182 639 829 1377 2801 3239 3268 3300 3429 3571 4017 4048 4160 4182 4326 4428 4453 4455 5190 5674 6457 6634 6920 6940 7051 7427 7576 7760 7984 8346 8645 9028 9165 9407 10644 10679 10726 10738 10755 10759 10773 10788 10802 10805 10814 10816
+	}
+	history = {
+		owner = CHE
 		add_core_of = CHE
-		victory_points = { 7336 8 }
 		victory_points = { 829 7 }
-		victory_points = { 8098 6 }
 		victory_points = { 6457 5 }
 		victory_points = { 9165 15 }
 		victory_points = { 4182 5 }
 		victory_points = { 6940 5 }
 		victory_points = { 639 5 }
 		victory_points = { 3300 5 }
-
-	    buildings = {
-	    	infrastructure = 3
-	    	industrial_complex = 1
-	    }
+		victory_points = { 4160 3 }
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
 		1996.1.1 = {
 			controller = RAS
 		}
-		victory_points = { 4160 3 }
 	}
-
-	provinces={
-		182 639 829 1377 3239 3429 3571 4017 4182 4428 4453 5190 5674 6457 6634 6891 6920 6940 7051 7336 7427 7576 7760 7984 8098 8346 8645 9028 9165 9407 10605 10613 10643 10644 10648 10679 10726 10738 10755 10759 10773 10788 10802 10805 10814 10816 4455 4326 4160 4048 3300 3268 2801
-	}
-	manpower=124793
-	buildings_max_level_factor=1.000
-	state_category=large_town
-	local_supplies=0.000
+	manpower = 99793
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.000
 }

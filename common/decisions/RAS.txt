@@ -724,9 +724,13 @@ RAS_first_chechen_war_decision = {
 				NOT = { controls_state = 20 }
 				NOT = { controls_state = 21 }
 				NOT = { controls_state = 11 }
+				NOT = { controls_state = 272 }
 				NOT = { controls_state = 128 }
 				NOT = { controls_state = 16 }
+				NOT = { controls_state = 273 }
+				NOT = { controls_state = 274 }
 				NOT = { controls_state = 126 }
+				NOT = { controls_state = 275 }
 				NOT = { controls_state = 125 }
 				NOT = { controls_state = 124 }
 				NOT = { controls_state = 127 }
@@ -759,9 +763,13 @@ RAS_first_chechen_war_decision = {
 				state = 21
 				state = 128
 				state = 11
+				state = 272
 				state = 16
+				state = 273
+				state = 274
 				state = 22
 				state = 126
+				state = 275
 				state = 127
 				state = 125
 				state = 124
@@ -1290,6 +1298,7 @@ RAS_first_chechen_war_decision = {
 		available = {		
 			has_global_flag = FirstChechenWar
 			controls_state = 11
+			controls_state = 272
 		}
 		
 		visible = {
@@ -1302,6 +1311,9 @@ RAS_first_chechen_war_decision = {
 			11 = {
 				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
 			}
+			272 = {
+				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
+			}
 		}
 
 		ai_will_do = {
@@ -1311,6 +1323,7 @@ RAS_first_chechen_war_decision = {
 		highlight_states = {
 			highlight_state_targets = {
 				state = 11
+				state = 272
 			}
 			highlight_color_while_active = 3
 			highlight_color_before_active = 2
@@ -1440,6 +1453,8 @@ RAS_first_chechen_war_decision = {
 		available = {		
 			has_global_flag = FirstChechenWar
 			controls_state = 16
+			controls_state = 273
+			controls_state = 274
 		}
 		
 		visible = {
@@ -1452,6 +1467,12 @@ RAS_first_chechen_war_decision = {
 			16 = {
 				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
 			}
+			273 = {
+				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
+			}
+			274 = {
+				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
+			}
 		}
 
 		ai_will_do = {
@@ -1461,6 +1482,8 @@ RAS_first_chechen_war_decision = {
 		highlight_states = {
 			highlight_state_targets = {
 				state = 16
+				state = 273
+				state = 274
 			}
 			highlight_color_while_active = 3
 			highlight_color_before_active = 2
@@ -1548,6 +1571,7 @@ RAS_first_chechen_war_decision = {
 		available = {		
 			has_global_flag = FirstChechenWar
 			controls_state = 126
+			controls_state = 275
 		}
 		
 		visible = {
@@ -1560,6 +1584,9 @@ RAS_first_chechen_war_decision = {
 			126 = {
 				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
 			}
+			275 = {
+				remove_dynamic_modifier = { modifier = CHE_chechen_insurgency }
+			}
 		}
 
 		ai_will_do = {
@@ -1569,6 +1596,7 @@ RAS_first_chechen_war_decision = {
 		highlight_states = {
 			highlight_state_targets = {
 				state = 126
+				state = 275
 			}
 			highlight_color_while_active = 3
 			highlight_color_before_active = 2

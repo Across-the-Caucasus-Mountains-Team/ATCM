@@ -1,0 +1,23 @@
+state = {
+	id = 275
+	name = "STATE_275"
+	provinces = {
+		6891 7336 8098 10605 10613 10643 10648
+	}
+	history = {
+		owner = CHE
+		add_core_of = CHE
+		victory_points = { 7336 8 }
+		victory_points = { 8098 6 }
+		buildings = {
+			infrastructure = 3
+		}
+		1996.1.1 = {
+			controller = RAS
+		}
+	}
+	manpower = 25000
+	buildings_max_level_factor = 1.000
+	state_category = pastoral
+	local_supplies = 0.000
+}

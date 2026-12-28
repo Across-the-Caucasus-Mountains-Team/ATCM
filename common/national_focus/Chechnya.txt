@@ -2093,13 +2093,25 @@ completion_reward = {
 				11 = {
 					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
 				}
+				272 = {
+					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
+				}
 				131 = {
 					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
 				}
 				126 = {
 					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
 				}
+				275 = {
+					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
+				}
 				16 = {
+					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
+				}
+				273 = {
+					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
+				}
+				274 = {
 					add_dynamic_modifier = { modifier = CHE_chechen_insurgency scope = RAS }
 				}
 				132 = {
@@ -3130,12 +3142,16 @@ completion_reward = {
 				}
 				AND = {
 					controls_state = 126
+					controls_state = 275
 					controls_state = 125
 					controls_state = 124
 					controls_state = 130
 					controls_state = 127
 					controls_state = 16
+					controls_state = 273
+					controls_state = 274
 					controls_state = 11
+					controls_state = 272
 					controls_state = 20
 					controls_state = 21
 					controls_state = 131
@@ -3531,6 +3547,9 @@ completion_reward = {
 			126 = {
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
+			275 = {
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
+			}
 			128 = {
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
@@ -3577,6 +3596,12 @@ completion_reward = {
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			16 = {
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
+			}
+			273 = {
+				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
+			}
+			274 = {
 				add_dynamic_modifier = { modifier = CHE_planned_counterattack scope = CHE days = 30 }
 			}
 			133 = {
@@ -5633,6 +5658,8 @@ completion_reward = {
 					}
 					instant_build = yes
 				}
+			}
+			273 = {
 				add_building_construction = {
 					type = bunker
 					level = 2

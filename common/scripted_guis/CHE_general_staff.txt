@@ -457,6 +457,9 @@ scripted_gui = {
 					11 = {
 						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
 					}
+					272 = {
+						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
+					}
 					set_country_flag = General_Staff_attack_started
 					country_event = {
 						id = general_staff.1
@@ -577,6 +580,12 @@ scripted_gui = {
 					16 = {
 						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
 					}
+					273 = {
+						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
+					}
+					274 = {
+						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
+					}
 					set_country_flag = General_Staff_attack_started
 					country_event = {
 						id = general_staff.1
@@ -593,6 +602,9 @@ scripted_gui = {
 					}
 					add_command_power = -15
 					126 = {
+						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
+					}
+					275 = {
 						add_dynamic_modifier = { modifier = general_staff_attack_modifier scope = CHE days = 30 }
 					}
 					set_country_flag = General_Staff_attack_started
@@ -658,6 +670,9 @@ scripted_gui = {
 					11 = {
 						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
 					}
+					272 = {
+						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
+					}
 					set_country_flag = General_Staff_defence_started
 					country_event = {
 						id = general_staff.2
@@ -779,6 +794,12 @@ scripted_gui = {
 					16 = {
 						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
 					}
+					273 = {
+						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
+					}
+					274 = {
+						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
+					}
 					set_country_flag = General_Staff_defence_started
 					country_event = {
 						id = general_staff.2
@@ -795,6 +816,9 @@ scripted_gui = {
 					}
 					add_command_power = -15
 					126 = {
+						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
+					}
+					275 = {
 						add_dynamic_modifier = { modifier = general_staff_defense_modifier scope = CHE days = 30 }
 					}
 					set_country_flag = General_Staff_defence_started
@@ -860,6 +884,9 @@ scripted_gui = {
 					11 = {
 						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
 					}
+					272 = {
+						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
+					}
 					set_country_flag = General_Staff_strengthen_defense_started
 					country_event = {
 						id = general_staff.3
@@ -981,6 +1008,12 @@ scripted_gui = {
 					16 = {
 						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
 					}
+					273 = {
+						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
+					}
+					274 = {
+						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
+					}
 					set_country_flag = General_Staff_strengthen_defense_started
 					country_event = {
 						id = general_staff.3
@@ -997,6 +1030,9 @@ scripted_gui = {
 					}
 					add_command_power = -15
 					126 = {
+						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
+					}
+					275 = {
 						add_dynamic_modifier = { modifier = general_staff_strengthen_defense_modifier scope = CHE days = 30 }
 					}
 					set_country_flag = General_Staff_strengthen_defense_started
@@ -1062,6 +1098,9 @@ scripted_gui = {
 					11 = {
 						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
 					}
+					272 = {
+						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
+					}
 					set_country_flag = General_Staff_disrupt_logistics_started
 					country_event = {
 						id = general_staff.4
@@ -1183,6 +1222,12 @@ scripted_gui = {
 					16 = {
 						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
 					}
+					273 = {
+						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
+					}
+					274 = {
+						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
+					}
 					set_country_flag = General_Staff_disrupt_logistics_started
 					country_event = {
 						id = general_staff.4
@@ -1198,6 +1243,9 @@ scripted_gui = {
 						}
 					}
 					126 = {
+						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
+					}
+					275 = {
 						add_dynamic_modifier = { modifier = general_staff_enemy_disrupt_logistics_modifier scope = RAS days = 30 }
 					}
 					add_command_power = -15

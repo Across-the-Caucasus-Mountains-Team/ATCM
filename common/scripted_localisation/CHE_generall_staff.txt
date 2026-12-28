@@ -3,8 +3,9 @@ defined_text = {
 
 	text = {
 		trigger = {
-			11 = {
-				is_fully_controlled_by = CHE
+			AND = {
+				11 = { is_fully_controlled_by = CHE }
+				272 = { is_fully_controlled_by = CHE }
 			}
 		}
 		localization_key = "GFX_North_Chechnya_State"
@@ -13,8 +14,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				11 = {
-					is_fully_controlled_by = CHE
+				AND = {
+					11 = { is_fully_controlled_by = CHE }
+					272 = { is_fully_controlled_by = CHE }
 				}
 			}
 		}
@@ -129,8 +131,10 @@ defined_text = {
 
 	text = {
 		trigger = {
-			16 = {
-				is_fully_controlled_by = CHE
+			AND = {
+				16 = { is_fully_controlled_by = CHE }
+				273 = { is_fully_controlled_by = CHE }
+				274 = { is_fully_controlled_by = CHE }
 			}
 		}
 		localization_key = "GFX_Gudemersky_District_State"
@@ -139,8 +143,10 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				16 = {
-					is_fully_controlled_by = CHE
+				AND = {
+					16 = { is_fully_controlled_by = CHE }
+					273 = { is_fully_controlled_by = CHE }
+					274 = { is_fully_controlled_by = CHE }
 				}
 			}
 		}
@@ -201,8 +207,9 @@ defined_text = {
 
 	text = {
 		trigger = {
-			126 = {
-				is_fully_controlled_by = CHE
+			AND = {
+				126 = { is_fully_controlled_by = CHE }
+				275 = { is_fully_controlled_by = CHE }
 			}
 		}
 		localization_key = "GFX_Achoi_Martanovsky_State"
@@ -211,8 +218,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				126 = {
-					is_fully_controlled_by = CHE
+				AND = {
+					126 = { is_fully_controlled_by = CHE }
+					275 = { is_fully_controlled_by = CHE }
 				}
 			}
 		}
@@ -251,8 +259,9 @@ defined_text = {
 
 	text = {
 		trigger = {
-			11 = {
-				is_fully_controlled_by = CHE
+			AND = {
+				11 = { is_fully_controlled_by = CHE }
+				272 = { is_fully_controlled_by = CHE }
 			}
 		}
 		localization_key = "GFX_CHE_Chechen_General_Staff_Button"
@@ -261,8 +270,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				11 = {
-					is_fully_controlled_by = CHE
+				AND = {
+					11 = { is_fully_controlled_by = CHE }
+					272 = { is_fully_controlled_by = CHE }
 				}
 			}
 		}
@@ -401,8 +411,10 @@ defined_text = {
 
 	text = {
 		trigger = {
-			16 = {
-				is_fully_controlled_by = CHE
+			AND = {
+				16 = { is_fully_controlled_by = CHE }
+				273 = { is_fully_controlled_by = CHE }
+				274 = { is_fully_controlled_by = CHE }
 			}
 		}
 		localization_key = "GFX_CHE_Chechen_General_Staff_Button"
@@ -411,8 +423,10 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				16 = {
-					is_fully_controlled_by = CHE
+				AND = {
+					16 = { is_fully_controlled_by = CHE }
+					273 = { is_fully_controlled_by = CHE }
+					274 = { is_fully_controlled_by = CHE }
 				}
 			}
 		}
@@ -449,8 +463,9 @@ defined_text = {
 
 	text = {
 		trigger = {
-			126 = {
-				is_fully_controlled_by = CHE
+			AND = {
+				126 = { is_fully_controlled_by = CHE }
+				275 = { is_fully_controlled_by = CHE }
 			}
 		}
 		localization_key = "GFX_CHE_Chechen_General_Staff_Button"
@@ -459,8 +474,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = {
-				126 = {
-					is_fully_controlled_by = CHE
+				AND = {
+					126 = { is_fully_controlled_by = CHE }
+					275 = { is_fully_controlled_by = CHE }
 				}
 			}
 		}
