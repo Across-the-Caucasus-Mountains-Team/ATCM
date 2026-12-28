@@ -2035,3 +2035,154 @@ country_event = {
 		}
 	}
 }
+
+#Седьмой сьезд депутатов 
+country_event = {
+	id = russia.97
+	title = russia.97.t
+	desc = russia.97.d
+	picture = GFX_Report_event_the_seventh_congress_of_deputies
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.97.a
+		hidden_effect = {
+			country_event = {
+				id = russia.98
+				days = 8
+			}
+		}
+	}
+}
+
+#Седьмой сьезд депутатов 2
+country_event = {
+	id = russia.98
+	title = russia.98.t
+	desc = russia.98.d
+	picture = GFX_Report_event_the_seventh_congress_of_deputies
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.98.a
+		hidden_effect = {
+			country_event = {
+				id = russia.99
+				days = 4
+			}
+		}		
+	}
+	option = {
+		name = russia.98.b
+		hidden_effect = {
+			country_event = {
+				id = russia.100
+				days = 4
+			}
+		}		
+	}	
+}
+
+#Седьмой сьезд депутатов компромисс
+country_event = {
+	id = russia.99
+	title = russia.99.t
+	desc = russia.99.d
+	picture = GFX_Report_event_viktor_chernomyrdin_picture
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.99.a
+		complete_national_focus = RAS_resignation_of_gaidar
+	}
+}
+
+#Гайдар оставлен
+country_event = {
+	id = russia.100
+	title = russia.100.t
+	desc = russia.100.d
+	picture = GFX_Report_event_gaidar_picture
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.100.a
+		complete_national_focus = RAS_leave_gaidar
+	}
+}
+
+#Восьмой сьезд народных депутатов
+country_event = {
+	id = russia.101
+	title = russia.101.t
+	desc = russia.101.d
+	picture = GFX_Report_event_the_seventh_congress_of_deputies
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.101.a
+		
+	}
+}
+
+#Телевизионное обращение Ельцина
+country_event = {
+	id = russia.102
+	title = russia.102.t
+	desc = russia.102.d
+	picture = GFX_Report_event_eltsin_television_appeal_march_1992
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.102.a
+		hidden_effect = {
+			country_event = {
+				id = russia.103
+				days = 3
+			}			
+		}
+	}
+}
+
+#Решение конституционного суда
+country_event = {
+	id = russia.103
+	title = russia.103.t
+	desc = russia.103.d
+	picture = GFX_Report_event_the_seventh_congress_of_deputies
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.103.a
+		hidden_effect = {
+			country_event = {
+				id = russia.104
+				days = 5
+			}			
+		}
+	}
+}
+
+#Попытка импичмента
+country_event = {
+	id = russia.104
+	title = russia.104.t
+	desc = russia.104.d
+	picture = GFX_Report_event_the_seventh_congress_of_deputies
+
+	is_triggered_only = yes
+
+	option = {
+		name = russia.104.a
+		
+	}
+}
+
+
