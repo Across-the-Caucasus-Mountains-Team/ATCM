@@ -132,6 +132,8 @@ SAK_State_emergency_category = {
 		available = {
 			tag = SAK
 			has_completed_focus = Sak_Arrest_bandits
+			has_character = SAK_Jaba_Ioseliani
+			NOT = { has_country_flag = SAK_ioseliani_detained }
 		}
 
 		visible = {
@@ -141,7 +143,8 @@ SAK_State_emergency_category = {
 		fire_only_once = yes
 		cost = 100
 
-		complete_effect = {	
+		complete_effect = {
+			country_event = Georgia.17
 		}
 
 		ai_will_do = {

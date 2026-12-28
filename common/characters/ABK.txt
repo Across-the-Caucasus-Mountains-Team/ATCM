@@ -15,7 +15,7 @@ characters={
 	}
 
 	ABK_shamil_basayev = {
-		name = "Shamil Basayev"
+		name = ABK_shamil_basayev
 		portraits = {
 			army = {
 				large="gfx/leaders/CHE/portrait_CHE_Shamil_Basayev.png"
@@ -23,15 +23,16 @@ characters={
 		}
 		corps_commander = {
 			traits = { infantry_leader }
-			skill = 3
+			skill = 2
 			attack_skill = 3
-			defense_skill = 3
+			defense_skill = 2
 			planning_skill = 1
 			logistics_skill = 1
 			legacy_id = 1215
 			visible = {
 				CHE = {
 					has_country_flag = BasayevInAbkhazia
+					NOT = { has_country_flag = SmailBasayevKilled }
 				}
 			}
 		}

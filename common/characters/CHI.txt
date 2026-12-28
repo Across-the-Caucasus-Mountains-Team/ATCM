@@ -16,19 +16,19 @@ characters={
 	}
 	
 	CHI_Ruslan_Labazanov = {
-		name = "Ruslan Labazanov"
+		name = CHI_Ruslan_Labazanov
 		portraits = {
 			army = {
 				large="gfx/leaders/CHI/portrait_chi_Ruslan_Khamidovich.png"
 			}
 		}
 		field_marshal = {
-			traits = { guerilla_fighter superior_tactician urban_assault_specialist }
-			skill = 3
-			attack_skill = 4
+			traits = { trickster }
+			skill = 2
+			attack_skill = 3
 			defense_skill = 2
-			planning_skill = 2
-			logistics_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
 			legacy_id = 1204
 		}
 	}

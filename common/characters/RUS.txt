@@ -43,25 +43,25 @@ characters={
 		}
 	}	
 	RAS_Filipp_Denisovich_Bobkov = {
-		name = "Filipp Denisovich Bobkov"
+		name = RAS_Filipp_Denisovich_Bobkov
 		portraits = {
 			army = {
 				large="gfx/leaders/RUS/portrait_RAS_Filipp_Denisovich_Bobkov.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 3
-			attack_skill = 4
-			defense_skill = 3
-			planning_skill = 1
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
 			logistics_skill = 2
 			legacy_id = 1205
 		}
 	}
 	
 	RAS_Pavel_Grachev = {
-		name = "Pavel Grachev"
+		name = RAS_Pavel_Grachev
 		portraits = {
 			army = {
 				large="gfx/leaders/RUS/portrait_RAS_Pavel_Grachev.png"
@@ -70,12 +70,12 @@ characters={
 		}
 		
 		field_marshal = { 
-			traits = { defensive_doctrine thorough_planner }
+			traits = { commando paratrooper career_officer }
 			skill = 4
 			attack_skill = 4
-			defense_skill = 4
+			defense_skill = 3
 			planning_skill = 3
-			logistics_skill = 4
+			logistics_skill = 3
 		}
 		
 		advisor = {
@@ -96,53 +96,53 @@ characters={
 	}
 	
 	RAS_Igor_Rodionov = {
-		name = "Igor Rodionov"
+		name = RAS_Igor_Rodionov
 		portraits = {
 			army = {
 				large="gfx/leaders/RUS/portrait_RAS_Igor_Rodionov.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
+			traits = { organizer skilled_staffer }
 			skill = 4
-			attack_skill = 5
+			attack_skill = 4
 			defense_skill = 3
-			planning_skill = 3
-			logistics_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
 			legacy_id = 1216
 		}
 	}
 	
 	RAS_Valentin_Korabelnikov = {
-		name = "Valentin Korabelnikov"
+		name = RAS_Valentin_Korabelnikov
 		portraits = {
 			army = {
 				large="gfx/leaders/RUS/portrait_RAS_Valentin_Korabelnikov.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
+			traits = { trickster career_officer }
 			skill = 3
-			attack_skill = 3
+			attack_skill = 2
 			defense_skill = 2
-			planning_skill = 3
+			planning_skill = 4
 			logistics_skill = 2
 			legacy_id = 1217
 		}
 	}
 	
 	RAS_Anatoly_Kvashnin = {
-		name = "Anatoly Kvashnin"
+		name = RAS_Anatoly_Kvashnin
 		portraits = {
 			army = {
 				large="gfx/leaders/RUS/portrait_RAS_Anatoly_Kvashnin.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 4
-			attack_skill = 4
-			defense_skill = 3
+			traits = { armor_officer organizer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
 			planning_skill = 3
 			logistics_skill = 2
 			legacy_id = 1218
@@ -150,19 +150,19 @@ characters={
 	}
 	
 	RAS_Vadim_Bakatin = {
-		name = "Vadim Bakatin"
+		name = RAS_Vadim_Bakatin
 		portraits = {
 			army = {
 				large="gfx/leaders/RUS/portrait_RAS_Vadim_Bakatin.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 2
-			attack_skill = 2
-			defense_skill = 2
+			traits = { politically_connected }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
 			planning_skill = 1
-			logistics_skill = 2
+			logistics_skill = 1
 			legacy_id = 1219
 		}
 	}

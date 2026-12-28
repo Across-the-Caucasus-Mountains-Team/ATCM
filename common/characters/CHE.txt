@@ -30,7 +30,7 @@ characters={
 	}
 
 	CHE_Zelimkhan_Yandarbiev={ #Leader after Dydayev's dead
-		name="Zelimkhan Yandarbiev"
+		name=CHE_Zelimkhan_Yandarbiev
 		portraits={
 			civilian={
 				large="gfx/leaders/CHE/portrait_CHE_Zelimkhan_Yandarbiev.png"
@@ -56,9 +56,9 @@ characters={
 	}
 
 	CHE_aslan_maskhadov = {
-		name = "Aslan Maskhadov"
+		name = CHE_aslan_maskhadov
 		portraits = {
-			army = {
+			civilian = {
 				large="gfx/leaders/CHE/portrait_CHE_aslan_maskhadov.png"
 			}
 			army = {
@@ -72,17 +72,22 @@ characters={
 			id=-1
 		}
 		field_marshal = {
-			traits = { guerilla_fighter superior_tactician urban_assault_specialist }
+			traits = { trickster guerilla_fighter urban_assault_specialist }
 			skill = 4
 			attack_skill = 3
-			defense_skill = 5
+			defense_skill = 4
 			planning_skill = 4
-			logistics_skill = 4
+			logistics_skill = 2
 			legacy_id = 1203
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
-					has_country_flag = AslanMaskhadovKilled
+				CHE = {
+					OR = {
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						has_country_flag = AslanMaskhadovKilled
+					}
 				}
 			}
 		}
@@ -95,11 +100,11 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { guerilla_fighter }
+			traits = { trickster guerilla_fighter }
 			skill = 3
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 1
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
 			logistics_skill = 2
 			legacy_id = 1210
 			visible = {
@@ -124,7 +129,7 @@ characters={
 	}
 
 	CHE_shamil_basayev = {
-		name = "Shamil Basayev"
+		name = CHE_shamil_basayev
 		portraits = {
 			army = {
 				large="gfx/leaders/CHE/portrait_CHE_Shamil_Basayev.png"
@@ -138,28 +143,33 @@ characters={
 			id=-1
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 3
+			traits = { infantry_leader }
+			skill = 2
 			attack_skill = 3
-			defense_skill = 3
+			defense_skill = 2
 			planning_skill = 1
 			logistics_skill = 1
 			legacy_id = 1201
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
+				CHE = {
 					OR = {
-						has_country_flag = SmailBasayevKilled
-						has_country_flag = BasayevInAbkhazia
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						OR = {
+							has_country_flag = SmailBasayevKilled
+							has_country_flag = BasayevInAbkhazia
+							country_exists = ISC
+						}
 					}
 				}
-
 			}
 		}
 	}
 
 	ISC_shamil_basayev = {
-		name = "Shamil Basayev"
+		name = ISC_shamil_basayev
 		portraits = {
 			army = {
 				large="gfx/leaders/CHE/portrait_CHE_Shamil_Basayev.png"
@@ -173,69 +183,81 @@ characters={
 			id=-1
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
+			traits = { infantry_leader trickster }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
-			planning_skill = 1
-			logistics_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
 			legacy_id = 1211
-			#visible = {
-
-			#}
+			visible = {
+				NOT = { CHE = { has_country_flag = SmailBasayevKilled } }
+				NOT = { CHE = { has_country_flag = BasayevInAbkhazia } }
+			}
 		}
 	}
 	
 	CHE_ruslan_gelayev = {
-		name = "Ruslan Gelayev"
+		name = CHE_ruslan_gelayev
 		portraits = {
 			army = {
 				large="gfx/leaders/CHE/portrait_CHE_Ruslan_Gelayev.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 4
+			traits = { trait_mountaineer commando }
+			skill = 3
 			attack_skill = 3
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
 			legacy_id = 1200
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
-					has_country_flag = RuslavGelayevKilled
+				CHE = {
+					OR = {
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						has_country_flag = RuslavGelayevKilled
+					}
+					NOT = { has_country_flag = CHE_GelayevInGeorgia }
 				}
 			}
 		}
 	}
 
 	CHE_abalaev_khadzhievich = {
-		name = "Abalaev Khadzhievich"
+		name = CHE_abalaev_khadzhievich
 		portraits = {
 			army = {
 				large="gfx/leaders/CHE/portrait_CHE_Abalaev_Khadzhievich.png"
 			}
 		}
 		corps_commander = {
-			traits = { infantry_leader }
-			skill = 3
-			attack_skill = 3
+			traits = { hill_fighter }
+			skill = 2
+			attack_skill = 2
 			defense_skill = 3
-			planning_skill = 2
-			logistics_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
 			legacy_id = 1202
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
-					has_country_flag = AbalaevKhadzhivelichkilled
+				CHE = {
+					OR = {
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						has_country_flag = AbalaevKhadzhivelichkilled
+					}
 				}
 			}
 		}
 	}
 
 	CHE_vakha_arsanov = {
-		name = "Vakha Arsanov"
+		name = CHE_vakha_arsanov
 		portraits = {
 			army = {
 				large="GFX_CHE_vakha_arsanov_portrait"
@@ -243,64 +265,79 @@ characters={
 		}
 		corps_commander = {
 			traits = { infantry_leader }
-			skill = 3
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 3
-			logistics_skill = 2
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
 			legacy_id = 1212
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
-					has_country_flag = VakhaArsanovKilled
+				CHE = {
+					OR = {
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						has_country_flag = VakhaArsanovKilled
+					}
 				}
 			}
 		}
 	}
 
 	CHE_aslambek_abdulkhadzhiev = {
-		name = "Aslambek Abdulkhadzhiev"
+		name = CHE_aslambek_abdulkhadzhiev
 		portraits = {
 			army = {
 				large="GFX_CHE_aslambek_abdulkhadzhiev_portrait"
 			}
 		}
 		corps_commander = {
-			traits = { infantry_leader }
-			skill = 3
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 3
-			logistics_skill = 2
+			traits = { hill_fighter }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
 			legacy_id = 1213
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
-					has_country_flag = AslambekAbdulkhadzhievKilled
+				CHE = {
+					OR = {
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						has_country_flag = AslambekAbdulkhadzhievKilled
+					}
 				}
 			}
 		}
 	}
 	
 	CHE_isa_astamirov = {
-		name = "Isa Astamirov"
+		name = CHE_isa_astamirov
 		portraits = {
 			army = {
 				large="GFX_CHE_isa_astamirov_portrait"
 			}
 		}
 		corps_commander = {
-			traits = { infantry_leader }
+			traits = { organizer }
 			skill = 2
 			attack_skill = 1
 			defense_skill = 1
-			planning_skill = 2
+			planning_skill = 3
 			logistics_skill = 2
 			legacy_id = 1214
 			visible = {
-				has_completed_focus = CHE_Weak_military
-				NOT = {
-					has_country_flag = IsaAstramirovKilled
+				CHE = {
+					OR = {
+						has_completed_focus = CHE_Weak_military
+						has_start_date = 1996.1.1
+					}
+					NOT = {
+						has_country_flag = IsaAstramirovKilled
+					}
 				}
 			}
 		}

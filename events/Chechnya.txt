@@ -897,10 +897,19 @@ country_event = {
 	picture = GFX_Report_event_basayev_abchazia
 
 	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CHE
+		has_character = CHE_shamil_basayev
+		NOT = { has_country_flag = SmailBasayevKilled }
+		ABK = { has_war_with = SAK }
+	}
+	immediate = {
+		set_country_flag = BasayevInAbkhazia
+	}
 
 	option = {
 		name = chechnya.34.a
-		set_country_flag = BasayevInAbkhazia
 	}
 }
 
@@ -912,6 +921,12 @@ country_event = {
 	picture = GFX_Report_event_basayev_abchazia
 
 	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CHE
+		has_character = CHE_shamil_basayev
+		NOT = { has_country_flag = SmailBasayevKilled }
+	}
 
 	option = {
 		name = chechnya.35.a
