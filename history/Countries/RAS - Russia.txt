@@ -335,6 +335,7 @@ add_ideas = {
 	unlock_national_focus = RAS_save_the_russian_economy
 	unlock_national_focus = RAS_shock_economic_reforms
 	unlock_national_focus = RAS_voucher_privatization
+	unlock_national_focus = RAS_federal_treasury
 	unlock_national_focus = RAS_decree_on_price_liberalization
 	unlock_national_focus = RAS_free_trade_decree
 	unlock_national_focus = RAS_reduction_of_government_spending
@@ -412,6 +413,11 @@ add_ideas = {
 
 1996.1.1 = {
 	set_global_flag = USSR_Colapsed
+	set_global_flag = ATCM_reforms_before_bookmark
+	set_country_flag = ATCM_prices_released
+	set_country_flag = rp_law1
+	set_country_flag = rp_law2
+	set_country_flag = rp_price_news_sent
 	set_global_flag = FirstChechenWar
 	remove_dynamic_modifier = { modifier = RAS_Separatism }
     declare_war_on = {

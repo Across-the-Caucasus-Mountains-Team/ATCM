@@ -13,6 +13,9 @@ ATCM_RAS_historical = {
 	ai_national_focuses = {
 		RAS_presidency_of_eltsin
 		RAS_emergency_powers
+		RAS_save_the_russian_economy
+		RAS_shock_economic_reforms
+		RAS_decree_on_price_liberalization
 		RAS_updated_federal_treaty
 		RAS_the_seventh_congress_of_deputies
 		RAS_resignation_of_gaidar
@@ -37,6 +40,17 @@ ATCM_RAS_historical = {
 		RAS_move_south_chechnya
 		RAS_humanitarion_help
 		RAS_start_negotiation_processes
+		# Fill gaps between dated political and military priorities.
+		RAS_free_trade_decree
+		RAS_voucher_privatization
+		RAS_deal_with_debt
+		RAS_reduction_of_government_spending
+		RAS_on_the_progress_of_economic_reforms
+		RAS_federal_treasury
+		RAS_collateral_auction_program
+		RAS_central_bank_tough_policy
+		RAS_tax_arrears
+		RAS_settle_wage_arrears
 	}
 	weight = { factor = 1 }
 }

@@ -762,9 +762,9 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "axis_0"
-			position = { x = 521 y = 169 }
+			position = { x = 513 y = 169 }
 			font = "hoi_16mbs"
-			maxWidth = 45
+			maxWidth = 53
 			maxHeight = 21
 			format = right
 			text = "[?ATCM_tick3|2]"
@@ -772,9 +772,9 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "axis_1"
-			position = { x = 521 y = 205 }
+			position = { x = 513 y = 205 }
 			font = "hoi_16mbs"
-			maxWidth = 45
+			maxWidth = 53
 			maxHeight = 21
 			format = right
 			text = "[?ATCM_tick2|2]"
@@ -782,9 +782,9 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "axis_2"
-			position = { x = 521 y = 241 }
+			position = { x = 513 y = 241 }
 			font = "hoi_16mbs"
-			maxWidth = 45
+			maxWidth = 53
 			maxHeight = 21
 			format = right
 			text = "[?ATCM_tick|2]"
@@ -792,9 +792,9 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "axis_3"
-			position = { x = 521 y = 277 }
+			position = { x = 513 y = 277 }
 			font = "hoi_16mbs"
-			maxWidth = 45
+			maxWidth = 53
 			maxHeight = 21
 			format = right
 			text = "0"
@@ -802,9 +802,9 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "axis_4"
-			position = { x = 521 y = 313 }
+			position = { x = 513 y = 313 }
 			font = "hoi_16mbs"
-			maxWidth = 45
+			maxWidth = 53
 			maxHeight = 21
 			format = right
 			text = "-[?ATCM_tick|2]"

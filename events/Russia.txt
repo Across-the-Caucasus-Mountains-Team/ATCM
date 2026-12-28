@@ -571,13 +571,7 @@ country_event = {
 	option = {
 		name = russia.23.a
 		add_stability = -0.05
-		set_variable = { RAS_hyp_inf_stability_factor = -0.25 }
-		set_variable = { RAS_hyp_inf_consumer_goods_factor = 0.50 }
-		set_variable = { RAS_hyp_inf_production_factory_efficiency_gain_factor = -0.15 }
-		set_variable = { RAS_hyp_inf_production_factory_max_efficiency_factor = -0.10 }
-		set_variable = { RAS_hyp_inf_production_speed_industrial_complex_factor = -0.30 }
-		set_variable = { RAS_hyp_inf_political_power_factor = -0.10 }
-		add_dynamic_modifier = { modifier = RAS_hyperinflation }
+		custom_effect_tooltip = ATCM_ruble_release_tt
 	}
 }
 
@@ -1900,6 +1894,7 @@ country_event = {
 		add_stability = -0.03
 		custom_effect_tooltip = russia.94.b_tt
 		hidden_effect = {
+			set_country_flag = RAS_august_loan
 			add_to_variable = { ATCM_external = 850 }
 			add_to_variable = { RAS_parliament_support = -5 }
 			add_to_variable = { RAS_constitutional_crisis = 6 }
@@ -1917,6 +1912,7 @@ country_event = {
 		add_stability = -0.01
 		custom_effect_tooltip = russia.94.c_tt
 		hidden_effect = {
+			set_country_flag = RAS_august_reserve
 			add_to_variable = { ATCM_cash_reserve = -600 }
 			add_to_variable = { ATCM_domestic = -600 }
 			add_to_variable = { RAS_constitutional_crisis = 3 }

@@ -1481,3 +1481,15 @@ ATCM_TUR_nakhchivan_ultimatum_unfulfilled = {
 TUR_is_turkic_summit_participant = {
 	OR = { tag = TUR tag = AZR tag = KAZ tag = TKM tag = BRC tag = KBK tag = KCC }
 }
+
+# Former Soviet republics and their successor tags in this map.
+ATCM_post_soviet_market = {
+	OR = {
+		tag = RAS tag = SAK tag = AZR tag = ARM tag = KAZ tag = TKM
+		tag = CHE tag = CHI tag = ISC tag = DAG tag = ING tag = ADY
+		tag = KLM tag = KBK tag = KCC tag = ABK tag = OST tag = ARS
+		tag = ADJ tag = GOM tag = JVK tag = BRC tag = TLK tag = TLY
+		tag = LZG tag = RDK tag = AVR tag = TSQ tag = IGL tag = NID
+		tag = XNL tag = QSL
+	}
+}

@@ -42,6 +42,116 @@ political_actions = {
 }
 
 economy_decisions = {
+	RAS_reserve_buyback = {
+		icon = generic_industry
+		allowed = { original_tag = RAS }
+		visible = { tag = RAS has_completed_focus = RAS_federal_treasury }
+		cost = 10
+		days_re_enable = 90
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = RAS_reserve_buyback_req
+				check_variable = { var = ATCM_cash_reserve value = 250 compare = greater_than_or_equals }
+				check_variable = { var = ATCM_domestic value = 250 compare = greater_than_or_equals }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = RAS_reserve_buyback_tt
+			hidden_effect = {
+				subtract_from_variable = { ATCM_cash_reserve = 250 }
+				subtract_from_variable = { ATCM_domestic = 250 }
+				ATCM_economy_setup = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { ATCM_cash_reserve < 1100 } }
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+
+	RAS_direct_payroll = {
+		icon = generic_industry
+		allowed = { original_tag = RAS }
+		visible = { tag = RAS has_completed_focus = RAS_settle_wage_arrears }
+		cost = 20
+		days_re_enable = 180
+		available = {
+			has_stability < 0.9
+			custom_trigger_tooltip = {
+				tooltip = RAS_direct_payroll_req
+				check_variable = { var = cash value = 150 compare = greater_than_or_equals }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = RAS_direct_payroll_tt
+			add_stability = 0.02
+			hidden_effect = {
+				subtract_from_variable = { cash = 150 }
+				ATCM_economy_setup = yes
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { cash < 750 } }
+			modifier = { factor = 0 has_stability > 0.55 }
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+
+	ATCM_release_consumer_prices = {
+		icon = generic_industry
+		fire_only_once = yes
+		visible = {
+			ATCM_post_soviet_market = yes
+			NOT = { tag = RAS }
+			has_global_flag = USSR_Colapsed
+			NOT = { has_global_flag = ATCM_reforms_before_bookmark }
+			NOT = { has_country_flag = ATCM_prices_released }
+		}
+		complete_effect = {
+			custom_effect_tooltip = ATCM_liberalize_tt
+			hidden_effect = { ATCM_liberalize_prices = yes }
+			add_political_power = 35
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				date < 1992.1.1
+				NOT = { RAS = { has_country_flag = ATCM_prices_released } }
+			}
+		}
+	}
+
+	ATCM_price_stabilization = {
+		icon = generic_industry
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = ATCM_prices_released
+			check_variable = { ATCM_reform_months > 0 }
+			NOT = { has_country_flag = ATCM_prices_tightened }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ATCM_price_first_close_tt
+				check_variable = { ATCM_reform_months < 36 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = ATCM_tighten_tt
+			hidden_effect = {
+				set_country_flag = ATCM_prices_tightened
+				ATCM_refresh_transition = yes
+				ATCM_economy_setup = yes
+			}
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 check_variable = { ATCM_reform_months > 24 } is_historical_focus_on = yes }
+		}
+	}
 
 	restructure_supply_system = {
 

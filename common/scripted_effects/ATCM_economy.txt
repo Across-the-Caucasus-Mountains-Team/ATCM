@@ -1,6 +1,7 @@
 # All money is in millions. Rates, including CPI, use percentage points.
 # Initialize once for new countries and for saves created before the fiscal panel.
 ATCM_finance_init = {
+	ATCM_transition_init = yes
 	if = {
 		limit = {
 			OR = {
@@ -151,10 +152,12 @@ ATCM_update_budget = {
 	set_variable = { income = var:ATCM_industry }
 	add_to_variable = { income = var:ATCM_taxes }
 
-	# Only completed observations index civilian spending. Pay stays at its fixed rate.
+	# Civilian appropriations are in dollars. Limit indexation without capping actual CPI.
+	set_variable = { ATCM_index_rate = var:ATCM_cpi_annual }
+	clamp_variable = { var = ATCM_index_rate min = -12 max = 40 }
 	set_variable = { ATCM_indexation = var:ATCM_public_costs }
-	multiply_variable = { ATCM_indexation = var:ATCM_cpi_annual }
 	divide_variable = { ATCM_indexation = 100 }
+	multiply_variable = { ATCM_indexation = var:ATCM_index_rate }
 	multiply_variable = { ATCM_indexation = 10 }
 	round_variable = ATCM_indexation
 	divide_variable = { ATCM_indexation = 10 }
@@ -185,6 +188,10 @@ ATCM_finance_quote = {
 
 	# A deficit adds up to 1.2 points, a surplus offsets at most 0.12.
 	set_variable = { ATCM_cpi_forecast = 0.18 }
+	if = {
+		limit = { tag = RAS has_completed_focus = RAS_central_bank_tough_policy }
+		subtract_from_variable = { ATCM_cpi_forecast = 0.06 }
+	}
 	if = {
 		limit = { check_variable = { ATCM_monthly_balance < 0 } check_variable = { expense > 0 } }
 		set_variable = { ATCM_budget_pressure = var:ATCM_monthly_balance }
@@ -234,6 +241,10 @@ ATCM_finance_quote = {
 		add_to_variable = { ATCM_cpi_forecast = var:ATCM_tax_pressure }
 	}
 	clamp_variable = { var = ATCM_cpi_forecast min = -1 max = 3 }
+	# The ordinary budget component remains bounded. Reform pressure is additional.
+	set_variable = { ATCM_base_cpi = var:ATCM_cpi_forecast }
+	add_to_variable = { ATCM_cpi_forecast = var:ATCM_reform_pressure }
+	add_to_variable = { ATCM_cpi_forecast = var:ATCM_import_pressure }
 	multiply_variable = { ATCM_cpi_forecast = 100 }
 	round_variable = ATCM_cpi_forecast
 	divide_variable = { ATCM_cpi_forecast = 100 }
@@ -257,11 +268,11 @@ ATCM_price_observation = {
 
 # Also used at scenario start. No posting, rotation or revaluation here.
 ATCM_rebuild_prices = {
-	# Start at 10,000 instead of 100 to preserve fixed-point precision.
+	# Use base 100 to keep high monthly readings within fixed-point range.
 	# Empty slots are zero. Compound oldest to newest.
 	set_variable = { ATCM_peak = 0 }
 	set_variable = { ATCM_trough = 0 }
-	set_variable = { ATCM_cpi_annual = 10000 }
+	set_variable = { ATCM_cpi_annual = 100 }
 	set_variable = { ATCM_sample = var:ATCM_cpi_12 }
 	ATCM_price_observation = yes
 	set_variable = { ATCM_sample = var:ATCM_cpi_11 }
@@ -286,8 +297,7 @@ ATCM_rebuild_prices = {
 	ATCM_price_observation = yes
 	set_variable = { ATCM_sample = var:ATCM_cpi_1 }
 	ATCM_price_observation = yes
-	subtract_from_variable = { ATCM_cpi_annual = 10000 }
-	divide_variable = { ATCM_cpi_annual = 100 }
+	subtract_from_variable = { ATCM_cpi_annual = 100 }
 
 	set_variable = { ATCM_tick = 0.25 }
 	if = {
@@ -297,6 +307,30 @@ ATCM_rebuild_prices = {
 	else_if = {
 		limit = { OR = { check_variable = { ATCM_peak > 0.75 } check_variable = { ATCM_trough < -0.25 } } }
 		set_variable = { ATCM_tick = 0.5 }
+	}
+	if = {
+		limit = { check_variable = { ATCM_peak > 150 } }
+		set_variable = { ATCM_tick = 100 }
+	}
+	else_if = {
+		limit = { check_variable = { ATCM_peak > 75 } }
+		set_variable = { ATCM_tick = 50 }
+	}
+	else_if = {
+		limit = { check_variable = { ATCM_peak > 30 } }
+		set_variable = { ATCM_tick = 25 }
+	}
+	else_if = {
+		limit = { check_variable = { ATCM_peak > 15 } }
+		set_variable = { ATCM_tick = 10 }
+	}
+	else_if = {
+		limit = { check_variable = { ATCM_peak > 6 } }
+		set_variable = { ATCM_tick = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { ATCM_peak > 3 } }
+		set_variable = { ATCM_tick = 2 }
 	}
 	set_variable = { ATCM_tick2 = var:ATCM_tick }
 	multiply_variable = { ATCM_tick2 = 2 }
@@ -374,10 +408,11 @@ ATCM_close_prices = {
 
 	ATCM_rebuild_prices = yes
 	set_variable = { ATCM_price_delta = var:ATCM_gold_index }
-	multiply_variable = { ATCM_price_delta = var:ATCM_cpi_1 }
+	multiply_variable = { ATCM_price_delta = var:ATCM_base_cpi }
 	divide_variable = { ATCM_price_delta = 100 }
 	add_to_variable = { ATCM_gold_index = var:ATCM_price_delta }
 	clamp_variable = { var = ATCM_gold_index min = 1 max = 100 }
+	ATCM_transition_close = yes
 	ATCM_update_budget = yes
 }
 
@@ -766,4 +801,185 @@ ATCM_close_debt = {
 	set_variable = { ATCM_debt_sample_2 = var:ATCM_debt_sample_1 }
 	add_to_variable = { ATCM_debt_months = 1 }
 	clamp_variable = { var = ATCM_debt_months min = 0 max = 11 }
+}
+
+ATCM_transition_init = {
+	if = {
+		limit = { NOT = { has_variable = ATCM_import_months } }
+		set_variable = { ATCM_import_months = 0 }
+		set_variable = { ATCM_import_pressure = 0 }
+		set_variable = { ATCM_reform_months = 0 }
+		set_variable = { ATCM_reform_pressure = 0 }
+	}
+}
+
+# CPI contributions are percentage points. Refreshing a budget must never
+# advance a phase, bill the treasury or replace a closed month's observation.
+ATCM_refresh_transition = {
+	ATCM_transition_init = yes
+	set_variable = { ATCM_reform_pressure = 0 }
+	set_variable = { ATCM_import_pressure = var:ATCM_import_months }
+	multiply_variable = { ATCM_import_pressure = 2 }
+	if = {
+		limit = { check_variable = { ATCM_reform_months > 0 } }
+		# First month is a one-off repricing. Later phases reflect the
+		# credit rebound, then tightening. Rates are gameplay parameters.
+		if = {
+			limit = { check_variable = { ATCM_reform_months = 36 } }
+			set_variable = { ATCM_reform_pressure = var:ATCM_reform_jump }
+		}
+		else = {
+			if = {
+				limit = { check_variable = { ATCM_reform_months = 35 } }
+				set_variable = { ATCM_reform_pressure = 30 }
+			}
+			else_if = {
+				limit = { check_variable = { ATCM_reform_months = 34 } }
+				set_variable = { ATCM_reform_pressure = 22 }
+			}
+			else_if = {
+				limit = { check_variable = { ATCM_reform_months > 29 } }
+				set_variable = { ATCM_reform_pressure = 13 }
+			}
+			else_if = {
+				limit = { check_variable = { ATCM_reform_months > 24 } }
+				set_variable = { ATCM_reform_pressure = 22 }
+			}
+			else_if = {
+				limit = { check_variable = { ATCM_reform_months > 18 } }
+				set_variable = { ATCM_reform_pressure = 12 }
+			}
+			else_if = {
+				limit = { check_variable = { ATCM_reform_months > 12 } }
+				set_variable = { ATCM_reform_pressure = 8 }
+			}
+			else_if = {
+				limit = { check_variable = { ATCM_reform_months > 6 } }
+				set_variable = { ATCM_reform_pressure = 4 }
+			}
+			else = { set_variable = { ATCM_reform_pressure = 2 } }
+			multiply_variable = { ATCM_reform_pressure = var:ATCM_reform_strength }
+			if = {
+				limit = { has_country_flag = ATCM_prices_tightened }
+				multiply_variable = { ATCM_reform_pressure = 0.75 }
+			}
+			if = {
+				limit = { tag = RAS has_completed_focus = RAS_reduction_of_government_spending }
+				multiply_variable = { ATCM_reform_pressure = 0.8 }
+			}
+		}
+	}
+
+	# Russia's original penalties are ceilings, not permanent penalties.
+	if = {
+		limit = { tag = RAS }
+		if = {
+			limit = { check_variable = { ATCM_reform_months > 0 } }
+			set_variable = { ATCM_crisis_severity = var:ATCM_reform_pressure }
+			divide_variable = { ATCM_crisis_severity = 30 }
+			clamp_variable = { var = ATCM_crisis_severity min = 0 max = 1 }
+			set_variable = { RAS_hyp_inf_stability_factor = var:ATCM_crisis_severity }
+			multiply_variable = { RAS_hyp_inf_stability_factor = -0.25 }
+			set_variable = { RAS_hyp_inf_consumer_goods_factor = var:ATCM_crisis_severity }
+			multiply_variable = { RAS_hyp_inf_consumer_goods_factor = 0.5 }
+			set_variable = { RAS_hyp_inf_production_factory_efficiency_gain_factor = var:ATCM_crisis_severity }
+			multiply_variable = { RAS_hyp_inf_production_factory_efficiency_gain_factor = -0.15 }
+			set_variable = { RAS_hyp_inf_production_factory_max_efficiency_factor = var:ATCM_crisis_severity }
+			multiply_variable = { RAS_hyp_inf_production_factory_max_efficiency_factor = -0.1 }
+			set_variable = { RAS_hyp_inf_production_speed_industrial_complex_factor = var:ATCM_crisis_severity }
+			multiply_variable = { RAS_hyp_inf_production_speed_industrial_complex_factor = -0.3 }
+			set_variable = { RAS_hyp_inf_political_power_factor = var:ATCM_crisis_severity }
+			multiply_variable = { RAS_hyp_inf_political_power_factor = -0.1 }
+			if = {
+				limit = { has_completed_focus = RAS_reduction_of_government_spending }
+				add_to_variable = { RAS_hyp_inf_consumer_goods_factor = -0.10 }
+				clamp_variable = { var = RAS_hyp_inf_consumer_goods_factor min = 0 max = 0.5 }
+			}
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = RAS_hyperinflation } } }
+				add_dynamic_modifier = { modifier = RAS_hyperinflation }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = RAS_hyperinflation } }
+			remove_dynamic_modifier = { modifier = RAS_hyperinflation }
+		}
+	}
+}
+
+# Country scope. Local liberalisation and imported price increases have
+# separate clocks. Taking a focus after a decision cannot repeat the shock.
+ATCM_liberalize_prices = {
+	if = {
+		limit = {
+			ATCM_post_soviet_market = yes
+			NOT = { has_country_flag = ATCM_prices_released }
+			NOT = { has_global_flag = ATCM_reforms_before_bookmark }
+		}
+		ATCM_transition_init = yes
+		set_country_flag = ATCM_prices_released
+		set_variable = { ATCM_reform_months = 36 }
+		set_variable = { ATCM_reform_jump = 90 }
+		set_variable = { ATCM_reform_strength = 0.75 }
+		if = {
+			limit = { tag = RAS }
+			set_variable = { ATCM_reform_jump = 245 }
+			set_variable = { ATCM_reform_strength = 1 }
+			every_country = {
+				limit = { ATCM_post_soviet_market = yes NOT = { tag = RAS } }
+				ATCM_transition_init = yes
+				set_variable = { ATCM_import_months = 6 }
+				ATCM_refresh_transition = yes
+				ATCM_economy_setup = yes
+			}
+		}
+		else_if = {
+			limit = { OR = { tag = SAK tag = ARM tag = AZR tag = ARS tag = ABK tag = OST } }
+			set_variable = { ATCM_reform_jump = 115 }
+			set_variable = { ATCM_reform_strength = 1.1 }
+		}
+		else_if = {
+			limit = { tag = KAZ }
+			set_variable = { ATCM_reform_jump = 135 }
+			set_variable = { ATCM_reform_strength = 0.95 }
+		}
+		else_if = {
+			limit = { tag = TKM }
+			set_variable = { ATCM_reform_jump = 55 }
+			set_variable = { ATCM_reform_strength = 0.6 }
+		}
+		ATCM_refresh_transition = yes
+		ATCM_economy_setup = yes
+	}
+}
+
+ATCM_transition_close = {
+	# Older saves can have the permanent spirit but no transition timer.
+	if = {
+		limit = {
+			tag = RAS
+			has_dynamic_modifier = { modifier = RAS_hyperinflation }
+			NOT = { has_country_flag = ATCM_prices_released }
+		}
+		set_country_flag = ATCM_prices_released
+		set_variable = { ATCM_reform_strength = 1 }
+		set_variable = { ATCM_reform_months = 7 }
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { ATCM_import_months > 0 }
+				check_variable = { ATCM_reform_months > 0 }
+			}
+		}
+		if = {
+			limit = { check_variable = { ATCM_import_months > 0 } }
+			add_to_variable = { ATCM_import_months = -1 }
+		}
+		if = {
+			limit = { check_variable = { ATCM_reform_months > 0 } }
+			add_to_variable = { ATCM_reform_months = -1 }
+		}
+		ATCM_refresh_transition = yes
+	}
 }
