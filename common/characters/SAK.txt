@@ -45,7 +45,7 @@ characters={
 	}
 	
 	SAK_Tengiz_Kitovani = {
-		name = "Tengiz Kitovani"
+		name = SAK_Tengiz_Kitovani
 		portraits = {
 			army = {
 				large = "gfx/leaders/SAK/portrait_sak_Tengiz_kitovani.png"
@@ -54,12 +54,12 @@ characters={
 		}
 
 		corps_commander = { 
-			traits = { infantry_leader }
+			traits = { organizer }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
 		}
 		
 		advisor = {
@@ -77,7 +77,7 @@ characters={
 	}
 	
 	SAK_Avtandil_Tskitishvili = {
-		name = "Avtandil Tskitishvili"
+		name = SAK_Avtandil_Tskitishvili
 		portraits = {
 			army = {
 				large = "gfx/leaders/SAK/portrait_sak_Georgian_armed_forces_flag.png"
@@ -97,7 +97,7 @@ characters={
 		}
 
 		field_marshal = {
-			traits = { career_officer inflexible_strategist trait_reckless }
+			traits = { career_officer organizer }
 			skill = 3
 			attack_skill = 2
 			defense_skill = 2
@@ -108,72 +108,75 @@ characters={
 	}
 	
 	SAK_Geno_Adamia = {
-		name = "Geno Adamia"
+		name = SAK_Geno_Adamia
 		portraits = {
 			army = {
 				large = "gfx/leaders/SAK/portrait_sak_Geno_Adamia.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 4
-			attack_skill = 4
+			traits = { infantry_leader }
+			skill = 3
+			attack_skill = 2
 			defense_skill = 4
-			planning_skill = 3
-			logistics_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
 		}
 	}
 	
 	SAK_Boris_Grigolashvili = {
-		name = "Boris Grigolashvili"
+		name = SAK_Boris_Grigolashvili
 		portraits = {
 			army = {
 				large = "gfx/leaders/SAK/portrait_sak_Boris_Grigolashvili.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
+			traits = { organizer skilled_staffer }
 			skill = 3
 			attack_skill = 2
-			defense_skill = 1
-			planning_skill = 1
+			defense_skill = 2
+			planning_skill = 4
 			logistics_skill = 2
 		}
 	}
 	
 	SAK_Giorgi_Karkarashvili = {
-		name = "Giorgi Karkarashvili"
+		name = SAK_Giorgi_Karkarashvili
 		portraits = {
 			army = {
 				large = "gfx/leaders/SAK/portrait_sak_giorgi_karkarashvili.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
-			skill = 3
+			traits = { infantry_officer }
+			skill = 2
 			attack_skill = 3
 			defense_skill = 2
 			planning_skill = 1
-			logistics_skill = 2
+			logistics_skill = 1
 			legacy_id = 1206
 		}
 	}
 	
 	SAK_Jaba_Ioseliani = {
-		name = "Jaba Ioseliani"
+		name = SAK_Jaba_Ioseliani
 		portraits = {
 			army = {
 				large = "gfx/leaders/SAK/portrait_sak_Jaba_ioseliani.png"
 			}
 		}
 		corps_commander = {
-			traits = { old_guard infantry_leader }
+			traits = { politically_connected }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 1
 			planning_skill = 2
-			logistics_skill = 1
+			logistics_skill = 2
 			legacy_id = 1207
+			visible = {
+				SAK = { NOT = { has_country_flag = SAK_ioseliani_detained } }
+			}
 		}
 	}
 	

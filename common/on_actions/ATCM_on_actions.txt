@@ -184,15 +184,33 @@ on_actions = {
 					create_corps_commander = {
 						name = CHE_khatab
 						portrait_path = "gfx/leaders/CHE/portrait_CHE_khatab.png"
-						traits = { guerilla_fighter }
+						traits = { trickster guerilla_fighter }
 						skill = 3
-						attack_skill = 2
-						defense_skill = 2
-						planning_skill = 1
+						attack_skill = 3
+						defense_skill = 3
+						planning_skill = 2
 						logistics_skill = 2
 					}
 				}
 				set_country_flag = CHE_khattab_roster_initialized
+			}
+			if = {
+				limit = {
+					has_country_flag = BasayevInAbkhazia
+					NOT = { ABK = { has_war_with = SAK } }
+				}
+				clr_country_flag = BasayevInAbkhazia
+				if = {
+					limit = {
+						has_character = CHE_shamil_basayev
+						NOT = { has_country_flag = SmailBasayevKilled }
+					}
+					if = {
+						limit = { country_exists = ABK }
+						ABK = { country_event = abkhazia.2 }
+					}
+					else = { country_event = chechnya.35 }
+				}
 			}
 			CHE_iw_daily = yes
 			if = {

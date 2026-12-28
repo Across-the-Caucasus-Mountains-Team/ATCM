@@ -94,7 +94,7 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { infantry_officer commando }
+			traits = { commando paratrooper }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
@@ -152,8 +152,8 @@ characters={
 			skill = 3
 			attack_skill = 2
 			defense_skill = 2
-			planning_skill = 4
-			logistics_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
 			legacy_id = 1231
 		}
 	}
