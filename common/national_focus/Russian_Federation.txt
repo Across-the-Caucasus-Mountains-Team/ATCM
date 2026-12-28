@@ -1803,7 +1803,7 @@ focus_tree = {
 		id = RAS_updated_federal_treaty
 		icon = GFX_RAS_federal_law 
 		prerequisite = { focus = RAS_emergency_powers }
-		x = 0
+		x = -1
 		y = 1
 		relative_position_id = RAS_emergency_powers
 
@@ -1842,9 +1842,47 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_reforming_the_security_structures
+		icon = GFX_RAS_reforming_the_security_structures 
+		prerequisite = { focus = RAS_emergency_powers }
+		x = 1
+		y = 1
+		relative_position_id = RAS_emergency_powers
+
+		cost = 10
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			add_war_support = 0.02
+			add_political_power = 50
+		}
+	}
+
+	focus = {
 		id = RAS_the_seventh_congress_of_deputies
 		icon = GFX_RAS_Congress 
 		prerequisite = { focus = RAS_updated_federal_treaty }
+		prerequisite = { focus = RAS_reforming_the_security_structures }
 		x = 0
 		y = 2
 		relative_position_id = RAS_emergency_powers
@@ -1919,7 +1957,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_maintain_yeltsins_image
-		icon = GFX_RAS_Leave_gaidar
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_resignation_of_gaidar }
 		relative_position_id = RAS_resignation_of_gaidar
 		x = 1
@@ -1955,7 +1993,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_leave_gaidar
-		icon = GFX_RAS_Leave_gaidar
+		icon = GFX_RAS_Leave_gaidar 
 		prerequisite = { focus = RAS_the_seventh_congress_of_deputies }
 		mutually_exclusive = { focus = RAS_resignation_of_gaidar }
 		x = -1
@@ -1995,7 +2033,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_discrediting_parliament
-		icon = GFX_RAS_Leave_gaidar
+		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_leave_gaidar }
 		relative_position_id = RAS_leave_gaidar
 		x = -1
@@ -2032,7 +2070,7 @@ focus_tree = {
 
 	focus = {
 		id = RAS_the_eighth_congress_of_deputies
-		icon = GFX_RAS_congress_two
+		icon = GFX_RAS_congress_two 
 		prerequisite = { focus = RAS_leave_gaidar focus = RAS_resignation_of_gaidar }
 		x = 0
 		y = 4
@@ -2105,9 +2143,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = RAS_prepare_new_constitution
+		id = RAS_referendum_yes_yes_no_yes
 		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_the_eighth_congress_of_deputies }
+		prerequisite = { focus = RAS_introduce_special_administration }
 		x = 0
 		y = 6
 		relative_position_id = RAS_emergency_powers
