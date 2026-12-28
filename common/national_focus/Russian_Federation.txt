@@ -2233,6 +2233,9 @@ focus_tree = {
 
 		allow_branch = {
 			has_country_flag = Focuses_after_black_october
+			NOT = {
+				has_country_flag = Eltsin_victory_1996_elections
+			}
 		}
 
 		bypass = {
@@ -2596,10 +2599,50 @@ focus_tree = {
 	}
 
 	focus = {
+		id = RAS_creation_of_fsk
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = RAS_accept_new_constitution }
+		x = -1
+		y = 3
+		relative_position_id = RAS_supporty_eltcin
+
+		cost = 35
+
+		ai_will_do = {
+			base = 5
+			factor = 100
+		}
+
+		available = {
+		 
+		}
+
+		bypass = {
+
+		}
+
+		allow_branch = {
+			has_completed_focus = RAS_supporty_eltcin
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {
 		id = RAS_sign_with_tatarstan_treaty
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_accept_new_constitution }
-		x = 2
+		x = 1
 		y = 3
 		relative_position_id = RAS_supporty_eltcin
 
@@ -2638,9 +2681,10 @@ focus_tree = {
 	focus = {
 		id = RAS_new_elections
 		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus = RAS_accept_new_constitution }
+		prerequisite = { focus = RAS_sign_with_tatarstan_treaty }
+		prerequisite = { focus = RAS_creation_of_fsk }
 		x = 0
-		y = 3
+		y = 4
 		relative_position_id = RAS_supporty_eltcin
 
 		cost = 5
@@ -4978,7 +5022,7 @@ focus_tree = {
 		icon = GFX_RAS_in_progress_of_economic_reforms
 		prerequisite = { focus = RAS_reduction_of_government_spending }
 		x = 0
-		y = 4
+		y = 5
 		relative_position_id = RAS_shock_economic_reforms
 
 		cost = 30
@@ -5022,7 +5066,7 @@ focus_tree = {
 		icon = GFX_focus_generic_industry_investment
 		prerequisite = { focus = RAS_voucher_privatization }
 		relative_position_id = RAS_save_the_russian_economy
-		x = -4
+		x = -5
 		y = 4
 		cost = 25
 		ai_will_do = { factor = 12 }
@@ -5041,7 +5085,7 @@ focus_tree = {
 		icon = GFX_focus_generic_industrial_experts
 		prerequisite = { focus = RAS_federal_treasury }
 		relative_position_id = RAS_save_the_russian_economy
-		x = -4
+		x = -5
 		y = 5
 		cost = 25
 		ai_will_do = { factor = 12 }
@@ -5061,7 +5105,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		prerequisite = { focus = RAS_tax_arrears }
 		relative_position_id = RAS_save_the_russian_economy
-		x = -4
+		x = -5
 		y = 6
 		cost = 25
 		ai_will_do = { factor = 12 }
@@ -5082,7 +5126,7 @@ focus_tree = {
 		mutually_exclusive = { focus = RAS_collateral_auction_program }
 		relative_position_id = RAS_save_the_russian_economy
 		x = -2
-		y = 6
+		y = 7
 		cost = 40
 		ai_will_do = { factor = 12 modifier = { factor = 0 is_historical_focus_on = yes } }
 		available = { date > 1995.01.01 }
@@ -5104,7 +5148,7 @@ focus_tree = {
 		mutually_exclusive = { focus = RAS_public_tenders }
 		relative_position_id = RAS_shock_economic_reforms
 		x = 0
-		y = 5
+		y = 6
 
 		cost = 30
 
@@ -5146,7 +5190,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_collateral_auction_program focus = RAS_public_tenders }
 		relative_position_id = RAS_shock_economic_reforms
 		x = 0
-		y = 6
+		y = 7
 
 		cost = 30
 
@@ -5187,7 +5231,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_on_the_progress_of_economic_reforms }
 		relative_position_id = RAS_shock_economic_reforms
 		x = 3
-		y = 5
+		y = 6
 
 		cost = 30
 
@@ -5315,7 +5359,7 @@ focus_tree = {
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = RAS_central_bank_tough_policy }
 		x = -1
-		y = 8
+		y = 9
 
 		cost = 25
 
@@ -6015,7 +6059,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_market_economy }
 		relative_position_id = RAS_save_the_russian_economy
 		x = 0
-		y = 13
+		y = 14
 		cost = 20
 		ai_will_do = { factor = 12 }
 		available = { date > 1998.9.3 }
@@ -6063,7 +6107,7 @@ focus_tree = {
 		mutually_exclusive = { focus = RAS_working_capital }
 		relative_position_id = RAS_save_the_russian_economy
 		x = -2
-		y = 14
+		y = 15
 		cost = 30
 		ai_will_do = { factor = 12 }
 		completion_reward = {
@@ -6084,7 +6128,7 @@ focus_tree = {
 		mutually_exclusive = { focus = RAS_bank_resolution }
 		relative_position_id = RAS_save_the_russian_economy
 		x = 2
-		y = 14
+		y = 15
 		cost = 30
 		ai_will_do = { factor = 12 }
 		completion_reward = {
@@ -6108,7 +6152,7 @@ focus_tree = {
 		prerequisite = { focus = RAS_bank_resolution focus = RAS_working_capital }
 		relative_position_id = RAS_save_the_russian_economy
 		x = 0
-		y = 15
+		y = 16
 		cost = 35
 		ai_will_do = { factor = 12 }
 		available = { date > 1998.12.31 }
