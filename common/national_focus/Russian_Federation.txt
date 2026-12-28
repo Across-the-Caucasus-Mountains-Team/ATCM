@@ -4596,7 +4596,7 @@ focus_tree = {
 
 				if = {
 					limit = {
-						has_country_flag = PreparedDefenceGrozny
+						CHE = { has_country_flag = PreparedDefenceGrozny }
 					}
 					21 = {
 						add_dynamic_modifier = { modifier = CHE_prepared_defense scope = CHE days = 25 }

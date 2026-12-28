@@ -1,0 +1,134 @@
+# Ordered focuses are only considered when their normal prerequisites
+# and availability checks pass. Never force-complete the event branches.
+ATCM_RAS_historical = {
+	name = "Russia 1991-96"
+	desc = ""
+	allowed = { original_tag = RAS }
+	enable = {
+		is_historical_focus_on = yes
+		has_focus_tree = Russian_Federation_focus
+		NOT = { has_global_flag = AfterFirstChechenWar }
+	}
+	abort = { has_global_flag = AfterFirstChechenWar }
+	ai_national_focuses = {
+		RAS_presidency_of_eltsin
+		RAS_emergency_powers
+		RAS_updated_federal_treaty
+		RAS_the_seventh_congress_of_deputies
+		RAS_resignation_of_gaidar
+		RAS_the_eighth_congress_of_deputies
+		RAS_new_forgein_politic
+		RAS_return_influence_on_postsoviet_area
+		RAS_intervantions
+		RAS_supporty_eltcin
+		RAS_declare_emergency_state
+		RAS_accept_new_constitution
+		RAS_support_chechen_opposition
+		RAS_transport_troops_to_the_chehcen_border
+		RAS_ground_operation
+		RAS_additional_aviation
+		RAS_send_an_ultimatum_to_dudayev
+		RAS_shell_chechnya
+		RAS_blitz_chechnya
+		RAS_attack_grozny
+		RAS_reorganize_our_frontline
+		RAS_call_for_reinforcements
+		RAS_call_for_omon
+		RAS_move_south_chechnya
+		RAS_humanitarion_help
+		RAS_start_negotiation_processes
+	}
+	weight = { factor = 1 }
+}
+
+ATCM_CHE_first_war = {
+	name = "Chechnya 1991-96"
+	desc = ""
+	allowed = { original_tag = CHE }
+	enable = {
+		is_historical_focus_on = yes
+		has_global_flag = FirstChechenWar
+		has_war_with = RAS
+	}
+	abort = { NOT = { has_war_with = RAS } }
+	ai_national_focuses = {
+		CHE_The_Battle_is_in_here
+		CHE_Battle_of_Grozny
+		CHE_call_Everyone
+		CHE_General_Staff_of_Chechnya
+		CHE_Aftermath_of_First_wave
+		CHE_State_of_Emergency
+		CHE_For_Dudayev
+		CHE_For_Chechnya
+		CHE_inside_remaining_lands
+		CHE_Operations
+		CHE_disrupte_Supplies
+		CHE_counter_offensive
+		CHE_start_operation_of_jihad
+	}
+	weight = { factor = 1 }
+}
+
+ATCM_CHE_prewar = {
+	name = "Chechnya 1991-94"
+	desc = ""
+	allowed = { original_tag = CHE }
+	enable = {
+		is_historical_focus_on = yes
+		NOT = { has_global_flag = FirstChechenWar }
+		NOT = { has_global_flag = AfterFirstChechenWar }
+	}
+	abort = { has_global_flag = FirstChechenWar }
+	ai_national_focuses = {
+		CHE_future_of_checheno_ingushetii
+		CHE_propaganda_of_nationalism
+		CHE_2nd_session_of_the_firs_chechen_national_congress
+		CHE_start_chechen_revolution
+		CHE_Aftermath_of_Chechen_revolution
+		CHE_hold_elections
+		CHE_build_secular_state
+		CHE_Nationalist_Propaganda
+		CHE_military_training
+		CHE_Form_Chechen_national_Guard
+		CHE_Weak_military
+		CHE_irregular_forces
+		CHE_centralize_power
+		CHE_new_constitution
+		CHE_Total_Control_has_achived
+		CHE_declare_martial_law
+		CHE_liquidation_of_constutional_court
+		CHE_the_situation_is_getting_out_of_control
+		CHE_raise_the_national_guard
+		CHE_russian_threat
+	}
+	weight = { factor = 1 }
+}
+
+ATCM_CHE_second_war = {
+	name = "Chechnya 1999"
+	desc = ""
+	allowed = { original_tag = CHE }
+	enable = { is_historical_focus_on = yes has_global_flag = SecondChechenWar has_war_with = RAS }
+	abort = { NOT = { has_war_with = RAS } }
+	ai_national_focuses = {
+		CHE_second_war
+		CHE_sw_commanders
+		CHE_sw_reserve
+		CHE_sw_terek
+		CHE_sw_capital
+		CHE_sw_gudermes
+		CHE_sw_argun
+		CHE_sw_urus
+		CHE_sw_siege
+		CHE_sw_khankala
+		CHE_sw_january
+		CHE_sw_minutka
+		CHE_sw_january_end
+		CHE_sw_gorge
+		CHE_sw_shatoy
+		CHE_sw_ulus
+		CHE_sw_komsomol
+		CHE_sw_long_war
+	}
+	weight = { factor = 1 }
+}

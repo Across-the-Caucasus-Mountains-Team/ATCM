@@ -1203,7 +1203,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
 		}
 
 		highlight_states = {
@@ -1240,7 +1241,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
 		}
 
 		highlight_states = {
@@ -1277,7 +1279,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
 		}
 
 		highlight_states = {
@@ -1627,7 +1630,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
 		}
 
 		highlight_states = {
@@ -1663,7 +1667,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
 		}
 
 		highlight_states = {
@@ -1699,7 +1704,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
 		}
 
 		highlight_states = {
@@ -1803,7 +1809,8 @@ RAS_first_chechen_war_decision = {
 		}
 
 		ai_will_do = {
-			factor = 20	
+			factor = 20
+			modifier = { factor = 0 is_historical_focus_on = yes }
 		}
 	}
 
@@ -1918,7 +1925,10 @@ RAS_first_chechen_war_decision = {
 			load_oob = RAS_VDV_veduchi
 			hidden_effect = { country_event = { id = atcm_il76.14 } }
 		}
-		ai_will_do = { factor = 20 }
+		ai_will_do = {
+			factor = 20
+			modifier = { factor = 0 NOT = { has_full_control_of_state = 21 } }
+		}
 		highlight_states = { highlight_provinces = { 2481 2964 10883 } }
 	}
 }

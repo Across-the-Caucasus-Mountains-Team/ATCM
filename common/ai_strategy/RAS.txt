@@ -1,4 +1,4 @@
-# Common demand only. Front execution is selected by war phase below.
+# Baseline for fronts without a more specific order.
 RAS_chechen_war_is_going = {
 	allowed = { original_tag = RAS }
 	enable = { is_ai = yes has_war_with = CHE }
@@ -40,20 +40,19 @@ RAS_first_war_opening = {
 	}
 }
 
-# Prioritise the lowlands and approaches over pushing straight into the
-# mountains.
+# Prioritise the lowlands and the approaches to the capital.
 RAS_grozny_approaches = {
 	allowed = { original_tag = RAS }
 	enable = {
 		is_ai = yes
 		has_war_with = CHE
-		CHE = { controls_state = 21 }
+		NOT = { has_full_control_of_state = 21 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = front_unit_request
-		tag = CHE
+		country_trigger = { tag = CHE }
 		state_trigger = {
 			OR = {
 				state = 11 state = 272 state = 131 state = 128 state = 16
@@ -64,12 +63,46 @@ RAS_grozny_approaches = {
 	}
 	ai_strategy = {
 		type = force_concentration_target_weight
-		state = 21
 		state = 128
 		state = 111
 		state = 110
 		state = 134
 		value = 100
+	}
+}
+
+# Region 41 is the four mountain districts. Do not send attack orders or
+# manual probes there until every province of Grozny is secure. This also
+# re-applies if the city is contested again (e.g. the 1996 operation).
+RAS_grozny_before_south = {
+	allowed = { original_tag = RAS }
+	enable = {
+		is_ai = yes
+		has_war_with = CHE
+		NOT = { has_full_control_of_state = 21 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		strategic_region = 41
+		priority = 300
+		ordertype = front
+		execution_type = careful
+		manual_attack = no
+		execute_order = no
+	}
+	# Front control applies to whole orders. Keep the capital accessible
+	# if HOI4 merges the city and mountain fronts into one order.
+	ai_strategy = {
+		type = front_control
+		strategic_region = 10
+		state = 128
+		priority = 310
+		ordertype = front
+		execution_type = careful
+		manual_attack = no
+		execute_order = yes
 	}
 	ai_strategy = {
 		type = force_concentration_target_weight
@@ -77,7 +110,49 @@ RAS_grozny_approaches = {
 		state = 125
 		state = 127
 		state = 130
-		value = -75
+		value = -100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		strategic_region = 41
+		ratio = 0.50
+		value = -100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		strategic_region = 41
+		value = -90
+	}
+	ai_strategy = {
+		type = front_unit_request
+		strategic_region = 10
+		value = 200
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 21
+		value = 250
+	}
+}
+
+RAS_southern_campaign = {
+	allowed = { original_tag = RAS }
+	enable = { is_ai = yes has_war_with = CHE has_full_control_of_state = 21 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		strategic_region = 41
+		priority = 300
+		ordertype = front
+		execution_type = careful
+		manual_attack = no
+		execute_order = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		strategic_region = 41
+		value = 90
 	}
 }
 
@@ -109,7 +184,7 @@ RAS_slow_advance = {
 # Keep a small city garrison while the main front moves south.
 RAS_hold_grozny = {
 	allowed = { original_tag = RAS }
-	enable = { is_ai = yes has_war_with = CHE controls_state = 21 }
+	enable = { is_ai = yes has_war_with = CHE has_full_control_of_state = 21 }
 	abort_when_not_enabled = yes
 
 	ai_strategy = {

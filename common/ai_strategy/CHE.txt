@@ -123,7 +123,7 @@ CHE_grozny_counteroffensive = {
 
 	ai_strategy = {
 		type = front_unit_request
-		tag = RAS
+		country_trigger = { tag = RAS }
 		state_trigger = { OR = { state = 21 state = 20 state = 128 state = 134 state = 110 state = 132 state = 133 } }
 		value = 200
 	}
