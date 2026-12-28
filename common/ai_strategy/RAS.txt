@@ -1,53 +1,100 @@
+# Common demand only. Front execution is selected by war phase below.
 RAS_chechen_war_is_going = {
+	allowed = { original_tag = RAS }
+	enable = { is_ai = yes has_war_with = CHE }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_unit_request tag = CHE value = 150 }
+	ai_strategy = {
+		type = front_control
+		tag = CHE
+		ordertype = front
+		priority = 10
+		execution_type = balanced
+		manual_attack = yes
+		execute_order = yes
+	}
+}
+
+# The initial rush ends with the original 35-day mission, even if the
+# city has not fallen. It must not restart on the January 1996 bookmark.
+RAS_first_war_opening = {
 	allowed = { original_tag = RAS }
 	enable = {
 		is_ai = yes
 		has_war_with = CHE
-		NOT = { AND = { has_global_flag = FirstChechenWar controls_state = 21 } }
+		has_global_flag = FirstChechenWar
+		has_active_mission = RAS_failed_blitzkrieg_decision
+		NOT = { controls_state = 21 }
 	}
 	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = garrison
-		value = -1500
-	}
-
-	ai_strategy = {
-		type = front_unit_request
-		tag = CHE
-		value = 150
-	}
 
 	ai_strategy = {
 		type = front_control
 		tag = CHE
 		ordertype = front
+		priority = 100
 		execution_type = rush
 		manual_attack = yes
 		execute_order = yes
 	}
 }
 
-# Keep the plan running after Grozny falls, without opportunistic attacks.
-RAS_first_war_after_grozny = {
+# Prioritise the lowlands and approaches over pushing straight into the
+# mountains.
+RAS_grozny_approaches = {
 	allowed = { original_tag = RAS }
 	enable = {
 		is_ai = yes
 		has_war_with = CHE
-		has_global_flag = FirstChechenWar
-		controls_state = 21
+		CHE = { controls_state = 21 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
-		type = garrison
-		value = -1500
-	}
-	ai_strategy = {
 		type = front_unit_request
 		tag = CHE
-		value = 150
+		state_trigger = {
+			OR = {
+				state = 11 state = 272 state = 131 state = 128 state = 16
+				state = 21 state = 20 state = 111 state = 110 state = 134
+			}
+		}
+		value = 90
 	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 21
+		state = 128
+		state = 111
+		state = 110
+		state = 134
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 124
+		state = 125
+		state = 127
+		state = 130
+		value = -75
+	}
+}
+
+RAS_slow_advance = {
+	allowed = { original_tag = RAS }
+	enable = {
+		is_ai = yes
+		has_war_with = CHE
+		OR = {
+			controls_state = 21
+			has_global_flag = SecondChechenWar
+			has_global_flag = AfterFirstChechenWar
+			DAG = { controls_state = 21 }
+		}
+	}
+	abort_when_not_enabled = yes
+
 	ai_strategy = {
 		type = front_control
 		tag = CHE
@@ -59,10 +106,37 @@ RAS_first_war_after_grozny = {
 	}
 }
 
+# Keep a small city garrison while the main front moves south.
+RAS_hold_grozny = {
+	allowed = { original_tag = RAS }
+	enable = { is_ai = yes has_war_with = CHE controls_state = 21 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 3
+		area = grozny
+		states = { 21 20 110 111 }
+		ratio = 0.08
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 134
+		state = 16
+		state = 132
+		state = 133
+		value = 60
+	}
+}
+
 RAS_prepare_chechen_front = {
 	allowed = { original_tag = RAS }
-	enable = { RAS_ai_first_war_buildup = yes }
+	enable = { RAS_ai_chechen_buildup = yes }
 	abort_when_not_enabled = yes
+
+	ai_strategy = { type = prepare_for_war id = CHE value = 250 }
 
 	# Stavropol, North Ossetia and (when friendly) Ingushetia.
 	ai_strategy = {
@@ -84,7 +158,7 @@ RAS_prepare_chechen_front = {
 RAS_prepare_dagestan_front = {
 	allowed = { original_tag = RAS }
 	enable = {
-		RAS_ai_first_war_buildup = yes
+		RAS_ai_chechen_buildup = yes
 		is_ally_with = DAG
 		DAG = { exists = yes has_war = no }
 	}
@@ -133,26 +207,3 @@ RAS_dagestan_front = {
 		value = 100
 	}
 }
-
-RAS_inter_war = {
-	allowed = {
-		original_tag = RAS
-	}
-
-	enable = {
-		NOT = {
-			has_war_with = CHE
-		}
-	}
-
-	abort = {
-		has_war_with = CHE
-	}
-	
-	ai_strategy = {
-		type = prepare_for_war
-		id = CHE
-		value = 250
-	}
-}
-

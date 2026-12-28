@@ -3,35 +3,48 @@ CHE_GROZNY_CONTROL = {
 	enable = { CHE_ai_opening_defence = yes }
 	abort_when_not_enabled = yes
 
-	# Keep reserves behind the front even before it reaches the city.
+	# Region 10 covers the city and its immediate approaches. Keep the
+	# city order independent of the suburbs and the southern reserve.
 	ai_strategy = {
 		type = put_unit_buffers
 		order_id = 1
-		area = europe
-		states = { 21 20 134 }
-		ratio = 0.35
+		area = grozny
+		states = { 21 }
+		ratio = 0.45
 		subtract_fronts_from_need = no
 		subtract_invasions_from_need = no
 	}
 	ai_strategy = {
 		type = put_unit_buffers
 		order_id = 2
+		area = grozny
+		states = { 20 110 111 134 }
+		ratio = 0.10
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 3
 		area = europe
-		states = { 132 133 130 127 125 124 }
-		ratio = 0.25
+		states = { 132 133 130 127 }
+		ratio = 0.10
 		subtract_fronts_from_need = no
 		subtract_invasions_from_need = no
 	}
 
-	# Front strategies evaluate the enemy side. Deprioritize the northern
-	# border, not strategic region 4, which includes Grozny District (128).
+	# These requests apply to the opposite side of the front. Keep a
+	# screen north of the city without cancelling a mixed front entirely.
 	ai_strategy = {
 		type = front_unit_request
 		country_trigger = { OR = { tag = RAS tag = DAG } }
 		state_trigger = {
-			OR = { state = 3 state = 8 state = 14 state = 232 state = 233 state = 234 }
+			OR = {
+				state = 3 state = 8 state = 14 state = 232 state = 233 state = 234
+				state = 11 state = 272 state = 131
+			}
 		}
-		value = -100
+		value = -75
 	}
 	ai_strategy = {
 		type = front_unit_request
@@ -39,10 +52,10 @@ CHE_GROZNY_CONTROL = {
 		state_trigger = {
 			OR = {
 				state = 21 state = 20 state = 128 state = 134
-				state = 110 state = 111 state = 132 state = 133
+				state = 110 state = 111
 			}
 		}
-		value = 180
+		value = 240
 	}
 	ai_strategy = {
 		type = front_unit_request
@@ -50,14 +63,12 @@ CHE_GROZNY_CONTROL = {
 		state_trigger = {
 			OR = {
 				state = 124 state = 125 state = 126 state = 127 state = 130
-				state = 273 state = 274 state = 275
+				state = 132 state = 133 state = 273 state = 274 state = 275
 				state = 245 state = 246 state = 248
 			}
 		}
-		value = 90
+		value = 60
 	}
-
-	# Defend the approaches instead of launching counterattacks north.
 	ai_strategy = {
 		type = front_control
 		country_trigger = { OR = { tag = RAS tag = DAG } }
@@ -69,25 +80,59 @@ CHE_GROZNY_CONTROL = {
 	}
 }
 
-CHE_chechen_war_is_going = {
+# Keep the remaining southern districts covered after losing the capital.
+CHE_southern_defence = {
 	allowed = { original_tag = CHE }
 	enable = {
+		is_ai = yes
 		has_war_with = RAS
-		CHE_ai_opening_defence = no
+		NOT = { controls_state = 21 }
+		CHE_ai_return_to_grozny = no
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
-		type = garrison
-		value = -1500
+		type = put_unit_buffers
+		order_id = 4
+		area = europe
+		states = { 127 130 125 124 }
+		ratio = 0.18
+		subtract_fronts_from_need = no
+		subtract_invasions_from_need = no
 	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = RAS
+		value = 110
+	}
+	ai_strategy = {
+		type = front_control
+		country_trigger = { OR = { tag = RAS tag = DAG } }
+		ordertype = front
+		execution_type = careful
+		manual_attack = yes
+		execute_order = no
+	}
+}
+
+# Release the reserve only during the existing 50-day operation.
+CHE_grozny_counteroffensive = {
+	allowed = { original_tag = CHE }
+	enable = { CHE_ai_return_to_grozny = yes }
+	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = front_unit_request
 		tag = RAS
-		value = 150
+		state_trigger = { OR = { state = 21 state = 20 state = 128 state = 134 state = 110 state = 132 state = 133 } }
+		value = 200
 	}
-
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 21
+		state = 20
+		value = 180
+	}
 	ai_strategy = {
 		type = front_control
 		tag = RAS
