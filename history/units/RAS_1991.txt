@@ -1,5 +1,7 @@
+
 division_template = {
 	name = "Otryad spetsialnogo naznacheniya GRU"
+	localization_key = RAS_1991_sp_template
 
 	division_names_group = RAS_Omo_01
 
@@ -24,6 +26,7 @@ division_template = {
 
 division_template = {
 	name = "Strelkovyy batalyon"
+	localization_key = RAS_1991_inf_template
 
 	division_names_group = RAS_Inf_01
 
@@ -44,6 +47,7 @@ division_template = {
 
 division_template = {
 	name = "Reaktivnyy artilleriyskiy divizion"
+	localization_key = RAS_1991_mlrs_template
 
 	division_names_group = RAS_RArt_01
 
@@ -65,13 +69,15 @@ division_template = {
 
 division_template = {
 	name = "Samokhodnyy artilleriyskiy divizion"
+	localization_key = RAS_1991_spg_template
 
 	division_names_group = RAS_SAU_01
 
 	regiments = {
 		sau_brigade  = { x = 0 y = 0 }
 		sau_brigade = { x = 0 y = 1 }
-		sau_brigade   = { x = 0 y = 2 }
+
+		motorized = { x = 1 y = 0 }
 	}
 	
 	support = {
@@ -85,6 +91,7 @@ division_template = {
 
 division_template = {
 	name = "Tankovyy batalyon"
+	localization_key = RAS_1991_tank_template
 
 	division_names_group = RAS_Arm_01
 
@@ -106,6 +113,7 @@ division_template = {
 
 division_template = {
 	name = "Motostrelkovyy batalyon na BMP"
+	localization_key = RAS_1991_bmp_template
 
 	division_names_group = RAS_Mech_01
 
@@ -128,8 +136,8 @@ division_template = {
 
 division_template = {
 	name = "Gornostrelkovyy batalyon"
+	localization_key = RAS_1991_mtn_template
 	override_model = RAS_mountaineers_entity
-	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mnt_01
 
 	regiments = {
@@ -146,6 +154,7 @@ division_template = {
 
 division_template = {
 	name = "Otryad militsii osobogo naznacheniya"
+	localization_key = RAS_1991_mvd_template
 
 	division_names_group = RAS_OMON_01
 
@@ -162,14 +171,13 @@ division_template = {
 
 division_template = {
 	name = "Motostrelkovyy batalyon na BTR"
-	#Note: precursor to Gebirgs-Divisions
+	localization_key = RAS_1991_btr_template
 	division_names_group = RAS_Mot_01
 
 	regiments = {
 		armoured_personnel_carrier = { x = 0 y = 0 }
 		armoured_personnel_carrier = { x = 0 y = 1 }
 		armoured_personnel_carrier = { x = 0 y = 2 }
-		armoured_personnel_carrier = { x = 0 y = 3 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -181,8 +189,8 @@ division_template = {
 
 division_template = {
 	name = "Batalyon morskoy pekhoty"
+	localization_key = RAS_1991_mar_template
 	override_model = RAS_marine_entity
-	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Mar_01
 
 	regiments = {
@@ -198,13 +206,14 @@ division_template = {
 
 division_template = {
 	name = "Parashyutno-desantnyy batalyon"
+	localization_key = RAS_1991_vdv_template
 	override_model = RAS_ATCM_airborne_vehicle_entity
-	#Note: precursor to Gebirgs-Divisions
 	division_names_group = RAS_Par_01
 
 	regiments = {
 		paratrooper = { x = 0 y = 0 }
 	    paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -213,591 +222,1043 @@ division_template = {
 	}
 }
 
+division_template = {
+	name = "Buksiruyemyy artilleriyskiy divizion"
+	localization_key = RAS_1991_gun_template
+	regiments = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		signal_company = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+	}
+}
+
 units = {
-
+	# North Caucasus MD / Kuban and Adygea
 	division = {
-		name = "Razvedotryad shtaba SKVO"
-		location = 5258
-		division_template = "Otryad spetsialnogo naznacheniya GRU"
-		start_experience_factor = 0.75
-		start_equipment_factor = 1
+		name = "12-й АК, охрана штаба / сб"
+		location = 5258 # Krasnodar
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "ВВ МВД СССР, Краснодар / батальон"
+		location = 9729 # Krasnodar
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "36-й мсп, 9-я мсд / мсб (БМП)"
+		location = 8326 # Maykop
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "121-й мсп, 9-я мсд / сб"
+		location = 2114 # Maykop
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+	}
+	division = {
+		name = "428-й мсп, 9-я мсд / сб"
+		location = 7157 # Maykop
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+	}
+	division = {
+		name = "391-й тп, 9-я мсд / тб"
+		location = 8326 # Maykop
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "340-й ап, 9-я мсд / 1-й садн"
+		location = 15784 # Maykop
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "340-й ап, 9-я мсд / 2-й реадн"
+		location = 15784 # Maykop
+		division_template = "Reaktivnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "291-я абр / адн"
+		location = 7157 # Maykop
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "943-й реап / реадн"
+		location = 15784 # Maykop
+		division_template = "Reaktivnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "201-я сабр / садн"
+		location = 340 # Slavyansk-na-Kubani
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "227-я абр / адн"
+		location = 340 # Slavyansk-na-Kubani
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "Гарнизон Новороссийска / сб"
+		location = 7315 # Novorossiysk
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.68
+		start_manpower_factor = 0.67
+	}
+	division = {
+		name = "Охрана порта Новороссийск / сб"
+		location = 2208 # Novorossiysk
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.68
+		start_manpower_factor = 0.67
+	}
+	division = {
+		name = "Погранвойска КГБ, Сочи / сб"
+		location = 7410 # Sochi
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.88
+	}
+	division = {
+		name = "Охрана 102-й зрбр / сб"
+		location = 6941 # Adler
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "12-й АК, корпусной резерв / мсб (БТР)"
+		location = 5258 # Krasnodar
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.43
+		start_manpower_factor = 0.32
+		force_equipment_variants = {
+			apc_1_equipment = { owner = RAS }
+		}
 	}
 
-	division = {	
-		name = "Otryad spetsnaza 12-go armeyskogo korpusa"
-		location = 5258
+	# North Caucasus MD / Stavropol, Kabardino-Balkaria and North Ossetia
+	division = {
+		name = "42-й АК, охрана штаба / сб"
+		location = 10767 # Vladikavkaz
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "201-й мсп, 19-я мсд / сб"
+		location = 10767 # Vladikavkaz
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+	}
+	division = {
+		name = "429-й мсп, 19-я мсд / сб"
+		location = 245 # Vladikavkaz
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+	}
+	division = {
+		name = "503-й мсп, 19-я мсд / 1-й мсб (БМП)"
+		location = 10767 # Vladikavkaz
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "503-й мсп, 19-я мсд / 2-й садн"
+		location = 10767 # Vladikavkaz
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "397-й тп, 19-я мсд / 1-й тб"
+		location = 245 # Vladikavkaz
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "397-й тп, 19-я мсд / 2-й тб"
+		location = 245 # Vladikavkaz
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "485-я пабр / адн"
+		location = 10705 # Vladikavkaz
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "876-я ор СпН / отряд СпН"
+		location = 8071 # Vladikavkaz
 		division_template = "Otryad spetsialnogo naznacheniya GRU"
-		start_experience_factor = 0.65
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "292-й ап, 19-я мсд / реадн"
+		location = 4690 # Prokhladny
+		division_template = "Reaktivnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "Охрана гарнизона Моздок / сб"
+		location = 8914 # Mozdok
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.68
+		start_manpower_factor = 0.67
+	}
+	division = {
+		name = "ВВ МВД СССР, Нальчик / батальон"
+		location = 10515 # Nalchik
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "Гарнизон Ставрополя / сб"
+		location = 6399 # Stavropol
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.68
+		start_manpower_factor = 0.67
+	}
+	division = {
+		name = "ВВ МВД СССР, Ставрополь / батальон"
+		location = 6399 # Stavropol
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
 	}
 
-	division = {	
-		name = "Otryad spetsnaza 42-go armeyskogo korpusa"
-		location = 5258
+	# North Caucasus MD / Dagestan
+	division = {
+		name = "110-я гв. ад / 1-й адн"
+		location = 2446 # Buynaksk
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "110-я гв. ад / 2-й реадн"
+		location = 2446 # Buynaksk
+		division_template = "Reaktivnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "ВВ МВД СССР, Махачкала / батальон"
+		location = 10776 # Makhachkala
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "Погранвойска КГБ, Каспийск / сб"
+		location = 2605 # Kaspiysk
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.88
+	}
+	division = {
+		name = "Гарнизон Кизляра / сб"
+		location = 9183 # Kizlyar
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.68
+		start_manpower_factor = 0.67
+	}
+
+	# North Caucasus MD / Chechen-Ingush ASSR
+	division = {
+		name = "70-й гв. умсп, 173-й гв. ОУЦ / мсб (БТР)"
+		location = 10609 # Grozny
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.18
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.55
+		force_equipment_variants = {
+			apc_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "71-й гв. умсп, 173-й гв. ОУЦ / мсб (БМП)"
+		location = 10581 # Grozny
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.18
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.55
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "50-й гв. уап, 173-й гв. ОУЦ / адн"
+		location = 8281 # Grozny
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.18
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.55
+	}
+	division = {
+		name = "392-й утп, 173-й гв. ОУЦ / тб"
+		location = 8778 # Shali
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.18
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.55
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "Охрана аэродрома Ханкала / сб"
+		location = 10612 # Khankala
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.68
+		start_manpower_factor = 0.67
+	}
+
+	# Transcaucasian MD / Georgian SSR
+	division = {
+		name = "364-й об охраны и обеспечения ЗакВО / сб"
+		location = 5711 # Tbilisi
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "171-й гв. ОУЦ / мсб (БМП)"
+		location = 2649 # Tbilisi
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.18
+		start_equipment_factor = 0.60
+		start_manpower_factor = 0.55
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "10-я гв. мсд / 1-й мсб (БМП)"
+		location = 11377 # Akhaltsikhe
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "10-я гв. мсд / 2-й мсб (БТР)"
+		location = 11377 # Akhaltsikhe
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.91
+		start_manpower_factor = 0.93
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "10-я гв. мсд / 3-й тб"
+		location = 11377 # Akhaltsikhe
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.93
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "10-я гв. мсд / 4-й садн"
+		location = 11377 # Akhaltsikhe
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "145-я мсд / 1-й мсб (БТР)"
+		location = 1720 # Batumi
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "145-я мсд / 2-й мсб (БМП)"
+		location = 1720 # Batumi
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "145-я мсд / 3-й тб"
+		location = 1720 # Batumi
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "147-я мсд / 1-й мсб (БТР)"
+		location = 11458 # Akhalkalaki
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "147-я мсд / 2-й мсб (БМП)"
+		location = 11458 # Akhalkalaki
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "147-я мсд / 3-й тб"
+		location = 11458 # Akhalkalaki
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "147-я мсд / 4-й адн"
+		location = 11458 # Akhalkalaki
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "31-й АК, охрана штаба / сб"
+		location = 8108 # Kutaisi
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "21-я овдбр / 1-й пдб"
+		location = 8108 # Kutaisi
+		division_template = "Parashyutno-desantnyy batalyon"
+		start_experience_factor = 0.52
+		start_equipment_factor = 0.92
+		start_manpower_factor = 0.95
+		force_equipment_variants = {
+			airborne_combat_vehicle_0 = { owner = RAS }
+		}
+	}
+	division = {
+		name = "21-я овдбр / 2-й пдб"
+		location = 8108 # Kutaisi
+		division_template = "Parashyutno-desantnyy batalyon"
+		start_experience_factor = 0.52
+		start_equipment_factor = 0.92
+		start_manpower_factor = 0.95
+		force_equipment_variants = {
+			airborne_combat_vehicle_0 = { owner = RAS }
+		}
+	}
+	division = {
+		name = "12-я обр СпН / отряд СпН"
+		location = 4457 # Lagodekhi
 		division_template = "Otryad spetsialnogo naznacheniya GRU"
+		start_experience_factor = 0.60
+		start_equipment_factor = 0.95
+		start_manpower_factor = 0.94
+	}
+	division = {
+		name = "ВВ МВД СССР, Сухуми / батальон"
+		location = 10771 # Sukhumi
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "ВВ МВД СССР, Цхинвали / батальон"
+		location = 545 # Tskhinvali
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+
+	# Transcaucasian MD / 7th Guards Army, Armenian SSR
+	division = {
+		name = "127-я мсд / 1-й мсб (БТР)"
+		location = 3953 # Leninakan (Kumayri)
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "127-я мсд / 2-й мсб (БМП)"
+		location = 3953 # Leninakan (Kumayri)
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "127-я мсд / 3-й тб"
+		location = 3953 # Leninakan (Kumayri)
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "127-я мсд / 4-й садн"
+		location = 3953 # Leninakan (Kumayri)
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "127-я мсд, Ахурян / мсб (БТР)"
+		location = 11758 # Akhuryan
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "15-я мсд / 1-й мсб (БМП)"
+		location = 8266 # Kirovakan
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "15-я мсд / 2-й мсб (БТР)"
+		location = 8266 # Kirovakan
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "15-я мсд / 3-й тб"
+		location = 8266 # Kirovakan
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "15-я мсд / 4-й адн"
+		location = 8266 # Kirovakan
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "15-я мсд, Гугарк / мсб (БТР)"
+		location = 2367 # Gugark
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "7-я гв. армия, охрана штаба / сб"
+		location = 12249 # Yerevan
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "164-я мсд / 1-й мсб (БТР)"
+		location = 8859 # Yerevan
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "164-я мсд / 2-й мсб (БМП)"
+		location = 8859 # Yerevan
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "164-я мсд / 3-й тб"
+		location = 8859 # Yerevan
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "164-я мсд / 4-й садн"
+		location = 8859 # Yerevan
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+
+	# Transcaucasian MD / Azerbaijan SSR and NKAO
+	division = {
+		name = "4-я армия, охрана штаба / сб"
+		location = 3872 # Baku
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.28
+		start_equipment_factor = 0.65
+		start_manpower_factor = 0.60
+	}
+	division = {
+		name = "295-я мсд / 1-й мсб (БТР)"
+		location = 12041 # Baku
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "295-я мсд / 2-й мсб (БМП)"
+		location = 12041 # Baku
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "295-я мсд / 3-й тб"
+		location = 12041 # Baku
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.92
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "295-я мсд / 4-й садн"
+		location = 12041 # Baku
+		division_template = "Samokhodnyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "ВВ МВД СССР, Баку / батальон"
+		location = 5961 # Baku
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "22-я обр СпН / отряд СпН"
+		location = 12022 # Pirekeshkul
+		division_template = "Otryad spetsialnogo naznacheniya GRU"
+		start_experience_factor = 0.60
+		start_equipment_factor = 0.95
+		start_manpower_factor = 0.94
+	}
+	division = {
+		name = "23-я гв. мсд / 1-й мсб (БТР)"
+		location = 6205 # Shamkhor
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.91
+		start_manpower_factor = 0.93
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "23-я гв. мсд / 2-й сб"
+		location = 6205 # Shamkhor
+		division_template = "Strelkovyy batalyon"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.91
+		start_manpower_factor = 0.93
+	}
+	division = {
+		name = "23-я гв. мсд / 3-й тб"
+		location = 6205 # Shamkhor
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.93
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "1071-й ап, 23-я гв. мсд / адн"
+		location = 6205 # Shamkhor
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "366-й гв. мсп, 23-я гв. мсд / 1-й мсб (БМП)"
+		location = 12571 # Stepanakert
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "366-й гв. мсп, 23-я гв. мсд / 2-й мсб (БМП)"
+		location = 12571 # Stepanakert
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "ВВ МВД СССР, Степанакерт / батальон"
+		location = 12571 # Stepanakert
+		division_template = "Otryad militsii osobogo naznacheniya"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.78
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "60-я мсд / 1-й мсб (БТР)"
+		location = 5044 # Lankaran
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			apc_2_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "60-я мсд / 2-й мсб (БМП)"
+		location = 5044 # Lankaran
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "60-я мсд / 3-й тб"
+		location = 5044 # Lankaran
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.32
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.84
+		force_equipment_variants = {
+			modern_tank_equipment_3 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "60-я мсд / 4-й адн"
+		location = 5044 # Lankaran
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "75-я мсд ПВ КГБ СССР / 1-й мсб (БТР)"
+		location = 8482 # Nakhchivan
+		division_template = "Motostrelkovyy batalyon na BTR"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.82
+		start_manpower_factor = 0.88
+		force_equipment_variants = {
+			apc_1_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "75-я мсд ПВ КГБ СССР / 2-й мсб (БМП)"
+		location = 8482 # Nakhchivan
+		division_template = "Motostrelkovyy batalyon na BMP"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.77
+		start_manpower_factor = 0.80
+		force_equipment_variants = {
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "75-я мсд ПВ КГБ СССР / 3-й тб"
+		location = 8482 # Nakhchivan
+		division_template = "Tankovyy batalyon"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.88
+		force_equipment_variants = {
+			modern_tank_equipment_2 = { owner = RAS }
+			ifv_0_equipment = { owner = RAS }
+		}
+	}
+	division = {
+		name = "328-й гв. пдп, 104-я гв. вдд / пдб"
+		location = 2594 # Ganja
+		division_template = "Parashyutno-desantnyy batalyon"
+		start_experience_factor = 0.52
+		start_equipment_factor = 0.92
+		start_manpower_factor = 0.95
+		force_equipment_variants = {
+			airborne_combat_vehicle_1 = { owner = RAS }
+		}
+	}
+	division = {
+		name = "337-й гв. пдп, 104-я гв. вдд / пдб"
+		location = 2594 # Ganja
+		division_template = "Parashyutno-desantnyy batalyon"
+		start_experience_factor = 0.52
+		start_equipment_factor = 0.92
+		start_manpower_factor = 0.95
+		force_equipment_variants = {
+			airborne_combat_vehicle_1 = { owner = RAS }
+		}
+	}
+	division = {
+		name = "345-й огв. пдп / пдб"
+		location = 2594 # Ganja
+		division_template = "Parashyutno-desantnyy batalyon"
+		start_experience_factor = 0.52
+		start_equipment_factor = 0.92
+		start_manpower_factor = 0.95
+		force_equipment_variants = {
+			airborne_combat_vehicle_1 = { owner = RAS }
+		}
+	}
+	division = {
+		name = "1180-й гв. ап, 104-я гв. вдд / адн"
+		location = 6205 # Shamkhor
+		division_template = "Buksiruyemyy artilleriyskiy divizion"
+		start_experience_factor = 0.34
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
+	}
+}
+
+# 19th Air Defence Army, army aviation and 34th Air Army.
+# Nearest in-game state airfields stand in for missing airfields.
+# All aircraft belong to RAS, including those based in Soviet republics.
+air_wings = {
+	1 = { # Kuban / Krymsk sector
+		jet_fighter_equipment_2 = { owner = RAS amount = 24 }
+		name = "562-й иап ПВО"
+		start_experience_factor = 0.47
+	}
+	10 = { # Nalchik
+		atcm_attack_helicopter_equipment_1 = { owner = RAS amount = 24 }
+		name = "Отдельная вертолётная эскадрилья 42-го АК"
+		start_experience_factor = 0.35
+	}
+	24 = { # Vladikavkaz / aggregated army aviation
+		atcm_attack_helicopter_equipment_2 = { owner = RAS amount = 24 }
+		name = "Сводная вертолётная группа СКВО"
+		start_experience_factor = 0.42
+	}
+	30 = { # Senaki
+		jet_fighter_equipment_1 = { owner = RAS amount = 24 }
+		name = "176-й иап, 283-я иад"
+		start_experience_factor = 0.47
+	}
+	35 = { # Kutaisi / Kopitnari
+		tac_bomber_equipment_1 = { owner = RAS amount = 24 }
+		name = "143-й бап, 36-я бад"
+		start_experience_factor = 0.42
+		atcm_attack_helicopter_equipment_2 = { owner = RAS amount = 24 }
+		name = "395-й обвп"
+		start_experience_factor = 0.43
+	}
+	48 = { # Tbilisi
+		transport_plane_equipment_2 = { owner = RAS amount = 12 }
+		name = "193-я осаэ, 34-я ВА"
+		start_experience_factor = 0.36
+	}
+	64 = { # Absheron / Sitalchay sector
+		CAS_equipment_1 = { owner = RAS amount = 36 version_name = "Су-25" }
+		name = "80-й ошап, 34-я ВА"
 		start_experience_factor = 0.55
 	}
-
-	division = {	
-		name = "Krasnodarskiy OMON"
-		location = 5258
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "Tankovyy batalyon 12-go armeyskogo korpusa"
-		location = 5258
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "Batalyon okhrany shtaba 12-go AK"
-		location = 5258
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "Novorossiyskiy garnizonnyy batalyon"
-		location = 4787
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "1-y strelkovyy batalyon Sochinskogo garnizona"
-		location = 1142
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "2-y strelkovyy batalyon Sochinskogo garnizona"
-		location = 1142
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "3-y strelkovyy batalyon Sochinskogo garnizona"
-		location = 1142
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	division = {	
-		name = "4-y strelkovyy batalyon Sochinskogo garnizona"
-		location = 1142
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "1-y strelkovyy batalyon Chernomorskoy gruppy"
-		location = 7315
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "2-y strelkovyy batalyon Chernomorskoy gruppy"
-		location = 7315
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "1-y batalyon okhrany poberezhya"
-		location = 7410
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "2-y batalyon okhrany poberezhya"
-		location = 10761
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "3-y batalyon okhrany poberezhya"
-		location = 10753
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {
-		name = "4-y batalyon okhrany poberezhya"
-		location = 10740
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "5-y batalyon okhrany poberezhya"
-		location = 506
-		division_template = "Strelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Svodnyy otryad MVD v Gudaute"
-		location = 10730
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Otryad MVD v Mardakerte"
-		location = 12117
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Svodnyy otryad MVD v Tskhinvale"
-		location = 12188
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Moskovskiy OMON"
-		location = 9382
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Leningradskiy OMON"
-		location = 1278
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Rostovskiy OMON"
-		location = 545
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Stavropolskiy OMON"
-		location = 3719
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "OMON Severnoy Osetii"
-		location = 6399
-		division_template = "Otryad militsii osobogo naznacheniya"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "1-y motostrelkovyy batalyon 9-y Krasnodarskoy msd"
-		location = 7410
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "2-y motostrelkovyy batalyon 9-y Krasnodarskoy msd"
-		location = 7410
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "3-y motostrelkovyy batalyon 9-y Krasnodarskoy msd"
-		location = 7410
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "1-y motostrelkovyy batalyon Stavropolskogo garnizona"
-		location = 6399
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "2-y motostrelkovyy batalyon Stavropolskogo garnizona"
-		location = 6399
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Motostrelkovyy batalyon 135-go msp"
-		location = 10767
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Motostrelkovyy batalyon 429-go msp"
-		location = 7605
-		division_template = "Motostrelkovyy batalyon na BTR"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Tankovyy batalyon 9-y Krasnodarskoy msd"
-		location = 8326
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "Tankovyy batalyon 19-y msd"
-		location = 540
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "Tankovyy batalyon 42-go armeyskogo korpusa"
-		location = 540
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "1-y tankovyy batalyon Kubanskoy gruppy"
-		location = 10315
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "2-y tankovyy batalyon Kubanskoy gruppy"
-		location = 10217
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "1-y rezervnyy tankovyy batalyon SKVO"
-		location = 6623
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-
-	division = {	
-		name = "2-y rezervnyy tankovyy batalyon SKVO"
-		location = 6623
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-
-	division = {	
-		name = "3-y rezervnyy tankovyy batalyon SKVO"
-		location = 6623
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-	}
-
-	division = {	
-		name = "4-y rezervnyy tankovyy batalyon SKVO"
-		location = 6623
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-
-	division = {	
-		name = "5-y rezervnyy tankovyy batalyon SKVO"
-		location = 6623
-		division_template = "Tankovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "1-y otryad morskoy pekhoty Kaspiyskoy flotilii"
-		location = 10776
-		division_template = "Batalyon morskoy pekhoty"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "2-y otryad morskoy pekhoty Kaspiyskoy flotilii"
-		location = 10776
-		division_template = "Batalyon morskoy pekhoty"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "3-y otryad morskoy pekhoty Kaspiyskoy flotilii"
-		location = 10911
-		division_template = "Batalyon morskoy pekhoty"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "4-y otryad morskoy pekhoty Kaspiyskoy flotilii"
-		location = 10911
-		division_template = "Batalyon morskoy pekhoty"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "5-y otryad morskoy pekhoty Kaspiyskoy flotilii"
-		location = 9055
-		division_template = "Batalyon morskoy pekhoty"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Batalyon morskoy pekhoty 810-y obrmp"
-		location = 7315
-		division_template = "Batalyon morskoy pekhoty"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Gornyy otryad Vladikavkazskogo garnizona"
-		location = 10861
-		division_template = "Gornostrelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Gornyy otryad Severnoy Osetii"
-		location = 4181
-		division_template = "Gornostrelkovyy batalyon"
-		start_experience_factor = 0.15
-	}
-	
-	division = {	
-		name = "Gornyy otryad Nalchikskogo garnizona"
-		location = 10731
-		division_template = "Gornostrelkovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.65
-	}
-	
-	division = {	
-		name = "Gornyy otryad Prielbrusya"
-		location = 2392
-		division_template = "Gornostrelkovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.76
-	}
-	
-	division = {	
-		name = "Gornyy otryad Karachayevo-Cherkesii"
-		location = 1058
-		division_template = "Gornostrelkovyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.86
-	}
-	
-	division = {	
-		name = "1-y desantno-shturmovoy batalyon 21-y odshbr"
-		location = 8326
-		division_template = "Parashyutno-desantnyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-	}
-	
-	division = {	
-		name = "2-y desantno-shturmovoy batalyon 21-y odshbr"
-		location = 8326
-		division_template = "Parashyutno-desantnyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-	}
-	
-	division = {	
-		name = "3-y desantno-shturmovoy batalyon 21-y odshbr"
-		location = 8326
-		division_template = "Parashyutno-desantnyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-	}
-	
-	division = {	
-		name = "1-y parashyutno-desantnyy batalyon SKVO"
-		location = 10515
-		division_template = "Parashyutno-desantnyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-	}
-	
-	division = {	
-		name = "2-y parashyutno-desantnyy batalyon SKVO"
-		location = 10515
-		division_template = "Parashyutno-desantnyy batalyon"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.9
-	}
-	
-	division = {	
-		name = "3-y parashyutno-desantnyy batalyon SKVO"
-		location = 10515
-		division_template = "Parashyutno-desantnyy batalyon"
-		start_experience_factor = 0.1
-		start_equipment_factor = 0.9
-	}
-	division = {	
-		name = "1-y samokhodnyy artdivizion 9-y msd"
-		location = 8326
-		division_template = "Samokhodnyy artilleriyskiy divizion"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	division = {	
-		name = "2-y samokhodnyy artdivizion 9-y msd"
-		location = 8326
-		division_template = "Samokhodnyy artilleriyskiy divizion"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}	
-	division = {	
-		name = "3-y samokhodnyy artdivizion 9-y msd"
-		location = 8326
-		division_template = "Samokhodnyy artilleriyskiy divizion"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	division = {	
-		name = "1-y batalyon na BMP 9-y msd"
-		location = 8326
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "2-y batalyon na BMP 9-y msd"
-		location = 8326
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.8
-	}
-	
-	division = {	
-		name = "3-y batalyon na BMP 9-y msd"
-		location = 8326
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.7
-	}
-	
-	division = {	
-		name = "1-y batalyon na BMP 135-go msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.7
-	}
-	
-	division = {	
-		name = "2-y batalyon na BMP 135-go msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.7
-	}
-	
-	division = {	
-		name = "3-y batalyon na BMP 135-go msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.7
-	}
-
-	division = {	
-		name = "1-y batalyon na BMP 429-go msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.7
-	}
-
-	division = {	
-		name = "2-y batalyon na BMP 429-go msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.7
-	}
-
-	division = {	
-		name = "3-y batalyon na BMP 429-go msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.5
-	}
-
-	division = {	
-		name = "1-y batalyon na BMP 693-go gv. msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.5
-	}
-
-	division = {	
-		name = "2-y batalyon na BMP 693-go gv. msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.45
-	}
-
-	division = {	
-		name = "3-y batalyon na BMP 693-go gv. msp"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.45
-	}
-
-	division = {	
-		name = "Uchebnyy batalyon BMP 19-y msd"
-		location = 10515
-		division_template = "Motostrelkovyy batalyon na BMP"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.45
-	}
-
-	division = {	
-		name = "Reaktivnyy divizion 9-y msd"
-		location = 10515
-		division_template = "Reaktivnyy artilleriyskiy divizion"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.45
-	}
-
-	division = {	
-		name = "Reaktivnyy divizion 19-y msd"
-		location = 10515
-		division_template = "Reaktivnyy artilleriyskiy divizion"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.45
-	}
-
-	division = {	
-		name = "Reaktivnyy divizion 42-go armeyskogo korpusa"
-		location = 10515
-		division_template = "Reaktivnyy artilleriyskiy divizion"
-		start_experience_factor = 0.15
-		start_equipment_factor = 0.45
-	}
-}	
-
+	217 = { # Kurdamir
+		tac_bomber_equipment_1 = { owner = RAS amount = 24 }
+		name = "976-й бап, 36-я бад"
+		start_experience_factor = 0.43
+	}
+}
 
 	#########################
 	## STARTING PRODUCTION ##

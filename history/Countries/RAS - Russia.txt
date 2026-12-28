@@ -104,16 +104,33 @@ create_equipment_variant = {
 	sau_artillery = 1
 }
 
-# Issue the researched helicopter types directly, without duplicate variants.
-add_equipment_to_stockpile = {
-	type = atcm_attack_helicopter_equipment_1
-	amount = 25
-	producer = RAS
+if = {
+	limit = { date < 1996.1.1 }
+	set_technology = {
+		jet_fighter1 = 1
+		jet_fighter2 = 1
+		popup = no
+	}
+	add_equipment_to_stockpile = {
+		type = atcm_attack_helicopter_equipment_1
+		amount = 1
+		producer = RAS
+	}
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 30 producer = RAS }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = RAS }
 }
-add_equipment_to_stockpile = {
-	type = atcm_attack_helicopter_equipment_2
-	amount = 15
-	producer = RAS
+
+1996.1.1 = {
+	add_equipment_to_stockpile = {
+		type = atcm_attack_helicopter_equipment_1
+		amount = 25
+		producer = RAS
+	}
+	add_equipment_to_stockpile = {
+		type = atcm_attack_helicopter_equipment_2
+		amount = 15
+		producer = RAS
+	}
 }
 
 1991.1.1 = {

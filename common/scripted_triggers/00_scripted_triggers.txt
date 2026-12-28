@@ -1493,3 +1493,72 @@ ATCM_post_soviet_market = {
 		tag = XNL tag = QSL
 	}
 }
+
+# Reserve and air priority for a contested Grozny sector. A state can
+# change controller before the last city or airfield defenders leave.
+RAS_grozny_perimeter_active = {
+	tag = RAS
+	is_ai = yes
+	has_war_with = CHE
+	OR = {
+		controls_state = 128
+		controls_state = 134
+		controls_state = 20
+		controls_state = 21
+		controls_state = 110
+		controls_state = 111
+	}
+	CHE = { has_capitulated = no }
+	OR = {
+		AND = {
+			controls_state = 21
+			NOT = { has_full_control_of_state = 21 }
+		}
+		CHE = {
+			OR = {
+				controls_state = 20
+				controls_state = 21
+				controls_state = 110
+				controls_state = 111
+				controls_province = 10609
+				controls_province = 9129
+				divisions_in_state = { state = 20 size > 0 }
+				divisions_in_state = { state = 21 size > 0 }
+				divisions_in_state = { state = 110 size > 0 }
+				divisions_in_state = { state = 111 size > 0 }
+			}
+		}
+	}
+}
+
+# Called by RAS regional air strategies. Check both sides of the front:
+# an isolated pocket can persist after the state changes controller.
+RAS_active_air_front = {
+	tag = RAS
+	is_ai = yes
+	has_war = yes
+	OR = {
+		any_controlled_state = {
+			region = $REGION$
+			OR = {
+				NOT = { is_fully_controlled_by = RAS }
+				any_neighbor_state = { controller = { has_war_with = RAS } }
+			}
+		}
+		any_enemy_country = {
+			has_capitulated = no
+			any_controlled_state = {
+				region = $REGION$
+				OR = {
+					RAS = { divisions_in_state = { state = PREV size > 0 } }
+					any_neighbor_state = {
+						OR = {
+							is_controlled_by = RAS
+							RAS = { divisions_in_state = { state = PREV size > 0 } }
+						}
+					}
+				}
+			}
+		}
+	}
+}

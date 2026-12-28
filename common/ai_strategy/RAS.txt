@@ -261,6 +261,18 @@ RAS_dagestan_front = {
 			has_capitulated = no
 			has_war_with = CHE
 		}
+		# Keep forces at the city unless the allied rear is actually threatened.
+		OR = {
+			NOT = { RAS_grozny_perimeter_active = yes }
+			DAG = {
+				any_owned_state = {
+					OR = {
+						is_controlled_by = CHE
+						CHE = { divisions_in_state = { state = PREV size > 0 } }
+					}
+				}
+			}
+		}
 	}
 	abort_when_not_enabled = yes
 
@@ -281,4 +293,326 @@ RAS_dagestan_front = {
 		country_trigger = { tag = CHE }
 		value = 100
 	}
+}
+
+# Keep the isolated front staffed. The existing opening, mountain and
+# post-capture plans own execution orders and the 35-day mission timer.
+RAS_grozny_front = {
+	allowed = { original_tag = RAS }
+	enable = { RAS_grozny_perimeter_active = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		area = grozny
+		country_trigger = { tag = CHE }
+		value = 110
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 128
+		country_trigger = { tag = CHE }
+		value = 100
+	}
+}
+
+# Only one city buffer at a time. RAS_hold_grozny takes over on full control.
+RAS_grozny_reserve = {
+	allowed = { original_tag = RAS }
+	enable = {
+		RAS_grozny_perimeter_active = yes
+		NOT = { has_full_control_of_state = 21 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 4
+		area = europe
+		states = { 128 134 20 21 110 111 }
+		ratio = 0.06
+		subtract_fronts_from_need = yes
+		subtract_invasions_from_need = no
+	}
+}
+
+# The AI only receives regional weights while RAS has an active front.
+# Exclude both sea zones and the unplayable wall. Keep CAS replacements
+# available during war without changing other countries or the wing size.
+RAS_air_replacements = {
+	allowed = { original_tag = RAS }
+	enable = { tag = RAS is_ai = yes has_war = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_min_factories id = cas value = 1 }
+}
+
+RAS_air_front_3 = { # Central asia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 3 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 3 value = 4000 }
+}
+
+RAS_air_front_4 = { # Northern Chechnya
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 4 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 4 value = 5500 }
+}
+
+RAS_air_front_5 = { # Central Chechnya
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 5 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 5 value = 5500 }
+}
+
+RAS_air_front_6 = { # Southern Dagestan
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 6 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 6 value = 4000 }
+}
+
+RAS_air_front_7 = { # Northern Dagestan
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 7 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 7 value = 4000 }
+}
+
+RAS_air_front_8 = { # Ingushetia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 8 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 8 value = 4000 }
+}
+
+RAS_air_front_9 = { # North Ossetia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 9 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 9 value = 4000 }
+}
+
+RAS_air_front_10 = { # Grozny
+	allowed = { original_tag = RAS }
+	enable = {
+		OR = {
+			RAS_grozny_perimeter_active = yes
+			RAS_active_air_front = { REGION = 10 }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 10 value = 10000 }
+}
+
+RAS_air_front_11 = { # Kalmykia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 11 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 11 value = 4000 }
+}
+
+RAS_air_front_12 = { # Stavropol Krai
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 12 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 12 value = 4000 }
+}
+
+RAS_air_front_13 = { # Kabardino-Balkarian
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 13 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 13 value = 4000 }
+}
+
+RAS_air_front_14 = { # Karachay-Cherkessia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 14 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 14 value = 4000 }
+}
+
+RAS_air_front_15 = { # Adygea
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 15 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 15 value = 4000 }
+}
+
+RAS_air_front_16 = { # Krasnodar krai
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 16 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 16 value = 4000 }
+}
+
+RAS_air_front_17 = { # Abkhazia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 17 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 17 value = 4000 }
+}
+
+RAS_air_front_18 = { # North East Georgia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 18 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 18 value = 4000 }
+}
+
+RAS_air_front_19 = { # East Georgia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 19 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 19 value = 4000 }
+}
+
+RAS_air_front_20 = { # Adjara
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 20 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 20 value = 4000 }
+}
+
+RAS_air_front_21 = { # Central Georgia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 21 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 21 value = 4000 }
+}
+
+RAS_air_front_22 = { # South Ossetia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 22 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 22 value = 4000 }
+}
+
+RAS_air_front_23 = { # Kakheti
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 23 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 23 value = 4000 }
+}
+
+RAS_air_front_24 = { # Mtskheta-Mtianeti
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 24 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 24 value = 4000 }
+}
+
+RAS_air_front_25 = { # Tbilisi
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 25 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 25 value = 4000 }
+}
+
+RAS_air_front_26 = { # Iran
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 26 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 26 value = 4000 }
+}
+
+RAS_air_front_27 = { # Nagorno-karabakh
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 27 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 27 value = 4000 }
+}
+
+RAS_air_front_28 = { # Turkey
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 28 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 28 value = 4000 }
+}
+
+RAS_air_front_29 = { # South Armenia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 29 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 29 value = 4000 }
+}
+
+RAS_air_front_30 = { # Baku
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 30 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 30 value = 4000 }
+}
+
+RAS_air_front_31 = { # Central Armenia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 31 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 31 value = 4000 }
+}
+
+RAS_air_front_32 = { # Central Azerbaijan
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 32 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 32 value = 4000 }
+}
+
+RAS_air_front_33 = { # Ganja
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 33 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 33 value = 4000 }
+}
+
+RAS_air_front_34 = { # Lankara-Astara
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 34 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 34 value = 4000 }
+}
+
+RAS_air_front_35 = { # Nakhchivan
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 35 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 35 value = 4000 }
+}
+
+RAS_air_front_36 = { # North Armenia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 36 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 36 value = 4000 }
+}
+
+RAS_air_front_37 = { # North Azerbaijan
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 37 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 37 value = 4000 }
+}
+
+RAS_air_front_38 = { # West Armenia
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 38 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 38 value = 4000 }
+}
+
+RAS_air_front_39 = { # Yerevan
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 39 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 39 value = 4000 }
+}
+
+RAS_air_front_41 = { # South Chechnya
+	allowed = { original_tag = RAS }
+	enable = { RAS_active_air_front = { REGION = 41 } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 41 value = 5500 }
 }
