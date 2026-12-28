@@ -1,7 +1,47 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			# State ownership, industry and OOBs are available after country history.
+			if = {
+				limit = {
+					date > 1990.12.31
+					date < 1991.1.2
+					NOT = { has_global_flag = ATCM_starting_armies_1991_loaded }
+				}
+				if = {
+					limit = {
+						country_exists = TUR
+						NOT = { has_game_rule = { rule = wal option = WALL_ANNEX_ON } }
+					}
+					TUR = {
+						set_technology = {
+							modern_tank_1 = 1
+							modern_tank_2 = 1
+							APC_1 = 1
+							APC_2 = 1
+							bbm_1 = 1
+							anti_tank_infantry_weapon = 1
+							mortar_weapons = 1
+							jet_fighter1 = 1
+							jet_fighter2 = 1
+							popup = no
+						}
+						load_oob = "TUR_1991"
+					}
+				}
+				if = {
+					limit = { country_exists = ARM }
+					ARM = { load_oob = "ARM_1991" }
+				}
+				if = {
+					limit = { country_exists = AZR }
+					AZR = { load_oob = "AZR_1991" }
+				}
+				if = {
+					limit = { country_exists = ARS }
+					ARS = { load_oob = "ARS_1991" }
+				}
+				set_global_flag = ATCM_starting_armies_1991_loaded
+			}
 			every_country = {
 				limit = { NOT = { tag = WAL } }
 				ATCM_economy_setup = yes

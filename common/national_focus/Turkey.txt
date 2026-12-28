@@ -116,6 +116,10 @@ focus_tree = {
 		allow_branch = { original_tag = TUR }
 		available = {
 			country_exists = ARM
+			custom_trigger_tooltip = {
+				tooltip = TUR_close_armenian_border_independent_armenia_tt
+				ARM = { is_subject = no }
+			}
 			is_neighbor_of = ARM
 			NOT = { has_war_with = ARM }
 			NOT = { is_in_faction_with = ARM }

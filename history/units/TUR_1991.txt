@@ -1,0 +1,521 @@
+division_template = {
+	name = "Piyade Taburu"
+	localization_key = TUR_1991_infantry_template
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		mortar = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Takviyeli Piyade Taburu"
+	localization_key = TUR_1991_reinforced_template
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		recon = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Muhafız Taburu"
+	localization_key = TUR_1991_security_template
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Motorlu Piyade Taburu"
+	localization_key = TUR_1991_motor_template
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Mekanize Piyade Taburu"
+	localization_key = TUR_1991_mech_template
+	regiments = {
+		armoured_personnel_carrier = { x = 0 y = 0 }
+		armoured_personnel_carrier = { x = 0 y = 1 }
+		armoured_personnel_carrier = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Tank Taburu"
+	localization_key = TUR_1991_tank_template
+	regiments = {
+		modern_armor = { x = 0 y = 0 }
+		modern_armor = { x = 0 y = 1 }
+		modern_armor = { x = 0 y = 2 }
+		armoured_personnel_carrier = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	# 9. Piyade Tümeni, Sarıkamış
+	division = {
+		name = "9. Piyade Tümeni / 1. Tb."
+		location = 7448
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "9. Piyade Tümeni / 2. Tb."
+		location = 7448
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 9. Piyade Tümeni, Karakurt
+	division = {
+		name = "9. Piyade Tümeni / 3. Tb."
+		location = 9469
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 9. Piyade Tümeni, Selim
+	division = {
+		name = "9. Piyade Tümeni / 4. Tb."
+		location = 7
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 9. Piyade Tümeni, Kars
+	division = {
+		name = "9. Piyade Tümeni / 5. Tb."
+		location = 6355
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "9. Piyade Tümeni / 6. Tb."
+		location = 6355
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 9. Piyade Tümeni, Kağızman
+	division = {
+		name = "9. Piyade Tümeni / 7. Tb."
+		location = 6866
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "9. Piyade Tümeni / 8. Tb."
+		location = 6866
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 9. Piyade Tümeni, Horasan
+	division = {
+		name = "9. Piyade Tümeni / 9. Tb."
+		location = 2714
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 12. Piyade Tümeni, Ağrı
+	division = {
+		name = "12. Piyade Tümeni / 1. Tb."
+		location = 5920
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "12. Piyade Tümeni / 2. Tb."
+		location = 5920
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 12. Piyade Tümeni, Eleşkirt
+	division = {
+		name = "12. Piyade Tümeni / 3. Tb."
+		location = 9181
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 12. Piyade Tümeni, Taşlıçay
+	division = {
+		name = "12. Piyade Tümeni / 4. Tb."
+		location = 12744
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 12. Piyade Tümeni, Diyadin
+	division = {
+		name = "12. Piyade Tümeni / 5. Tb."
+		location = 12840
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "12. Piyade Tümeni / 6. Tb."
+		location = 12840
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 12. Piyade Tümeni, Doğubayazıt
+	division = {
+		name = "12. Piyade Tümeni / 7. Tb."
+		location = 12810
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+	division = {
+		name = "12. Piyade Tümeni / 8. Tb."
+		location = 12810
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 12. Piyade Tümeni, Patnos
+	division = {
+		name = "12. Piyade Tümeni / 9. Tb."
+		location = 3526
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.85
+	}
+
+	# 4. Zırhlı Tugay, Palandöken
+	division = {
+		name = "4. Zırhlı Tugay / 1. Tank Tb."
+		location = 12522
+		division_template = "Tank Taburu"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.90
+	}
+
+	# 4. Zırhlı Tugay, Ilıca
+	division = {
+		name = "4. Zırhlı Tugay / 2. Tank Tb."
+		location = 1922
+		division_template = "Tank Taburu"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.90
+	}
+
+	# 4. Zırhlı Tugay, Erzurum
+	division = {
+		name = "4. Zırhlı Tugay / Mekanize Tb."
+		location = 12522
+		division_template = "Mekanize Piyade Taburu"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.90
+	}
+
+	# 3. Ordu
+	division = {
+		name = "3. Ordu / Erzincan Tb."
+		location = 2157
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "3. Ordu / Trabzon Tb."
+		location = 2471
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+
+	# 9. Kolordu
+	division = {
+		name = "9. Kolordu / Erzurum Tb."
+		location = 12522
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "9. Kolordu / Oltu Tb."
+		location = 627
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "9. Kolordu / Artvin Tb."
+		location = 8145
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "9. Kolordu / Ardahan Tb."
+		location = 5165
+		division_template = "Mekanize Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "9. Kolordu / Posof Tb."
+		location = 893
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "9. Kolordu / Arpaçay Tb."
+		location = 7656
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "9. Kolordu / Iğdır Tb."
+		location = 4898
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "9. Kolordu / Tuzluca Tb."
+		location = 5917
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+
+	# 8. Kolordu
+	division = {
+		name = "8. Kolordu / Elazığ Tb."
+		location = 13376
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "8. Kolordu / Bingöl Tb."
+		location = 380
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Tunceli Tb."
+		location = 8934
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Hozat Tb."
+		location = 3908
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Muş Tb."
+		location = 2741
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Tatvan Tb."
+		location = 8655
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Erciş Tb."
+		location = 5156
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Van Tb."
+		location = 3381
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "8. Kolordu / Özalp Tb."
+		location = 5573
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+
+	# 2. Ordu
+	division = {
+		name = "2. Ordu / Malatya Tb."
+		location = 2624
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+
+	# 7. Kolordu
+	division = {
+		name = "7. Kolordu / Diyarbakır Tb."
+		location = 78
+		division_template = "Mekanize Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "7. Kolordu / Ergani Tb."
+		location = 4359
+		division_template = "Motorlu Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "7. Kolordu / Lice Tb."
+		location = 2990
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "7. Kolordu / Silvan Tb."
+		location = 7709
+		division_template = "Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+	division = {
+		name = "7. Kolordu / Batman Tb."
+		location = 4806
+		division_template = "Muhafız Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.75
+	}
+	division = {
+		name = "7. Kolordu / Siirt Tb."
+		location = 6590
+		division_template = "Takviyeli Piyade Taburu"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.80
+		start_manpower_factor = 0.80
+	}
+}
+
+air_wings = {
+	108 = { # Erhaç
+		jet_fighter_equipment_2 = { owner = TUR amount = 18 }
+		name = "171. Filo"
+		start_experience_factor = 0.40
+		jet_fighter_equipment_2 = { owner = TUR amount = 18 }
+		name = "172. Filo"
+		start_experience_factor = 0.40
+	}
+	112 = { # Diyarbakır
+		jet_fighter_equipment_1 = { owner = TUR amount = 18 }
+		name = "181. Filo"
+		start_experience_factor = 0.40
+		jet_fighter_equipment_1 = { owner = TUR amount = 18 }
+		name = "182. Filo"
+		start_experience_factor = 0.40
+	}
+}

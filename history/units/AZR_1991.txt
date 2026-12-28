@@ -1,0 +1,71 @@
+division_template = {
+	name = "OMON dəstəsi"
+	localization_key = AZR_1991_omon_template
+	regiments = {
+		law_enforcement_troops = { x = 0 y = 0 }
+		law_enforcement_troops = { x = 0 y = 1 }
+		law_enforcement_troops = { x = 0 y = 2 }
+		law_enforcement_troops = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "OMON mühafizə qrupu"
+	localization_key = AZR_1991_post_template
+	regiments = {
+		law_enforcement_troops = { x = 0 y = 0 }
+		law_enforcement_troops = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Könüllü taboru"
+	localization_key = AZR_1991_volunteer_template
+	regiments = {
+		militia = { x = 0 y = 0 }
+		militia = { x = 0 y = 1 }
+		militia = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	# Neftçilər
+	division = {
+		name = "Bakı OMON / 1-ci dəstə"
+		location = 11325
+		division_template = "OMON dəstəsi"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1.00
+	}
+
+	# Bakı
+	division = {
+		name = "Bakı OMON / 2-ci dəstə"
+		location = 3872
+		division_template = "OMON dəstəsi"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1.00
+	}
+
+	# Airport guard
+	division = {
+		name = "OMON / Xocalı hava limanı"
+		location = 12528
+		division_template = "OMON mühafizə qrupu"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.70
+		start_manpower_factor = 1.00
+	}
+
+	# Ağdam
+	division = {
+		name = "Ağdam könüllü taboru"
+		location = 12433
+		division_template = "Könüllü taboru"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.45
+		start_manpower_factor = 0.80
+	}
+}

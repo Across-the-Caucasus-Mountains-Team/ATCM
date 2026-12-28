@@ -94,6 +94,14 @@ CHE_Arm_01 = {
 	fallback_name = "%d. Tankoviy-batalyon"
 }
 
+CHE_Arm_02 = {
+	name = "Tank-batalyon"
+	for_countries = { CHE }
+	can_use = { always = yes }
+	division_types = { armoured_personnel_carrier modern_armor }
+	fallback_name = "%d. Tank-batalyon"
+}
+
 CHE_Art_01 = {
 	name = "Artillerin bataljon"
 	for_countries = { CHE }
@@ -394,7 +402,7 @@ SAK_mkh_01 = {
 	name = "Mkhedrioni-danakofi"
 	for_countries = { SAK }
 	can_use = { always = yes }
-	division_types = { infantry }
+	division_types = { irregular_infantry }
 	fallback_name = "%d. Mkhedrioni-danakofi"
 }
 
@@ -420,6 +428,14 @@ RAS_RArt_01 = {
 	can_use = { always = yes }
 	division_types = { motorized_rocket_brigade }
 	fallback_name = "%d. Реактивный артиллерийский дивизион"
+}
+
+RAS_SAU_01 = {
+	name = "Divizion SAU"
+	for_countries = { RAS }
+	can_use = { always = yes }
+	division_types = { sau_brigade }
+	fallback_name = "%d. Divizion SAU"
 }
 
 RAS_OMON_01 = {
