@@ -80,60 +80,59 @@ units = {
 
 	division = {
 		name = "23-ya gvardeyskaya motostrelkovaya diviziya"
-		location = 11674
+		location = 11674					
 		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.45
-		start_equipment_factor = 0.80
-		start_manpower_factor = 0.85
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.95
 	}
 
 	division = {
 		name = "60-ya motostrelkovaya diviziya"
-		location = 11674
+		location = 11674					
 		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.40
-		start_equipment_factor = 0.75
-		start_manpower_factor = 0.80
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.85
+		start_manpower_factor = 0.90
 	}
 
 	division = {
 		name = "295-ya motostrelkovaya diviziya"
 		location = 11325
 		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.45
-		start_equipment_factor = 0.80
-		start_manpower_factor = 0.85
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+		start_manpower_factor = 0.95
 	}
 
 	division = {
 		name = "75-ya motostrelkovaya diviziya"
-		location = 12441
+		location = 12441					
 		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.35
-		start_equipment_factor = 0.70
-		start_manpower_factor = 0.75
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.75
+		start_manpower_factor = 0.80
 	}
 
 	division = {
-		name = "49-ya motostrelkovaya diviziya"
+		name = "49-ya motostrelkovaya diviziya (kadr)"
 		location = 3872
 		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.20
-		start_equipment_factor = 0.35
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.40
 		start_manpower_factor = 0.30
 	}
 
 	division = {
-		name = "1-ci OMON polku"
+		name = "1-ci OMON polku (Bakı)"
 		location = 11325
 		division_template = "OMON polku"
 		start_experience_factor = 0.40
 		start_equipment_factor = 0.80
 		start_manpower_factor = 0.95
 	}
-
 	division = {
-		name = "Shikhovskiy polk"
+		name = "Şıxov ayrı-ayrı atıcı polku"
 		location = 3872
 		division_template = "OMON polku"
 		start_experience_factor = 0.30
@@ -141,53 +140,49 @@ units = {
 		start_manpower_factor = 0.85
 	}
 
+	# Роты ОМОН
 	division = {
-		name = "Baki OMON rotasi"
+		name = "Bakı OMON rotası"
 		location = 11325
 		division_template = "OMON rotasi"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.75
 		start_manpower_factor = 0.90
 	}
-
 	division = {
-		name = "Ganca OMON rotasi"
+		name = "Gəncə OMON rotası"
 		location = 11674
 		division_template = "OMON rotasi"
 		start_experience_factor = 0.30
 		start_equipment_factor = 0.70
 		start_manpower_factor = 0.85
 	}
-
 	division = {
-		name = "Agdam OMON rotasi"
+		name = "Ağdam OMON rotası"
 		location = 12433
 		division_template = "OMON rotasi"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.65
 		start_manpower_factor = 0.80
 	}
-
 	division = {
-		name = "Susa OMON rotasi"
+		name = "Şuşa OMON rotası"
 		location = 12571
 		division_template = "OMON rotasi"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.65
 		start_manpower_factor = 0.80
 	}
-
 	division = {
-		name = "Lacin OMON rotasi"
+		name = "Laçın OMON rotası"
 		location = 12458
 		division_template = "OMON rotasi"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.65
 		start_manpower_factor = 0.80
 	}
-
 	division = {
-		name = "Xocali OMON rotasi"
+		name = "Xocalı OMON rotası"
 		location = 12528
 		division_template = "OMON rotasi"
 		start_experience_factor = 0.30
@@ -196,43 +191,39 @@ units = {
 	}
 
 	division = {
-		name = "811-ci Lacin taboru"
+		name = "811-ci Laçın taboru"
 		location = 12458
 		division_template = "Könüllü tabor"
 		start_experience_factor = 0.20
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.70
 	}
-
 	division = {
-		name = "816-ci Susa taboru"
+		name = "816-cı Şuşa taboru"
 		location = 12571
 		division_template = "Könüllü tabor"
 		start_experience_factor = 0.20
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.70
 	}
-
 	division = {
-		name = "818-ci Agdam taboru"
+		name = "818-ci Ağdam taboru"
 		location = 12433
 		division_template = "Könüllü tabor"
 		start_experience_factor = 0.20
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.70
 	}
-
 	division = {
-		name = "819-cu Qaradag sahinlari"
+		name = "819-cu Qaradağ şahinləri"
 		location = 11325
 		division_template = "Könüllü tabor"
 		start_experience_factor = 0.20
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.70
 	}
-
 	division = {
-		name = "Gurtulus taboru"
+		name = "Gürtlüş taboru (Gəncə)"
 		location = 11674
 		division_template = "Könüllü tabor"
 		start_experience_factor = 0.20
@@ -241,43 +232,39 @@ units = {
 	}
 
 	division = {
-		name = "Qarabag sahinlari"
+		name = "Qarabağ şahinləri"
 		location = 12433
 		division_template = "Könüllü otryad"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.65
 	}
-
 	division = {
-		name = "Boz qurd"
+		name = "Boz qurd (İsgəndər Həmidov)"
 		location = 11325
 		division_template = "Könüllü otryad"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.65
 	}
-
 	division = {
-		name = "Allahverdi Bagirov otryadi"
+		name = "Allahverdi Bağırov otryadı"
 		location = 12433
 		division_template = "Könüllü otryad"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.65
 	}
-
 	division = {
-		name = "Asif Maharramov otryadi"
+		name = "Əsif Məhərrəmov (Fred Asif) otryadı"
 		location = 12433
 		division_template = "Könüllü otryad"
 		start_experience_factor = 0.25
 		start_equipment_factor = 0.50
 		start_manpower_factor = 0.65
 	}
-
 	division = {
-		name = "Tofiq Huseynov otryadi"
+		name = "Tofiq Hüseynov otryadı (Xocalı)"
 		location = 12528
 		division_template = "Könüllü otryad"
 		start_experience_factor = 0.25
