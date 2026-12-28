@@ -1,0 +1,118 @@
+# Azerbaijani infantry voice set. Audio is supplied by the existing sound/azr files.
+
+sound = {
+	name = "AZR_at_your_command"
+	file = "azr/at your command sir.wav"
+}
+
+sound = {
+	name = "AZR_battalion_attention"
+	file = "azr/Batalion wake uppp.wav"
+}
+
+sound = {
+	name = "AZR_march_forward"
+	file = "azr/March forward.wav"
+}
+
+sound = {
+	name = "AZR_enemy_apc"
+	file = "azr/200 metr enemy APC.wav"
+}
+
+sound = {
+	name = "AZR_artillery_ahead"
+	file = "azr/Artilleryman fire ahead of us.wav"
+}
+
+sound = {
+	name = "AZR_enemy_here"
+	file = "azr/Enemy is here.Quiettt.wav"
+}
+
+sound = {
+	name = "AZR_rally_cry"
+	file = "azr/AllahMuhammed ya Ali.wav"
+}
+
+sound = {
+	name = "AZR_combat_charge"
+	file = "azr/Kill them all.wav"
+}
+
+sound = {
+	name = "AZR_surrounded"
+	file = "azr/we are surrounded commander help.wav"
+}
+
+sound = {
+	name = "AZR_pull_back"
+	file = "azr/we need to pull back.wav"
+}
+
+soundeffect = {
+	name = "AZR_infantry_idle"
+	sounds = {
+		sound = AZR_at_your_command
+		sound = AZR_battalion_attention
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	volume = 0.60
+	prevent_random_repetition = yes
+}
+
+soundeffect = {
+	name = "AZR_infantry_move_out"
+	sounds = {
+		sound = AZR_march_forward
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	volume = 0.60
+}
+
+soundeffect = {
+	name = "AZR_infantry_neutral_combat"
+	sounds = {
+		sound = AZR_enemy_apc
+		sound = AZR_artillery_ahead
+		sound = AZR_enemy_here
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	volume = 0.60
+	prevent_random_repetition = yes
+}
+
+soundeffect = {
+	name = "AZR_infantry_positive_combat"
+	sounds = {
+		sound = AZR_rally_cry
+		sound = AZR_combat_charge
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	volume = 0.60
+	prevent_random_repetition = yes
+}
+
+soundeffect = {
+	name = "AZR_infantry_negative_combat"
+	sounds = {
+		sound = AZR_surrounded
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	volume = 0.60
+}
+
+soundeffect = {
+	name = "AZR_infantry_retreat"
+	sounds = {
+		sound = AZR_pull_back
+	}
+	max_audible = 2
+	max_audible_behaviour = fail
+	volume = 0.60
+}
