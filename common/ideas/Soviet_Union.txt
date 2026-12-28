@@ -6,7 +6,7 @@ ideas = {
 			picture = RAS_1991_coal_shortages
 			removal_cost = -1
 			modifier = {
-				industrial_capacity_factory = -0.05
+				industrial_capacity_factory = -0.15
 			}
 		}
 	
@@ -30,6 +30,7 @@ ideas = {
 				production_factory_efficiency_gain_factor = -0.15
 				production_factory_max_efficiency_factor = -0.35
 				production_speed_industrial_complex_factor = -0.45
+				industrial_capacity_factory = -0.55
 				research_speed_factor = -0.2
 				communism_drift = -0.03
 			}
@@ -72,7 +73,7 @@ ideas = {
 			modifier = {
 				stability_factor = 0.1
 				war_support_factor = -0.05
-				liberalism_drift = 0.03
+				liberalism_drift = 0.04
 				communism_drift = -0.02
 			}
 		}
@@ -99,6 +100,7 @@ ideas = {
 				air_chief_cost_factor = 0.05
 				army_chief_cost_factor = 0.05
 				junta_drift = 0.01
+				communism_drift = 0.01
 			}
 		}
 		
