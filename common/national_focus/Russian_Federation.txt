@@ -2179,6 +2179,7 @@ focus_tree = {
 		}
 
 		available = {
+			rp_alternate_october_outcomes = yes
 			custom_trigger_tooltip = { tooltip = rp_need_opposition has_country_flag = rp_opposition }
 		}
 
@@ -2199,6 +2200,10 @@ focus_tree = {
 		}
 
 		allow_branch = {
+			OR = {
+				rp_alternate_october_outcomes = yes
+				has_completed_focus = RAS_parliamentary_resistance
+			}
 			if = {
 				limit = {
 					has_game_rule = {
@@ -2371,11 +2376,16 @@ focus_tree = {
 			x = -2
 			y = 0
 			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
+				OR = {
+					rp_alternate_october_outcomes = no
+					AND = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+						has_completed_focus = RAS_supporty_eltcin
+					}
 				}
-				has_completed_focus = RAS_supporty_eltcin
 			}
 		}
 

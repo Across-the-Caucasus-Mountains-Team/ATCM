@@ -65,7 +65,7 @@ country_event = {
 	}
 	option = {
 		name = raschamber.3.1
-		trigger = { OR = { has_country_flag = rp_rutskoy NOT = { check_variable = { RAS_opposition_strength < 45 } } } }
+		trigger = { rp_alternate_october_outcomes = yes OR = { has_country_flag = rp_rutskoy NOT = { check_variable = { RAS_opposition_strength < 45 } } } }
 		ai_chance = { factor = 13 }
 		set_variable = { rp_regime = 2 }
 		add_to_variable = { RAS_president_support = -20 }
@@ -76,7 +76,7 @@ country_event = {
 	}
 	option = {
 		name = raschamber.3.2
-		trigger = { NOT = { has_political_power < 35 } }
+		trigger = { rp_alternate_october_outcomes = yes NOT = { has_political_power < 35 } }
 		ai_chance = { factor = 17 }
 		set_country_flag = rp_compromise
 		set_variable = { rp_regime = 3 }
@@ -88,6 +88,7 @@ country_event = {
 	}
 	option = {
 		name = raschamber.3.3
+		trigger = { rp_alternate_october_outcomes = yes }
 		ai_chance = { factor = 5 }
 		set_variable = { rp_regime = 4 }
 		clr_country_flag = rp_republic
@@ -109,9 +110,19 @@ country_event = {
 	trigger = { tag = RAS }
 	option = {
 		name = raschamber.4.0
-		trigger = { NOT = { has_country_flag = rp_opposition } NOT = { has_country_flag = rp_compromise } }
+		trigger = {
+			OR = {
+				rp_alternate_october_outcomes = no
+				AND = {
+					NOT = { has_country_flag = rp_opposition }
+					NOT = { has_country_flag = rp_compromise }
+				}
+			}
+		}
 		ai_chance = { factor = 75 }
 		set_variable = { rp_regime = 1 }
+		clr_country_flag = rp_opposition
+		clr_country_flag = rp_compromise
 		clr_country_flag = rp_republic
 		add_to_variable = { RAS_president_support = 9 }
 		rp_settle = yes
@@ -119,7 +130,7 @@ country_event = {
 	}
 	option = {
 		name = raschamber.4.1
-		trigger = { NOT = { has_country_flag = rp_decree } }
+		trigger = { rp_alternate_october_outcomes = yes NOT = { has_country_flag = rp_decree } }
 		ai_chance = { factor = 20 }
 		set_country_flag = rp_republic
 		add_to_variable = { RAS_parliament_support = 10 }
@@ -128,7 +139,7 @@ country_event = {
 	}
 	option = {
 		name = raschamber.4.2
-		trigger = { NOT = { has_country_flag = rp_opposition } }
+		trigger = { rp_alternate_october_outcomes = yes NOT = { has_country_flag = rp_opposition } }
 		ai_chance = { factor = 5 }
 		set_country_flag = rp_compromise
 		set_variable = { rp_regime = 3 }

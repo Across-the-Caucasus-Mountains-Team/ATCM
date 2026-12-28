@@ -1,3 +1,6 @@
+# Black October: set to yes to restore the alternative outcomes.
+rp_alternate_october_outcomes = { always = no }
+
 rp_check_can1 = {
 	NOT = { has_country_flag = rp_law1 } has_country_flag = rp_filed1 NOT = { has_political_power < 45 }
 }
