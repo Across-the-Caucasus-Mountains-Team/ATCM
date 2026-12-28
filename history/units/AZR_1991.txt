@@ -1,274 +1,71 @@
 division_template = {
-	name = "Motostrelkovaya diviziya"
-	regiments = {
-		modern_armor = { x = 0 y = 0 }
-		modern_armor = { x = 0 y = 1 }
-		infantry_fighting_vehicle = { x = 1 y = 0 }
-		infantry_fighting_vehicle = { x = 1 y = 1 }
-		infantry_fighting_vehicle = { x = 1 y = 2 }
-		armoured_personnel_carrier = { x = 2 y = 0 }
-		armoured_personnel_carrier = { x = 2 y = 1 }
-		armoured_personnel_carrier = { x = 2 y = 2 }
-		infantry = { x = 3 y = 0 }
-		infantry = { x = 3 y = 1 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
-		logistics_company = { x = 0 y = 2 }
-		field_hospital = { x = 0 y = 3 }
-		mortar = { x = 0 y = 4 }
-	}
-}
-
-division_template = {
-	name = "OMON polku"
+	name = "OMON dəstəsi"
+	localization_key = AZR_1991_omon_template
 	regiments = {
 		law_enforcement_troops = { x = 0 y = 0 }
 		law_enforcement_troops = { x = 0 y = 1 }
 		law_enforcement_troops = { x = 0 y = 2 }
 		law_enforcement_troops = { x = 0 y = 3 }
-		law_enforcement_troops = { x = 1 y = 0 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
-		logistics_company = { x = 0 y = 2 }
-		mortar = { x = 0 y = 3 }
 	}
 }
 
 division_template = {
-	name = "OMON rotasi"
+	name = "OMON mühafizə qrupu"
+	localization_key = AZR_1991_post_template
 	regiments = {
 		law_enforcement_troops = { x = 0 y = 0 }
 		law_enforcement_troops = { x = 0 y = 1 }
 	}
-	support = {
-		recon = { x = 0 y = 0 }
-	}
 }
 
 division_template = {
-	name = "Könüllü tabor"
+	name = "Könüllü taboru"
+	localization_key = AZR_1991_volunteer_template
 	regiments = {
-		irregular_infantry = { x = 0 y = 0 }
-		irregular_infantry = { x = 0 y = 1 }
-		irregular_infantry = { x = 0 y = 2 }
-		irregular_infantry = { x = 1 y = 0 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
-		logistics_company = { x = 0 y = 2 }
-	}
-}
-
-division_template = {
-	name = "Könüllü otryad"
-	regiments = {
-		irregular_infantry = { x = 0 y = 0 }
-		irregular_infantry = { x = 0 y = 1 }
-		irregular_infantry = { x = 0 y = 2 }
-	}
-	support = {
-		recon = { x = 0 y = 0 }
+		militia = { x = 0 y = 0 }
+		militia = { x = 0 y = 1 }
+		militia = { x = 0 y = 2 }
 	}
 }
 
 units = {
-
+	# Neftçilər
 	division = {
-		name = "23-ya gvardeyskaya motostrelkovaya diviziya"
-		location = 11674					
-		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.50
-		start_equipment_factor = 0.90
-		start_manpower_factor = 0.95
-	}
-
-	division = {
-		name = "60-ya motostrelkovaya diviziya"
-		location = 11674					
-		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.45
-		start_equipment_factor = 0.85
-		start_manpower_factor = 0.90
-	}
-
-	division = {
-		name = "295-ya motostrelkovaya diviziya"
+		name = "Bakı OMON / 1-ci dəstə"
 		location = 11325
-		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.50
-		start_equipment_factor = 0.90
-		start_manpower_factor = 0.95
-	}
-
-	division = {
-		name = "75-ya motostrelkovaya diviziya"
-		location = 12441					
-		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.40
-		start_equipment_factor = 0.75
-		start_manpower_factor = 0.80
-	}
-
-	division = {
-		name = "49-ya motostrelkovaya diviziya (kadr)"
-		location = 3872
-		division_template = "Motostrelkovaya diviziya"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.40
-		start_manpower_factor = 0.30
-	}
-
-	division = {
-		name = "1-ci OMON polku (Bakı)"
-		location = 11325
-		division_template = "OMON polku"
-		start_experience_factor = 0.40
-		start_equipment_factor = 0.80
-		start_manpower_factor = 0.95
-	}
-	division = {
-		name = "Şıxov ayrı-ayrı atıcı polku"
-		location = 3872
-		division_template = "OMON polku"
-		start_experience_factor = 0.30
-		start_equipment_factor = 0.70
-		start_manpower_factor = 0.85
-	}
-
-	# Роты ОМОН
-	division = {
-		name = "Bakı OMON rotası"
-		location = 11325
-		division_template = "OMON rotasi"
+		division_template = "OMON dəstəsi"
 		start_experience_factor = 0.35
 		start_equipment_factor = 0.75
-		start_manpower_factor = 0.90
-	}
-	division = {
-		name = "Gəncə OMON rotası"
-		location = 11674
-		division_template = "OMON rotasi"
-		start_experience_factor = 0.30
-		start_equipment_factor = 0.70
-		start_manpower_factor = 0.85
-	}
-	division = {
-		name = "Ağdam OMON rotası"
-		location = 12433
-		division_template = "OMON rotasi"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.65
-		start_manpower_factor = 0.80
-	}
-	division = {
-		name = "Şuşa OMON rotası"
-		location = 12571
-		division_template = "OMON rotasi"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.65
-		start_manpower_factor = 0.80
-	}
-	division = {
-		name = "Laçın OMON rotası"
-		location = 12458
-		division_template = "OMON rotasi"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.65
-		start_manpower_factor = 0.80
-	}
-	division = {
-		name = "Xocalı OMON rotası"
-		location = 12528
-		division_template = "OMON rotasi"
-		start_experience_factor = 0.30
-		start_equipment_factor = 0.70
-		start_manpower_factor = 0.85
+		start_manpower_factor = 1.00
 	}
 
+	# Bakı
 	division = {
-		name = "811-ci Laçın taboru"
-		location = 12458
-		division_template = "Könüllü tabor"
-		start_experience_factor = 0.20
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.70
-	}
-	division = {
-		name = "816-cı Şuşa taboru"
-		location = 12571
-		division_template = "Könüllü tabor"
-		start_experience_factor = 0.20
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.70
-	}
-	division = {
-		name = "818-ci Ağdam taboru"
-		location = 12433
-		division_template = "Könüllü tabor"
-		start_experience_factor = 0.20
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.70
-	}
-	division = {
-		name = "819-cu Qaradağ şahinləri"
-		location = 11325
-		division_template = "Könüllü tabor"
-		start_experience_factor = 0.20
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.70
-	}
-	division = {
-		name = "Gürtlüş taboru (Gəncə)"
-		location = 11674
-		division_template = "Könüllü tabor"
-		start_experience_factor = 0.20
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.70
+		name = "Bakı OMON / 2-ci dəstə"
+		location = 3872
+		division_template = "OMON dəstəsi"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.75
+		start_manpower_factor = 1.00
 	}
 
+	# Airport guard
 	division = {
-		name = "Qarabağ şahinləri"
-		location = 12433
-		division_template = "Könüllü otryad"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Boz qurd (İsgəndər Həmidov)"
-		location = 11325
-		division_template = "Könüllü otryad"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Allahverdi Bağırov otryadı"
-		location = 12433
-		division_template = "Könüllü otryad"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Əsif Məhərrəmov (Fred Asif) otryadı"
-		location = 12433
-		division_template = "Könüllü otryad"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.65
-	}
-	division = {
-		name = "Tofiq Hüseynov otryadı (Xocalı)"
+		name = "OMON / Xocalı hava limanı"
 		location = 12528
-		division_template = "Könüllü otryad"
-		start_experience_factor = 0.25
-		start_equipment_factor = 0.50
-		start_manpower_factor = 0.65
+		division_template = "OMON mühafizə qrupu"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.70
+		start_manpower_factor = 1.00
+	}
+
+	# Ağdam
+	division = {
+		name = "Ağdam könüllü taboru"
+		location = 12433
+		division_template = "Könüllü taboru"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.45
+		start_manpower_factor = 0.80
 	}
 }
