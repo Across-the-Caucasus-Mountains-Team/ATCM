@@ -1,0 +1,18 @@
+on_actions = {
+	on_monthly_NKR = {
+		effect = {
+			if = {
+				limit = {
+					has_completed_focus = NKR_proclamation_of_nkr
+					has_completed_focus = NKR_joint_session_september_2
+					NOT = { has_completed_focus = NKR_december_10_referendum }
+					country_exists = RAS
+					RAS = {
+						NOT = { has_government = communism }
+					}
+				}
+				complete_national_focus = NKR_december_10_referendum
+			}
+		}
+	}
+}

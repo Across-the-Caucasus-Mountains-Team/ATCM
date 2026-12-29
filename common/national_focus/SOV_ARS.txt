@@ -1,0 +1,277 @@
+focus_tree = {
+	id = SOV_ARS
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 15
+			tag = ARS
+		}
+	}
+
+	default = no
+
+	focus = {
+		id = NKR_perestroika_in_the_mountains
+		icon = GFX_goal_generic_communist_pride
+		x = 10
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = NKR_february_20_session
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 1
+		prerequisite = {
+			focus = NKR_perestroika_in_the_mountains
+		}
+		cost = 7
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = NKR_krunk_committee_influence
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 8
+		y = 2
+		prerequisite = {
+			focus = NKR_february_20_session
+		}
+		cost = 5
+		completion_reward = {
+			add_manpower = 1500
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = NKR_rallies_on_lenin_square
+		icon = GFX_goal_generic_propaganda
+		x = 10
+		y = 2
+		prerequisite = {
+			focus = NKR_february_20_session
+		}
+		cost = 5
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.05
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.1
+			}
+		}
+	}
+
+	focus = {
+		id = NKR_chronic_underfunding
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 12
+		y = 2
+		prerequisite = {
+			focus = NKR_february_20_session
+		}
+		cost = 5
+		completion_reward = {
+			add_political_power = 30
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = NKR_august_coup_in_moscow
+		icon = GFX_goal_generic_major_war
+		x = 10
+		y = 3
+		prerequisite = {
+			focus = NKR_krunk_committee_influence
+		}
+		prerequisite = {
+			focus = NKR_rallies_on_lenin_square
+		}
+		prerequisite = {
+			focus = NKR_chronic_underfunding
+		}
+		cost = 5
+		completion_reward = {
+			add_political_power = 100
+			add_stability = -0.1
+		}
+	}
+
+	focus = {
+		id = NKR_support_gkchp_and_union_center
+		icon = GFX_goal_generic_soviet_construction
+		x = 8
+		y = 4
+		prerequisite = {
+			focus = NKR_august_coup_in_moscow
+		}
+		mutually_exclusive = {
+			focus = NKR_our_chance
+		}
+		cost = 7
+		available = {
+			country_exists = SOV
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_popularity = {
+				ideology = communism
+				popularity = 0.15
+			}
+			SOV = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = large_increase
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = NKR_novo_ogaryovo_process
+		icon = GFX_goal_generic_improve_relations
+		x = 7
+		y = 5
+		prerequisite = {
+			focus = NKR_support_gkchp_and_union_center
+		}
+		cost = 7
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = NKR_deploy_soviet_army_units
+		icon = GFX_goal_generic_military_sphere
+		x = 9
+		y = 5
+		prerequisite = {
+			focus = NKR_support_gkchp_and_union_center
+		}
+		cost = 7
+		completion_reward = {
+			add_manpower = 5000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = SOV
+			}
+		}
+	}
+
+	focus = {
+		id = NKR_integration_into_renewed_union
+		icon = GFX_goal_generic_major_alliance
+		x = 8
+		y = 6
+		prerequisite = {
+			focus = NKR_novo_ogaryovo_process
+		}
+		prerequisite = {
+			focus = NKR_deploy_soviet_army_units
+		}
+		cost = 10
+		completion_reward = {
+			add_stability = 0.15
+			add_political_power = 150
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+		}
+	}
+
+	focus = {
+		id = NKR_our_chance
+		icon = GFX_goal_generic_forceful_treaty
+		x = 12
+		y = 4
+		prerequisite = {
+			focus = NKR_august_coup_in_moscow
+		}
+		mutually_exclusive = {
+			focus = NKR_support_gkchp_and_union_center
+		}
+		cost = 7
+		completion_reward = {
+			add_war_support = 0.15
+			add_political_power = 75
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.1
+			}
+		}
+	}
+
+	focus = {
+		id = NKR_proclamation_of_nkr
+		icon = GFX_goal_generic_national_unity
+		x = 11
+		y = 5
+		prerequisite = {
+			focus = NKR_our_chance
+		}
+		cost = 7
+		completion_reward = {
+			add_political_power = 120
+			add_manpower = 3000
+			add_war_support = 0.1
+		}
+	}
+
+	focus = {
+		id = NKR_joint_session_september_2
+		icon = GFX_goal_generic_major_alliance
+		x = 13
+		y = 5
+		prerequisite = {
+			focus = NKR_our_chance
+		}
+		cost = 7
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 80
+		}
+	}
+
+	focus = {
+		id = NKR_december_10_referendum
+		icon = GFX_goal_generic_propaganda
+		x = 12
+		y = 6
+		prerequisite = {
+			focus = NKR_proclamation_of_nkr
+		}
+		prerequisite = {
+			focus = NKR_joint_session_september_2
+		}
+		cost = 10
+		completion_reward = {
+			add_stability = 0.15
+			add_war_support = 0.15
+			add_political_power = 150
+		}
+	}
+}
