@@ -32,23 +32,6 @@ country_event = {
 	}
 }
 
-#Armenia Wants referendum in Karabakh
-country_event = {
-	id = Azerbaijan.2
-	title = Azerbaijan.2.t
-	desc = Azerbaijan.2.d
-	picture = GFX_Report_event_SAK_Zviad_Speech
-
-	is_triggered_only = yes
-
-	option = {
-		name = Azerbaijan.2.a
-		ARM = {
-			country_event = { id = armenia.2 }
-		}
-	}
-}
-
 country_event = {
 	id = Azerbaijan.3
 	title = Azerbaijan.3.t
