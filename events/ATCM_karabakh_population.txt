@@ -1,0 +1,94 @@
+add_namespace = karabakh
+
+country_event = {
+	id = karabakh.1
+	title = karabakh.1.t
+	desc = {
+		trigger = { has_global_flag = KRB_ring_started }
+		text = karabakh.1.ring
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = KRB_ring_started } }
+		text = karabakh.1.d
+	}
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_country_flag = KRB_register_access
+		set_variable = { KRB_selected = 0 }
+		set_variable = { KRB_selected_group = 0 }
+	}
+	option = { name = karabakh.open }
+}
+
+country_event = {
+	id = karabakh.2
+	title = karabakh.2.t
+	desc = {
+		trigger = { has_global_flag = KRB_ring_started }
+		text = karabakh.2.ring
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = KRB_ring_started } }
+		text = karabakh.2.d
+	}
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_country_flag = KRB_register_access
+		set_variable = { KRB_selected = 0 }
+		set_variable = { KRB_selected_group = 0 }
+	}
+	option = { name = karabakh.open }
+}
+
+# Night of 25–26 February 1992. Sources: Memorial's Khojaly report and HRW World Report 1993.
+country_event = {
+	id = karabakh.3
+	title = karabakh.khojaly.t
+	desc = karabakh.3.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_global_flag = KRB_khojaly_reported
+		add_stability = -0.03
+		# Scenario rates apply only to residents still present, not historical casualty counts.
+		136 = {
+			set_temp_variable = { KRB_group_index = 2 }
+			set_temp_variable = { KRB_action = 3 }
+			set_temp_variable = { KRB_fraction = 0.10 }
+			# Includes the flight of half the survivors, as in the map action.
+			KRB_apply_change = yes
+		}
+		ARM = {
+			if = {
+				limit = { country_exists = ARM }
+				country_event = { id = karabakh.4 }
+			}
+		}
+	}
+	option = { name = karabakh.3.a }
+}
+
+country_event = {
+	id = karabakh.4
+	title = karabakh.khojaly.t
+	desc = karabakh.4.d
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = { name = karabakh.4.a }
+}
+
+# Both republics receive the news even if the war came first.
+country_event = {
+	id = karabakh.5
+	title = soviet_union.30.t
+	desc = karabakh.5.d
+	picture = GFX_Report_event_operation_ring
+	is_triggered_only = yes
+	option = { name = karabakh.5.a }
+}

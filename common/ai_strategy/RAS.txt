@@ -348,49 +348,112 @@ RAS_air_replacements = {
 
 RAS_air_front_3 = { # Central asia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 3 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 3 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 3 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 3 value = 4000 }
 }
 
 RAS_air_front_4 = { # Northern Chechnya
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 4 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 4 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 4 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 4 value = 5500 }
 }
 
 RAS_air_front_5 = { # Central Chechnya
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 5 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 5 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 5 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 5 value = 5500 }
 }
 
 RAS_air_front_6 = { # Southern Dagestan
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 6 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 6 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 6 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 6 value = 4000 }
 }
 
 RAS_air_front_7 = { # Northern Dagestan
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 7 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 7 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 7 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 7 value = 4000 }
 }
 
 RAS_air_front_8 = { # Ingushetia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 8 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 8 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 8 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 8 value = 4000 }
 }
 
 RAS_air_front_9 = { # North Ossetia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 9 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 9 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 9 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 9 value = 4000 }
 }
@@ -400,7 +463,16 @@ RAS_air_front_10 = { # Grozny
 	enable = {
 		OR = {
 			RAS_grozny_perimeter_active = yes
-			RAS_active_air_front = { REGION = 10 }
+			AND = {
+				RAS_air_war = yes
+				OR = {
+					any_controlled_state = { region = 10 RAS_air_controlled_front = yes }
+					any_enemy_country = {
+						has_capitulated = no
+						any_controlled_state = { region = 10 RAS_air_enemy_front = yes }
+					}
+				}
+			}
 		}
 	}
 	abort_when_not_enabled = yes
@@ -409,210 +481,480 @@ RAS_air_front_10 = { # Grozny
 
 RAS_air_front_11 = { # Kalmykia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 11 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 11 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 11 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 11 value = 4000 }
 }
 
 RAS_air_front_12 = { # Stavropol Krai
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 12 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 12 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 12 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 12 value = 4000 }
 }
 
 RAS_air_front_13 = { # Kabardino-Balkarian
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 13 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 13 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 13 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 13 value = 4000 }
 }
 
 RAS_air_front_14 = { # Karachay-Cherkessia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 14 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 14 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 14 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 14 value = 4000 }
 }
 
 RAS_air_front_15 = { # Adygea
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 15 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 15 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 15 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 15 value = 4000 }
 }
 
 RAS_air_front_16 = { # Krasnodar krai
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 16 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 16 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 16 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 16 value = 4000 }
 }
 
 RAS_air_front_17 = { # Abkhazia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 17 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 17 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 17 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 17 value = 4000 }
 }
 
 RAS_air_front_18 = { # North East Georgia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 18 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 18 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 18 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 18 value = 4000 }
 }
 
 RAS_air_front_19 = { # East Georgia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 19 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 19 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 19 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 19 value = 4000 }
 }
 
 RAS_air_front_20 = { # Adjara
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 20 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 20 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 20 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 20 value = 4000 }
 }
 
 RAS_air_front_21 = { # Central Georgia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 21 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 21 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 21 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 21 value = 4000 }
 }
 
 RAS_air_front_22 = { # South Ossetia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 22 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 22 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 22 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 22 value = 4000 }
 }
 
 RAS_air_front_23 = { # Kakheti
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 23 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 23 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 23 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 23 value = 4000 }
 }
 
 RAS_air_front_24 = { # Mtskheta-Mtianeti
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 24 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 24 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 24 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 24 value = 4000 }
 }
 
 RAS_air_front_25 = { # Tbilisi
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 25 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 25 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 25 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 25 value = 4000 }
 }
 
 RAS_air_front_26 = { # Iran
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 26 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 26 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 26 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 26 value = 4000 }
 }
 
 RAS_air_front_27 = { # Nagorno-karabakh
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 27 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 27 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 27 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 27 value = 4000 }
 }
 
 RAS_air_front_28 = { # Turkey
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 28 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 28 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 28 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 28 value = 4000 }
 }
 
 RAS_air_front_29 = { # South Armenia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 29 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 29 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 29 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 29 value = 4000 }
 }
 
 RAS_air_front_30 = { # Baku
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 30 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 30 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 30 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 30 value = 4000 }
 }
 
 RAS_air_front_31 = { # Central Armenia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 31 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 31 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 31 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 31 value = 4000 }
 }
 
 RAS_air_front_32 = { # Central Azerbaijan
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 32 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 32 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 32 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 32 value = 4000 }
 }
 
 RAS_air_front_33 = { # Ganja
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 33 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 33 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 33 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 33 value = 4000 }
 }
 
 RAS_air_front_34 = { # Lankara-Astara
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 34 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 34 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 34 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 34 value = 4000 }
 }
 
 RAS_air_front_35 = { # Nakhchivan
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 35 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 35 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 35 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 35 value = 4000 }
 }
 
 RAS_air_front_36 = { # North Armenia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 36 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 36 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 36 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 36 value = 4000 }
 }
 
 RAS_air_front_37 = { # North Azerbaijan
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 37 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 37 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 37 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 37 value = 4000 }
 }
 
 RAS_air_front_38 = { # West Armenia
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 38 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 38 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 38 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 38 value = 4000 }
 }
 
 RAS_air_front_39 = { # Yerevan
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 39 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 39 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 39 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 39 value = 4000 }
 }
 
 RAS_air_front_41 = { # South Chechnya
 	allowed = { original_tag = RAS }
-	enable = { RAS_active_air_front = { REGION = 41 } }
+	enable = {
+		RAS_air_war = yes
+		OR = {
+			any_controlled_state = { region = 41 RAS_air_controlled_front = yes }
+			any_enemy_country = {
+				has_capitulated = no
+				any_controlled_state = { region = 41 RAS_air_enemy_front = yes }
+			}
+		}
+	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = strategic_air_importance id = 41 value = 5500 }
 }

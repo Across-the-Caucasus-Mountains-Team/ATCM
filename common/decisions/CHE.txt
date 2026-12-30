@@ -2861,7 +2861,7 @@ CHE_rebuilding_country = {
 			subtract_from_variable = { cash = 45 }
 			21 = {
 				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { ATCM_economy_setup = yes }
 		}
@@ -2883,7 +2883,7 @@ CHE_rebuilding_country = {
 			subtract_from_variable = { cash = 35 }
 			134 = {
 				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { ATCM_economy_setup = yes }
 		}
@@ -2905,7 +2905,7 @@ CHE_rebuilding_country = {
 			subtract_from_variable = { cash = 40 }
 			16 = {
 				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			hidden_effect = { ATCM_economy_setup = yes }
 		}

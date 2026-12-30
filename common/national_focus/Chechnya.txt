@@ -8582,7 +8582,7 @@ completion_reward = {
 		y = 12
 		cost = 21
 		prerequisite = { focus = CHE_trade_protocol focus = CHE_status_mandate }
-		available = { NOT = { has_war_with = RAS } NOT = { has_global_flag = ATCM_second_war_announced } exists = RAS is_subject = no RAS = { is_subject = no } NOT = { is_in_faction_with = RAS } has_global_flag = { flag = AfterFirstChechenWar days > 539 } }
+		available = { NOT = { has_war_with = RAS } NOT = { has_global_flag = ATCM_second_war_announced } country_exists = RAS is_subject = no RAS = { is_subject = no } NOT = { is_in_faction_with = RAS } has_global_flag = { flag = AfterFirstChechenWar days > 539 } }
 		cancel_if_invalid = yes
 		ai_will_do = { factor = 20 }
 		completion_reward = {

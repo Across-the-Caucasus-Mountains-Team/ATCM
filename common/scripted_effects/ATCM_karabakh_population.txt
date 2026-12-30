@@ -1,0 +1,2742 @@
+# The focus, the Soviet report and existing saves may all reach this effect.
+KRB_start_ring = {
+	if = {
+		limit = { NOT = { has_global_flag = KRB_ring_started } }
+		set_global_flag = KRB_ring_started
+		set_global_flag = KRB_ring_active
+		KRB_ensure_ledger = yes
+		KRB_process_ring = yes
+		# A war may already have opened the register. Keep its ledger intact.
+		if = {
+			limit = { has_global_flag = KRB_register_open }
+			if = {
+				limit = { country_exists = ARM ARM = { has_country_flag = KRB_register_access } }
+				ARM = { country_event = { id = karabakh.5 } }
+			}
+			if = {
+				limit = { country_exists = AZR AZR = { has_country_flag = KRB_register_access } }
+				AZR = { country_event = { id = karabakh.5 } }
+			}
+		}
+		KRB_open_register = yes
+	}
+}
+
+KRB_open_register = {
+	if = {
+		limit = { NOT = { has_global_flag = KRB_register_open } }
+		KRB_ensure_ledger = yes
+		set_global_flag = KRB_register_open
+	}
+	if = {
+		limit = { country_exists = ARM }
+		ARM = { KRB_send_intro = yes }
+	}
+	if = {
+		limit = { country_exists = AZR }
+		AZR = { KRB_send_intro = yes }
+	}
+}
+
+KRB_send_intro = {
+	KRB_ensure_ledger = yes
+	KRB_process_ring = yes
+	if = {
+		limit = { NOT = { has_country_flag = KRB_register_access } }
+		if = {
+			limit = { tag = ARM }
+			country_event = { id = karabakh.1 }
+		}
+		else_if = {
+			limit = { tag = AZR }
+			country_event = { id = karabakh.2 }
+		}
+	}
+}
+
+# Initialize on the first opening, even if a debug view preceded the focus.
+# A register created before the live ledger keeps its records. No retroactive waves.
+KRB_ensure_ledger = {
+	if = {
+		limit = { NOT = { has_global_flag = KRB_live_ledger } }
+		if = {
+			limit = { NOT = { has_global_flag = KRB_register_open } }
+			KRB_initialize_population = yes
+		}
+		else = { KRB_complete_profiles = yes }
+		clr_global_flag = KRB_map_indexed
+		KRB_invalidate_layer = yes
+		set_global_flag = KRB_live_ledger
+	}
+	if = {
+		limit = { NOT = { has_global_flag = KRB_routes_ready } }
+		KRB_prepare_routes = yes
+		KRB_sync_states = yes
+		KRB_retry_routes = yes
+	}
+}
+
+KRB_sync_open_states = {
+	if = {
+		limit = { has_global_flag = KRB_routes_ready }
+		KRB_sync_states = yes
+	}
+	else = { KRB_ensure_ledger = yes }
+}
+
+KRB_sync_states = {
+	every_state = {
+		limit = { has_state_flag = KRB_registered check_variable = { KRB_start_population > 0 } }
+		KRB_sync_live = yes
+	}
+}
+
+# State scope. Apply natural growth or external changes only to people still here.
+# Cumulative boundaries avoid introducing new groups or losing people to rounding.
+KRB_scale_boundary = {
+	add_to_temp_variable = { KRB_counted = KRB_row }
+	if = {
+		limit = { check_variable = { KRB_counted < KRB_residents } }
+		set_temp_variable = { KRB_boundary = KRB_counted }
+		divide_temp_variable = { KRB_boundary = KRB_old_unit }
+		multiply_temp_variable = { KRB_boundary = KRB_new_unit }
+		round_temp_variable = KRB_boundary
+		if = { limit = { check_variable = { KRB_boundary > KRB_live } } set_temp_variable = { KRB_boundary = KRB_live } }
+	}
+	else = { set_temp_variable = { KRB_boundary = KRB_live } }
+	set_temp_variable = { KRB_row = KRB_boundary }
+	subtract_from_temp_variable = { KRB_row = KRB_accounted }
+	set_temp_variable = { KRB_accounted = KRB_boundary }
+}
+
+KRB_sync_live = {
+	if = {
+		limit = {
+			has_state_flag = KRB_registered
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_residents = state_population } }
+			NOT = { state_population < 0 }
+		}
+		set_temp_variable = { KRB_live = state_population }
+		round_temp_variable = KRB_live
+		# Preserve individual guest bookings when monthly growth changes the total.
+		subtract_from_variable = { KRB_res_ARM = KRB_guest_ARM }
+		subtract_from_variable = { KRB_res_AZR = KRB_guest_AZR }
+		subtract_from_variable = { KRB_residents = KRB_received }
+		if = { limit = { check_variable = { KRB_received > KRB_live } } KRB_reconcile_guests = yes }
+		subtract_from_temp_variable = { KRB_live = KRB_received }
+		set_temp_variable = { KRB_accounted = 0 }
+		if = {
+			limit = { check_variable = { KRB_residents > 0 } }
+			set_temp_variable = { KRB_old_unit = KRB_residents }
+			divide_temp_variable = { KRB_old_unit = 1000 }
+			set_temp_variable = { KRB_new_unit = KRB_live }
+			divide_temp_variable = { KRB_new_unit = 1000 }
+			set_temp_variable = { KRB_counted = 0 }
+			if = {
+				limit = { check_variable = { KRB_res_ARM > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_ARM }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_ARM = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_AZR > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_AZR }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_AZR = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_RUS > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_RUS }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_RUS = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_GEO > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_GEO }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_GEO = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_LEZ > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_LEZ }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_LEZ = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_TAL > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_TAL }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_TAL = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_AVA > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_AVA }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_AVA = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_YAZ > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_YAZ }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_YAZ = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_KUR > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_KUR }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_KUR = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_JEW > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_JEW }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_JEW = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_TAT > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_TAT }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_TAT = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_UDI > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_UDI }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_UDI = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_KHI > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_KHI }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_KHI = KRB_row }
+			}
+			if = {
+				limit = { has_state_flag = KRB_has_TATS check_variable = { KRB_res_TATS > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_TATS }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_TATS = KRB_row }
+			}
+			if = {
+				limit = { has_state_flag = KRB_has_TSA check_variable = { KRB_res_TSA > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_TSA }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_TSA = KRB_row }
+			}
+			if = {
+				limit = { check_variable = { KRB_res_OTH > 0 } }
+				set_temp_variable = { KRB_row = KRB_res_OTH }
+				KRB_scale_boundary = yes
+				set_variable = { KRB_res_OTH = KRB_row }
+			}
+		}
+		set_variable = { KRB_unknown = KRB_live }
+		subtract_from_variable = { KRB_unknown = KRB_accounted }
+		set_variable = { KRB_residents = KRB_live }
+		add_to_variable = { KRB_res_ARM = KRB_guest_ARM }
+		add_to_variable = { KRB_res_AZR = KRB_guest_AZR }
+		add_to_variable = { KRB_residents = KRB_received }
+		KRB_update_mix = yes
+		KRB_check_core_risk = yes
+	}
+}
+
+# Memorial chronology: 30 April to 8 May in the Khanlar district,
+# 13-16 May in Hadrut, 18 May in the Shusha district. Relative dates allow
+# different focus timing. District fractions are scenario parameters.
+KRB_process_ring = {
+	if = {
+		limit = { has_global_flag = KRB_ring_active }
+		if = {
+			limit = { NOT = { has_global_flag = KRB_ring_getashen } }
+			set_global_flag = KRB_ring_getashen
+			152 = {
+				set_temp_variable = { KRB_target_share = 0.30 }
+				KRB_ring_move = yes
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = { flag = KRB_ring_started days > 7 }
+				NOT = { has_global_flag = KRB_ring_khanlar }
+			}
+			set_global_flag = KRB_ring_khanlar
+			152 = {
+				set_temp_variable = { KRB_target_share = 1 }
+				KRB_ring_move = yes
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = { flag = KRB_ring_started days > 12 }
+				NOT = { has_global_flag = KRB_ring_hadrut }
+			}
+			set_global_flag = KRB_ring_hadrut
+			140 = {
+				set_temp_variable = { KRB_target_share = 0.30 }
+				KRB_ring_move = yes
+			}
+		}
+		if = {
+			limit = { has_global_flag = { flag = KRB_ring_started days > 17 } }
+			clr_global_flag = KRB_ring_active
+			141 = {
+				set_temp_variable = { KRB_target_share = 0.30 }
+				KRB_ring_move = yes
+			}
+		}
+	}
+}
+
+KRB_ring_move = {
+	KRB_sync_live = yes
+	if = {
+		limit = {
+			has_state_flag = KRB_registered
+			NOT = { has_state_flag = KRB_protected }
+			check_variable = { KRB_res_ARM > 0 }
+		}
+		# Count earlier departures towards this wave. Do not book the same residents twice.
+		set_temp_variable = { KRB_goal = KRB_res_ARM }
+		subtract_from_temp_variable = { KRB_goal = KRB_guest_ARM }
+		add_to_temp_variable = { KRB_goal = KRB_dis_ARM }
+		add_to_temp_variable = { KRB_goal = KRB_abroad_ARM }
+		multiply_temp_variable = { KRB_goal = KRB_target_share }
+		round_temp_variable = KRB_goal
+		subtract_from_temp_variable = { KRB_goal = KRB_dis_ARM }
+		subtract_from_temp_variable = { KRB_goal = KRB_abroad_ARM }
+		if = {
+			limit = { check_variable = { KRB_goal > 0 } }
+			set_temp_variable = { KRB_group_index = 1 }
+			set_temp_variable = { KRB_action = 4 }
+			KRB_apply_change = yes
+		}
+	}
+}
+
+# The historical base is retained for core checks.
+KRB_register_state = {
+	set_state_flag = KRB_registered
+	set_variable = { KRB_start_population = KRB_residents }
+	set_variable = { KRB_unknown = KRB_residents }
+	set_variable = { KRB_displaced = 0 }
+	set_variable = { KRB_deaths = 0 }
+	set_variable = { KRB_res_ARM = 0 }
+	set_variable = { KRB_initial_ARM = 0 }
+	set_variable = { KRB_dis_ARM = 0 }
+	set_variable = { KRB_res_AZR = 0 }
+	set_variable = { KRB_initial_AZR = 0 }
+	set_variable = { KRB_dis_AZR = 0 }
+	set_variable = { KRB_res_RUS = 0 }
+	set_variable = { KRB_initial_RUS = 0 }
+	set_variable = { KRB_dis_RUS = 0 }
+	set_variable = { KRB_res_GEO = 0 }
+	set_variable = { KRB_initial_GEO = 0 }
+	set_variable = { KRB_dis_GEO = 0 }
+	set_variable = { KRB_res_LEZ = 0 }
+	set_variable = { KRB_initial_LEZ = 0 }
+	set_variable = { KRB_dis_LEZ = 0 }
+	set_variable = { KRB_res_TAL = 0 }
+	set_variable = { KRB_initial_TAL = 0 }
+	set_variable = { KRB_dis_TAL = 0 }
+	set_variable = { KRB_res_AVA = 0 }
+	set_variable = { KRB_initial_AVA = 0 }
+	set_variable = { KRB_dis_AVA = 0 }
+	set_variable = { KRB_res_YAZ = 0 }
+	set_variable = { KRB_initial_YAZ = 0 }
+	set_variable = { KRB_dis_YAZ = 0 }
+	set_variable = { KRB_res_KUR = 0 }
+	set_variable = { KRB_initial_KUR = 0 }
+	set_variable = { KRB_dis_KUR = 0 }
+	set_variable = { KRB_res_JEW = 0 }
+	set_variable = { KRB_initial_JEW = 0 }
+	set_variable = { KRB_dis_JEW = 0 }
+	set_variable = { KRB_res_TAT = 0 }
+	set_variable = { KRB_initial_TAT = 0 }
+	set_variable = { KRB_dis_TAT = 0 }
+	set_variable = { KRB_res_UDI = 0 }
+	set_variable = { KRB_initial_UDI = 0 }
+	set_variable = { KRB_dis_UDI = 0 }
+	set_variable = { KRB_res_KHI = 0 }
+	set_variable = { KRB_initial_KHI = 0 }
+	set_variable = { KRB_dis_KHI = 0 }
+	set_variable = { KRB_res_OTH = 0 }
+	set_variable = { KRB_initial_OTH = 0 }
+	set_variable = { KRB_dis_OTH = 0 }
+}
+
+KRB_select_state = {
+	set_variable = { KRB_selected_group = 0 }
+	KRB_refresh_display = yes
+}
+
+KRB_refresh_display = {
+	KRB_ensure_ledger = yes
+	if = {
+		limit = { check_variable = { KRB_selected > 275 } check_variable = { KRB_selected < 294 } }
+		KRB_redirect_sector = yes
+	}
+	var:KRB_state = { KRB_sync_live = yes }
+	KRB_prepare_map = yes
+	var:KRB_state = {
+		owner = { set_variable = { ROOT.KRB_ui_owner = THIS } }
+		controller = { set_variable = { ROOT.KRB_ui_controller = THIS } }
+		set_variable = { PREV.KRB_ui_leader = KRB_colour }
+		set_variable = { PREV.KRB_ui_residents = KRB_residents }
+		set_variable = { PREV.KRB_ui_displaced = KRB_displaced }
+		set_variable = { PREV.KRB_ui_deaths = KRB_deaths }
+		set_variable = { PREV.KRB_ui_abroad = KRB_abroad }
+		set_variable = { PREV.KRB_ui_received = KRB_received }
+		set_variable = { PREV.KRB_ui_transit = KRB_transit }
+		KRB_route_summary = yes
+		set_variable = { PREV.KRB_ui_unknown = KRB_unknown }
+		set_temp_variable = { KRB_one_percent = KRB_residents }
+		divide_temp_variable = { KRB_one_percent = 100 }
+		set_variable = { PREV.KRB_ui_res_ARM = KRB_res_ARM }
+		set_variable = { PREV.KRB_ui_dis_ARM = KRB_dis_ARM }
+		set_variable = { PREV.KRB_ui_pct_ARM = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_ARM > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_ARM }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_ARM = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_AZR = KRB_res_AZR }
+		set_variable = { PREV.KRB_ui_dis_AZR = KRB_dis_AZR }
+		set_variable = { PREV.KRB_ui_pct_AZR = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_AZR > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_AZR }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_AZR = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_RUS = KRB_res_RUS }
+		set_variable = { PREV.KRB_ui_dis_RUS = KRB_dis_RUS }
+		set_variable = { PREV.KRB_ui_pct_RUS = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_RUS > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_RUS }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_RUS = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_GEO = KRB_res_GEO }
+		set_variable = { PREV.KRB_ui_dis_GEO = KRB_dis_GEO }
+		set_variable = { PREV.KRB_ui_pct_GEO = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_GEO > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_GEO }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_GEO = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_LEZ = KRB_res_LEZ }
+		set_variable = { PREV.KRB_ui_dis_LEZ = KRB_dis_LEZ }
+		set_variable = { PREV.KRB_ui_pct_LEZ = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_LEZ > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_LEZ }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_LEZ = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_TAL = KRB_res_TAL }
+		set_variable = { PREV.KRB_ui_dis_TAL = KRB_dis_TAL }
+		set_variable = { PREV.KRB_ui_pct_TAL = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_TAL > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_TAL }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_TAL = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_AVA = KRB_res_AVA }
+		set_variable = { PREV.KRB_ui_dis_AVA = KRB_dis_AVA }
+		set_variable = { PREV.KRB_ui_pct_AVA = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_AVA > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_AVA }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_AVA = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_YAZ = KRB_res_YAZ }
+		set_variable = { PREV.KRB_ui_dis_YAZ = KRB_dis_YAZ }
+		set_variable = { PREV.KRB_ui_pct_YAZ = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_YAZ > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_YAZ }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_YAZ = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_KUR = KRB_res_KUR }
+		set_variable = { PREV.KRB_ui_dis_KUR = KRB_dis_KUR }
+		set_variable = { PREV.KRB_ui_pct_KUR = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_KUR > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_KUR }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_KUR = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_JEW = KRB_res_JEW }
+		set_variable = { PREV.KRB_ui_dis_JEW = KRB_dis_JEW }
+		set_variable = { PREV.KRB_ui_pct_JEW = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_JEW > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_JEW }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_JEW = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_TAT = KRB_res_TAT }
+		set_variable = { PREV.KRB_ui_dis_TAT = KRB_dis_TAT }
+		set_variable = { PREV.KRB_ui_pct_TAT = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_TAT > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_TAT }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_TAT = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_UDI = KRB_res_UDI }
+		set_variable = { PREV.KRB_ui_dis_UDI = KRB_dis_UDI }
+		set_variable = { PREV.KRB_ui_pct_UDI = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_UDI > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_UDI }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_UDI = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_KHI = KRB_res_KHI }
+		set_variable = { PREV.KRB_ui_dis_KHI = KRB_dis_KHI }
+		set_variable = { PREV.KRB_ui_pct_KHI = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_KHI > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_KHI }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_KHI = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_TATS = 0 }
+		set_variable = { PREV.KRB_ui_dis_TATS = 0 }
+		if = { limit = { has_state_flag = KRB_has_TATS } set_variable = { PREV.KRB_ui_res_TATS = KRB_res_TATS } }
+		set_variable = { PREV.KRB_ui_pct_TATS = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_TATS > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_TATS }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_TATS = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_TSA = 0 }
+		set_variable = { PREV.KRB_ui_dis_TSA = 0 }
+		if = { limit = { has_state_flag = KRB_has_TSA } set_variable = { PREV.KRB_ui_res_TSA = KRB_res_TSA } }
+		set_variable = { PREV.KRB_ui_pct_TSA = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_TSA > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_TSA }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_TSA = KRB_group_share }
+		}
+		set_variable = { PREV.KRB_ui_res_OTH = KRB_res_OTH }
+		set_variable = { PREV.KRB_ui_dis_OTH = KRB_dis_OTH }
+		set_variable = { PREV.KRB_ui_pct_OTH = 0 }
+		if = {
+			limit = { check_variable = { PREV.KRB_ui_res_OTH > 0 } check_variable = { KRB_one_percent > 0 } }
+			set_temp_variable = { KRB_group_share = PREV.KRB_ui_res_OTH }
+			divide_temp_variable = { KRB_group_share = KRB_one_percent }
+			set_variable = { PREV.KRB_ui_pct_OTH = KRB_group_share }
+		}
+	}
+	KRB_arrange_rows = yes
+}
+
+# Country scope. Both players keep their own positions and selection.
+KRB_arrange_rows = {
+	if = {
+		limit = { check_variable = { KRB_selected_group > 0 } KRB_resident_group = no KRB_displaced_group = no }
+		set_variable = { KRB_selected_group = 0 }
+	}
+	set_temp_variable = { KRB_next_y = 235 }
+	set_temp_variable = { KRB_row_count = 0 }
+	set_variable = { KRB_row_ARM = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_ARM > 0 } check_variable = { KRB_ui_dis_ARM > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 2 } } set_variable = { KRB_row_ARM = 235 } }
+		else = { set_variable = { KRB_row_ARM = 1 } }
+	}
+	set_variable = { KRB_row_AZR = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_AZR > 0 } check_variable = { KRB_ui_dis_AZR > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 3 } } set_variable = { KRB_row_AZR = 235 } }
+		else = { set_variable = { KRB_row_AZR = 1 } }
+	}
+	set_variable = { KRB_row_RUS = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_RUS > 0 } check_variable = { KRB_ui_dis_RUS > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 4 } } set_variable = { KRB_row_RUS = 235 } }
+		else = { set_variable = { KRB_row_RUS = 1 } }
+	}
+	set_variable = { KRB_row_GEO = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_GEO > 0 } check_variable = { KRB_ui_dis_GEO > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 5 } } set_variable = { KRB_row_GEO = 235 } }
+		else = { set_variable = { KRB_row_GEO = 1 } }
+	}
+	set_variable = { KRB_row_LEZ = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_LEZ > 0 } check_variable = { KRB_ui_dis_LEZ > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 6 } } set_variable = { KRB_row_LEZ = 235 } }
+		else = { set_variable = { KRB_row_LEZ = 1 } }
+	}
+	set_variable = { KRB_row_TAL = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_TAL > 0 } check_variable = { KRB_ui_dis_TAL > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 7 } } set_variable = { KRB_row_TAL = 235 } }
+		else = { set_variable = { KRB_row_TAL = 1 } }
+	}
+	set_variable = { KRB_row_AVA = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_AVA > 0 } check_variable = { KRB_ui_dis_AVA > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 8 } } set_variable = { KRB_row_AVA = 235 } }
+		else = { set_variable = { KRB_row_AVA = 1 } }
+	}
+	set_variable = { KRB_row_YAZ = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_YAZ > 0 } check_variable = { KRB_ui_dis_YAZ > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 9 } } set_variable = { KRB_row_YAZ = 235 } }
+		else = { set_variable = { KRB_row_YAZ = 1 } }
+	}
+	set_variable = { KRB_row_KUR = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_KUR > 0 } check_variable = { KRB_ui_dis_KUR > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 10 } } set_variable = { KRB_row_KUR = 235 } }
+		else = { set_variable = { KRB_row_KUR = 1 } }
+	}
+	set_variable = { KRB_row_JEW = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_JEW > 0 } check_variable = { KRB_ui_dis_JEW > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 11 } } set_variable = { KRB_row_JEW = 235 } }
+		else = { set_variable = { KRB_row_JEW = 1 } }
+	}
+	set_variable = { KRB_row_TAT = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_TAT > 0 } check_variable = { KRB_ui_dis_TAT > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 12 } } set_variable = { KRB_row_TAT = 235 } }
+		else = { set_variable = { KRB_row_TAT = 1 } }
+	}
+	set_variable = { KRB_row_UDI = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_UDI > 0 } check_variable = { KRB_ui_dis_UDI > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 13 } } set_variable = { KRB_row_UDI = 235 } }
+		else = { set_variable = { KRB_row_UDI = 1 } }
+	}
+	set_variable = { KRB_row_KHI = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_KHI > 0 } check_variable = { KRB_ui_dis_KHI > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 14 } } set_variable = { KRB_row_KHI = 235 } }
+		else = { set_variable = { KRB_row_KHI = 1 } }
+	}
+	set_variable = { KRB_row_TATS = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_TATS > 0 } check_variable = { KRB_ui_dis_TATS > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 15 } } set_variable = { KRB_row_TATS = 235 } }
+		else = { set_variable = { KRB_row_TATS = 1 } }
+	}
+	set_variable = { KRB_row_TSA = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_TSA > 0 } check_variable = { KRB_ui_dis_TSA > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		if = { limit = { check_variable = { KRB_ui_leader = 16 } } set_variable = { KRB_row_TSA = 235 } }
+		else = { set_variable = { KRB_row_TSA = 1 } }
+	}
+	set_variable = { KRB_row_OTH = 0 }
+	if = {
+		limit = { OR = { check_variable = { KRB_ui_res_OTH > 0 } check_variable = { KRB_ui_dis_OTH > 0 } } }
+		add_to_temp_variable = { KRB_row_count = 1 }
+		set_variable = { KRB_row_OTH = 1 }
+	}
+	set_temp_variable = { KRB_step = 23 }
+	if = { limit = { check_variable = { KRB_row_count > 9 } } set_temp_variable = { KRB_step = 18 } }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { KRB_row_ARM = 235 }
+				check_variable = { KRB_row_AZR = 235 }
+				check_variable = { KRB_row_RUS = 235 }
+				check_variable = { KRB_row_GEO = 235 }
+				check_variable = { KRB_row_LEZ = 235 }
+				check_variable = { KRB_row_TAL = 235 }
+				check_variable = { KRB_row_AVA = 235 }
+				check_variable = { KRB_row_YAZ = 235 }
+				check_variable = { KRB_row_KUR = 235 }
+				check_variable = { KRB_row_JEW = 235 }
+				check_variable = { KRB_row_TAT = 235 }
+				check_variable = { KRB_row_UDI = 235 }
+				check_variable = { KRB_row_KHI = 235 }
+				check_variable = { KRB_row_TATS = 235 }
+				check_variable = { KRB_row_TSA = 235 }
+			}
+		}
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_ARM = 1 } }
+		set_variable = { KRB_row_ARM = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_AZR = 1 } }
+		set_variable = { KRB_row_AZR = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_RUS = 1 } }
+		set_variable = { KRB_row_RUS = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_GEO = 1 } }
+		set_variable = { KRB_row_GEO = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_LEZ = 1 } }
+		set_variable = { KRB_row_LEZ = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_TAL = 1 } }
+		set_variable = { KRB_row_TAL = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_AVA = 1 } }
+		set_variable = { KRB_row_AVA = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_YAZ = 1 } }
+		set_variable = { KRB_row_YAZ = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_KUR = 1 } }
+		set_variable = { KRB_row_KUR = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_JEW = 1 } }
+		set_variable = { KRB_row_JEW = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_TAT = 1 } }
+		set_variable = { KRB_row_TAT = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_UDI = 1 } }
+		set_variable = { KRB_row_UDI = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_KHI = 1 } }
+		set_variable = { KRB_row_KHI = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_TATS = 1 } }
+		set_variable = { KRB_row_TATS = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_TSA = 1 } }
+		set_variable = { KRB_row_TSA = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	if = {
+		limit = { check_variable = { KRB_row_OTH = 1 } }
+		set_variable = { KRB_row_OTH = KRB_next_y }
+		add_to_temp_variable = { KRB_next_y = KRB_step }
+	}
+	set_variable = { KRB_unknown_y = KRB_next_y }
+}
+
+# Coordinates come from the same interior points as the population map.
+# Use half-size map units to keep squared distances in the engine's fixed-point range.
+KRB_prepare_routes = {
+	44 = { set_variable = { KRB_x = 237 } set_variable = { KRB_y = 64 } }
+	47 = { set_variable = { KRB_x = 323 } set_variable = { KRB_y = 69 } }
+	53 = { set_variable = { KRB_x = 122 } set_variable = { KRB_y = 73 } }
+	55 = { set_variable = { KRB_x = 106 } set_variable = { KRB_y = 96 } }
+	56 = { set_variable = { KRB_x = 75 } set_variable = { KRB_y = 98 } }
+	58 = { set_variable = { KRB_x = 190 } set_variable = { KRB_y = 109 } }
+	59 = { set_variable = { KRB_x = 34 } set_variable = { KRB_y = 99 } }
+	62 = { set_variable = { KRB_x = 104 } set_variable = { KRB_y = 78 } }
+	64 = { set_variable = { KRB_x = 373 } set_variable = { KRB_y = 142 } }
+	65 = { set_variable = { KRB_x = 116 } set_variable = { KRB_y = 83 } }
+	68 = { set_variable = { KRB_x = 236 } set_variable = { KRB_y = 116 } }
+	70 = { set_variable = { KRB_x = 60 } set_variable = { KRB_y = 136 } }
+	71 = { set_variable = { KRB_x = 107 } set_variable = { KRB_y = 138 } }
+	72 = { set_variable = { KRB_x = 87 } set_variable = { KRB_y = 144 } }
+	74 = { set_variable = { KRB_x = 137 } set_variable = { KRB_y = 113 } }
+	75 = { set_variable = { KRB_x = 392 } set_variable = { KRB_y = 140 } }
+	76 = { set_variable = { KRB_x = 228 } set_variable = { KRB_y = 163 } }
+	79 = { set_variable = { KRB_x = 445 } set_variable = { KRB_y = 129 } }
+	80 = { set_variable = { KRB_x = 415 } set_variable = { KRB_y = 131 } }
+	81 = { set_variable = { KRB_x = 208 } set_variable = { KRB_y = 174 } }
+	82 = { set_variable = { KRB_x = 370 } set_variable = { KRB_y = 187 } }
+	83 = { set_variable = { KRB_x = 186 } set_variable = { KRB_y = 183 } }
+	84 = { set_variable = { KRB_x = 43 } set_variable = { KRB_y = 156 } }
+	88 = { set_variable = { KRB_x = 71 } set_variable = { KRB_y = 151 } }
+	89 = { set_variable = { KRB_x = 96 } set_variable = { KRB_y = 173 } }
+	90 = { set_variable = { KRB_x = 297 } set_variable = { KRB_y = 170 } }
+	93 = { set_variable = { KRB_x = 123 } set_variable = { KRB_y = 180 } }
+	95 = { set_variable = { KRB_x = 185 } set_variable = { KRB_y = 230 } }
+	96 = { set_variable = { KRB_x = 98 } set_variable = { KRB_y = 184 } }
+	98 = { set_variable = { KRB_x = 123 } set_variable = { KRB_y = 218 } }
+	104 = { set_variable = { KRB_x = 342 } set_variable = { KRB_y = 267 } }
+	129 = { set_variable = { KRB_x = 215 } set_variable = { KRB_y = 181 } }
+	135 = { set_variable = { KRB_x = 214 } set_variable = { KRB_y = 185 } }
+	136 = { set_variable = { KRB_x = 217 } set_variable = { KRB_y = 174 } }
+	137 = { set_variable = { KRB_x = 130 } set_variable = { KRB_y = 230 } }
+	138 = { set_variable = { KRB_x = 216 } set_variable = { KRB_y = 143 } }
+	139 = { set_variable = { KRB_x = 232 } set_variable = { KRB_y = 185 } }
+	140 = { set_variable = { KRB_x = 223 } set_variable = { KRB_y = 202 } }
+	141 = { set_variable = { KRB_x = 208 } set_variable = { KRB_y = 189 } }
+	142 = { set_variable = { KRB_x = 175 } set_variable = { KRB_y = 159 } }
+	143 = { set_variable = { KRB_x = 207 } set_variable = { KRB_y = 219 } }
+	144 = { set_variable = { KRB_x = 207 } set_variable = { KRB_y = 241 } }
+	145 = { set_variable = { KRB_x = 228 } set_variable = { KRB_y = 225 } }
+	146 = { set_variable = { KRB_x = 248 } set_variable = { KRB_y = 201 } }
+	147 = { set_variable = { KRB_x = 230 } set_variable = { KRB_y = 139 } }
+	148 = { set_variable = { KRB_x = 245 } set_variable = { KRB_y = 133 } }
+	149 = { set_variable = { KRB_x = 262 } set_variable = { KRB_y = 162 } }
+	150 = { set_variable = { KRB_x = 170 } set_variable = { KRB_y = 128 } }
+	151 = { set_variable = { KRB_x = 188 } set_variable = { KRB_y = 119 } }
+	152 = { set_variable = { KRB_x = 190 } set_variable = { KRB_y = 129 } }
+	153 = { set_variable = { KRB_x = 202 } set_variable = { KRB_y = 130 } }
+	154 = { set_variable = { KRB_x = 210 } set_variable = { KRB_y = 114 } }
+	155 = { set_variable = { KRB_x = 194 } set_variable = { KRB_y = 95 } }
+	156 = { set_variable = { KRB_x = 137 } set_variable = { KRB_y = 59 } }
+	157 = { set_variable = { KRB_x = 147 } set_variable = { KRB_y = 84 } }
+	158 = { set_variable = { KRB_x = 148 } set_variable = { KRB_y = 124 } }
+	159 = { set_variable = { KRB_x = 167 } set_variable = { KRB_y = 97 } }
+	160 = { set_variable = { KRB_x = 96 } set_variable = { KRB_y = 192 } }
+	161 = { set_variable = { KRB_x = 108 } set_variable = { KRB_y = 203 } }
+	162 = { set_variable = { KRB_x = 144 } set_variable = { KRB_y = 210 } }
+	163 = { set_variable = { KRB_x = 146 } set_variable = { KRB_y = 239 } }
+	164 = { set_variable = { KRB_x = 162 } set_variable = { KRB_y = 243 } }
+	165 = { set_variable = { KRB_x = 336 } set_variable = { KRB_y = 286 } }
+	166 = { set_variable = { KRB_x = 319 } set_variable = { KRB_y = 267 } }
+	167 = { set_variable = { KRB_x = 338 } set_variable = { KRB_y = 242 } }
+	168 = { set_variable = { KRB_x = 303 } set_variable = { KRB_y = 258 } }
+	169 = { set_variable = { KRB_x = 322 } set_variable = { KRB_y = 232 } }
+	170 = { set_variable = { KRB_x = 325 } set_variable = { KRB_y = 205 } }
+	171 = { set_variable = { KRB_x = 362 } set_variable = { KRB_y = 216 } }
+	172 = { set_variable = { KRB_x = 345 } set_variable = { KRB_y = 151 } }
+	173 = { set_variable = { KRB_x = 355 } set_variable = { KRB_y = 168 } }
+	174 = { set_variable = { KRB_x = 306 } set_variable = { KRB_y = 48 } }
+	175 = { set_variable = { KRB_x = 343 } set_variable = { KRB_y = 38 } }
+	176 = { set_variable = { KRB_x = 355 } set_variable = { KRB_y = 68 } }
+	177 = { set_variable = { KRB_x = 101 } set_variable = { KRB_y = 68 } }
+	178 = { set_variable = { KRB_x = 130 } set_variable = { KRB_y = 95 } }
+	179 = { set_variable = { KRB_x = 117 } set_variable = { KRB_y = 113 } }
+	180 = { set_variable = { KRB_x = 155 } set_variable = { KRB_y = 149 } }
+	181 = { set_variable = { KRB_x = 114 } set_variable = { KRB_y = 159 } }
+	182 = { set_variable = { KRB_x = 96 } set_variable = { KRB_y = 117 } }
+	183 = { set_variable = { KRB_x = 187 } set_variable = { KRB_y = 204 } }
+	184 = { set_variable = { KRB_x = 165 } set_variable = { KRB_y = 198 } }
+	185 = { set_variable = { KRB_x = 181 } set_variable = { KRB_y = 248 } }
+	186 = { set_variable = { KRB_x = 139 } set_variable = { KRB_y = 193 } }
+	187 = { set_variable = { KRB_x = 79 } set_variable = { KRB_y = 165 } }
+	188 = { set_variable = { KRB_x = 65 } set_variable = { KRB_y = 158 } }
+	189 = { set_variable = { KRB_x = 84 } set_variable = { KRB_y = 74 } }
+	190 = { set_variable = { KRB_x = 53 } set_variable = { KRB_y = 94 } }
+	191 = { set_variable = { KRB_x = 67 } set_variable = { KRB_y = 82 } }
+	192 = { set_variable = { KRB_x = 49 } set_variable = { KRB_y = 73 } }
+	193 = { set_variable = { KRB_x = 39 } set_variable = { KRB_y = 112 } }
+	194 = { set_variable = { KRB_x = 26 } set_variable = { KRB_y = 117 } }
+	195 = { set_variable = { KRB_x = 23 } set_variable = { KRB_y = 83 } }
+	196 = { set_variable = { KRB_x = 36 } set_variable = { KRB_y = 80 } }
+	197 = { set_variable = { KRB_x = 61 } set_variable = { KRB_y = 122 } }
+	198 = { set_variable = { KRB_x = 35 } set_variable = { KRB_y = 133 } }
+	199 = { set_variable = { KRB_x = 53 } set_variable = { KRB_y = 110 } }
+	200 = { set_variable = { KRB_x = 82 } set_variable = { KRB_y = 116 } }
+	201 = { set_variable = { KRB_x = 72 } set_variable = { KRB_y = 141 } }
+	202 = { set_variable = { KRB_x = 28 } set_variable = { KRB_y = 149 } }
+	203 = { set_variable = { KRB_x = 56 } set_variable = { KRB_y = 148 } }
+	204 = { set_variable = { KRB_x = 274 } set_variable = { KRB_y = 184 } }
+	205 = { set_variable = { KRB_x = 326 } set_variable = { KRB_y = 179 } }
+	206 = { set_variable = { KRB_x = 349 } set_variable = { KRB_y = 186 } }
+	207 = { set_variable = { KRB_x = 197 } set_variable = { KRB_y = 19 } }
+	208 = { set_variable = { KRB_x = 216 } set_variable = { KRB_y = 26 } }
+	209 = { set_variable = { KRB_x = 217 } set_variable = { KRB_y = 49 } }
+	210 = { set_variable = { KRB_x = 263 } set_variable = { KRB_y = 74 } }
+	211 = { set_variable = { KRB_x = 284 } set_variable = { KRB_y = 80 } }
+	212 = { set_variable = { KRB_x = 231 } set_variable = { KRB_y = 101 } }
+	213 = { set_variable = { KRB_x = 257 } set_variable = { KRB_y = 112 } }
+	214 = { set_variable = { KRB_x = 289 } set_variable = { KRB_y = 119 } }
+	215 = { set_variable = { KRB_x = 275 } set_variable = { KRB_y = 128 } }
+	216 = { set_variable = { KRB_x = 271 } set_variable = { KRB_y = 141 } }
+	217 = { set_variable = { KRB_x = 311 } set_variable = { KRB_y = 147 } }
+	218 = { set_variable = { KRB_x = 398 } set_variable = { KRB_y = 117 } }
+	219 = { set_variable = { KRB_x = 375 } set_variable = { KRB_y = 106 } }
+	220 = { set_variable = { KRB_x = 355 } set_variable = { KRB_y = 124 } }
+	221 = { set_variable = { KRB_x = 337 } set_variable = { KRB_y = 98 } }
+	222 = { set_variable = { KRB_x = 307 } set_variable = { KRB_y = 96 } }
+	223 = { set_variable = { KRB_x = 315 } set_variable = { KRB_y = 121 } }
+	224 = { set_variable = { KRB_x = 201 } set_variable = { KRB_y = 198 } }
+	225 = { set_variable = { KRB_x = 204 } set_variable = { KRB_y = 203 } }
+	229 = { set_variable = { KRB_x = 269 } set_variable = { KRB_y = 90 } }
+	230 = { set_variable = { KRB_x = 300 } set_variable = { KRB_y = 67 } }
+	231 = { set_variable = { KRB_x = 326 } set_variable = { KRB_y = 50 } }
+	every_state = {
+		limit = { has_state_flag = KRB_registered }
+		set_variable = { KRB_received = 0 }
+		set_variable = { KRB_abroad = 0 }
+		set_variable = { KRB_transit = 0 }
+		set_variable = { KRB_guest_ARM = 0 }
+		set_variable = { KRB_abroad_ARM = 0 }
+		set_variable = { KRB_wait_ARM = KRB_dis_ARM }
+		add_to_variable = { KRB_transit = KRB_wait_ARM }
+		set_variable = { KRB_guest_AZR = 0 }
+		set_variable = { KRB_abroad_AZR = 0 }
+		set_variable = { KRB_wait_AZR = KRB_dis_AZR }
+		add_to_variable = { KRB_transit = KRB_wait_AZR }
+		# Existing displaced residents have already left. Do not remove them again
+		# or retroactively classify any of them as permanent emigrants.
+		if = { limit = { check_variable = { KRB_transit > 0 } } set_global_flag = KRB_routes_pending }
+	}
+	set_global_flag = KRB_routes_ready
+}
+
+# State scope. Find the closest fully controlled home district other than the
+# origin. Fill up to 15% of each district's base population before using overflow.
+# The separate fixed-point ceiling keeps large arrivals inside engine limits.
+KRB_choose_host = {
+	set_temp_variable = { KRB_best_score = 1500000 }
+	set_temp_variable = { KRB_seats = 0 }
+	every_state = {
+		limit = {
+			has_state_flag = KRB_registered
+			check_variable = { KRB_start_population > 0 }
+			NOT = { state = PREV }
+			state_population < 2100000
+			NOT = { state_population < 0 }
+			OR = {
+				AND = {
+					check_variable = { KRB_group_index = 1 }
+					country_exists = ARM
+					is_owned_by = ARM
+					is_core_of = ARM
+					is_fully_controlled_by = ARM
+				}
+				AND = {
+					check_variable = { KRB_group_index = 2 }
+					country_exists = AZR
+					is_owned_by = AZR
+					is_core_of = AZR
+					is_fully_controlled_by = AZR
+				}
+			}
+		}
+		set_temp_variable = { KRB_dist = KRB_x }
+		subtract_from_temp_variable = { KRB_dist = PREV.KRB_x }
+		multiply_temp_variable = { KRB_dist = KRB_dist }
+		set_temp_variable = { KRB_dy = KRB_y }
+		subtract_from_temp_variable = { KRB_dy = PREV.KRB_y }
+		multiply_temp_variable = { KRB_dy = KRB_dy }
+		add_to_temp_variable = { KRB_dist = KRB_dy }
+		set_temp_variable = { KRB_free = KRB_start_population }
+		multiply_temp_variable = { KRB_free = 0.15 }
+		round_temp_variable = KRB_free
+		subtract_from_temp_variable = { KRB_free = KRB_received }
+		set_temp_variable = { KRB_safe = 2100000 }
+		subtract_from_temp_variable = { KRB_safe = state_population }
+		round_temp_variable = KRB_safe
+		if = {
+			limit = { NOT = { check_variable = { KRB_free > 0 } } }
+			# If all neighbouring districts are full, prefer larger towns.
+			add_to_temp_variable = { KRB_dist = 1000000 }
+			set_temp_variable = { KRB_town = KRB_start_population }
+			multiply_temp_variable = { KRB_town = 0.30 }
+			subtract_from_temp_variable = { KRB_dist = KRB_town }
+			set_temp_variable = { KRB_free = KRB_safe }
+		}
+		if = { limit = { check_variable = { KRB_free > KRB_safe } } set_temp_variable = { KRB_free = KRB_safe } }
+		if = {
+			limit = { check_variable = { KRB_free > 0 } check_variable = { KRB_dist < KRB_best_score } }
+			set_temp_variable = { KRB_best_score = KRB_dist }
+			set_temp_variable = { KRB_destination = THIS }
+			set_temp_variable = { KRB_seats = KRB_free }
+		}
+	}
+}
+
+# Record a state reference and a headcount per origin, community and host.
+# A later change of owner or controller cannot redirect a return to a different district.
+KRB_book_ARM = {
+	set_temp_variable = { KRB_matched = 0 }
+	if = {
+		limit = { has_state_flag = KRB_routes_ARM }
+		for_each_loop = {
+			array = KRB_hosts_ARM
+			index = KRB_place
+			value = KRB_place_state
+			if = {
+				limit = { check_variable = { KRB_place_state = KRB_destination } }
+				add_to_variable = { KRB_counts_ARM^KRB_place = KRB_batch }
+				set_temp_variable = { KRB_matched = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { check_variable = { KRB_matched = 0 } }
+		add_to_array = { KRB_hosts_ARM = KRB_destination }
+		add_to_array = { KRB_counts_ARM = KRB_batch }
+		set_state_flag = KRB_routes_ARM
+	}
+}
+
+KRB_book_AZR = {
+	set_temp_variable = { KRB_matched = 0 }
+	if = {
+		limit = { has_state_flag = KRB_routes_AZR }
+		for_each_loop = {
+			array = KRB_hosts_AZR
+			index = KRB_place
+			value = KRB_place_state
+			if = {
+				limit = { check_variable = { KRB_place_state = KRB_destination } }
+				add_to_variable = { KRB_counts_AZR^KRB_place = KRB_batch }
+				set_temp_variable = { KRB_matched = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { check_variable = { KRB_matched = 0 } }
+		add_to_array = { KRB_hosts_AZR = KRB_destination }
+		add_to_array = { KRB_counts_AZR = KRB_batch }
+		set_state_flag = KRB_routes_AZR
+	}
+}
+
+KRB_settle = {
+	set_temp_variable = { KRB_passes = 0 }
+	set_temp_variable = { KRB_search = 1 }
+	# Each successful pass fills a district or empties the remaining batch.
+	while_loop_effect = {
+		limit = {
+			check_variable = { KRB_to_settle > 0 }
+			check_variable = { KRB_search = 1 }
+			check_variable = { KRB_passes < 253 }
+		}
+		add_to_temp_variable = { KRB_passes = 1 }
+		KRB_choose_host = yes
+		if = {
+			limit = { check_variable = { KRB_seats > 0 } }
+			set_temp_variable = { KRB_batch = KRB_to_settle }
+			if = { limit = { check_variable = { KRB_batch > KRB_seats } } set_temp_variable = { KRB_batch = KRB_seats } }
+			var:KRB_destination = {
+				KRB_sync_live = yes
+				add_manpower = var:KRB_batch
+				add_to_variable = { KRB_residents = KRB_batch }
+				add_to_variable = { KRB_received = KRB_batch }
+				if = {
+					limit = { check_variable = { KRB_group_index = 1 } }
+					add_to_variable = { KRB_res_ARM = KRB_batch }
+					add_to_variable = { KRB_guest_ARM = KRB_batch }
+				}
+				else = {
+					add_to_variable = { KRB_res_AZR = KRB_batch }
+					add_to_variable = { KRB_guest_AZR = KRB_batch }
+				}
+				KRB_update_mix = yes
+				KRB_check_core_risk = yes
+			}
+			if = { limit = { check_variable = { KRB_group_index = 1 } } KRB_book_ARM = yes }
+			else = { KRB_book_AZR = yes }
+			subtract_from_temp_variable = { KRB_to_settle = KRB_batch }
+		}
+		else = { set_temp_variable = { KRB_search = 0 } }
+	}
+	if = {
+		limit = { check_variable = { KRB_to_settle > 0 } }
+		set_global_flag = KRB_routes_pending
+		add_to_variable = { KRB_transit = KRB_to_settle }
+		if = { limit = { check_variable = { KRB_group_index = 1 } } add_to_variable = { KRB_wait_ARM = KRB_to_settle } }
+		else = { add_to_variable = { KRB_wait_AZR = KRB_to_settle } }
+	}
+}
+
+# Only a genuinely unavailable reception territory leaves people in transit.
+KRB_retry_routes = {
+	if = {
+		limit = { has_global_flag = KRB_routes_pending }
+		clr_global_flag = KRB_routes_pending
+		every_state = {
+			limit = { has_state_flag = KRB_registered check_variable = { KRB_transit > 0 } }
+			if = {
+				limit = { check_variable = { KRB_wait_ARM > 0 } }
+				set_temp_variable = { KRB_group_index = 1 }
+				set_temp_variable = { KRB_to_settle = KRB_wait_ARM }
+				subtract_from_variable = { KRB_transit = KRB_wait_ARM }
+				set_variable = { KRB_wait_ARM = 0 }
+				KRB_settle = yes
+			}
+			if = {
+				limit = { check_variable = { KRB_wait_AZR > 0 } }
+				set_temp_variable = { KRB_group_index = 2 }
+				set_temp_variable = { KRB_to_settle = KRB_wait_AZR }
+				subtract_from_variable = { KRB_transit = KRB_wait_AZR }
+				set_variable = { KRB_wait_AZR = 0 }
+				KRB_settle = yes
+			}
+		}
+	}
+}
+
+# Withdraw only the residents attributed to this origin. A host may receive
+# several origins at once. The return is credited after actual withdrawals.
+KRB_recall_ARM = {
+	set_temp_variable = { KRB_need = KRB_amount }
+	set_temp_variable = { KRB_take = KRB_wait_ARM }
+	if = { limit = { check_variable = { KRB_take > KRB_need } } set_temp_variable = { KRB_take = KRB_need } }
+	subtract_from_variable = { KRB_wait_ARM = KRB_take }
+	subtract_from_variable = { KRB_transit = KRB_take }
+	subtract_from_temp_variable = { KRB_need = KRB_take }
+	if = {
+		limit = { has_state_flag = KRB_routes_ARM check_variable = { KRB_need > 0 } }
+		for_each_loop = {
+			array = KRB_hosts_ARM
+			index = KRB_place
+			value = KRB_place_state
+			if = {
+				limit = { check_variable = { KRB_need > 0 } check_variable = { KRB_counts_ARM^KRB_place > 0 } }
+				set_temp_variable = { KRB_take = KRB_counts_ARM^KRB_place }
+				if = { limit = { check_variable = { KRB_take > KRB_need } } set_temp_variable = { KRB_take = KRB_need } }
+				var:KRB_place_state = {
+					if = { limit = { check_variable = { KRB_take > KRB_guest_ARM } } set_temp_variable = { KRB_take = KRB_guest_ARM } }
+					if = { limit = { check_variable = { KRB_take > KRB_res_ARM } } set_temp_variable = { KRB_take = KRB_res_ARM } }
+					if = { limit = { check_variable = { KRB_take > state_population } } set_temp_variable = { KRB_take = state_population } }
+					if = {
+						limit = { check_variable = { KRB_take > 0 } }
+						subtract_from_variable = { KRB_guest_ARM = KRB_take }
+						subtract_from_variable = { KRB_res_ARM = KRB_take }
+						subtract_from_variable = { KRB_received = KRB_take }
+						subtract_from_variable = { KRB_residents = KRB_take }
+						set_temp_variable = { KRB_debit = KRB_take }
+						multiply_temp_variable = { KRB_debit = -1 }
+						add_manpower = var:KRB_debit
+						KRB_update_mix = yes
+						KRB_check_core_risk = yes
+					}
+					else = { set_temp_variable = { KRB_take = 0 } }
+				}
+				subtract_from_variable = { KRB_counts_ARM^KRB_place = KRB_take }
+				subtract_from_temp_variable = { KRB_need = KRB_take }
+			}
+		}
+	}
+	subtract_from_temp_variable = { KRB_amount = KRB_need }
+	if = {
+		limit = { check_variable = { KRB_amount = KRB_away } has_state_flag = KRB_routes_ARM }
+		clear_array = KRB_hosts_ARM
+		clear_array = KRB_counts_ARM
+		clr_state_flag = KRB_routes_ARM
+	}
+}
+
+KRB_recall_AZR = {
+	set_temp_variable = { KRB_need = KRB_amount }
+	set_temp_variable = { KRB_take = KRB_wait_AZR }
+	if = { limit = { check_variable = { KRB_take > KRB_need } } set_temp_variable = { KRB_take = KRB_need } }
+	subtract_from_variable = { KRB_wait_AZR = KRB_take }
+	subtract_from_variable = { KRB_transit = KRB_take }
+	subtract_from_temp_variable = { KRB_need = KRB_take }
+	if = {
+		limit = { has_state_flag = KRB_routes_AZR check_variable = { KRB_need > 0 } }
+		for_each_loop = {
+			array = KRB_hosts_AZR
+			index = KRB_place
+			value = KRB_place_state
+			if = {
+				limit = { check_variable = { KRB_need > 0 } check_variable = { KRB_counts_AZR^KRB_place > 0 } }
+				set_temp_variable = { KRB_take = KRB_counts_AZR^KRB_place }
+				if = { limit = { check_variable = { KRB_take > KRB_need } } set_temp_variable = { KRB_take = KRB_need } }
+				var:KRB_place_state = {
+					if = { limit = { check_variable = { KRB_take > KRB_guest_AZR } } set_temp_variable = { KRB_take = KRB_guest_AZR } }
+					if = { limit = { check_variable = { KRB_take > KRB_res_AZR } } set_temp_variable = { KRB_take = KRB_res_AZR } }
+					if = { limit = { check_variable = { KRB_take > state_population } } set_temp_variable = { KRB_take = state_population } }
+					if = {
+						limit = { check_variable = { KRB_take > 0 } }
+						subtract_from_variable = { KRB_guest_AZR = KRB_take }
+						subtract_from_variable = { KRB_res_AZR = KRB_take }
+						subtract_from_variable = { KRB_received = KRB_take }
+						subtract_from_variable = { KRB_residents = KRB_take }
+						set_temp_variable = { KRB_debit = KRB_take }
+						multiply_temp_variable = { KRB_debit = -1 }
+						add_manpower = var:KRB_debit
+						KRB_update_mix = yes
+						KRB_check_core_risk = yes
+					}
+					else = { set_temp_variable = { KRB_take = 0 } }
+				}
+				subtract_from_variable = { KRB_counts_AZR^KRB_place = KRB_take }
+				subtract_from_temp_variable = { KRB_need = KRB_take }
+			}
+		}
+	}
+	subtract_from_temp_variable = { KRB_amount = KRB_need }
+	if = {
+		limit = { check_variable = { KRB_amount = KRB_away } has_state_flag = KRB_routes_AZR }
+		clear_array = KRB_hosts_AZR
+		clear_array = KRB_counts_AZR
+		clr_state_flag = KRB_routes_AZR
+	}
+}
+
+# If another population system removes even the last local residents,
+# retire only the missing guest records. A return must never create people.
+KRB_reconcile_guests = {
+	set_temp_variable = { KRB_shortage = KRB_received }
+	subtract_from_temp_variable = { KRB_shortage = KRB_live }
+	set_temp_variable = { KRB_district = THIS }
+	every_state = {
+		limit = {
+			has_state_flag = KRB_registered
+			check_variable = { KRB_shortage > 0 }
+			OR = { has_state_flag = KRB_routes_ARM has_state_flag = KRB_routes_AZR }
+		}
+		if = {
+			limit = { has_state_flag = KRB_routes_ARM check_variable = { KRB_shortage > 0 } }
+			for_each_loop = {
+				array = KRB_hosts_ARM
+				index = KRB_old_index
+				value = KRB_old_host
+				if = {
+					limit = { check_variable = { KRB_old_host = KRB_district } check_variable = { KRB_shortage > 0 } }
+					set_temp_variable = { KRB_lost = KRB_counts_ARM^KRB_old_index }
+					if = { limit = { check_variable = { KRB_lost > KRB_shortage } } set_temp_variable = { KRB_lost = KRB_shortage } }
+					subtract_from_variable = { KRB_counts_ARM^KRB_old_index = KRB_lost }
+					subtract_from_variable = { KRB_dis_ARM = KRB_lost }
+					subtract_from_variable = { KRB_displaced = KRB_lost }
+					subtract_from_variable = { PREV.KRB_guest_ARM = KRB_lost }
+					subtract_from_variable = { PREV.KRB_received = KRB_lost }
+					subtract_from_temp_variable = { KRB_shortage = KRB_lost }
+				}
+			}
+		}
+		if = {
+			limit = { has_state_flag = KRB_routes_AZR check_variable = { KRB_shortage > 0 } }
+			for_each_loop = {
+				array = KRB_hosts_AZR
+				index = KRB_old_index
+				value = KRB_old_host
+				if = {
+					limit = { check_variable = { KRB_old_host = KRB_district } check_variable = { KRB_shortage > 0 } }
+					set_temp_variable = { KRB_lost = KRB_counts_AZR^KRB_old_index }
+					if = { limit = { check_variable = { KRB_lost > KRB_shortage } } set_temp_variable = { KRB_lost = KRB_shortage } }
+					subtract_from_variable = { KRB_counts_AZR^KRB_old_index = KRB_lost }
+					subtract_from_variable = { KRB_dis_AZR = KRB_lost }
+					subtract_from_variable = { KRB_displaced = KRB_lost }
+					subtract_from_variable = { PREV.KRB_guest_AZR = KRB_lost }
+					subtract_from_variable = { PREV.KRB_received = KRB_lost }
+					subtract_from_temp_variable = { KRB_shortage = KRB_lost }
+				}
+			}
+		}
+	}
+}
+
+# 1: departure, 2: return, 3: fatal attack followed by flight, 4: Ring.
+# Only locals can be counted as new departures. Incoming refugees still count
+# as residents for population, ethnicity, map, and core checks.
+KRB_change_counts = {
+	if = {
+		limit = { check_variable = { KRB_action = 2 } check_variable = { KRB_away > 0 } }
+		set_temp_variable = { KRB_amount = KRB_away }
+		KRB_scale_amount = yes
+		# Protect the engine's fixed-point range before debiting any host.
+		set_temp_variable = { KRB_return_space = 2147483 }
+		subtract_from_temp_variable = { KRB_return_space = KRB_residents }
+		if = { limit = { check_variable = { KRB_amount > KRB_return_space } } set_temp_variable = { KRB_amount = KRB_return_space } }
+		if = { limit = { check_variable = { KRB_group_index = 1 } } KRB_recall_ARM = yes }
+		else_if = { limit = { check_variable = { KRB_group_index = 2 } } KRB_recall_AZR = yes }
+		subtract_from_temp_variable = { KRB_away = KRB_amount }
+		subtract_from_variable = { KRB_displaced = KRB_amount }
+		add_to_temp_variable = { KRB_here = KRB_amount }
+		add_to_variable = { KRB_residents = KRB_amount }
+		add_manpower = var:KRB_amount
+	}
+	else_if = {
+		limit = {
+			check_variable = { KRB_here > 0 }
+			OR = { check_variable = { KRB_action = 1 } check_variable = { KRB_action = 3 } check_variable = { KRB_action = 4 } }
+		}
+		set_temp_variable = { KRB_local = KRB_here }
+		if = { limit = { check_variable = { KRB_group_index = 1 } } subtract_from_temp_variable = { KRB_local = KRB_guest_ARM } }
+		else_if = { limit = { check_variable = { KRB_group_index = 2 } } subtract_from_temp_variable = { KRB_local = KRB_guest_AZR } }
+		if = {
+			limit = { check_variable = { KRB_local > 0 } }
+			set_temp_variable = { KRB_dead = 0 }
+			if = {
+				limit = { check_variable = { KRB_action = 4 } }
+				set_temp_variable = { KRB_amount = KRB_goal }
+			}
+			else = {
+				set_temp_variable = { KRB_amount = KRB_local }
+				KRB_scale_amount = yes
+				if = {
+					limit = { check_variable = { KRB_action = 3 } }
+					set_temp_variable = { KRB_dead = KRB_amount }
+					add_to_variable = { KRB_deaths = KRB_dead }
+					subtract_from_temp_variable = { KRB_local = KRB_dead }
+					# Same scenario assumption as the original Khojaly event.
+					set_temp_variable = { KRB_amount = KRB_local }
+					multiply_temp_variable = { KRB_amount = 0.50 }
+					round_temp_variable = KRB_amount
+				}
+			}
+			if = { limit = { check_variable = { KRB_amount > KRB_local } } set_temp_variable = { KRB_amount = KRB_local } }
+			set_temp_variable = { KRB_removed = KRB_amount }
+			add_to_temp_variable = { KRB_removed = KRB_dead }
+			subtract_from_temp_variable = { KRB_here = KRB_removed }
+			subtract_from_variable = { KRB_residents = KRB_removed }
+			multiply_temp_variable = { KRB_removed = -1 }
+			add_manpower = var:KRB_removed
+			if = {
+				limit = { check_variable = { KRB_group_index < 3 } check_variable = { KRB_amount > 0 } }
+				# Share of the departing survivors, not of all local residents.
+				set_temp_variable = { KRB_emigrants = KRB_amount }
+				multiply_temp_variable = { KRB_emigrants = 0.25 }
+				round_temp_variable = KRB_emigrants
+				add_to_variable = { KRB_abroad = KRB_emigrants }
+				if = { limit = { check_variable = { KRB_group_index = 1 } } add_to_variable = { KRB_abroad_ARM = KRB_emigrants } }
+				else = { add_to_variable = { KRB_abroad_AZR = KRB_emigrants } }
+				subtract_from_temp_variable = { KRB_amount = KRB_emigrants }
+				set_temp_variable = { KRB_to_settle = KRB_amount }
+				KRB_settle = yes
+			}
+			add_to_temp_variable = { KRB_away = KRB_amount }
+			add_to_variable = { KRB_displaced = KRB_amount }
+		}
+	}
+}
+
+KRB_scale_amount = {
+	multiply_temp_variable = { KRB_amount = KRB_fraction }
+	round_temp_variable = KRB_amount
+	clamp_temp_variable = { var = KRB_amount min = 1 }
+}
+
+KRB_apply_change = {
+	KRB_ensure_ledger = yes
+	if = {
+		limit = { check_variable = { KRB_group_index < 3 } }
+		KRB_sync_states = yes
+	}
+	else = { KRB_sync_live = yes }
+	if = {
+		limit = { has_state_flag = KRB_registered }
+		if = {
+			limit = { check_variable = { KRB_group_index = 1 } }
+			set_temp_variable = { KRB_here = KRB_res_ARM }
+			set_temp_variable = { KRB_away = KRB_dis_ARM }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_ARM = KRB_here }
+			set_variable = { KRB_dis_ARM = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 2 } }
+			set_temp_variable = { KRB_here = KRB_res_AZR }
+			set_temp_variable = { KRB_away = KRB_dis_AZR }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_AZR = KRB_here }
+			set_variable = { KRB_dis_AZR = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 3 } }
+			set_temp_variable = { KRB_here = KRB_res_RUS }
+			set_temp_variable = { KRB_away = KRB_dis_RUS }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_RUS = KRB_here }
+			set_variable = { KRB_dis_RUS = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 4 } }
+			set_temp_variable = { KRB_here = KRB_res_GEO }
+			set_temp_variable = { KRB_away = KRB_dis_GEO }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_GEO = KRB_here }
+			set_variable = { KRB_dis_GEO = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 5 } }
+			set_temp_variable = { KRB_here = KRB_res_LEZ }
+			set_temp_variable = { KRB_away = KRB_dis_LEZ }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_LEZ = KRB_here }
+			set_variable = { KRB_dis_LEZ = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 6 } }
+			set_temp_variable = { KRB_here = KRB_res_TAL }
+			set_temp_variable = { KRB_away = KRB_dis_TAL }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_TAL = KRB_here }
+			set_variable = { KRB_dis_TAL = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 7 } }
+			set_temp_variable = { KRB_here = KRB_res_AVA }
+			set_temp_variable = { KRB_away = KRB_dis_AVA }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_AVA = KRB_here }
+			set_variable = { KRB_dis_AVA = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 8 } }
+			set_temp_variable = { KRB_here = KRB_res_YAZ }
+			set_temp_variable = { KRB_away = KRB_dis_YAZ }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_YAZ = KRB_here }
+			set_variable = { KRB_dis_YAZ = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 9 } }
+			set_temp_variable = { KRB_here = KRB_res_KUR }
+			set_temp_variable = { KRB_away = KRB_dis_KUR }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_KUR = KRB_here }
+			set_variable = { KRB_dis_KUR = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 10 } }
+			set_temp_variable = { KRB_here = KRB_res_JEW }
+			set_temp_variable = { KRB_away = KRB_dis_JEW }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_JEW = KRB_here }
+			set_variable = { KRB_dis_JEW = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 11 } }
+			set_temp_variable = { KRB_here = KRB_res_TAT }
+			set_temp_variable = { KRB_away = KRB_dis_TAT }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_TAT = KRB_here }
+			set_variable = { KRB_dis_TAT = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 12 } }
+			set_temp_variable = { KRB_here = KRB_res_UDI }
+			set_temp_variable = { KRB_away = KRB_dis_UDI }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_UDI = KRB_here }
+			set_variable = { KRB_dis_UDI = KRB_away }
+		}
+		else_if = {
+			limit = { check_variable = { KRB_group_index = 13 } }
+			set_temp_variable = { KRB_here = KRB_res_KHI }
+			set_temp_variable = { KRB_away = KRB_dis_KHI }
+			KRB_change_counts = yes
+			set_variable = { KRB_res_KHI = KRB_here }
+			set_variable = { KRB_dis_KHI = KRB_away }
+		}
+		KRB_update_mix = yes
+		KRB_check_core_risk = yes
+		if = {
+			limit = { check_variable = { KRB_action = 2 } }
+			KRB_try_restore_cores = yes
+		}
+	}
+}
+
+KRB_check_core_risk = {
+	set_temp_variable = { KRB_threshold = KRB_residents }
+	multiply_temp_variable = { KRB_threshold = 0.33 }
+	set_temp_variable = { KRB_start_threshold = KRB_start_population }
+	multiply_temp_variable = { KRB_start_threshold = 0.33 }
+	if = {
+		limit = {
+			is_core_of = ARM
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_ARM < KRB_start_threshold } }
+			check_variable = { KRB_res_ARM < KRB_initial_ARM }
+			OR = {
+				check_variable = { KRB_res_ARM < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_ARM } }
+			set_state_flag = KRB_risk_ARM
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_ARM
+	}
+	if = {
+		limit = {
+			is_core_of = AZR
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_AZR < KRB_start_threshold } }
+			check_variable = { KRB_res_AZR < KRB_initial_AZR }
+			OR = {
+				check_variable = { KRB_res_AZR < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_AZR } }
+			set_state_flag = KRB_risk_AZR
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_AZR
+	}
+	if = {
+		limit = {
+			is_core_of = ARS
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_ARM < KRB_start_threshold } }
+			check_variable = { KRB_res_ARM < KRB_initial_ARM }
+			OR = {
+				check_variable = { KRB_res_ARM < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_ARS } }
+			set_state_flag = KRB_risk_ARS
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_ARS
+	}
+	if = {
+		limit = {
+			is_core_of = LZG
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_LEZ < KRB_start_threshold } }
+			check_variable = { KRB_res_LEZ < KRB_initial_LEZ }
+			OR = {
+				check_variable = { KRB_res_LEZ < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_LZG } }
+			set_state_flag = KRB_risk_LZG
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_LZG
+	}
+	if = {
+		limit = {
+			is_core_of = TLY
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_TAL < KRB_start_threshold } }
+			check_variable = { KRB_res_TAL < KRB_initial_TAL }
+			OR = {
+				check_variable = { KRB_res_TAL < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_TLY } }
+			set_state_flag = KRB_risk_TLY
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_TLY
+	}
+	if = {
+		limit = {
+			is_core_of = AVR
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_AVA < KRB_start_threshold } }
+			check_variable = { KRB_res_AVA < KRB_initial_AVA }
+			OR = {
+				check_variable = { KRB_res_AVA < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_AVR } }
+			set_state_flag = KRB_risk_AVR
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_AVR
+	}
+	if = {
+		limit = {
+			is_core_of = IGL
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_GEO < KRB_start_threshold } }
+			check_variable = { KRB_res_GEO < KRB_initial_GEO }
+			OR = {
+				check_variable = { KRB_res_GEO < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_IGL } }
+			set_state_flag = KRB_risk_IGL
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_IGL
+	}
+	if = {
+		limit = {
+			is_core_of = NID
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_UDI < KRB_start_threshold } }
+			check_variable = { KRB_res_UDI < KRB_initial_UDI }
+			OR = {
+				check_variable = { KRB_res_UDI < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_NID } }
+			set_state_flag = KRB_risk_NID
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_NID
+	}
+	if = {
+		limit = {
+			is_core_of = XNL
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_KHI < KRB_start_threshold } }
+			check_variable = { KRB_res_KHI < KRB_initial_KHI }
+			OR = {
+				check_variable = { KRB_res_KHI < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_XNL } }
+			set_state_flag = KRB_risk_XNL
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_XNL
+	}
+	if = {
+		limit = {
+			is_core_of = QSL
+			check_variable = { KRB_start_population > 0 }
+			NOT = { check_variable = { KRB_initial_JEW < KRB_start_threshold } }
+			check_variable = { KRB_res_JEW < KRB_initial_JEW }
+			OR = {
+				check_variable = { KRB_res_JEW < KRB_threshold }
+				check_variable = { KRB_residents = 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_state_flag = KRB_risk_QSL } }
+			set_state_flag = KRB_risk_QSL
+		}
+	}
+	else = {
+		clr_state_flag = KRB_risk_QSL
+	}
+}
+
+KRB_try_restore_cores = {
+	set_temp_variable = { KRB_restore_threshold = KRB_residents }
+	multiply_temp_variable = { KRB_restore_threshold = 0.33 }
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_ARM
+			check_variable = { KRB_res_ARM > 0 }
+			NOT = { check_variable = { KRB_res_ARM < KRB_restore_threshold } }
+		}
+		add_core_of = ARM
+		clr_state_flag = KRB_lost_ARM
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_AZR
+			check_variable = { KRB_res_AZR > 0 }
+			NOT = { check_variable = { KRB_res_AZR < KRB_restore_threshold } }
+		}
+		add_core_of = AZR
+		clr_state_flag = KRB_lost_AZR
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_ARS
+			check_variable = { KRB_res_ARM > 0 }
+			NOT = { check_variable = { KRB_res_ARM < KRB_restore_threshold } }
+		}
+		add_core_of = ARS
+		clr_state_flag = KRB_lost_ARS
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_LZG
+			check_variable = { KRB_res_LEZ > 0 }
+			NOT = { check_variable = { KRB_res_LEZ < KRB_restore_threshold } }
+		}
+		add_core_of = LZG
+		clr_state_flag = KRB_lost_LZG
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_TLY
+			check_variable = { KRB_res_TAL > 0 }
+			NOT = { check_variable = { KRB_res_TAL < KRB_restore_threshold } }
+		}
+		add_core_of = TLY
+		clr_state_flag = KRB_lost_TLY
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_AVR
+			check_variable = { KRB_res_AVA > 0 }
+			NOT = { check_variable = { KRB_res_AVA < KRB_restore_threshold } }
+		}
+		add_core_of = AVR
+		clr_state_flag = KRB_lost_AVR
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_IGL
+			check_variable = { KRB_res_GEO > 0 }
+			NOT = { check_variable = { KRB_res_GEO < KRB_restore_threshold } }
+		}
+		add_core_of = IGL
+		clr_state_flag = KRB_lost_IGL
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_NID
+			check_variable = { KRB_res_UDI > 0 }
+			NOT = { check_variable = { KRB_res_UDI < KRB_restore_threshold } }
+		}
+		add_core_of = NID
+		clr_state_flag = KRB_lost_NID
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_XNL
+			check_variable = { KRB_res_KHI > 0 }
+			NOT = { check_variable = { KRB_res_KHI < KRB_restore_threshold } }
+		}
+		add_core_of = XNL
+		clr_state_flag = KRB_lost_XNL
+	}
+	if = {
+		limit = {
+			has_state_flag = KRB_lost_QSL
+			check_variable = { KRB_res_JEW > 0 }
+			NOT = { check_variable = { KRB_res_JEW < KRB_restore_threshold } }
+		}
+		add_core_of = QSL
+		clr_state_flag = KRB_lost_QSL
+	}
+}
+
+KRB_update_cores_daily = {
+	every_state = {
+		limit = {
+			OR = {
+				has_state_flag = KRB_risk_ARM
+				has_state_flag = KRB_risk_AZR
+				has_state_flag = KRB_risk_ARS
+				has_state_flag = KRB_risk_LZG
+				has_state_flag = KRB_risk_TLY
+				has_state_flag = KRB_risk_AVR
+				has_state_flag = KRB_risk_IGL
+				has_state_flag = KRB_risk_NID
+				has_state_flag = KRB_risk_XNL
+				has_state_flag = KRB_risk_QSL
+			}
+		}
+		KRB_sync_live = yes
+		KRB_check_core_risk = yes
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_ARM days > 179 } }
+			remove_core_of = ARM
+			add_claim_by = ARM
+			set_state_flag = KRB_lost_ARM
+			clr_state_flag = KRB_risk_ARM
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_AZR days > 179 } }
+			remove_core_of = AZR
+			add_claim_by = AZR
+			set_state_flag = KRB_lost_AZR
+			clr_state_flag = KRB_risk_AZR
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_ARS days > 179 } }
+			remove_core_of = ARS
+			add_claim_by = ARS
+			set_state_flag = KRB_lost_ARS
+			clr_state_flag = KRB_risk_ARS
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_LZG days > 179 } }
+			remove_core_of = LZG
+			add_claim_by = LZG
+			set_state_flag = KRB_lost_LZG
+			clr_state_flag = KRB_risk_LZG
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_TLY days > 179 } }
+			remove_core_of = TLY
+			add_claim_by = TLY
+			set_state_flag = KRB_lost_TLY
+			clr_state_flag = KRB_risk_TLY
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_AVR days > 179 } }
+			remove_core_of = AVR
+			add_claim_by = AVR
+			set_state_flag = KRB_lost_AVR
+			clr_state_flag = KRB_risk_AVR
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_IGL days > 179 } }
+			remove_core_of = IGL
+			add_claim_by = IGL
+			set_state_flag = KRB_lost_IGL
+			clr_state_flag = KRB_risk_IGL
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_NID days > 179 } }
+			remove_core_of = NID
+			add_claim_by = NID
+			set_state_flag = KRB_lost_NID
+			clr_state_flag = KRB_risk_NID
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_XNL days > 179 } }
+			remove_core_of = XNL
+			add_claim_by = XNL
+			set_state_flag = KRB_lost_XNL
+			clr_state_flag = KRB_risk_XNL
+		}
+		if = {
+			limit = { has_state_flag = { flag = KRB_risk_QSL days > 179 } }
+			remove_core_of = QSL
+			add_claim_by = QSL
+			set_state_flag = KRB_lost_QSL
+			clr_state_flag = KRB_risk_QSL
+		}
+	}
+}
+
+# A pre-update save may have a border sector selected.
+KRB_redirect_sector = {
+	set_variable = { KRB_selected_group = 0 }
+	if = { limit = { check_variable = { KRB_selected = 276 } } set_variable = { KRB_selected = 53 } 53 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 277 } } set_variable = { KRB_selected = 157 } 157 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 278 } } set_variable = { KRB_selected = 158 } 158 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 279 } } set_variable = { KRB_selected = 142 } 142 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 280 } } set_variable = { KRB_selected = 83 } 83 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 281 } } set_variable = { KRB_selected = 224 } 224 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 282 } } set_variable = { KRB_selected = 143 } 143 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 283 } } set_variable = { KRB_selected = 144 } 144 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 284 } } set_variable = { KRB_selected = 138 } 138 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 285 } } set_variable = { KRB_selected = 81 } 81 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 286 } } set_variable = { KRB_selected = 139 } 139 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 287 } } set_variable = { KRB_selected = 140 } 140 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 288 } } set_variable = { KRB_selected = 140 } 140 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 289 } } set_variable = { KRB_selected = 141 } 141 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 290 } } set_variable = { KRB_selected = 138 } 138 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 291 } } set_variable = { KRB_selected = 161 } 161 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 292 } } set_variable = { KRB_selected = 162 } 162 = { set_variable = { PREV.KRB_state = THIS } } }
+	else_if = { limit = { check_variable = { KRB_selected = 293 } } set_variable = { KRB_selected = 164 } 164 = { set_variable = { PREV.KRB_state = THIS } } }
+}
+
+# Count everyone physically present, including guests. Exclude departures.
+# The stripe slot follows the local ledger order in the state atlas.
+KRB_rank_group = {
+	if = {
+		limit = { check_variable = { KRB_candidate > KRB_high } }
+		set_temp_variable = { KRB_next = KRB_high }
+		set_temp_variable = { KRB_runner = KRB_winner }
+		set_temp_variable = { KRB_second_slot = KRB_first_slot }
+		set_temp_variable = { KRB_high = KRB_candidate }
+		set_temp_variable = { KRB_winner = KRB_candidate_id }
+		set_temp_variable = { KRB_first_slot = KRB_slot }
+	}
+	else_if = {
+		limit = { check_variable = { KRB_candidate > KRB_next } }
+		set_temp_variable = { KRB_next = KRB_candidate }
+		set_temp_variable = { KRB_runner = KRB_candidate_id }
+		set_temp_variable = { KRB_second_slot = KRB_slot }
+	}
+	add_to_temp_variable = { KRB_slot = 9 }
+}
+
+KRB_find_largest = {
+	set_temp_variable = { KRB_high = 0 }
+	set_temp_variable = { KRB_next = 0 }
+	set_temp_variable = { KRB_winner = 17 }
+	set_temp_variable = { KRB_runner = 0 }
+	set_temp_variable = { KRB_first_slot = 1 }
+	set_temp_variable = { KRB_second_slot = 1 }
+	set_temp_variable = { KRB_slot = 40 }
+	set_variable = { KRB_second = 0 }
+	set_variable = { KRB_stripe = 1 }
+	set_temp_variable = { KRB_candidate = KRB_res_ARM }
+	set_temp_variable = { KRB_candidate_id = 2 }
+	KRB_rank_group = yes
+	set_temp_variable = { KRB_candidate = KRB_res_AZR }
+	set_temp_variable = { KRB_candidate_id = 3 }
+	KRB_rank_group = yes
+	if = {
+		limit = { check_variable = { KRB_initial_RUS > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_RUS }
+		set_temp_variable = { KRB_candidate_id = 4 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_GEO > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_GEO }
+		set_temp_variable = { KRB_candidate_id = 5 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_LEZ > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_LEZ }
+		set_temp_variable = { KRB_candidate_id = 6 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_TAL > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_TAL }
+		set_temp_variable = { KRB_candidate_id = 7 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_AVA > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_AVA }
+		set_temp_variable = { KRB_candidate_id = 8 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_YAZ > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_YAZ }
+		set_temp_variable = { KRB_candidate_id = 9 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_KUR > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_KUR }
+		set_temp_variable = { KRB_candidate_id = 10 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_JEW > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_JEW }
+		set_temp_variable = { KRB_candidate_id = 11 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_TAT > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_TAT }
+		set_temp_variable = { KRB_candidate_id = 12 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_UDI > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_UDI }
+		set_temp_variable = { KRB_candidate_id = 13 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { check_variable = { KRB_initial_KHI > 0 } }
+		set_temp_variable = { KRB_candidate = KRB_res_KHI }
+		set_temp_variable = { KRB_candidate_id = 14 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { has_state_flag = KRB_has_TATS }
+		set_temp_variable = { KRB_candidate = KRB_res_TATS }
+		set_temp_variable = { KRB_candidate_id = 15 }
+		KRB_rank_group = yes
+	}
+	if = {
+		limit = { has_state_flag = KRB_has_TSA }
+		set_temp_variable = { KRB_candidate = KRB_res_TSA }
+		set_temp_variable = { KRB_candidate_id = 16 }
+		KRB_rank_group = yes
+	}
+	set_temp_variable = { KRB_mixed_cut = KRB_residents }
+	multiply_temp_variable = { KRB_mixed_cut = 0.33 }
+	if = {
+		limit = { check_variable = { KRB_next > KRB_mixed_cut } }
+		set_variable = { KRB_second = KRB_runner }
+		set_variable = { KRB_stripe = KRB_second_slot }
+		# Normalize the colours to the two displayed communities. A strict lead
+		# never gets the equal-width frame, even when it is only one resident.
+		set_temp_variable = { KRB_pair_total = KRB_high }
+		add_to_temp_variable = { KRB_pair_total = KRB_next }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.35 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.37 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.39 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.41 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.43 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.45 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		set_temp_variable = { KRB_pair_cut = KRB_pair_total }
+		multiply_temp_variable = { KRB_pair_cut = 0.475 }
+		if = { limit = { check_variable = { KRB_next > KRB_pair_cut } } add_to_variable = { KRB_stripe = 1 } }
+		if = { limit = { check_variable = { KRB_next = KRB_high } } add_to_variable = { KRB_stripe = 1 } }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				NOT = { check_variable = { KRB_high > KRB_next } }
+				NOT = { check_variable = { KRB_high > KRB_unknown } }
+				NOT = { check_variable = { KRB_high > KRB_res_OTH } }
+			}
+		}
+		set_temp_variable = { KRB_winner = 17 }
+	}
+	set_variable = { KRB_colour = KRB_winner }
+}
+
+KRB_update_mix = {
+	if = {
+		limit = { has_global_flag = KRB_map_indexed check_variable = { KRB_start_population > 0 } }
+		set_temp_variable = { KRB_previous_colour = KRB_colour }
+		set_temp_variable = { KRB_previous_stripe = KRB_stripe }
+		KRB_find_largest = yes
+		if = {
+			limit = {
+				OR = {
+					NOT = { check_variable = { KRB_previous_colour = KRB_colour } }
+					NOT = { check_variable = { KRB_previous_stripe = KRB_stripe } }
+				}
+			}
+			KRB_invalidate_layer = yes
+		}
+	}
+}
+
+KRB_invalidate_layer = {
+	if = { limit = { country_exists = ARM } ARM = { clr_country_flag = KRB_layer_ready } }
+	if = { limit = { country_exists = AZR } AZR = { clr_country_flag = KRB_layer_ready } }
+}
+
+# Each player can switch modes without changing the other player’s view.
+KRB_prepare_map = {
+	if = {
+		limit = { NOT = { has_global_flag = KRB_map_indexed } }
+		every_state = {
+			limit = { has_state_flag = KRB_registered check_variable = { KRB_start_population > 0 } }
+			KRB_find_largest = yes
+		}
+		set_global_flag = KRB_map_indexed
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_country_flag = KRB_layer_ready }
+				NOT = { has_country_flag = KRB_map_painted }
+			}
+		}
+		KRB_paint_map = yes
+	}
+	else_if = {
+		# Also refresh on open, selection and the daily pulse. This covers
+		# old saves and transfers that never produce a control-change event.
+		limit = { NOT = { has_country_flag = KRB_ethnic_view } }
+		KRB_paint_controllers = yes
+	}
+}
+
+KRB_paint_map = {
+	if = {
+		limit = { has_country_flag = KRB_ethnic_view }
+		set_variable = { KRB_district_tab = 1 }
+		set_variable = { KRB_ethnic_tab = 2 }
+		44 = { set_variable = { PREV.KRB_map_44 = KRB_colour } set_variable = { PREV.KRB_band_44 = KRB_stripe } }
+		47 = { set_variable = { PREV.KRB_map_47 = KRB_colour } set_variable = { PREV.KRB_band_47 = KRB_stripe } }
+		53 = { set_variable = { PREV.KRB_map_53 = KRB_colour } set_variable = { PREV.KRB_band_53 = KRB_stripe } }
+		55 = { set_variable = { PREV.KRB_map_55 = KRB_colour } set_variable = { PREV.KRB_band_55 = KRB_stripe } }
+		56 = { set_variable = { PREV.KRB_map_56 = KRB_colour } set_variable = { PREV.KRB_band_56 = KRB_stripe } }
+		58 = { set_variable = { PREV.KRB_map_58 = KRB_colour } set_variable = { PREV.KRB_band_58 = KRB_stripe } }
+		59 = { set_variable = { PREV.KRB_map_59 = KRB_colour } set_variable = { PREV.KRB_band_59 = KRB_stripe } }
+		62 = { set_variable = { PREV.KRB_map_62 = KRB_colour } set_variable = { PREV.KRB_band_62 = KRB_stripe } }
+		64 = { set_variable = { PREV.KRB_map_64 = KRB_colour } set_variable = { PREV.KRB_band_64 = KRB_stripe } }
+		65 = { set_variable = { PREV.KRB_map_65 = KRB_colour } set_variable = { PREV.KRB_band_65 = KRB_stripe } }
+		68 = { set_variable = { PREV.KRB_map_68 = KRB_colour } set_variable = { PREV.KRB_band_68 = KRB_stripe } }
+		70 = { set_variable = { PREV.KRB_map_70 = KRB_colour } set_variable = { PREV.KRB_band_70 = KRB_stripe } }
+		71 = { set_variable = { PREV.KRB_map_71 = KRB_colour } set_variable = { PREV.KRB_band_71 = KRB_stripe } }
+		72 = { set_variable = { PREV.KRB_map_72 = KRB_colour } set_variable = { PREV.KRB_band_72 = KRB_stripe } }
+		74 = { set_variable = { PREV.KRB_map_74 = KRB_colour } set_variable = { PREV.KRB_band_74 = KRB_stripe } }
+		75 = { set_variable = { PREV.KRB_map_75 = KRB_colour } set_variable = { PREV.KRB_band_75 = KRB_stripe } }
+		76 = { set_variable = { PREV.KRB_map_76 = KRB_colour } set_variable = { PREV.KRB_band_76 = KRB_stripe } }
+		79 = { set_variable = { PREV.KRB_map_79 = KRB_colour } set_variable = { PREV.KRB_band_79 = KRB_stripe } }
+		80 = { set_variable = { PREV.KRB_map_80 = KRB_colour } set_variable = { PREV.KRB_band_80 = KRB_stripe } }
+		81 = { set_variable = { PREV.KRB_map_81 = KRB_colour } set_variable = { PREV.KRB_band_81 = KRB_stripe } }
+		82 = { set_variable = { PREV.KRB_map_82 = KRB_colour } set_variable = { PREV.KRB_band_82 = KRB_stripe } }
+		83 = { set_variable = { PREV.KRB_map_83 = KRB_colour } set_variable = { PREV.KRB_band_83 = KRB_stripe } }
+		84 = { set_variable = { PREV.KRB_map_84 = KRB_colour } set_variable = { PREV.KRB_band_84 = KRB_stripe } }
+		88 = { set_variable = { PREV.KRB_map_88 = KRB_colour } set_variable = { PREV.KRB_band_88 = KRB_stripe } }
+		89 = { set_variable = { PREV.KRB_map_89 = KRB_colour } set_variable = { PREV.KRB_band_89 = KRB_stripe } }
+		90 = { set_variable = { PREV.KRB_map_90 = KRB_colour } set_variable = { PREV.KRB_band_90 = KRB_stripe } }
+		93 = { set_variable = { PREV.KRB_map_93 = KRB_colour } set_variable = { PREV.KRB_band_93 = KRB_stripe } }
+		95 = { set_variable = { PREV.KRB_map_95 = KRB_colour } set_variable = { PREV.KRB_band_95 = KRB_stripe } }
+		96 = { set_variable = { PREV.KRB_map_96 = KRB_colour } set_variable = { PREV.KRB_band_96 = KRB_stripe } }
+		98 = { set_variable = { PREV.KRB_map_98 = KRB_colour } set_variable = { PREV.KRB_band_98 = KRB_stripe } }
+		104 = { set_variable = { PREV.KRB_map_104 = KRB_colour } set_variable = { PREV.KRB_band_104 = KRB_stripe } }
+		129 = { set_variable = { PREV.KRB_map_129 = KRB_colour } set_variable = { PREV.KRB_band_129 = KRB_stripe } }
+		135 = { set_variable = { PREV.KRB_map_135 = KRB_colour } set_variable = { PREV.KRB_band_135 = KRB_stripe } }
+		136 = { set_variable = { PREV.KRB_map_136 = KRB_colour } set_variable = { PREV.KRB_band_136 = KRB_stripe } }
+		137 = { set_variable = { PREV.KRB_map_137 = KRB_colour } set_variable = { PREV.KRB_band_137 = KRB_stripe } }
+		138 = { set_variable = { PREV.KRB_map_138 = KRB_colour } set_variable = { PREV.KRB_band_138 = KRB_stripe } }
+		139 = { set_variable = { PREV.KRB_map_139 = KRB_colour } set_variable = { PREV.KRB_band_139 = KRB_stripe } }
+		140 = { set_variable = { PREV.KRB_map_140 = KRB_colour } set_variable = { PREV.KRB_band_140 = KRB_stripe } }
+		141 = { set_variable = { PREV.KRB_map_141 = KRB_colour } set_variable = { PREV.KRB_band_141 = KRB_stripe } }
+		142 = { set_variable = { PREV.KRB_map_142 = KRB_colour } set_variable = { PREV.KRB_band_142 = KRB_stripe } }
+		143 = { set_variable = { PREV.KRB_map_143 = KRB_colour } set_variable = { PREV.KRB_band_143 = KRB_stripe } }
+		144 = { set_variable = { PREV.KRB_map_144 = KRB_colour } set_variable = { PREV.KRB_band_144 = KRB_stripe } }
+		145 = { set_variable = { PREV.KRB_map_145 = KRB_colour } set_variable = { PREV.KRB_band_145 = KRB_stripe } }
+		146 = { set_variable = { PREV.KRB_map_146 = KRB_colour } set_variable = { PREV.KRB_band_146 = KRB_stripe } }
+		147 = { set_variable = { PREV.KRB_map_147 = KRB_colour } set_variable = { PREV.KRB_band_147 = KRB_stripe } }
+		148 = { set_variable = { PREV.KRB_map_148 = KRB_colour } set_variable = { PREV.KRB_band_148 = KRB_stripe } }
+		149 = { set_variable = { PREV.KRB_map_149 = KRB_colour } set_variable = { PREV.KRB_band_149 = KRB_stripe } }
+		150 = { set_variable = { PREV.KRB_map_150 = KRB_colour } set_variable = { PREV.KRB_band_150 = KRB_stripe } }
+		151 = { set_variable = { PREV.KRB_map_151 = KRB_colour } set_variable = { PREV.KRB_band_151 = KRB_stripe } }
+		152 = { set_variable = { PREV.KRB_map_152 = KRB_colour } set_variable = { PREV.KRB_band_152 = KRB_stripe } }
+		153 = { set_variable = { PREV.KRB_map_153 = KRB_colour } set_variable = { PREV.KRB_band_153 = KRB_stripe } }
+		154 = { set_variable = { PREV.KRB_map_154 = KRB_colour } set_variable = { PREV.KRB_band_154 = KRB_stripe } }
+		155 = { set_variable = { PREV.KRB_map_155 = KRB_colour } set_variable = { PREV.KRB_band_155 = KRB_stripe } }
+		156 = { set_variable = { PREV.KRB_map_156 = KRB_colour } set_variable = { PREV.KRB_band_156 = KRB_stripe } }
+		157 = { set_variable = { PREV.KRB_map_157 = KRB_colour } set_variable = { PREV.KRB_band_157 = KRB_stripe } }
+		158 = { set_variable = { PREV.KRB_map_158 = KRB_colour } set_variable = { PREV.KRB_band_158 = KRB_stripe } }
+		159 = { set_variable = { PREV.KRB_map_159 = KRB_colour } set_variable = { PREV.KRB_band_159 = KRB_stripe } }
+		160 = { set_variable = { PREV.KRB_map_160 = KRB_colour } set_variable = { PREV.KRB_band_160 = KRB_stripe } }
+		161 = { set_variable = { PREV.KRB_map_161 = KRB_colour } set_variable = { PREV.KRB_band_161 = KRB_stripe } }
+		162 = { set_variable = { PREV.KRB_map_162 = KRB_colour } set_variable = { PREV.KRB_band_162 = KRB_stripe } }
+		163 = { set_variable = { PREV.KRB_map_163 = KRB_colour } set_variable = { PREV.KRB_band_163 = KRB_stripe } }
+		164 = { set_variable = { PREV.KRB_map_164 = KRB_colour } set_variable = { PREV.KRB_band_164 = KRB_stripe } }
+		165 = { set_variable = { PREV.KRB_map_165 = KRB_colour } set_variable = { PREV.KRB_band_165 = KRB_stripe } }
+		166 = { set_variable = { PREV.KRB_map_166 = KRB_colour } set_variable = { PREV.KRB_band_166 = KRB_stripe } }
+		167 = { set_variable = { PREV.KRB_map_167 = KRB_colour } set_variable = { PREV.KRB_band_167 = KRB_stripe } }
+		168 = { set_variable = { PREV.KRB_map_168 = KRB_colour } set_variable = { PREV.KRB_band_168 = KRB_stripe } }
+		169 = { set_variable = { PREV.KRB_map_169 = KRB_colour } set_variable = { PREV.KRB_band_169 = KRB_stripe } }
+		170 = { set_variable = { PREV.KRB_map_170 = KRB_colour } set_variable = { PREV.KRB_band_170 = KRB_stripe } }
+		171 = { set_variable = { PREV.KRB_map_171 = KRB_colour } set_variable = { PREV.KRB_band_171 = KRB_stripe } }
+		172 = { set_variable = { PREV.KRB_map_172 = KRB_colour } set_variable = { PREV.KRB_band_172 = KRB_stripe } }
+		173 = { set_variable = { PREV.KRB_map_173 = KRB_colour } set_variable = { PREV.KRB_band_173 = KRB_stripe } }
+		174 = { set_variable = { PREV.KRB_map_174 = KRB_colour } set_variable = { PREV.KRB_band_174 = KRB_stripe } }
+		175 = { set_variable = { PREV.KRB_map_175 = KRB_colour } set_variable = { PREV.KRB_band_175 = KRB_stripe } }
+		176 = { set_variable = { PREV.KRB_map_176 = KRB_colour } set_variable = { PREV.KRB_band_176 = KRB_stripe } }
+		177 = { set_variable = { PREV.KRB_map_177 = KRB_colour } set_variable = { PREV.KRB_band_177 = KRB_stripe } }
+		178 = { set_variable = { PREV.KRB_map_178 = KRB_colour } set_variable = { PREV.KRB_band_178 = KRB_stripe } }
+		179 = { set_variable = { PREV.KRB_map_179 = KRB_colour } set_variable = { PREV.KRB_band_179 = KRB_stripe } }
+		180 = { set_variable = { PREV.KRB_map_180 = KRB_colour } set_variable = { PREV.KRB_band_180 = KRB_stripe } }
+		181 = { set_variable = { PREV.KRB_map_181 = KRB_colour } set_variable = { PREV.KRB_band_181 = KRB_stripe } }
+		182 = { set_variable = { PREV.KRB_map_182 = KRB_colour } set_variable = { PREV.KRB_band_182 = KRB_stripe } }
+		183 = { set_variable = { PREV.KRB_map_183 = KRB_colour } set_variable = { PREV.KRB_band_183 = KRB_stripe } }
+		184 = { set_variable = { PREV.KRB_map_184 = KRB_colour } set_variable = { PREV.KRB_band_184 = KRB_stripe } }
+		185 = { set_variable = { PREV.KRB_map_185 = KRB_colour } set_variable = { PREV.KRB_band_185 = KRB_stripe } }
+		186 = { set_variable = { PREV.KRB_map_186 = KRB_colour } set_variable = { PREV.KRB_band_186 = KRB_stripe } }
+		187 = { set_variable = { PREV.KRB_map_187 = KRB_colour } set_variable = { PREV.KRB_band_187 = KRB_stripe } }
+		188 = { set_variable = { PREV.KRB_map_188 = KRB_colour } set_variable = { PREV.KRB_band_188 = KRB_stripe } }
+		189 = { set_variable = { PREV.KRB_map_189 = KRB_colour } set_variable = { PREV.KRB_band_189 = KRB_stripe } }
+		190 = { set_variable = { PREV.KRB_map_190 = KRB_colour } set_variable = { PREV.KRB_band_190 = KRB_stripe } }
+		191 = { set_variable = { PREV.KRB_map_191 = KRB_colour } set_variable = { PREV.KRB_band_191 = KRB_stripe } }
+		192 = { set_variable = { PREV.KRB_map_192 = KRB_colour } set_variable = { PREV.KRB_band_192 = KRB_stripe } }
+		193 = { set_variable = { PREV.KRB_map_193 = KRB_colour } set_variable = { PREV.KRB_band_193 = KRB_stripe } }
+		194 = { set_variable = { PREV.KRB_map_194 = KRB_colour } set_variable = { PREV.KRB_band_194 = KRB_stripe } }
+		195 = { set_variable = { PREV.KRB_map_195 = KRB_colour } set_variable = { PREV.KRB_band_195 = KRB_stripe } }
+		196 = { set_variable = { PREV.KRB_map_196 = KRB_colour } set_variable = { PREV.KRB_band_196 = KRB_stripe } }
+		197 = { set_variable = { PREV.KRB_map_197 = KRB_colour } set_variable = { PREV.KRB_band_197 = KRB_stripe } }
+		198 = { set_variable = { PREV.KRB_map_198 = KRB_colour } set_variable = { PREV.KRB_band_198 = KRB_stripe } }
+		199 = { set_variable = { PREV.KRB_map_199 = KRB_colour } set_variable = { PREV.KRB_band_199 = KRB_stripe } }
+		200 = { set_variable = { PREV.KRB_map_200 = KRB_colour } set_variable = { PREV.KRB_band_200 = KRB_stripe } }
+		201 = { set_variable = { PREV.KRB_map_201 = KRB_colour } set_variable = { PREV.KRB_band_201 = KRB_stripe } }
+		202 = { set_variable = { PREV.KRB_map_202 = KRB_colour } set_variable = { PREV.KRB_band_202 = KRB_stripe } }
+		203 = { set_variable = { PREV.KRB_map_203 = KRB_colour } set_variable = { PREV.KRB_band_203 = KRB_stripe } }
+		204 = { set_variable = { PREV.KRB_map_204 = KRB_colour } set_variable = { PREV.KRB_band_204 = KRB_stripe } }
+		205 = { set_variable = { PREV.KRB_map_205 = KRB_colour } set_variable = { PREV.KRB_band_205 = KRB_stripe } }
+		206 = { set_variable = { PREV.KRB_map_206 = KRB_colour } set_variable = { PREV.KRB_band_206 = KRB_stripe } }
+		207 = { set_variable = { PREV.KRB_map_207 = KRB_colour } set_variable = { PREV.KRB_band_207 = KRB_stripe } }
+		208 = { set_variable = { PREV.KRB_map_208 = KRB_colour } set_variable = { PREV.KRB_band_208 = KRB_stripe } }
+		209 = { set_variable = { PREV.KRB_map_209 = KRB_colour } set_variable = { PREV.KRB_band_209 = KRB_stripe } }
+		210 = { set_variable = { PREV.KRB_map_210 = KRB_colour } set_variable = { PREV.KRB_band_210 = KRB_stripe } }
+		211 = { set_variable = { PREV.KRB_map_211 = KRB_colour } set_variable = { PREV.KRB_band_211 = KRB_stripe } }
+		212 = { set_variable = { PREV.KRB_map_212 = KRB_colour } set_variable = { PREV.KRB_band_212 = KRB_stripe } }
+		213 = { set_variable = { PREV.KRB_map_213 = KRB_colour } set_variable = { PREV.KRB_band_213 = KRB_stripe } }
+		214 = { set_variable = { PREV.KRB_map_214 = KRB_colour } set_variable = { PREV.KRB_band_214 = KRB_stripe } }
+		215 = { set_variable = { PREV.KRB_map_215 = KRB_colour } set_variable = { PREV.KRB_band_215 = KRB_stripe } }
+		216 = { set_variable = { PREV.KRB_map_216 = KRB_colour } set_variable = { PREV.KRB_band_216 = KRB_stripe } }
+		217 = { set_variable = { PREV.KRB_map_217 = KRB_colour } set_variable = { PREV.KRB_band_217 = KRB_stripe } }
+		218 = { set_variable = { PREV.KRB_map_218 = KRB_colour } set_variable = { PREV.KRB_band_218 = KRB_stripe } }
+		219 = { set_variable = { PREV.KRB_map_219 = KRB_colour } set_variable = { PREV.KRB_band_219 = KRB_stripe } }
+		220 = { set_variable = { PREV.KRB_map_220 = KRB_colour } set_variable = { PREV.KRB_band_220 = KRB_stripe } }
+		221 = { set_variable = { PREV.KRB_map_221 = KRB_colour } set_variable = { PREV.KRB_band_221 = KRB_stripe } }
+		222 = { set_variable = { PREV.KRB_map_222 = KRB_colour } set_variable = { PREV.KRB_band_222 = KRB_stripe } }
+		223 = { set_variable = { PREV.KRB_map_223 = KRB_colour } set_variable = { PREV.KRB_band_223 = KRB_stripe } }
+		224 = { set_variable = { PREV.KRB_map_224 = KRB_colour } set_variable = { PREV.KRB_band_224 = KRB_stripe } }
+		225 = { set_variable = { PREV.KRB_map_225 = KRB_colour } set_variable = { PREV.KRB_band_225 = KRB_stripe } }
+		229 = { set_variable = { PREV.KRB_map_229 = KRB_colour } set_variable = { PREV.KRB_band_229 = KRB_stripe } }
+		230 = { set_variable = { PREV.KRB_map_230 = KRB_colour } set_variable = { PREV.KRB_band_230 = KRB_stripe } }
+		231 = { set_variable = { PREV.KRB_map_231 = KRB_colour } set_variable = { PREV.KRB_band_231 = KRB_stripe } }
+		KRB_build_key = yes
+	}
+	else = {
+		set_variable = { KRB_district_tab = 2 }
+		set_variable = { KRB_ethnic_tab = 1 }
+		KRB_paint_controllers = yes
+		set_variable = { KRB_key_x_ARM = 0 }
+		set_variable = { KRB_key_label_ARM = 0 }
+		set_variable = { KRB_key_y_ARM = 0 }
+		set_variable = { KRB_key_x_AZR = 0 }
+		set_variable = { KRB_key_label_AZR = 0 }
+		set_variable = { KRB_key_y_AZR = 0 }
+		set_variable = { KRB_key_x_RUS = 0 }
+		set_variable = { KRB_key_label_RUS = 0 }
+		set_variable = { KRB_key_y_RUS = 0 }
+		set_variable = { KRB_key_x_GEO = 0 }
+		set_variable = { KRB_key_label_GEO = 0 }
+		set_variable = { KRB_key_y_GEO = 0 }
+		set_variable = { KRB_key_x_LEZ = 0 }
+		set_variable = { KRB_key_label_LEZ = 0 }
+		set_variable = { KRB_key_y_LEZ = 0 }
+		set_variable = { KRB_key_x_TAL = 0 }
+		set_variable = { KRB_key_label_TAL = 0 }
+		set_variable = { KRB_key_y_TAL = 0 }
+		set_variable = { KRB_key_x_AVA = 0 }
+		set_variable = { KRB_key_label_AVA = 0 }
+		set_variable = { KRB_key_y_AVA = 0 }
+		set_variable = { KRB_key_x_YAZ = 0 }
+		set_variable = { KRB_key_label_YAZ = 0 }
+		set_variable = { KRB_key_y_YAZ = 0 }
+		set_variable = { KRB_key_x_KUR = 0 }
+		set_variable = { KRB_key_label_KUR = 0 }
+		set_variable = { KRB_key_y_KUR = 0 }
+		set_variable = { KRB_key_x_JEW = 0 }
+		set_variable = { KRB_key_label_JEW = 0 }
+		set_variable = { KRB_key_y_JEW = 0 }
+		set_variable = { KRB_key_x_TAT = 0 }
+		set_variable = { KRB_key_label_TAT = 0 }
+		set_variable = { KRB_key_y_TAT = 0 }
+		set_variable = { KRB_key_x_UDI = 0 }
+		set_variable = { KRB_key_label_UDI = 0 }
+		set_variable = { KRB_key_y_UDI = 0 }
+		set_variable = { KRB_key_x_KHI = 0 }
+		set_variable = { KRB_key_label_KHI = 0 }
+		set_variable = { KRB_key_y_KHI = 0 }
+		set_variable = { KRB_key_x_TATS = 0 }
+		set_variable = { KRB_key_label_TATS = 0 }
+		set_variable = { KRB_key_y_TATS = 0 }
+		set_variable = { KRB_key_x_TSA = 0 }
+		set_variable = { KRB_key_label_TSA = 0 }
+		set_variable = { KRB_key_y_TSA = 0 }
+		set_variable = { KRB_key_x_NONE = 0 }
+		set_variable = { KRB_key_label_NONE = 0 }
+		set_variable = { KRB_key_y_NONE = 0 }
+	}
+	set_country_flag = KRB_layer_ready
+	set_country_flag = KRB_map_painted
+}
+
+# State scope. Use the same state controller as the district report,
+# including states with divided province control. Frame 17 is neutral.
+KRB_get_controller_colour = {
+	set_temp_variable = { KRB_territory_colour = 17 }
+	controller = {
+		if = { limit = { tag = ARM } set_temp_variable = { KRB_territory_colour = 19 } }
+		else_if = { limit = { tag = AZR } set_temp_variable = { KRB_territory_colour = 20 } }
+		else_if = { limit = { tag = ARS } set_temp_variable = { KRB_territory_colour = 21 } }
+		else_if = { limit = { tag = RAS } set_temp_variable = { KRB_territory_colour = 22 } }
+		else_if = { limit = { tag = SAK } set_temp_variable = { KRB_territory_colour = 23 } }
+		else_if = { limit = { tag = TUR } set_temp_variable = { KRB_territory_colour = 24 } }
+		else_if = { limit = { tag = TLY } set_temp_variable = { KRB_territory_colour = 25 } }
+		else_if = { limit = { tag = LZG } set_temp_variable = { KRB_territory_colour = 26 } }
+		else_if = { limit = { tag = AVR } set_temp_variable = { KRB_territory_colour = 27 } }
+		else_if = { limit = { tag = BFR } set_temp_variable = { KRB_territory_colour = 28 } }
+		else_if = { limit = { tag = CHE } set_temp_variable = { KRB_territory_colour = 29 } }
+		else_if = { limit = { tag = ABK } set_temp_variable = { KRB_territory_colour = 30 } }
+		else_if = { limit = { tag = DAG } set_temp_variable = { KRB_territory_colour = 31 } }
+		else_if = { limit = { tag = OST } set_temp_variable = { KRB_territory_colour = 32 } }
+		else_if = { limit = { tag = ADJ } set_temp_variable = { KRB_territory_colour = 33 } }
+		else_if = { limit = { tag = CHI } set_temp_variable = { KRB_territory_colour = 34 } }
+		else_if = { limit = { tag = WAL } set_temp_variable = { KRB_territory_colour = 35 } }
+		else_if = { limit = { tag = ING } set_temp_variable = { KRB_territory_colour = 36 } }
+		else_if = { limit = { tag = KLM } set_temp_variable = { KRB_territory_colour = 37 } }
+		else_if = { limit = { tag = ISC } set_temp_variable = { KRB_territory_colour = 38 } }
+		else_if = { limit = { tag = JVK } set_temp_variable = { KRB_territory_colour = 39 } }
+		else_if = { limit = { tag = RDK } set_temp_variable = { KRB_territory_colour = 2 } }
+		else_if = { limit = { tag = BRC } set_temp_variable = { KRB_territory_colour = 3 } }
+		else_if = { limit = { tag = KAZ } set_temp_variable = { KRB_territory_colour = 4 } }
+		else_if = { limit = { tag = GOM } set_temp_variable = { KRB_territory_colour = 5 } }
+		else_if = { limit = { tag = TSQ } set_temp_variable = { KRB_territory_colour = 6 } }
+		else_if = { limit = { tag = TKM } set_temp_variable = { KRB_territory_colour = 7 } }
+		else_if = { limit = { tag = ADY } set_temp_variable = { KRB_territory_colour = 8 } }
+		else_if = { limit = { tag = XNL } set_temp_variable = { KRB_territory_colour = 9 } }
+		else_if = { limit = { tag = PER } set_temp_variable = { KRB_territory_colour = 10 } }
+		else_if = { limit = { tag = KBK } set_temp_variable = { KRB_territory_colour = 11 } }
+		else_if = { limit = { tag = IGL } set_temp_variable = { KRB_territory_colour = 12 } }
+		else_if = { limit = { tag = KCC } set_temp_variable = { KRB_territory_colour = 13 } }
+		else_if = { limit = { tag = QSL } set_temp_variable = { KRB_territory_colour = 14 } }
+		else_if = { limit = { tag = TLK } set_temp_variable = { KRB_territory_colour = 15 } }
+		else_if = { limit = { tag = NID } set_temp_variable = { KRB_territory_colour = 16 } }
+	}
+}
+
+# Country scope. The 126 map overlays belong to the observer.
+KRB_paint_controllers = {
+	44 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_44 = KRB_territory_colour } set_variable = { PREV.KRB_band_44 = 1 } }
+	47 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_47 = KRB_territory_colour } set_variable = { PREV.KRB_band_47 = 1 } }
+	53 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_53 = KRB_territory_colour } set_variable = { PREV.KRB_band_53 = 1 } }
+	55 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_55 = KRB_territory_colour } set_variable = { PREV.KRB_band_55 = 1 } }
+	56 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_56 = KRB_territory_colour } set_variable = { PREV.KRB_band_56 = 1 } }
+	58 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_58 = KRB_territory_colour } set_variable = { PREV.KRB_band_58 = 1 } }
+	59 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_59 = KRB_territory_colour } set_variable = { PREV.KRB_band_59 = 1 } }
+	62 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_62 = KRB_territory_colour } set_variable = { PREV.KRB_band_62 = 1 } }
+	64 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_64 = KRB_territory_colour } set_variable = { PREV.KRB_band_64 = 1 } }
+	65 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_65 = KRB_territory_colour } set_variable = { PREV.KRB_band_65 = 1 } }
+	68 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_68 = KRB_territory_colour } set_variable = { PREV.KRB_band_68 = 1 } }
+	70 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_70 = KRB_territory_colour } set_variable = { PREV.KRB_band_70 = 1 } }
+	71 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_71 = KRB_territory_colour } set_variable = { PREV.KRB_band_71 = 1 } }
+	72 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_72 = KRB_territory_colour } set_variable = { PREV.KRB_band_72 = 1 } }
+	74 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_74 = KRB_territory_colour } set_variable = { PREV.KRB_band_74 = 1 } }
+	75 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_75 = KRB_territory_colour } set_variable = { PREV.KRB_band_75 = 1 } }
+	76 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_76 = KRB_territory_colour } set_variable = { PREV.KRB_band_76 = 1 } }
+	79 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_79 = KRB_territory_colour } set_variable = { PREV.KRB_band_79 = 1 } }
+	80 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_80 = KRB_territory_colour } set_variable = { PREV.KRB_band_80 = 1 } }
+	81 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_81 = KRB_territory_colour } set_variable = { PREV.KRB_band_81 = 1 } }
+	82 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_82 = KRB_territory_colour } set_variable = { PREV.KRB_band_82 = 1 } }
+	83 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_83 = KRB_territory_colour } set_variable = { PREV.KRB_band_83 = 1 } }
+	84 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_84 = KRB_territory_colour } set_variable = { PREV.KRB_band_84 = 1 } }
+	88 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_88 = KRB_territory_colour } set_variable = { PREV.KRB_band_88 = 1 } }
+	89 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_89 = KRB_territory_colour } set_variable = { PREV.KRB_band_89 = 1 } }
+	90 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_90 = KRB_territory_colour } set_variable = { PREV.KRB_band_90 = 1 } }
+	93 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_93 = KRB_territory_colour } set_variable = { PREV.KRB_band_93 = 1 } }
+	95 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_95 = KRB_territory_colour } set_variable = { PREV.KRB_band_95 = 1 } }
+	96 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_96 = KRB_territory_colour } set_variable = { PREV.KRB_band_96 = 1 } }
+	98 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_98 = KRB_territory_colour } set_variable = { PREV.KRB_band_98 = 1 } }
+	104 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_104 = KRB_territory_colour } set_variable = { PREV.KRB_band_104 = 1 } }
+	129 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_129 = KRB_territory_colour } set_variable = { PREV.KRB_band_129 = 1 } }
+	135 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_135 = KRB_territory_colour } set_variable = { PREV.KRB_band_135 = 1 } }
+	136 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_136 = KRB_territory_colour } set_variable = { PREV.KRB_band_136 = 1 } }
+	137 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_137 = KRB_territory_colour } set_variable = { PREV.KRB_band_137 = 1 } }
+	138 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_138 = KRB_territory_colour } set_variable = { PREV.KRB_band_138 = 1 } }
+	139 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_139 = KRB_territory_colour } set_variable = { PREV.KRB_band_139 = 1 } }
+	140 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_140 = KRB_territory_colour } set_variable = { PREV.KRB_band_140 = 1 } }
+	141 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_141 = KRB_territory_colour } set_variable = { PREV.KRB_band_141 = 1 } }
+	142 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_142 = KRB_territory_colour } set_variable = { PREV.KRB_band_142 = 1 } }
+	143 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_143 = KRB_territory_colour } set_variable = { PREV.KRB_band_143 = 1 } }
+	144 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_144 = KRB_territory_colour } set_variable = { PREV.KRB_band_144 = 1 } }
+	145 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_145 = KRB_territory_colour } set_variable = { PREV.KRB_band_145 = 1 } }
+	146 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_146 = KRB_territory_colour } set_variable = { PREV.KRB_band_146 = 1 } }
+	147 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_147 = KRB_territory_colour } set_variable = { PREV.KRB_band_147 = 1 } }
+	148 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_148 = KRB_territory_colour } set_variable = { PREV.KRB_band_148 = 1 } }
+	149 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_149 = KRB_territory_colour } set_variable = { PREV.KRB_band_149 = 1 } }
+	150 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_150 = KRB_territory_colour } set_variable = { PREV.KRB_band_150 = 1 } }
+	151 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_151 = KRB_territory_colour } set_variable = { PREV.KRB_band_151 = 1 } }
+	152 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_152 = KRB_territory_colour } set_variable = { PREV.KRB_band_152 = 1 } }
+	153 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_153 = KRB_territory_colour } set_variable = { PREV.KRB_band_153 = 1 } }
+	154 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_154 = KRB_territory_colour } set_variable = { PREV.KRB_band_154 = 1 } }
+	155 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_155 = KRB_territory_colour } set_variable = { PREV.KRB_band_155 = 1 } }
+	156 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_156 = KRB_territory_colour } set_variable = { PREV.KRB_band_156 = 1 } }
+	157 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_157 = KRB_territory_colour } set_variable = { PREV.KRB_band_157 = 1 } }
+	158 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_158 = KRB_territory_colour } set_variable = { PREV.KRB_band_158 = 1 } }
+	159 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_159 = KRB_territory_colour } set_variable = { PREV.KRB_band_159 = 1 } }
+	160 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_160 = KRB_territory_colour } set_variable = { PREV.KRB_band_160 = 1 } }
+	161 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_161 = KRB_territory_colour } set_variable = { PREV.KRB_band_161 = 1 } }
+	162 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_162 = KRB_territory_colour } set_variable = { PREV.KRB_band_162 = 1 } }
+	163 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_163 = KRB_territory_colour } set_variable = { PREV.KRB_band_163 = 1 } }
+	164 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_164 = KRB_territory_colour } set_variable = { PREV.KRB_band_164 = 1 } }
+	165 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_165 = KRB_territory_colour } set_variable = { PREV.KRB_band_165 = 1 } }
+	166 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_166 = KRB_territory_colour } set_variable = { PREV.KRB_band_166 = 1 } }
+	167 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_167 = KRB_territory_colour } set_variable = { PREV.KRB_band_167 = 1 } }
+	168 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_168 = KRB_territory_colour } set_variable = { PREV.KRB_band_168 = 1 } }
+	169 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_169 = KRB_territory_colour } set_variable = { PREV.KRB_band_169 = 1 } }
+	170 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_170 = KRB_territory_colour } set_variable = { PREV.KRB_band_170 = 1 } }
+	171 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_171 = KRB_territory_colour } set_variable = { PREV.KRB_band_171 = 1 } }
+	172 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_172 = KRB_territory_colour } set_variable = { PREV.KRB_band_172 = 1 } }
+	173 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_173 = KRB_territory_colour } set_variable = { PREV.KRB_band_173 = 1 } }
+	174 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_174 = KRB_territory_colour } set_variable = { PREV.KRB_band_174 = 1 } }
+	175 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_175 = KRB_territory_colour } set_variable = { PREV.KRB_band_175 = 1 } }
+	176 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_176 = KRB_territory_colour } set_variable = { PREV.KRB_band_176 = 1 } }
+	177 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_177 = KRB_territory_colour } set_variable = { PREV.KRB_band_177 = 1 } }
+	178 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_178 = KRB_territory_colour } set_variable = { PREV.KRB_band_178 = 1 } }
+	179 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_179 = KRB_territory_colour } set_variable = { PREV.KRB_band_179 = 1 } }
+	180 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_180 = KRB_territory_colour } set_variable = { PREV.KRB_band_180 = 1 } }
+	181 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_181 = KRB_territory_colour } set_variable = { PREV.KRB_band_181 = 1 } }
+	182 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_182 = KRB_territory_colour } set_variable = { PREV.KRB_band_182 = 1 } }
+	183 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_183 = KRB_territory_colour } set_variable = { PREV.KRB_band_183 = 1 } }
+	184 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_184 = KRB_territory_colour } set_variable = { PREV.KRB_band_184 = 1 } }
+	185 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_185 = KRB_territory_colour } set_variable = { PREV.KRB_band_185 = 1 } }
+	186 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_186 = KRB_territory_colour } set_variable = { PREV.KRB_band_186 = 1 } }
+	187 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_187 = KRB_territory_colour } set_variable = { PREV.KRB_band_187 = 1 } }
+	188 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_188 = KRB_territory_colour } set_variable = { PREV.KRB_band_188 = 1 } }
+	189 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_189 = KRB_territory_colour } set_variable = { PREV.KRB_band_189 = 1 } }
+	190 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_190 = KRB_territory_colour } set_variable = { PREV.KRB_band_190 = 1 } }
+	191 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_191 = KRB_territory_colour } set_variable = { PREV.KRB_band_191 = 1 } }
+	192 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_192 = KRB_territory_colour } set_variable = { PREV.KRB_band_192 = 1 } }
+	193 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_193 = KRB_territory_colour } set_variable = { PREV.KRB_band_193 = 1 } }
+	194 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_194 = KRB_territory_colour } set_variable = { PREV.KRB_band_194 = 1 } }
+	195 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_195 = KRB_territory_colour } set_variable = { PREV.KRB_band_195 = 1 } }
+	196 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_196 = KRB_territory_colour } set_variable = { PREV.KRB_band_196 = 1 } }
+	197 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_197 = KRB_territory_colour } set_variable = { PREV.KRB_band_197 = 1 } }
+	198 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_198 = KRB_territory_colour } set_variable = { PREV.KRB_band_198 = 1 } }
+	199 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_199 = KRB_territory_colour } set_variable = { PREV.KRB_band_199 = 1 } }
+	200 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_200 = KRB_territory_colour } set_variable = { PREV.KRB_band_200 = 1 } }
+	201 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_201 = KRB_territory_colour } set_variable = { PREV.KRB_band_201 = 1 } }
+	202 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_202 = KRB_territory_colour } set_variable = { PREV.KRB_band_202 = 1 } }
+	203 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_203 = KRB_territory_colour } set_variable = { PREV.KRB_band_203 = 1 } }
+	204 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_204 = KRB_territory_colour } set_variable = { PREV.KRB_band_204 = 1 } }
+	205 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_205 = KRB_territory_colour } set_variable = { PREV.KRB_band_205 = 1 } }
+	206 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_206 = KRB_territory_colour } set_variable = { PREV.KRB_band_206 = 1 } }
+	207 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_207 = KRB_territory_colour } set_variable = { PREV.KRB_band_207 = 1 } }
+	208 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_208 = KRB_territory_colour } set_variable = { PREV.KRB_band_208 = 1 } }
+	209 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_209 = KRB_territory_colour } set_variable = { PREV.KRB_band_209 = 1 } }
+	210 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_210 = KRB_territory_colour } set_variable = { PREV.KRB_band_210 = 1 } }
+	211 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_211 = KRB_territory_colour } set_variable = { PREV.KRB_band_211 = 1 } }
+	212 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_212 = KRB_territory_colour } set_variable = { PREV.KRB_band_212 = 1 } }
+	213 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_213 = KRB_territory_colour } set_variable = { PREV.KRB_band_213 = 1 } }
+	214 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_214 = KRB_territory_colour } set_variable = { PREV.KRB_band_214 = 1 } }
+	215 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_215 = KRB_territory_colour } set_variable = { PREV.KRB_band_215 = 1 } }
+	216 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_216 = KRB_territory_colour } set_variable = { PREV.KRB_band_216 = 1 } }
+	217 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_217 = KRB_territory_colour } set_variable = { PREV.KRB_band_217 = 1 } }
+	218 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_218 = KRB_territory_colour } set_variable = { PREV.KRB_band_218 = 1 } }
+	219 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_219 = KRB_territory_colour } set_variable = { PREV.KRB_band_219 = 1 } }
+	220 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_220 = KRB_territory_colour } set_variable = { PREV.KRB_band_220 = 1 } }
+	221 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_221 = KRB_territory_colour } set_variable = { PREV.KRB_band_221 = 1 } }
+	222 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_222 = KRB_territory_colour } set_variable = { PREV.KRB_band_222 = 1 } }
+	223 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_223 = KRB_territory_colour } set_variable = { PREV.KRB_band_223 = 1 } }
+	224 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_224 = KRB_territory_colour } set_variable = { PREV.KRB_band_224 = 1 } }
+	225 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_225 = KRB_territory_colour } set_variable = { PREV.KRB_band_225 = 1 } }
+	229 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_229 = KRB_territory_colour } set_variable = { PREV.KRB_band_229 = 1 } }
+	230 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_230 = KRB_territory_colour } set_variable = { PREV.KRB_band_230 = 1 } }
+	231 = { KRB_get_controller_colour = yes set_variable = { PREV.KRB_map_231 = KRB_territory_colour } set_variable = { PREV.KRB_band_231 = 1 } }
+}
+
+KRB_build_key = {
+	set_temp_variable = { KRB_key_slot = 0 }
+	set_temp_variable = { KRB_key_left = 30 }
+	set_temp_variable = { KRB_key_top = 59 }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 2 } check_variable = { KRB_second = 2 } }
+			}
+		}
+		set_variable = { KRB_key_x_ARM = KRB_key_left }
+		set_variable = { KRB_key_label_ARM = KRB_key_left }
+		add_to_variable = { KRB_key_label_ARM = 19 }
+		set_variable = { KRB_key_y_ARM = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_ARM = 0 } set_variable = { KRB_key_label_ARM = 0 } set_variable = { KRB_key_y_ARM = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 3 } check_variable = { KRB_second = 3 } }
+			}
+		}
+		set_variable = { KRB_key_x_AZR = KRB_key_left }
+		set_variable = { KRB_key_label_AZR = KRB_key_left }
+		add_to_variable = { KRB_key_label_AZR = 19 }
+		set_variable = { KRB_key_y_AZR = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_AZR = 0 } set_variable = { KRB_key_label_AZR = 0 } set_variable = { KRB_key_y_AZR = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 4 } check_variable = { KRB_second = 4 } }
+			}
+		}
+		set_variable = { KRB_key_x_RUS = KRB_key_left }
+		set_variable = { KRB_key_label_RUS = KRB_key_left }
+		add_to_variable = { KRB_key_label_RUS = 19 }
+		set_variable = { KRB_key_y_RUS = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_RUS = 0 } set_variable = { KRB_key_label_RUS = 0 } set_variable = { KRB_key_y_RUS = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 5 } check_variable = { KRB_second = 5 } }
+			}
+		}
+		set_variable = { KRB_key_x_GEO = KRB_key_left }
+		set_variable = { KRB_key_label_GEO = KRB_key_left }
+		add_to_variable = { KRB_key_label_GEO = 19 }
+		set_variable = { KRB_key_y_GEO = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_GEO = 0 } set_variable = { KRB_key_label_GEO = 0 } set_variable = { KRB_key_y_GEO = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 6 } check_variable = { KRB_second = 6 } }
+			}
+		}
+		set_variable = { KRB_key_x_LEZ = KRB_key_left }
+		set_variable = { KRB_key_label_LEZ = KRB_key_left }
+		add_to_variable = { KRB_key_label_LEZ = 19 }
+		set_variable = { KRB_key_y_LEZ = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_LEZ = 0 } set_variable = { KRB_key_label_LEZ = 0 } set_variable = { KRB_key_y_LEZ = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 7 } check_variable = { KRB_second = 7 } }
+			}
+		}
+		set_variable = { KRB_key_x_TAL = KRB_key_left }
+		set_variable = { KRB_key_label_TAL = KRB_key_left }
+		add_to_variable = { KRB_key_label_TAL = 19 }
+		set_variable = { KRB_key_y_TAL = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_TAL = 0 } set_variable = { KRB_key_label_TAL = 0 } set_variable = { KRB_key_y_TAL = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 8 } check_variable = { KRB_second = 8 } }
+			}
+		}
+		set_variable = { KRB_key_x_AVA = KRB_key_left }
+		set_variable = { KRB_key_label_AVA = KRB_key_left }
+		add_to_variable = { KRB_key_label_AVA = 19 }
+		set_variable = { KRB_key_y_AVA = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_AVA = 0 } set_variable = { KRB_key_label_AVA = 0 } set_variable = { KRB_key_y_AVA = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 9 } check_variable = { KRB_second = 9 } }
+			}
+		}
+		set_variable = { KRB_key_x_YAZ = KRB_key_left }
+		set_variable = { KRB_key_label_YAZ = KRB_key_left }
+		add_to_variable = { KRB_key_label_YAZ = 19 }
+		set_variable = { KRB_key_y_YAZ = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_YAZ = 0 } set_variable = { KRB_key_label_YAZ = 0 } set_variable = { KRB_key_y_YAZ = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 10 } check_variable = { KRB_second = 10 } }
+			}
+		}
+		set_variable = { KRB_key_x_KUR = KRB_key_left }
+		set_variable = { KRB_key_label_KUR = KRB_key_left }
+		add_to_variable = { KRB_key_label_KUR = 19 }
+		set_variable = { KRB_key_y_KUR = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_KUR = 0 } set_variable = { KRB_key_label_KUR = 0 } set_variable = { KRB_key_y_KUR = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 11 } check_variable = { KRB_second = 11 } }
+			}
+		}
+		set_variable = { KRB_key_x_JEW = KRB_key_left }
+		set_variable = { KRB_key_label_JEW = KRB_key_left }
+		add_to_variable = { KRB_key_label_JEW = 19 }
+		set_variable = { KRB_key_y_JEW = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_JEW = 0 } set_variable = { KRB_key_label_JEW = 0 } set_variable = { KRB_key_y_JEW = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 12 } check_variable = { KRB_second = 12 } }
+			}
+		}
+		set_variable = { KRB_key_x_TAT = KRB_key_left }
+		set_variable = { KRB_key_label_TAT = KRB_key_left }
+		add_to_variable = { KRB_key_label_TAT = 19 }
+		set_variable = { KRB_key_y_TAT = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_TAT = 0 } set_variable = { KRB_key_label_TAT = 0 } set_variable = { KRB_key_y_TAT = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 13 } check_variable = { KRB_second = 13 } }
+			}
+		}
+		set_variable = { KRB_key_x_UDI = KRB_key_left }
+		set_variable = { KRB_key_label_UDI = KRB_key_left }
+		add_to_variable = { KRB_key_label_UDI = 19 }
+		set_variable = { KRB_key_y_UDI = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_UDI = 0 } set_variable = { KRB_key_label_UDI = 0 } set_variable = { KRB_key_y_UDI = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 14 } check_variable = { KRB_second = 14 } }
+			}
+		}
+		set_variable = { KRB_key_x_KHI = KRB_key_left }
+		set_variable = { KRB_key_label_KHI = KRB_key_left }
+		add_to_variable = { KRB_key_label_KHI = 19 }
+		set_variable = { KRB_key_y_KHI = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_KHI = 0 } set_variable = { KRB_key_label_KHI = 0 } set_variable = { KRB_key_y_KHI = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 15 } check_variable = { KRB_second = 15 } }
+			}
+		}
+		set_variable = { KRB_key_x_TATS = KRB_key_left }
+		set_variable = { KRB_key_label_TATS = KRB_key_left }
+		add_to_variable = { KRB_key_label_TATS = 19 }
+		set_variable = { KRB_key_y_TATS = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_TATS = 0 } set_variable = { KRB_key_label_TATS = 0 } set_variable = { KRB_key_y_TATS = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				OR = { check_variable = { KRB_colour = 16 } check_variable = { KRB_second = 16 } }
+			}
+		}
+		set_variable = { KRB_key_x_TSA = KRB_key_left }
+		set_variable = { KRB_key_label_TSA = KRB_key_left }
+		add_to_variable = { KRB_key_label_TSA = 19 }
+		set_variable = { KRB_key_y_TSA = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_TSA = 0 } set_variable = { KRB_key_label_TSA = 0 } set_variable = { KRB_key_y_TSA = 0 } }
+	if = {
+		limit = {
+			any_state = {
+				has_state_flag = KRB_registered
+				check_variable = { KRB_start_population > 0 }
+				check_variable = { KRB_colour = 17 }
+			}
+		}
+		set_variable = { KRB_key_x_NONE = KRB_key_left }
+		set_variable = { KRB_key_label_NONE = KRB_key_left }
+		add_to_variable = { KRB_key_label_NONE = 19 }
+		set_variable = { KRB_key_y_NONE = KRB_key_top }
+		KRB_next_key = yes
+	}
+	else = { set_variable = { KRB_key_x_NONE = 0 } set_variable = { KRB_key_label_NONE = 0 } set_variable = { KRB_key_y_NONE = 0 } }
+}
+
+KRB_next_key = {
+	add_to_temp_variable = { KRB_key_slot = 1 }
+	add_to_temp_variable = { KRB_key_top = 20 }
+	if = {
+		limit = { check_variable = { KRB_key_slot = 5 } }
+		set_temp_variable = { KRB_key_left = 168 }
+		set_temp_variable = { KRB_key_top = 59 }
+	}
+	else_if = {
+		limit = { check_variable = { KRB_key_slot = 8 } }
+		set_temp_variable = { KRB_key_left = 792 }
+		set_temp_variable = { KRB_key_top = 59 }
+	}
+}
+
+# State scope, called while building the selected district report.
+KRB_route_summary = {
+	set_variable = { PREV.KRB_ui_abroad_ARM = KRB_abroad_ARM }
+	set_variable = { PREV.KRB_ui_guest_ARM = KRB_guest_ARM }
+	set_variable = { PREV.KRB_ui_wait_ARM = KRB_wait_ARM }
+	set_variable = { PREV.KRB_ui_largest_ARM = 0 }
+	set_variable = { PREV.KRB_ui_dest_ARM = THIS }
+	if = {
+		limit = { has_state_flag = KRB_routes_ARM check_variable = { KRB_dis_ARM > 0 } }
+		for_each_loop = {
+			array = KRB_hosts_ARM
+			index = KRB_summary_index
+			value = KRB_summary_host
+			if = {
+				limit = { check_variable = { KRB_counts_ARM^KRB_summary_index > PREV.KRB_ui_largest_ARM } }
+				set_variable = { PREV.KRB_ui_largest_ARM = KRB_counts_ARM^KRB_summary_index }
+				set_variable = { PREV.KRB_ui_dest_ARM = KRB_summary_host }
+			}
+		}
+	}
+	set_variable = { PREV.KRB_ui_abroad_AZR = KRB_abroad_AZR }
+	set_variable = { PREV.KRB_ui_guest_AZR = KRB_guest_AZR }
+	set_variable = { PREV.KRB_ui_wait_AZR = KRB_wait_AZR }
+	set_variable = { PREV.KRB_ui_largest_AZR = 0 }
+	set_variable = { PREV.KRB_ui_dest_AZR = THIS }
+	if = {
+		limit = { has_state_flag = KRB_routes_AZR check_variable = { KRB_dis_AZR > 0 } }
+		for_each_loop = {
+			array = KRB_hosts_AZR
+			index = KRB_summary_index
+			value = KRB_summary_host
+			if = {
+				limit = { check_variable = { KRB_counts_AZR^KRB_summary_index > PREV.KRB_ui_largest_AZR } }
+				set_variable = { PREV.KRB_ui_largest_AZR = KRB_counts_AZR^KRB_summary_index }
+				set_variable = { PREV.KRB_ui_dest_AZR = KRB_summary_host }
+			}
+		}
+	}
+}

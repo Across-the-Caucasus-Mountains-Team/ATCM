@@ -1542,31 +1542,27 @@ RAS_grozny_perimeter_active = {
 
 # Called by RAS regional air strategies. Check both sides of the front:
 # an isolated pocket can persist after the state changes controller.
-RAS_active_air_front = {
+RAS_air_war = {
 	tag = RAS
 	is_ai = yes
 	has_war = yes
+}
+
+# State scope, called only for the region evaluated by the strategy.
+RAS_air_controlled_front = {
 	OR = {
-		any_controlled_state = {
-			region = $REGION$
+		NOT = { is_fully_controlled_by = RAS }
+		any_neighbor_state = { controller = { has_war_with = RAS } }
+	}
+}
+
+RAS_air_enemy_front = {
+	OR = {
+		RAS = { divisions_in_state = { state = PREV size > 0 } }
+		any_neighbor_state = {
 			OR = {
-				NOT = { is_fully_controlled_by = RAS }
-				any_neighbor_state = { controller = { has_war_with = RAS } }
-			}
-		}
-		any_enemy_country = {
-			has_capitulated = no
-			any_controlled_state = {
-				region = $REGION$
-				OR = {
-					RAS = { divisions_in_state = { state = PREV size > 0 } }
-					any_neighbor_state = {
-						OR = {
-							is_controlled_by = RAS
-							RAS = { divisions_in_state = { state = PREV size > 0 } }
-						}
-					}
-				}
+				is_controlled_by = RAS
+				RAS = { divisions_in_state = { state = PREV size > 0 } }
 			}
 		}
 	}

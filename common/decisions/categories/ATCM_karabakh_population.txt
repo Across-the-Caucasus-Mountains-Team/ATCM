@@ -1,0 +1,8 @@
+KRB_register_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 80
+	allowed = { OR = { tag = ARM tag = AZR } }
+	visible = { KRB_available = yes }
+	scripted_gui = KRB_decision_window
+	visible_when_empty = yes
+}

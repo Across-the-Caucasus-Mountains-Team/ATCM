@@ -83,7 +83,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						has_country_flag = AslanMaskhadovKilled
@@ -154,7 +154,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						OR = {
@@ -216,7 +216,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						has_country_flag = RuslavGelayevKilled
@@ -246,7 +246,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						has_country_flag = AbalaevKhadzhivelichkilled
@@ -275,7 +275,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						has_country_flag = VakhaArsanovKilled
@@ -304,7 +304,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						has_country_flag = AslambekAbdulkhadzhievKilled
@@ -333,7 +333,7 @@ characters={
 				CHE = {
 					OR = {
 						has_completed_focus = CHE_Weak_military
-						has_start_date = 1996.1.1
+						AND = { has_start_date > 1995.12.31 has_start_date < 1996.1.2 }
 					}
 					NOT = {
 						has_country_flag = IsaAstramirovKilled

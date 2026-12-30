@@ -1,0 +1,320 @@
+defined_text = {
+	name = GetKRBIntroTitle
+	text = { trigger = { has_global_flag = KRB_ring_started } localization_key = soviet_union.30.t }
+	text = { trigger = { tag = ARM } localization_key = karabakh.1.war }
+	text = { localization_key = karabakh.2.war }
+}
+
+defined_text = {
+	name = GetKRBStateName
+	text = { trigger = { check_variable = { KRB_selected = 44 } } localization_key = STATE_44 }
+	text = { trigger = { check_variable = { KRB_selected = 47 } } localization_key = STATE_47 }
+	text = { trigger = { check_variable = { KRB_selected = 53 } } localization_key = STATE_53 }
+	text = { trigger = { check_variable = { KRB_selected = 55 } } localization_key = STATE_55 }
+	text = { trigger = { check_variable = { KRB_selected = 56 } } localization_key = STATE_56 }
+	text = { trigger = { check_variable = { KRB_selected = 58 } } localization_key = STATE_58 }
+	text = { trigger = { check_variable = { KRB_selected = 59 } } localization_key = STATE_59 }
+	text = { trigger = { check_variable = { KRB_selected = 62 } } localization_key = STATE_62 }
+	text = { trigger = { check_variable = { KRB_selected = 64 } } localization_key = STATE_64 }
+	text = { trigger = { check_variable = { KRB_selected = 65 } } localization_key = STATE_65 }
+	text = { trigger = { check_variable = { KRB_selected = 68 } } localization_key = STATE_68 }
+	text = { trigger = { check_variable = { KRB_selected = 70 } } localization_key = STATE_70 }
+	text = { trigger = { check_variable = { KRB_selected = 71 } } localization_key = STATE_71 }
+	text = { trigger = { check_variable = { KRB_selected = 72 } } localization_key = STATE_72 }
+	text = { trigger = { check_variable = { KRB_selected = 74 } } localization_key = STATE_74 }
+	text = { trigger = { check_variable = { KRB_selected = 75 } } localization_key = STATE_75 }
+	text = { trigger = { check_variable = { KRB_selected = 76 } } localization_key = STATE_76 }
+	text = { trigger = { check_variable = { KRB_selected = 79 } } localization_key = STATE_79 }
+	text = { trigger = { check_variable = { KRB_selected = 80 } } localization_key = STATE_80 }
+	text = { trigger = { check_variable = { KRB_selected = 81 } } localization_key = STATE_81 }
+	text = { trigger = { check_variable = { KRB_selected = 82 } } localization_key = STATE_82 }
+	text = { trigger = { check_variable = { KRB_selected = 83 } } localization_key = STATE_83 }
+	text = { trigger = { check_variable = { KRB_selected = 84 } } localization_key = STATE_84 }
+	text = { trigger = { check_variable = { KRB_selected = 88 } } localization_key = STATE_88 }
+	text = { trigger = { check_variable = { KRB_selected = 89 } } localization_key = STATE_89 }
+	text = { trigger = { check_variable = { KRB_selected = 90 } } localization_key = STATE_90 }
+	text = { trigger = { check_variable = { KRB_selected = 93 } } localization_key = STATE_93 }
+	text = { trigger = { check_variable = { KRB_selected = 95 } } localization_key = STATE_95 }
+	text = { trigger = { check_variable = { KRB_selected = 96 } } localization_key = STATE_96 }
+	text = { trigger = { check_variable = { KRB_selected = 98 } } localization_key = STATE_98 }
+	text = { trigger = { check_variable = { KRB_selected = 104 } } localization_key = STATE_104 }
+	text = { trigger = { check_variable = { KRB_selected = 129 } } localization_key = STATE_129 }
+	text = { trigger = { check_variable = { KRB_selected = 135 } } localization_key = STATE_135 }
+	text = { trigger = { check_variable = { KRB_selected = 136 } } localization_key = STATE_136 }
+	text = { trigger = { check_variable = { KRB_selected = 137 } } localization_key = STATE_137 }
+	text = { trigger = { check_variable = { KRB_selected = 138 } } localization_key = STATE_138 }
+	text = { trigger = { check_variable = { KRB_selected = 139 } } localization_key = STATE_139 }
+	text = { trigger = { check_variable = { KRB_selected = 140 } } localization_key = STATE_140 }
+	text = { trigger = { check_variable = { KRB_selected = 141 } } localization_key = STATE_141 }
+	text = { trigger = { check_variable = { KRB_selected = 142 } } localization_key = STATE_142 }
+	text = { trigger = { check_variable = { KRB_selected = 143 } } localization_key = STATE_143 }
+	text = { trigger = { check_variable = { KRB_selected = 144 } } localization_key = STATE_144 }
+	text = { trigger = { check_variable = { KRB_selected = 145 } } localization_key = STATE_145 }
+	text = { trigger = { check_variable = { KRB_selected = 146 } } localization_key = STATE_146 }
+	text = { trigger = { check_variable = { KRB_selected = 147 } } localization_key = STATE_147 }
+	text = { trigger = { check_variable = { KRB_selected = 148 } } localization_key = STATE_148 }
+	text = { trigger = { check_variable = { KRB_selected = 149 } } localization_key = STATE_149 }
+	text = { trigger = { check_variable = { KRB_selected = 150 } } localization_key = STATE_150 }
+	text = { trigger = { check_variable = { KRB_selected = 151 } } localization_key = STATE_151 }
+	text = { trigger = { check_variable = { KRB_selected = 152 } } localization_key = STATE_152 }
+	text = { trigger = { check_variable = { KRB_selected = 153 } } localization_key = STATE_153 }
+	text = { trigger = { check_variable = { KRB_selected = 154 } } localization_key = STATE_154 }
+	text = { trigger = { check_variable = { KRB_selected = 155 } } localization_key = STATE_155 }
+	text = { trigger = { check_variable = { KRB_selected = 156 } } localization_key = STATE_156 }
+	text = { trigger = { check_variable = { KRB_selected = 157 } } localization_key = STATE_157 }
+	text = { trigger = { check_variable = { KRB_selected = 158 } } localization_key = STATE_158 }
+	text = { trigger = { check_variable = { KRB_selected = 159 } } localization_key = STATE_159 }
+	text = { trigger = { check_variable = { KRB_selected = 160 } } localization_key = STATE_160 }
+	text = { trigger = { check_variable = { KRB_selected = 161 } } localization_key = STATE_161 }
+	text = { trigger = { check_variable = { KRB_selected = 162 } } localization_key = STATE_162 }
+	text = { trigger = { check_variable = { KRB_selected = 163 } } localization_key = STATE_163 }
+	text = { trigger = { check_variable = { KRB_selected = 164 } } localization_key = STATE_164 }
+	text = { trigger = { check_variable = { KRB_selected = 165 } } localization_key = STATE_165 }
+	text = { trigger = { check_variable = { KRB_selected = 166 } } localization_key = STATE_166 }
+	text = { trigger = { check_variable = { KRB_selected = 167 } } localization_key = STATE_167 }
+	text = { trigger = { check_variable = { KRB_selected = 168 } } localization_key = STATE_168 }
+	text = { trigger = { check_variable = { KRB_selected = 169 } } localization_key = STATE_169 }
+	text = { trigger = { check_variable = { KRB_selected = 170 } } localization_key = STATE_170 }
+	text = { trigger = { check_variable = { KRB_selected = 171 } } localization_key = STATE_171 }
+	text = { trigger = { check_variable = { KRB_selected = 172 } } localization_key = STATE_172 }
+	text = { trigger = { check_variable = { KRB_selected = 173 } } localization_key = STATE_173 }
+	text = { trigger = { check_variable = { KRB_selected = 174 } } localization_key = STATE_174 }
+	text = { trigger = { check_variable = { KRB_selected = 175 } } localization_key = STATE_175 }
+	text = { trigger = { check_variable = { KRB_selected = 176 } } localization_key = STATE_176 }
+	text = { trigger = { check_variable = { KRB_selected = 177 } } localization_key = STATE_177 }
+	text = { trigger = { check_variable = { KRB_selected = 178 } } localization_key = STATE_178 }
+	text = { trigger = { check_variable = { KRB_selected = 179 } } localization_key = STATE_179 }
+	text = { trigger = { check_variable = { KRB_selected = 180 } } localization_key = STATE_180 }
+	text = { trigger = { check_variable = { KRB_selected = 181 } } localization_key = STATE_181 }
+	text = { trigger = { check_variable = { KRB_selected = 182 } } localization_key = STATE_182 }
+	text = { trigger = { check_variable = { KRB_selected = 183 } } localization_key = STATE_183 }
+	text = { trigger = { check_variable = { KRB_selected = 184 } } localization_key = STATE_184 }
+	text = { trigger = { check_variable = { KRB_selected = 185 } } localization_key = STATE_185 }
+	text = { trigger = { check_variable = { KRB_selected = 186 } } localization_key = STATE_186 }
+	text = { trigger = { check_variable = { KRB_selected = 187 } } localization_key = STATE_187 }
+	text = { trigger = { check_variable = { KRB_selected = 188 } } localization_key = STATE_188 }
+	text = { trigger = { check_variable = { KRB_selected = 189 } } localization_key = STATE_189 }
+	text = { trigger = { check_variable = { KRB_selected = 190 } } localization_key = STATE_190 }
+	text = { trigger = { check_variable = { KRB_selected = 191 } } localization_key = STATE_191 }
+	text = { trigger = { check_variable = { KRB_selected = 192 } } localization_key = STATE_192 }
+	text = { trigger = { check_variable = { KRB_selected = 193 } } localization_key = STATE_193 }
+	text = { trigger = { check_variable = { KRB_selected = 194 } } localization_key = STATE_194 }
+	text = { trigger = { check_variable = { KRB_selected = 195 } } localization_key = STATE_195 }
+	text = { trigger = { check_variable = { KRB_selected = 196 } } localization_key = STATE_196 }
+	text = { trigger = { check_variable = { KRB_selected = 197 } } localization_key = STATE_197 }
+	text = { trigger = { check_variable = { KRB_selected = 198 } } localization_key = STATE_198 }
+	text = { trigger = { check_variable = { KRB_selected = 199 } } localization_key = STATE_199 }
+	text = { trigger = { check_variable = { KRB_selected = 200 } } localization_key = STATE_200 }
+	text = { trigger = { check_variable = { KRB_selected = 201 } } localization_key = STATE_201 }
+	text = { trigger = { check_variable = { KRB_selected = 202 } } localization_key = STATE_202 }
+	text = { trigger = { check_variable = { KRB_selected = 203 } } localization_key = STATE_203 }
+	text = { trigger = { check_variable = { KRB_selected = 204 } } localization_key = STATE_204 }
+	text = { trigger = { check_variable = { KRB_selected = 205 } } localization_key = STATE_205 }
+	text = { trigger = { check_variable = { KRB_selected = 206 } } localization_key = STATE_206 }
+	text = { trigger = { check_variable = { KRB_selected = 207 } } localization_key = STATE_207 }
+	text = { trigger = { check_variable = { KRB_selected = 208 } } localization_key = STATE_208 }
+	text = { trigger = { check_variable = { KRB_selected = 209 } } localization_key = STATE_209 }
+	text = { trigger = { check_variable = { KRB_selected = 210 } } localization_key = STATE_210 }
+	text = { trigger = { check_variable = { KRB_selected = 211 } } localization_key = STATE_211 }
+	text = { trigger = { check_variable = { KRB_selected = 212 } } localization_key = STATE_212 }
+	text = { trigger = { check_variable = { KRB_selected = 213 } } localization_key = STATE_213 }
+	text = { trigger = { check_variable = { KRB_selected = 214 } } localization_key = STATE_214 }
+	text = { trigger = { check_variable = { KRB_selected = 215 } } localization_key = STATE_215 }
+	text = { trigger = { check_variable = { KRB_selected = 216 } } localization_key = STATE_216 }
+	text = { trigger = { check_variable = { KRB_selected = 217 } } localization_key = STATE_217 }
+	text = { trigger = { check_variable = { KRB_selected = 218 } } localization_key = STATE_218 }
+	text = { trigger = { check_variable = { KRB_selected = 219 } } localization_key = STATE_219 }
+	text = { trigger = { check_variable = { KRB_selected = 220 } } localization_key = STATE_220 }
+	text = { trigger = { check_variable = { KRB_selected = 221 } } localization_key = STATE_221 }
+	text = { trigger = { check_variable = { KRB_selected = 222 } } localization_key = STATE_222 }
+	text = { trigger = { check_variable = { KRB_selected = 223 } } localization_key = STATE_223 }
+	text = { trigger = { check_variable = { KRB_selected = 224 } } localization_key = STATE_224 }
+	text = { trigger = { check_variable = { KRB_selected = 225 } } localization_key = STATE_225 }
+	text = { trigger = { check_variable = { KRB_selected = 229 } } localization_key = STATE_229 }
+	text = { trigger = { check_variable = { KRB_selected = 230 } } localization_key = STATE_230 }
+	text = { trigger = { check_variable = { KRB_selected = 231 } } localization_key = STATE_231 }
+	text = { localization_key = KRB_no_state }
+}
+
+defined_text = {
+	name = GetKRBSelectedGroup
+	text = { trigger = { check_variable = { KRB_selected_group = 1 } } localization_key = KRB_group_ARM }
+	text = { trigger = { check_variable = { KRB_selected_group = 2 } } localization_key = KRB_group_AZR }
+	text = { trigger = { check_variable = { KRB_selected_group = 3 } } localization_key = KRB_group_RUS }
+	text = { trigger = { check_variable = { KRB_selected_group = 4 } } localization_key = KRB_group_GEO }
+	text = { trigger = { check_variable = { KRB_selected_group = 5 } } localization_key = KRB_group_LEZ }
+	text = { trigger = { check_variable = { KRB_selected_group = 6 } } localization_key = KRB_group_TAL }
+	text = { trigger = { check_variable = { KRB_selected_group = 7 } } localization_key = KRB_group_AVA }
+	text = { trigger = { check_variable = { KRB_selected_group = 8 } } localization_key = KRB_group_YAZ }
+	text = { trigger = { check_variable = { KRB_selected_group = 9 } } localization_key = KRB_group_KUR }
+	text = { trigger = { check_variable = { KRB_selected_group = 10 } } localization_key = KRB_group_JEW }
+	text = { trigger = { check_variable = { KRB_selected_group = 11 } } localization_key = KRB_group_TAT }
+	text = { trigger = { check_variable = { KRB_selected_group = 12 } } localization_key = KRB_group_UDI }
+	text = { trigger = { check_variable = { KRB_selected_group = 13 } } localization_key = KRB_group_KHI }
+	text = { localization_key = KRB_no_group }
+}
+
+defined_text = {
+	name = GetKRBCoreARM
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_ARM } } localization_key = KRB_core_risk_ARM }
+	text = { trigger = { var:KRB_state = { is_core_of = ARM } } localization_key = KRB_core_core_ARM }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_ARM } } localization_key = KRB_core_lost_ARM }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreAZR
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_AZR } } localization_key = KRB_core_risk_AZR }
+	text = { trigger = { var:KRB_state = { is_core_of = AZR } } localization_key = KRB_core_core_AZR }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_AZR } } localization_key = KRB_core_lost_AZR }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreARS
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_ARS } } localization_key = KRB_core_risk_ARS }
+	text = { trigger = { var:KRB_state = { is_core_of = ARS } } localization_key = KRB_core_core_ARS }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_ARS } } localization_key = KRB_core_lost_ARS }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreAVR
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_AVR } } localization_key = KRB_tag_risk_AVR }
+	text = { trigger = { var:KRB_state = { is_core_of = AVR } } localization_key = KRB_tag_AVR }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_AVR } } localization_key = KRB_tag_lost_AVR }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreBFR
+	text = { trigger = { var:KRB_state = { is_core_of = BFR } } localization_key = KRB_tag_BFR }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreIGL
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_IGL } } localization_key = KRB_tag_risk_IGL }
+	text = { trigger = { var:KRB_state = { is_core_of = IGL } } localization_key = KRB_tag_IGL }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_IGL } } localization_key = KRB_tag_lost_IGL }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreLZG
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_LZG } } localization_key = KRB_tag_risk_LZG }
+	text = { trigger = { var:KRB_state = { is_core_of = LZG } } localization_key = KRB_tag_LZG }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_LZG } } localization_key = KRB_tag_lost_LZG }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreNID
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_NID } } localization_key = KRB_tag_risk_NID }
+	text = { trigger = { var:KRB_state = { is_core_of = NID } } localization_key = KRB_tag_NID }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_NID } } localization_key = KRB_tag_lost_NID }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreQSL
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_QSL } } localization_key = KRB_tag_risk_QSL }
+	text = { trigger = { var:KRB_state = { is_core_of = QSL } } localization_key = KRB_tag_QSL }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_QSL } } localization_key = KRB_tag_lost_QSL }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreRDK
+	text = { trigger = { var:KRB_state = { is_core_of = RDK } } localization_key = KRB_tag_RDK }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreTLY
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_TLY } } localization_key = KRB_tag_risk_TLY }
+	text = { trigger = { var:KRB_state = { is_core_of = TLY } } localization_key = KRB_tag_TLY }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_TLY } } localization_key = KRB_tag_lost_TLY }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreTSQ
+	text = { trigger = { var:KRB_state = { is_core_of = TSQ } } localization_key = KRB_tag_TSQ }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBCoreXNL
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_risk_XNL } } localization_key = KRB_tag_risk_XNL }
+	text = { trigger = { var:KRB_state = { is_core_of = XNL } } localization_key = KRB_tag_XNL }
+	text = { trigger = { var:KRB_state = { has_state_flag = KRB_lost_XNL } } localization_key = KRB_tag_lost_XNL }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBStateCondition
+	text = { trigger = { KRB_controlled = no } localization_key = KRB_control_required }
+	text = { trigger = { KRB_unprotected = no } localization_key = KRB_protection_active }
+	text = { trigger = { KRB_action_cooldown_clear = no } localization_key = KRB_cooldown_active }
+	text = { trigger = { check_variable = { KRB_selected_group > 0 } } localization_key = KRB_empty }
+	text = { localization_key = KRB_select_group_help }
+}
+
+defined_text = {
+	name = GetKRBMapGroup
+	text = { trigger = { check_variable = { KRB_colour = 2 } } localization_key = KRB_group_ARM }
+	text = { trigger = { check_variable = { KRB_colour = 3 } } localization_key = KRB_group_AZR }
+	text = { trigger = { check_variable = { KRB_colour = 4 } } localization_key = KRB_group_RUS }
+	text = { trigger = { check_variable = { KRB_colour = 5 } } localization_key = KRB_group_GEO }
+	text = { trigger = { check_variable = { KRB_colour = 6 } } localization_key = KRB_group_LEZ }
+	text = { trigger = { check_variable = { KRB_colour = 7 } } localization_key = KRB_group_TAL }
+	text = { trigger = { check_variable = { KRB_colour = 8 } } localization_key = KRB_group_AVA }
+	text = { trigger = { check_variable = { KRB_colour = 9 } } localization_key = KRB_group_YAZ }
+	text = { trigger = { check_variable = { KRB_colour = 10 } } localization_key = KRB_group_KUR }
+	text = { trigger = { check_variable = { KRB_colour = 11 } } localization_key = KRB_group_JEW }
+	text = { trigger = { check_variable = { KRB_colour = 12 } } localization_key = KRB_group_TAT }
+	text = { trigger = { check_variable = { KRB_colour = 13 } } localization_key = KRB_group_UDI }
+	text = { trigger = { check_variable = { KRB_colour = 14 } } localization_key = KRB_group_KHI }
+	text = { trigger = { check_variable = { KRB_colour = 15 } } localization_key = KRB_group_TATS }
+	text = { trigger = { check_variable = { KRB_colour = 16 } } localization_key = KRB_group_TSA }
+	text = { localization_key = KRB_group_NONE }
+}
+
+defined_text = {
+	name = GetKRBMapMinority
+	text = { trigger = { check_variable = { KRB_second = 2 } } localization_key = KRB_mixed_ARM }
+	text = { trigger = { check_variable = { KRB_second = 3 } } localization_key = KRB_mixed_AZR }
+	text = { trigger = { check_variable = { KRB_second = 4 } } localization_key = KRB_mixed_RUS }
+	text = { trigger = { check_variable = { KRB_second = 5 } } localization_key = KRB_mixed_GEO }
+	text = { trigger = { check_variable = { KRB_second = 6 } } localization_key = KRB_mixed_LEZ }
+	text = { trigger = { check_variable = { KRB_second = 7 } } localization_key = KRB_mixed_TAL }
+	text = { trigger = { check_variable = { KRB_second = 8 } } localization_key = KRB_mixed_AVA }
+	text = { trigger = { check_variable = { KRB_second = 9 } } localization_key = KRB_mixed_YAZ }
+	text = { trigger = { check_variable = { KRB_second = 10 } } localization_key = KRB_mixed_KUR }
+	text = { trigger = { check_variable = { KRB_second = 11 } } localization_key = KRB_mixed_JEW }
+	text = { trigger = { check_variable = { KRB_second = 12 } } localization_key = KRB_mixed_TAT }
+	text = { trigger = { check_variable = { KRB_second = 13 } } localization_key = KRB_mixed_UDI }
+	text = { trigger = { check_variable = { KRB_second = 14 } } localization_key = KRB_mixed_KHI }
+	text = { trigger = { check_variable = { KRB_second = 15 } } localization_key = KRB_mixed_TATS }
+	text = { trigger = { check_variable = { KRB_second = 16 } } localization_key = KRB_mixed_TSA }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBKillCondition
+	text = { trigger = { KRB_debug_access = yes } localization_key = KRB_kill_debug }
+	text = { localization_key = KRB_kill_condition }
+}
+
+defined_text = {
+	name = GetKRBHostARM
+	text = { trigger = { check_variable = { KRB_ui_largest_ARM > 0 } } localization_key = KRB_host_ARM }
+	text = { localization_key = KRB_empty }
+}
+
+defined_text = {
+	name = GetKRBHostAZR
+	text = { trigger = { check_variable = { KRB_ui_largest_AZR > 0 } } localization_key = KRB_host_AZR }
+	text = { localization_key = KRB_empty }
+}

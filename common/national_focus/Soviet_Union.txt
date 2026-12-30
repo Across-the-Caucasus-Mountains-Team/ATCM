@@ -587,7 +587,9 @@ focus_tree = {
 		search_filters = { }
 
 		completion_reward = {
-			country_event = soviet_union.30
+			country_event = { id = soviet_union.30 }
+			custom_effect_tooltip = KRB_ring_tt
+			hidden_effect = { KRB_start_ring = yes }
 		}
 	}
 

@@ -1,0 +1,4000 @@
+guiTypes = {
+	containerWindowType = {
+		name = "KRB_decision_window"
+		size = { width = 345 height = 50 }
+		buttonType = {
+			name = "open_register"
+			position = { x = 72 y = 10 }
+			spriteType = "GFX_button_261x34"
+			clicksound = click_ok
+			buttonText = "KRB_open"
+			buttonFont = "hoi_16mbs"
+		}
+	}
+	containerWindowType = {
+		name = "KRB_population_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1358 height = 669 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		background = { name = "background" spriteType = "GFX_tiled_window_thin_border" }
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 15 y = 12 }
+			text = "KRB_title"
+			font = "hoi_24header"
+			maxWidth = 512
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "close_register"
+			position = { x = 1319 y = 10 }
+			spriteType = "GFX_closebutton"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_close"
+			shortcut = "ESCAPE"
+		}
+		buttonType = {
+			name = "district_tab"
+			position = { x = 636 y = 10 }
+			spriteType = "GFX_KRB_map_tab"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_district_tab_tt"
+			buttonText = "KRB_district_tab"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "ethnic_tab"
+			position = { x = 794 y = 10 }
+			spriteType = "GFX_KRB_map_tab"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_ethnic_tab_tt"
+			buttonText = "KRB_ethnic_tab"
+			buttonFont = "hoi_16mbs"
+		}
+		iconType = {
+			name = "population_map"
+			position = { x = 14 y = 48 }
+			spriteType = "GFX_KRB_map"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "shape_47"
+			position = { x = 595 y = 131 }
+			spriteType = "GFX_KRB_state_47"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_47"
+		}
+		buttonType = {
+			name = "shape_44"
+			position = { x = 452 y = 135 }
+			spriteType = "GFX_KRB_state_44"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_44"
+		}
+		buttonType = {
+			name = "shape_222"
+			position = { x = 574 y = 202 }
+			spriteType = "GFX_KRB_state_222"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_222"
+		}
+		buttonType = {
+			name = "shape_176"
+			position = { x = 690 y = 144 }
+			spriteType = "GFX_KRB_state_176"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_176"
+		}
+		buttonType = {
+			name = "shape_157"
+			position = { x = 279 y = 169 }
+			spriteType = "GFX_KRB_state_157"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_157"
+		}
+		buttonType = {
+			name = "shape_149"
+			position = { x = 486 y = 332 }
+			spriteType = "GFX_KRB_state_149"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_149"
+		}
+		buttonType = {
+			name = "shape_64"
+			position = { x = 714 y = 270 }
+			spriteType = "GFX_KRB_state_64"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_64"
+		}
+		buttonType = {
+			name = "shape_75"
+			position = { x = 768 y = 279 }
+			spriteType = "GFX_KRB_state_75"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_75"
+		}
+		buttonType = {
+			name = "shape_219"
+			position = { x = 702 y = 217 }
+			spriteType = "GFX_KRB_state_219"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_219"
+		}
+		buttonType = {
+			name = "shape_172"
+			position = { x = 660 y = 320 }
+			spriteType = "GFX_KRB_state_172"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_172"
+		}
+		buttonType = {
+			name = "shape_90"
+			position = { x = 565 y = 355 }
+			spriteType = "GFX_KRB_state_90"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_90"
+		}
+		buttonType = {
+			name = "shape_142"
+			position = { x = 296 y = 327 }
+			spriteType = "GFX_KRB_state_142"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_142"
+		}
+		buttonType = {
+			name = "shape_184"
+			position = { x = 304 y = 399 }
+			spriteType = "GFX_KRB_state_184"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_184"
+		}
+		buttonType = {
+			name = "shape_82"
+			position = { x = 692 y = 386 }
+			spriteType = "GFX_KRB_state_82"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_82"
+		}
+		buttonType = {
+			name = "shape_138"
+			position = { x = 382 y = 309 }
+			spriteType = "GFX_KRB_state_138"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_138"
+		}
+		buttonType = {
+			name = "shape_206"
+			position = { x = 645 y = 354 }
+			spriteType = "GFX_KRB_state_206"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_206"
+		}
+		buttonType = {
+			name = "shape_174"
+			position = { x = 559 y = 87 }
+			spriteType = "GFX_KRB_state_174"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_174"
+		}
+		buttonType = {
+			name = "shape_159"
+			position = { x = 314 y = 195 }
+			spriteType = "GFX_KRB_state_159"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_159"
+		}
+		buttonType = {
+			name = "shape_217"
+			position = { x = 592 y = 292 }
+			spriteType = "GFX_KRB_state_217"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_217"
+		}
+		buttonType = {
+			name = "shape_83"
+			position = { x = 332 y = 382 }
+			spriteType = "GFX_KRB_state_83"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_83"
+		}
+		buttonType = {
+			name = "shape_211"
+			position = { x = 541 y = 179 }
+			spriteType = "GFX_KRB_state_211"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_211"
+		}
+		buttonType = {
+			name = "shape_156"
+			position = { x = 233 y = 132 }
+			spriteType = "GFX_KRB_state_156"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_156"
+		}
+		buttonType = {
+			name = "shape_220"
+			position = { x = 688 y = 249 }
+			spriteType = "GFX_KRB_state_220"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_220"
+		}
+		buttonType = {
+			name = "shape_55"
+			position = { x = 184 y = 198 }
+			spriteType = "GFX_KRB_state_55"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_55"
+		}
+		buttonType = {
+			name = "shape_209"
+			position = { x = 428 y = 112 }
+			spriteType = "GFX_KRB_state_209"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_209"
+		}
+		buttonType = {
+			name = "shape_170"
+			position = { x = 600 y = 422 }
+			spriteType = "GFX_KRB_state_170"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_170"
+		}
+		buttonType = {
+			name = "shape_169"
+			position = { x = 615 y = 471 }
+			spriteType = "GFX_KRB_state_169"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_169"
+		}
+		buttonType = {
+			name = "shape_154"
+			position = { x = 406 y = 225 }
+			spriteType = "GFX_KRB_state_154"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_154"
+		}
+		buttonType = {
+			name = "shape_171"
+			position = { x = 695 y = 448 }
+			spriteType = "GFX_KRB_state_171"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_171"
+		}
+		buttonType = {
+			name = "shape_181"
+			position = { x = 211 y = 337 }
+			spriteType = "GFX_KRB_state_181"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_181"
+		}
+		buttonType = {
+			name = "shape_208"
+			position = { x = 390 y = 78 }
+			spriteType = "GFX_KRB_state_208"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_208"
+		}
+		buttonType = {
+			name = "shape_98"
+			position = { x = 235 y = 448 }
+			spriteType = "GFX_KRB_state_98"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_98"
+		}
+		buttonType = {
+			name = "shape_146"
+			position = { x = 478 y = 411 }
+			spriteType = "GFX_KRB_state_146"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_146"
+		}
+		buttonType = {
+			name = "shape_76"
+			position = { x = 435 y = 338 }
+			spriteType = "GFX_KRB_state_76"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_76"
+		}
+		buttonType = {
+			name = "shape_95"
+			position = { x = 344 y = 478 }
+			spriteType = "GFX_KRB_state_95"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_95"
+		}
+		buttonType = {
+			name = "shape_158"
+			position = { x = 268 y = 249 }
+			spriteType = "GFX_KRB_state_158"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_158"
+		}
+		buttonType = {
+			name = "shape_221"
+			position = { x = 656 y = 222 }
+			spriteType = "GFX_KRB_state_221"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_221"
+		}
+		buttonType = {
+			name = "shape_68"
+			position = { x = 445 y = 220 }
+			spriteType = "GFX_KRB_state_68"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_68"
+		}
+		buttonType = {
+			name = "shape_104"
+			position = { x = 663 y = 496 }
+			spriteType = "GFX_KRB_state_104"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_104"
+		}
+		buttonType = {
+			name = "shape_223"
+			position = { x = 616 y = 246 }
+			spriteType = "GFX_KRB_state_223"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_223"
+		}
+		buttonType = {
+			name = "shape_198"
+			position = { x = 43 y = 290 }
+			spriteType = "GFX_KRB_state_198"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_198"
+		}
+		buttonType = {
+			name = "shape_205"
+			position = { x = 628 y = 370 }
+			spriteType = "GFX_KRB_state_205"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_205"
+		}
+		buttonType = {
+			name = "shape_93"
+			position = { x = 227 y = 377 }
+			spriteType = "GFX_KRB_state_93"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_93"
+		}
+		buttonType = {
+			name = "shape_189"
+			position = { x = 152 y = 171 }
+			spriteType = "GFX_KRB_state_189"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_189"
+		}
+		buttonType = {
+			name = "shape_155"
+			position = { x = 359 y = 177 }
+			spriteType = "GFX_KRB_state_155"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_155"
+		}
+		buttonType = {
+			name = "shape_180"
+			position = { x = 283 y = 304 }
+			spriteType = "GFX_KRB_state_180"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_180"
+		}
+		buttonType = {
+			name = "shape_175"
+			position = { x = 667 y = 70 }
+			spriteType = "GFX_KRB_state_175"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_175"
+		}
+		buttonType = {
+			name = "shape_150"
+			position = { x = 327 y = 263 }
+			spriteType = "GFX_KRB_state_150"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_150"
+		}
+		buttonType = {
+			name = "shape_186"
+			position = { x = 257 y = 381 }
+			spriteType = "GFX_KRB_state_186"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_186"
+		}
+		buttonType = {
+			name = "shape_210"
+			position = { x = 507 y = 165 }
+			spriteType = "GFX_KRB_state_210"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_210"
+		}
+		buttonType = {
+			name = "shape_204"
+			position = { x = 533 y = 364 }
+			spriteType = "GFX_KRB_state_204"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_204"
+		}
+		buttonType = {
+			name = "shape_166"
+			position = { x = 630 y = 547 }
+			spriteType = "GFX_KRB_state_166"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_166"
+		}
+		buttonType = {
+			name = "shape_89"
+			position = { x = 168 y = 363 }
+			spriteType = "GFX_KRB_state_89"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_89"
+		}
+		buttonType = {
+			name = "shape_148"
+			position = { x = 473 y = 284 }
+			spriteType = "GFX_KRB_state_148"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_148"
+		}
+		buttonType = {
+			name = "shape_207"
+			position = { x = 371 y = 61 }
+			spriteType = "GFX_KRB_state_207"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_207"
+		}
+		buttonType = {
+			name = "shape_216"
+			position = { x = 531 y = 307 }
+			spriteType = "GFX_KRB_state_216"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_216"
+		}
+		buttonType = {
+			name = "shape_213"
+			position = { x = 502 y = 246 }
+			spriteType = "GFX_KRB_state_213"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_213"
+		}
+		buttonType = {
+			name = "shape_161"
+			position = { x = 210 y = 410 }
+			spriteType = "GFX_KRB_state_161"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_161"
+		}
+		buttonType = {
+			name = "shape_163"
+			position = { x = 286 y = 480 }
+			spriteType = "GFX_KRB_state_163"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_163"
+		}
+		buttonType = {
+			name = "shape_200"
+			position = { x = 145 y = 259 }
+			spriteType = "GFX_KRB_state_200"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_200"
+		}
+		buttonType = {
+			name = "shape_72"
+			position = { x = 158 y = 310 }
+			spriteType = "GFX_KRB_state_72"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_72"
+		}
+		buttonType = {
+			name = "shape_164"
+			position = { x = 316 y = 490 }
+			spriteType = "GFX_KRB_state_164"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_164"
+		}
+		buttonType = {
+			name = "shape_56"
+			position = { x = 131 y = 216 }
+			spriteType = "GFX_KRB_state_56"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_56"
+		}
+		buttonType = {
+			name = "shape_143"
+			position = { x = 392 y = 454 }
+			spriteType = "GFX_KRB_state_143"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_143"
+		}
+		buttonType = {
+			name = "shape_81"
+			position = { x = 401 y = 367 }
+			spriteType = "GFX_KRB_state_81"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_81"
+		}
+		buttonType = {
+			name = "shape_151"
+			position = { x = 363 y = 250 }
+			spriteType = "GFX_KRB_state_151"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_151"
+		}
+		buttonType = {
+			name = "shape_178"
+			position = { x = 241 y = 207 }
+			spriteType = "GFX_KRB_state_178"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_178"
+		}
+		buttonType = {
+			name = "shape_140"
+			position = { x = 435 y = 430 }
+			spriteType = "GFX_KRB_state_140"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_140"
+		}
+		buttonType = {
+			name = "shape_162"
+			position = { x = 273 y = 441 }
+			spriteType = "GFX_KRB_state_162"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_162"
+		}
+		buttonType = {
+			name = "shape_215"
+			position = { x = 531 y = 281 }
+			spriteType = "GFX_KRB_state_215"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_215"
+		}
+		buttonType = {
+			name = "shape_145"
+			position = { x = 436 y = 466 }
+			spriteType = "GFX_KRB_state_145"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_145"
+		}
+		buttonType = {
+			name = "shape_168"
+			position = { x = 598 y = 522 }
+			spriteType = "GFX_KRB_state_168"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_168"
+		}
+		buttonType = {
+			name = "shape_144"
+			position = { x = 400 y = 500 }
+			spriteType = "GFX_KRB_state_144"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_144"
+		}
+		buttonType = {
+			name = "shape_167"
+			position = { x = 667 y = 507 }
+			spriteType = "GFX_KRB_state_167"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_167"
+		}
+		buttonType = {
+			name = "shape_53"
+			position = { x = 223 y = 153 }
+			spriteType = "GFX_KRB_state_53"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_53"
+		}
+		buttonType = {
+			name = "shape_185"
+			position = { x = 355 y = 518 }
+			spriteType = "GFX_KRB_state_185"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_185"
+		}
+		buttonType = {
+			name = "shape_70"
+			position = { x = 97 y = 288 }
+			spriteType = "GFX_KRB_state_70"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_70"
+		}
+		buttonType = {
+			name = "shape_139"
+			position = { x = 454 y = 399 }
+			spriteType = "GFX_KRB_state_139"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_139"
+		}
+		buttonType = {
+			name = "shape_195"
+			position = { x = 22 y = 187 }
+			spriteType = "GFX_KRB_state_195"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_195"
+		}
+		buttonType = {
+			name = "shape_71"
+			position = { x = 206 y = 297 }
+			spriteType = "GFX_KRB_state_71"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_71"
+		}
+		buttonType = {
+			name = "shape_59"
+			position = { x = 57 y = 221 }
+			spriteType = "GFX_KRB_state_59"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_59"
+		}
+		buttonType = {
+			name = "shape_187"
+			position = { x = 149 y = 352 }
+			spriteType = "GFX_KRB_state_187"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_187"
+		}
+		buttonType = {
+			name = "shape_179"
+			position = { x = 220 y = 257 }
+			spriteType = "GFX_KRB_state_179"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_179"
+		}
+		buttonType = {
+			name = "shape_192"
+			position = { x = 92 y = 170 }
+			spriteType = "GFX_KRB_state_192"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_192"
+		}
+		buttonType = {
+			name = "shape_183"
+			position = { x = 366 y = 438 }
+			spriteType = "GFX_KRB_state_183"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_183"
+		}
+		buttonType = {
+			name = "shape_214"
+			position = { x = 545 y = 263 }
+			spriteType = "GFX_KRB_state_214"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_214"
+		}
+		buttonType = {
+			name = "shape_153"
+			position = { x = 386 y = 287 }
+			spriteType = "GFX_KRB_state_153"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_153"
+		}
+		buttonType = {
+			name = "shape_196"
+			position = { x = 63 y = 181 }
+			spriteType = "GFX_KRB_state_196"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_196"
+		}
+		buttonType = {
+			name = "shape_165"
+			position = { x = 657 y = 597 }
+			spriteType = "GFX_KRB_state_165"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_165"
+		}
+		buttonType = {
+			name = "shape_191"
+			position = { x = 102 y = 185 }
+			spriteType = "GFX_KRB_state_191"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_191"
+		}
+		buttonType = {
+			name = "shape_190"
+			position = { x = 93 y = 213 }
+			spriteType = "GFX_KRB_state_190"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_190"
+		}
+		buttonType = {
+			name = "shape_177"
+			position = { x = 192 y = 161 }
+			spriteType = "GFX_KRB_state_177"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_177"
+		}
+		buttonType = {
+			name = "shape_197"
+			position = { x = 121 y = 258 }
+			spriteType = "GFX_KRB_state_197"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_197"
+		}
+		buttonType = {
+			name = "shape_84"
+			position = { x = 78 y = 343 }
+			spriteType = "GFX_KRB_state_84"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_84"
+		}
+		buttonType = {
+			name = "shape_193"
+			position = { x = 75 y = 254 }
+			spriteType = "GFX_KRB_state_193"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_193"
+		}
+		buttonType = {
+			name = "shape_202"
+			position = { x = 49 y = 329 }
+			spriteType = "GFX_KRB_state_202"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_202"
+		}
+		buttonType = {
+			name = "shape_199"
+			position = { x = 101 y = 252 }
+			spriteType = "GFX_KRB_state_199"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_199"
+		}
+		buttonType = {
+			name = "shape_194"
+			position = { x = 38 y = 265 }
+			spriteType = "GFX_KRB_state_194"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_194"
+		}
+		buttonType = {
+			name = "shape_147"
+			position = { x = 450 y = 298 }
+			spriteType = "GFX_KRB_state_147"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_147"
+		}
+		buttonType = {
+			name = "shape_203"
+			position = { x = 109 y = 329 }
+			spriteType = "GFX_KRB_state_203"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_203"
+		}
+		buttonType = {
+			name = "shape_201"
+			position = { x = 143 y = 294 }
+			spriteType = "GFX_KRB_state_201"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_201"
+		}
+		buttonType = {
+			name = "shape_141"
+			position = { x = 414 y = 404 }
+			spriteType = "GFX_KRB_state_141"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_141"
+		}
+		buttonType = {
+			name = "shape_182"
+			position = { x = 191 y = 268 }
+			spriteType = "GFX_KRB_state_182"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_182"
+		}
+		buttonType = {
+			name = "shape_225"
+			position = { x = 408 y = 436 }
+			spriteType = "GFX_KRB_state_225"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_225"
+		}
+		buttonType = {
+			name = "shape_88"
+			position = { x = 141 y = 337 }
+			spriteType = "GFX_KRB_state_88"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_88"
+		}
+		buttonType = {
+			name = "shape_80"
+			position = { x = 824 y = 295 }
+			spriteType = "GFX_KRB_state_80"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_80"
+		}
+		buttonType = {
+			name = "shape_188"
+			position = { x = 132 y = 353 }
+			spriteType = "GFX_KRB_state_188"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_188"
+		}
+		buttonType = {
+			name = "shape_160"
+			position = { x = 193 y = 418 }
+			spriteType = "GFX_KRB_state_160"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_160"
+		}
+		buttonType = {
+			name = "shape_58"
+			position = { x = 381 y = 250 }
+			spriteType = "GFX_KRB_state_58"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_58"
+		}
+		buttonType = {
+			name = "shape_218"
+			position = { x = 793 y = 266 }
+			spriteType = "GFX_KRB_state_218"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_218"
+		}
+		buttonType = {
+			name = "shape_229"
+			position = { x = 541 y = 215 }
+			spriteType = "GFX_KRB_state_229"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_229"
+		}
+		buttonType = {
+			name = "shape_152"
+			position = { x = 384 y = 293 }
+			spriteType = "GFX_KRB_state_152"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_152"
+		}
+		buttonType = {
+			name = "shape_230"
+			position = { x = 604 y = 170 }
+			spriteType = "GFX_KRB_state_230"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_230"
+		}
+		buttonType = {
+			name = "shape_137"
+			position = { x = 265 y = 500 }
+			spriteType = "GFX_KRB_state_137"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_137"
+		}
+		buttonType = {
+			name = "shape_129"
+			position = { x = 435 y = 400 }
+			spriteType = "GFX_KRB_state_129"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_129"
+		}
+		buttonType = {
+			name = "shape_212"
+			position = { x = 458 y = 237 }
+			spriteType = "GFX_KRB_state_212"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_212"
+		}
+		buttonType = {
+			name = "shape_74"
+			position = { x = 280 y = 267 }
+			spriteType = "GFX_KRB_state_74"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_74"
+		}
+		buttonType = {
+			name = "shape_136"
+			position = { x = 441 y = 385 }
+			spriteType = "GFX_KRB_state_136"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_136"
+		}
+		buttonType = {
+			name = "shape_173"
+			position = { x = 714 y = 377 }
+			spriteType = "GFX_KRB_state_173"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_173"
+		}
+		buttonType = {
+			name = "shape_79"
+			position = { x = 896 y = 296 }
+			spriteType = "GFX_KRB_state_79"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_79"
+		}
+		buttonType = {
+			name = "shape_62"
+			position = { x = 215 y = 197 }
+			spriteType = "GFX_KRB_state_62"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_62"
+		}
+		buttonType = {
+			name = "shape_224"
+			position = { x = 410 y = 439 }
+			spriteType = "GFX_KRB_state_224"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_224"
+		}
+		buttonType = {
+			name = "shape_65"
+			position = { x = 242 y = 211 }
+			spriteType = "GFX_KRB_state_65"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_65"
+		}
+		buttonType = {
+			name = "shape_96"
+			position = { x = 206 y = 410 }
+			spriteType = "GFX_KRB_state_96"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_96"
+		}
+		buttonType = {
+			name = "shape_135"
+			position = { x = 437 y = 414 }
+			spriteType = "GFX_KRB_state_135"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_135"
+		}
+		buttonType = {
+			name = "shape_231"
+			position = { x = 660 y = 145 }
+			spriteType = "GFX_KRB_state_231"
+			clicksound = click_ok
+			pdx_tooltip = "KRB_hover_231"
+		}
+		iconType = {
+			name = "ethnic_fill_44"
+			position = { x = 452 y = 135 }
+			spriteType = "GFX_KRB_state_44"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_47"
+			position = { x = 595 y = 131 }
+			spriteType = "GFX_KRB_state_47"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_53"
+			position = { x = 223 y = 153 }
+			spriteType = "GFX_KRB_state_53"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_55"
+			position = { x = 184 y = 198 }
+			spriteType = "GFX_KRB_state_55"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_56"
+			position = { x = 131 y = 216 }
+			spriteType = "GFX_KRB_state_56"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_58"
+			position = { x = 381 y = 250 }
+			spriteType = "GFX_KRB_state_58"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_59"
+			position = { x = 57 y = 221 }
+			spriteType = "GFX_KRB_state_59"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_62"
+			position = { x = 215 y = 197 }
+			spriteType = "GFX_KRB_state_62"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_64"
+			position = { x = 714 y = 270 }
+			spriteType = "GFX_KRB_state_64"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_65"
+			position = { x = 242 y = 211 }
+			spriteType = "GFX_KRB_state_65"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_68"
+			position = { x = 445 y = 220 }
+			spriteType = "GFX_KRB_state_68"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_70"
+			position = { x = 97 y = 288 }
+			spriteType = "GFX_KRB_state_70"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_71"
+			position = { x = 206 y = 297 }
+			spriteType = "GFX_KRB_state_71"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_72"
+			position = { x = 158 y = 310 }
+			spriteType = "GFX_KRB_state_72"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_74"
+			position = { x = 280 y = 267 }
+			spriteType = "GFX_KRB_state_74"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_75"
+			position = { x = 768 y = 279 }
+			spriteType = "GFX_KRB_state_75"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_76"
+			position = { x = 435 y = 338 }
+			spriteType = "GFX_KRB_state_76"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_79"
+			position = { x = 896 y = 296 }
+			spriteType = "GFX_KRB_state_79"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_80"
+			position = { x = 824 y = 295 }
+			spriteType = "GFX_KRB_state_80"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_81"
+			position = { x = 401 y = 367 }
+			spriteType = "GFX_KRB_state_81"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_82"
+			position = { x = 692 y = 386 }
+			spriteType = "GFX_KRB_state_82"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_83"
+			position = { x = 332 y = 382 }
+			spriteType = "GFX_KRB_state_83"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_84"
+			position = { x = 78 y = 343 }
+			spriteType = "GFX_KRB_state_84"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_88"
+			position = { x = 141 y = 337 }
+			spriteType = "GFX_KRB_state_88"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_89"
+			position = { x = 168 y = 363 }
+			spriteType = "GFX_KRB_state_89"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_90"
+			position = { x = 565 y = 355 }
+			spriteType = "GFX_KRB_state_90"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_93"
+			position = { x = 227 y = 377 }
+			spriteType = "GFX_KRB_state_93"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_95"
+			position = { x = 344 y = 478 }
+			spriteType = "GFX_KRB_state_95"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_96"
+			position = { x = 206 y = 410 }
+			spriteType = "GFX_KRB_state_96"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_98"
+			position = { x = 235 y = 448 }
+			spriteType = "GFX_KRB_state_98"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_104"
+			position = { x = 663 y = 496 }
+			spriteType = "GFX_KRB_state_104"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_129"
+			position = { x = 435 y = 400 }
+			spriteType = "GFX_KRB_state_129"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_135"
+			position = { x = 437 y = 414 }
+			spriteType = "GFX_KRB_state_135"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_136"
+			position = { x = 441 y = 385 }
+			spriteType = "GFX_KRB_state_136"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_137"
+			position = { x = 265 y = 500 }
+			spriteType = "GFX_KRB_state_137"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_138"
+			position = { x = 382 y = 309 }
+			spriteType = "GFX_KRB_state_138"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_139"
+			position = { x = 454 y = 399 }
+			spriteType = "GFX_KRB_state_139"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_140"
+			position = { x = 435 y = 430 }
+			spriteType = "GFX_KRB_state_140"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_141"
+			position = { x = 414 y = 404 }
+			spriteType = "GFX_KRB_state_141"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_142"
+			position = { x = 296 y = 327 }
+			spriteType = "GFX_KRB_state_142"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_143"
+			position = { x = 392 y = 454 }
+			spriteType = "GFX_KRB_state_143"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_144"
+			position = { x = 400 y = 500 }
+			spriteType = "GFX_KRB_state_144"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_145"
+			position = { x = 436 y = 466 }
+			spriteType = "GFX_KRB_state_145"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_146"
+			position = { x = 478 y = 411 }
+			spriteType = "GFX_KRB_state_146"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_147"
+			position = { x = 450 y = 298 }
+			spriteType = "GFX_KRB_state_147"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_148"
+			position = { x = 473 y = 284 }
+			spriteType = "GFX_KRB_state_148"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_149"
+			position = { x = 486 y = 332 }
+			spriteType = "GFX_KRB_state_149"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_150"
+			position = { x = 327 y = 263 }
+			spriteType = "GFX_KRB_state_150"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_151"
+			position = { x = 363 y = 250 }
+			spriteType = "GFX_KRB_state_151"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_152"
+			position = { x = 384 y = 293 }
+			spriteType = "GFX_KRB_state_152"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_153"
+			position = { x = 386 y = 287 }
+			spriteType = "GFX_KRB_state_153"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_154"
+			position = { x = 406 y = 225 }
+			spriteType = "GFX_KRB_state_154"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_155"
+			position = { x = 359 y = 177 }
+			spriteType = "GFX_KRB_state_155"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_156"
+			position = { x = 233 y = 132 }
+			spriteType = "GFX_KRB_state_156"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_157"
+			position = { x = 279 y = 169 }
+			spriteType = "GFX_KRB_state_157"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_158"
+			position = { x = 268 y = 249 }
+			spriteType = "GFX_KRB_state_158"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_159"
+			position = { x = 314 y = 195 }
+			spriteType = "GFX_KRB_state_159"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_160"
+			position = { x = 193 y = 418 }
+			spriteType = "GFX_KRB_state_160"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_161"
+			position = { x = 210 y = 410 }
+			spriteType = "GFX_KRB_state_161"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_162"
+			position = { x = 273 y = 441 }
+			spriteType = "GFX_KRB_state_162"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_163"
+			position = { x = 286 y = 480 }
+			spriteType = "GFX_KRB_state_163"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_164"
+			position = { x = 316 y = 490 }
+			spriteType = "GFX_KRB_state_164"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_165"
+			position = { x = 657 y = 597 }
+			spriteType = "GFX_KRB_state_165"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_166"
+			position = { x = 630 y = 547 }
+			spriteType = "GFX_KRB_state_166"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_167"
+			position = { x = 667 y = 507 }
+			spriteType = "GFX_KRB_state_167"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_168"
+			position = { x = 598 y = 522 }
+			spriteType = "GFX_KRB_state_168"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_169"
+			position = { x = 615 y = 471 }
+			spriteType = "GFX_KRB_state_169"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_170"
+			position = { x = 600 y = 422 }
+			spriteType = "GFX_KRB_state_170"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_171"
+			position = { x = 695 y = 448 }
+			spriteType = "GFX_KRB_state_171"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_172"
+			position = { x = 660 y = 320 }
+			spriteType = "GFX_KRB_state_172"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_173"
+			position = { x = 714 y = 377 }
+			spriteType = "GFX_KRB_state_173"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_174"
+			position = { x = 559 y = 87 }
+			spriteType = "GFX_KRB_state_174"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_175"
+			position = { x = 667 y = 70 }
+			spriteType = "GFX_KRB_state_175"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_176"
+			position = { x = 690 y = 144 }
+			spriteType = "GFX_KRB_state_176"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_177"
+			position = { x = 192 y = 161 }
+			spriteType = "GFX_KRB_state_177"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_178"
+			position = { x = 241 y = 207 }
+			spriteType = "GFX_KRB_state_178"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_179"
+			position = { x = 220 y = 257 }
+			spriteType = "GFX_KRB_state_179"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_180"
+			position = { x = 283 y = 304 }
+			spriteType = "GFX_KRB_state_180"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_181"
+			position = { x = 211 y = 337 }
+			spriteType = "GFX_KRB_state_181"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_182"
+			position = { x = 191 y = 268 }
+			spriteType = "GFX_KRB_state_182"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_183"
+			position = { x = 366 y = 438 }
+			spriteType = "GFX_KRB_state_183"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_184"
+			position = { x = 304 y = 399 }
+			spriteType = "GFX_KRB_state_184"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_185"
+			position = { x = 355 y = 518 }
+			spriteType = "GFX_KRB_state_185"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_186"
+			position = { x = 257 y = 381 }
+			spriteType = "GFX_KRB_state_186"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_187"
+			position = { x = 149 y = 352 }
+			spriteType = "GFX_KRB_state_187"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_188"
+			position = { x = 132 y = 353 }
+			spriteType = "GFX_KRB_state_188"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_189"
+			position = { x = 152 y = 171 }
+			spriteType = "GFX_KRB_state_189"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_190"
+			position = { x = 93 y = 213 }
+			spriteType = "GFX_KRB_state_190"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_191"
+			position = { x = 102 y = 185 }
+			spriteType = "GFX_KRB_state_191"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_192"
+			position = { x = 92 y = 170 }
+			spriteType = "GFX_KRB_state_192"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_193"
+			position = { x = 75 y = 254 }
+			spriteType = "GFX_KRB_state_193"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_194"
+			position = { x = 38 y = 265 }
+			spriteType = "GFX_KRB_state_194"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_195"
+			position = { x = 22 y = 187 }
+			spriteType = "GFX_KRB_state_195"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_196"
+			position = { x = 63 y = 181 }
+			spriteType = "GFX_KRB_state_196"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_197"
+			position = { x = 121 y = 258 }
+			spriteType = "GFX_KRB_state_197"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_198"
+			position = { x = 43 y = 290 }
+			spriteType = "GFX_KRB_state_198"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_199"
+			position = { x = 101 y = 252 }
+			spriteType = "GFX_KRB_state_199"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_200"
+			position = { x = 145 y = 259 }
+			spriteType = "GFX_KRB_state_200"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_201"
+			position = { x = 143 y = 294 }
+			spriteType = "GFX_KRB_state_201"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_202"
+			position = { x = 49 y = 329 }
+			spriteType = "GFX_KRB_state_202"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_203"
+			position = { x = 109 y = 329 }
+			spriteType = "GFX_KRB_state_203"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_204"
+			position = { x = 533 y = 364 }
+			spriteType = "GFX_KRB_state_204"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_205"
+			position = { x = 628 y = 370 }
+			spriteType = "GFX_KRB_state_205"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_206"
+			position = { x = 645 y = 354 }
+			spriteType = "GFX_KRB_state_206"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_207"
+			position = { x = 371 y = 61 }
+			spriteType = "GFX_KRB_state_207"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_208"
+			position = { x = 390 y = 78 }
+			spriteType = "GFX_KRB_state_208"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_209"
+			position = { x = 428 y = 112 }
+			spriteType = "GFX_KRB_state_209"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_210"
+			position = { x = 507 y = 165 }
+			spriteType = "GFX_KRB_state_210"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_211"
+			position = { x = 541 y = 179 }
+			spriteType = "GFX_KRB_state_211"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_212"
+			position = { x = 458 y = 237 }
+			spriteType = "GFX_KRB_state_212"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_213"
+			position = { x = 502 y = 246 }
+			spriteType = "GFX_KRB_state_213"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_214"
+			position = { x = 545 y = 263 }
+			spriteType = "GFX_KRB_state_214"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_215"
+			position = { x = 531 y = 281 }
+			spriteType = "GFX_KRB_state_215"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_216"
+			position = { x = 531 y = 307 }
+			spriteType = "GFX_KRB_state_216"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_217"
+			position = { x = 592 y = 292 }
+			spriteType = "GFX_KRB_state_217"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_218"
+			position = { x = 793 y = 266 }
+			spriteType = "GFX_KRB_state_218"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_219"
+			position = { x = 702 y = 217 }
+			spriteType = "GFX_KRB_state_219"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_220"
+			position = { x = 688 y = 249 }
+			spriteType = "GFX_KRB_state_220"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_221"
+			position = { x = 656 y = 222 }
+			spriteType = "GFX_KRB_state_221"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_222"
+			position = { x = 574 y = 202 }
+			spriteType = "GFX_KRB_state_222"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_223"
+			position = { x = 616 y = 246 }
+			spriteType = "GFX_KRB_state_223"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_224"
+			position = { x = 410 y = 439 }
+			spriteType = "GFX_KRB_state_224"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_225"
+			position = { x = 408 y = 436 }
+			spriteType = "GFX_KRB_state_225"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_229"
+			position = { x = 541 y = 215 }
+			spriteType = "GFX_KRB_state_229"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_230"
+			position = { x = 604 y = 170 }
+			spriteType = "GFX_KRB_state_230"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ethnic_fill_231"
+			position = { x = 660 y = 145 }
+			spriteType = "GFX_KRB_state_231"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_44"
+			position = { x = 452 y = 135 }
+			spriteType = "GFX_KRB_state_44"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_47"
+			position = { x = 595 y = 131 }
+			spriteType = "GFX_KRB_state_47"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_53"
+			position = { x = 223 y = 153 }
+			spriteType = "GFX_KRB_state_53"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_55"
+			position = { x = 184 y = 198 }
+			spriteType = "GFX_KRB_state_55"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_56"
+			position = { x = 131 y = 216 }
+			spriteType = "GFX_KRB_state_56"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_58"
+			position = { x = 381 y = 250 }
+			spriteType = "GFX_KRB_state_58"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_59"
+			position = { x = 57 y = 221 }
+			spriteType = "GFX_KRB_state_59"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_62"
+			position = { x = 215 y = 197 }
+			spriteType = "GFX_KRB_state_62"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_64"
+			position = { x = 714 y = 270 }
+			spriteType = "GFX_KRB_state_64"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_65"
+			position = { x = 242 y = 211 }
+			spriteType = "GFX_KRB_state_65"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_68"
+			position = { x = 445 y = 220 }
+			spriteType = "GFX_KRB_state_68"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_70"
+			position = { x = 97 y = 288 }
+			spriteType = "GFX_KRB_state_70"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_71"
+			position = { x = 206 y = 297 }
+			spriteType = "GFX_KRB_state_71"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_72"
+			position = { x = 158 y = 310 }
+			spriteType = "GFX_KRB_state_72"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_74"
+			position = { x = 280 y = 267 }
+			spriteType = "GFX_KRB_state_74"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_75"
+			position = { x = 768 y = 279 }
+			spriteType = "GFX_KRB_state_75"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_76"
+			position = { x = 435 y = 338 }
+			spriteType = "GFX_KRB_state_76"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_79"
+			position = { x = 896 y = 296 }
+			spriteType = "GFX_KRB_state_79"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_80"
+			position = { x = 824 y = 295 }
+			spriteType = "GFX_KRB_state_80"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_81"
+			position = { x = 401 y = 367 }
+			spriteType = "GFX_KRB_state_81"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_82"
+			position = { x = 692 y = 386 }
+			spriteType = "GFX_KRB_state_82"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_83"
+			position = { x = 332 y = 382 }
+			spriteType = "GFX_KRB_state_83"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_84"
+			position = { x = 78 y = 343 }
+			spriteType = "GFX_KRB_state_84"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_88"
+			position = { x = 141 y = 337 }
+			spriteType = "GFX_KRB_state_88"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_89"
+			position = { x = 168 y = 363 }
+			spriteType = "GFX_KRB_state_89"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_90"
+			position = { x = 565 y = 355 }
+			spriteType = "GFX_KRB_state_90"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_93"
+			position = { x = 227 y = 377 }
+			spriteType = "GFX_KRB_state_93"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_95"
+			position = { x = 344 y = 478 }
+			spriteType = "GFX_KRB_state_95"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_96"
+			position = { x = 206 y = 410 }
+			spriteType = "GFX_KRB_state_96"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_98"
+			position = { x = 235 y = 448 }
+			spriteType = "GFX_KRB_state_98"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_104"
+			position = { x = 663 y = 496 }
+			spriteType = "GFX_KRB_state_104"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_129"
+			position = { x = 435 y = 400 }
+			spriteType = "GFX_KRB_state_129"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_135"
+			position = { x = 437 y = 414 }
+			spriteType = "GFX_KRB_state_135"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_136"
+			position = { x = 441 y = 385 }
+			spriteType = "GFX_KRB_state_136"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_137"
+			position = { x = 265 y = 500 }
+			spriteType = "GFX_KRB_state_137"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_138"
+			position = { x = 382 y = 309 }
+			spriteType = "GFX_KRB_state_138"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_139"
+			position = { x = 454 y = 399 }
+			spriteType = "GFX_KRB_state_139"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_140"
+			position = { x = 435 y = 430 }
+			spriteType = "GFX_KRB_state_140"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_141"
+			position = { x = 414 y = 404 }
+			spriteType = "GFX_KRB_state_141"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_142"
+			position = { x = 296 y = 327 }
+			spriteType = "GFX_KRB_state_142"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_143"
+			position = { x = 392 y = 454 }
+			spriteType = "GFX_KRB_state_143"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_144"
+			position = { x = 400 y = 500 }
+			spriteType = "GFX_KRB_state_144"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_145"
+			position = { x = 436 y = 466 }
+			spriteType = "GFX_KRB_state_145"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_146"
+			position = { x = 478 y = 411 }
+			spriteType = "GFX_KRB_state_146"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_147"
+			position = { x = 450 y = 298 }
+			spriteType = "GFX_KRB_state_147"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_148"
+			position = { x = 473 y = 284 }
+			spriteType = "GFX_KRB_state_148"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_149"
+			position = { x = 486 y = 332 }
+			spriteType = "GFX_KRB_state_149"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_150"
+			position = { x = 327 y = 263 }
+			spriteType = "GFX_KRB_state_150"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_151"
+			position = { x = 363 y = 250 }
+			spriteType = "GFX_KRB_state_151"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_152"
+			position = { x = 384 y = 293 }
+			spriteType = "GFX_KRB_state_152"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_153"
+			position = { x = 386 y = 287 }
+			spriteType = "GFX_KRB_state_153"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_154"
+			position = { x = 406 y = 225 }
+			spriteType = "GFX_KRB_state_154"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_155"
+			position = { x = 359 y = 177 }
+			spriteType = "GFX_KRB_state_155"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_156"
+			position = { x = 233 y = 132 }
+			spriteType = "GFX_KRB_state_156"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_157"
+			position = { x = 279 y = 169 }
+			spriteType = "GFX_KRB_state_157"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_158"
+			position = { x = 268 y = 249 }
+			spriteType = "GFX_KRB_state_158"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_159"
+			position = { x = 314 y = 195 }
+			spriteType = "GFX_KRB_state_159"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_160"
+			position = { x = 193 y = 418 }
+			spriteType = "GFX_KRB_state_160"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_161"
+			position = { x = 210 y = 410 }
+			spriteType = "GFX_KRB_state_161"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_162"
+			position = { x = 273 y = 441 }
+			spriteType = "GFX_KRB_state_162"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_163"
+			position = { x = 286 y = 480 }
+			spriteType = "GFX_KRB_state_163"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_164"
+			position = { x = 316 y = 490 }
+			spriteType = "GFX_KRB_state_164"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_165"
+			position = { x = 657 y = 597 }
+			spriteType = "GFX_KRB_state_165"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_166"
+			position = { x = 630 y = 547 }
+			spriteType = "GFX_KRB_state_166"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_167"
+			position = { x = 667 y = 507 }
+			spriteType = "GFX_KRB_state_167"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_168"
+			position = { x = 598 y = 522 }
+			spriteType = "GFX_KRB_state_168"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_169"
+			position = { x = 615 y = 471 }
+			spriteType = "GFX_KRB_state_169"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_170"
+			position = { x = 600 y = 422 }
+			spriteType = "GFX_KRB_state_170"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_171"
+			position = { x = 695 y = 448 }
+			spriteType = "GFX_KRB_state_171"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_172"
+			position = { x = 660 y = 320 }
+			spriteType = "GFX_KRB_state_172"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_173"
+			position = { x = 714 y = 377 }
+			spriteType = "GFX_KRB_state_173"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_174"
+			position = { x = 559 y = 87 }
+			spriteType = "GFX_KRB_state_174"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_175"
+			position = { x = 667 y = 70 }
+			spriteType = "GFX_KRB_state_175"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_176"
+			position = { x = 690 y = 144 }
+			spriteType = "GFX_KRB_state_176"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_177"
+			position = { x = 192 y = 161 }
+			spriteType = "GFX_KRB_state_177"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_178"
+			position = { x = 241 y = 207 }
+			spriteType = "GFX_KRB_state_178"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_179"
+			position = { x = 220 y = 257 }
+			spriteType = "GFX_KRB_state_179"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_180"
+			position = { x = 283 y = 304 }
+			spriteType = "GFX_KRB_state_180"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_181"
+			position = { x = 211 y = 337 }
+			spriteType = "GFX_KRB_state_181"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_182"
+			position = { x = 191 y = 268 }
+			spriteType = "GFX_KRB_state_182"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_183"
+			position = { x = 366 y = 438 }
+			spriteType = "GFX_KRB_state_183"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_184"
+			position = { x = 304 y = 399 }
+			spriteType = "GFX_KRB_state_184"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_185"
+			position = { x = 355 y = 518 }
+			spriteType = "GFX_KRB_state_185"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_186"
+			position = { x = 257 y = 381 }
+			spriteType = "GFX_KRB_state_186"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_187"
+			position = { x = 149 y = 352 }
+			spriteType = "GFX_KRB_state_187"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_188"
+			position = { x = 132 y = 353 }
+			spriteType = "GFX_KRB_state_188"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_189"
+			position = { x = 152 y = 171 }
+			spriteType = "GFX_KRB_state_189"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_190"
+			position = { x = 93 y = 213 }
+			spriteType = "GFX_KRB_state_190"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_191"
+			position = { x = 102 y = 185 }
+			spriteType = "GFX_KRB_state_191"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_192"
+			position = { x = 92 y = 170 }
+			spriteType = "GFX_KRB_state_192"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_193"
+			position = { x = 75 y = 254 }
+			spriteType = "GFX_KRB_state_193"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_194"
+			position = { x = 38 y = 265 }
+			spriteType = "GFX_KRB_state_194"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_195"
+			position = { x = 22 y = 187 }
+			spriteType = "GFX_KRB_state_195"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_196"
+			position = { x = 63 y = 181 }
+			spriteType = "GFX_KRB_state_196"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_197"
+			position = { x = 121 y = 258 }
+			spriteType = "GFX_KRB_state_197"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_198"
+			position = { x = 43 y = 290 }
+			spriteType = "GFX_KRB_state_198"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_199"
+			position = { x = 101 y = 252 }
+			spriteType = "GFX_KRB_state_199"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_200"
+			position = { x = 145 y = 259 }
+			spriteType = "GFX_KRB_state_200"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_201"
+			position = { x = 143 y = 294 }
+			spriteType = "GFX_KRB_state_201"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_202"
+			position = { x = 49 y = 329 }
+			spriteType = "GFX_KRB_state_202"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_203"
+			position = { x = 109 y = 329 }
+			spriteType = "GFX_KRB_state_203"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_204"
+			position = { x = 533 y = 364 }
+			spriteType = "GFX_KRB_state_204"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_205"
+			position = { x = 628 y = 370 }
+			spriteType = "GFX_KRB_state_205"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_206"
+			position = { x = 645 y = 354 }
+			spriteType = "GFX_KRB_state_206"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_207"
+			position = { x = 371 y = 61 }
+			spriteType = "GFX_KRB_state_207"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_208"
+			position = { x = 390 y = 78 }
+			spriteType = "GFX_KRB_state_208"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_209"
+			position = { x = 428 y = 112 }
+			spriteType = "GFX_KRB_state_209"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_210"
+			position = { x = 507 y = 165 }
+			spriteType = "GFX_KRB_state_210"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_211"
+			position = { x = 541 y = 179 }
+			spriteType = "GFX_KRB_state_211"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_212"
+			position = { x = 458 y = 237 }
+			spriteType = "GFX_KRB_state_212"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_213"
+			position = { x = 502 y = 246 }
+			spriteType = "GFX_KRB_state_213"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_214"
+			position = { x = 545 y = 263 }
+			spriteType = "GFX_KRB_state_214"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_215"
+			position = { x = 531 y = 281 }
+			spriteType = "GFX_KRB_state_215"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_216"
+			position = { x = 531 y = 307 }
+			spriteType = "GFX_KRB_state_216"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_217"
+			position = { x = 592 y = 292 }
+			spriteType = "GFX_KRB_state_217"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_218"
+			position = { x = 793 y = 266 }
+			spriteType = "GFX_KRB_state_218"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_219"
+			position = { x = 702 y = 217 }
+			spriteType = "GFX_KRB_state_219"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_220"
+			position = { x = 688 y = 249 }
+			spriteType = "GFX_KRB_state_220"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_221"
+			position = { x = 656 y = 222 }
+			spriteType = "GFX_KRB_state_221"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_222"
+			position = { x = 574 y = 202 }
+			spriteType = "GFX_KRB_state_222"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_223"
+			position = { x = 616 y = 246 }
+			spriteType = "GFX_KRB_state_223"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_224"
+			position = { x = 410 y = 439 }
+			spriteType = "GFX_KRB_state_224"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_225"
+			position = { x = 408 y = 436 }
+			spriteType = "GFX_KRB_state_225"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_229"
+			position = { x = 541 y = 215 }
+			spriteType = "GFX_KRB_state_229"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_230"
+			position = { x = 604 y = 170 }
+			spriteType = "GFX_KRB_state_230"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "stripe_231"
+			position = { x = 660 y = 145 }
+			spriteType = "GFX_KRB_state_231"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_44"
+			position = { x = 452 y = 135 }
+			spriteType = "GFX_KRB_state_44"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_47"
+			position = { x = 595 y = 131 }
+			spriteType = "GFX_KRB_state_47"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_53"
+			position = { x = 223 y = 153 }
+			spriteType = "GFX_KRB_state_53"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_55"
+			position = { x = 184 y = 198 }
+			spriteType = "GFX_KRB_state_55"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_56"
+			position = { x = 131 y = 216 }
+			spriteType = "GFX_KRB_state_56"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_58"
+			position = { x = 381 y = 250 }
+			spriteType = "GFX_KRB_state_58"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_59"
+			position = { x = 57 y = 221 }
+			spriteType = "GFX_KRB_state_59"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_62"
+			position = { x = 215 y = 197 }
+			spriteType = "GFX_KRB_state_62"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_64"
+			position = { x = 714 y = 270 }
+			spriteType = "GFX_KRB_state_64"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_65"
+			position = { x = 242 y = 211 }
+			spriteType = "GFX_KRB_state_65"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_68"
+			position = { x = 445 y = 220 }
+			spriteType = "GFX_KRB_state_68"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_70"
+			position = { x = 97 y = 288 }
+			spriteType = "GFX_KRB_state_70"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_71"
+			position = { x = 206 y = 297 }
+			spriteType = "GFX_KRB_state_71"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_72"
+			position = { x = 158 y = 310 }
+			spriteType = "GFX_KRB_state_72"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_74"
+			position = { x = 280 y = 267 }
+			spriteType = "GFX_KRB_state_74"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_75"
+			position = { x = 768 y = 279 }
+			spriteType = "GFX_KRB_state_75"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_76"
+			position = { x = 435 y = 338 }
+			spriteType = "GFX_KRB_state_76"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_79"
+			position = { x = 896 y = 296 }
+			spriteType = "GFX_KRB_state_79"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_80"
+			position = { x = 824 y = 295 }
+			spriteType = "GFX_KRB_state_80"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_81"
+			position = { x = 401 y = 367 }
+			spriteType = "GFX_KRB_state_81"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_82"
+			position = { x = 692 y = 386 }
+			spriteType = "GFX_KRB_state_82"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_83"
+			position = { x = 332 y = 382 }
+			spriteType = "GFX_KRB_state_83"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_84"
+			position = { x = 78 y = 343 }
+			spriteType = "GFX_KRB_state_84"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_88"
+			position = { x = 141 y = 337 }
+			spriteType = "GFX_KRB_state_88"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_89"
+			position = { x = 168 y = 363 }
+			spriteType = "GFX_KRB_state_89"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_90"
+			position = { x = 565 y = 355 }
+			spriteType = "GFX_KRB_state_90"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_93"
+			position = { x = 227 y = 377 }
+			spriteType = "GFX_KRB_state_93"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_95"
+			position = { x = 344 y = 478 }
+			spriteType = "GFX_KRB_state_95"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_96"
+			position = { x = 206 y = 410 }
+			spriteType = "GFX_KRB_state_96"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_98"
+			position = { x = 235 y = 448 }
+			spriteType = "GFX_KRB_state_98"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_104"
+			position = { x = 663 y = 496 }
+			spriteType = "GFX_KRB_state_104"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_129"
+			position = { x = 435 y = 400 }
+			spriteType = "GFX_KRB_state_129"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_135"
+			position = { x = 437 y = 414 }
+			spriteType = "GFX_KRB_state_135"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_136"
+			position = { x = 441 y = 385 }
+			spriteType = "GFX_KRB_state_136"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_137"
+			position = { x = 265 y = 500 }
+			spriteType = "GFX_KRB_state_137"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_138"
+			position = { x = 382 y = 309 }
+			spriteType = "GFX_KRB_state_138"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_139"
+			position = { x = 454 y = 399 }
+			spriteType = "GFX_KRB_state_139"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_140"
+			position = { x = 435 y = 430 }
+			spriteType = "GFX_KRB_state_140"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_141"
+			position = { x = 414 y = 404 }
+			spriteType = "GFX_KRB_state_141"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_142"
+			position = { x = 296 y = 327 }
+			spriteType = "GFX_KRB_state_142"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_143"
+			position = { x = 392 y = 454 }
+			spriteType = "GFX_KRB_state_143"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_144"
+			position = { x = 400 y = 500 }
+			spriteType = "GFX_KRB_state_144"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_145"
+			position = { x = 436 y = 466 }
+			spriteType = "GFX_KRB_state_145"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_146"
+			position = { x = 478 y = 411 }
+			spriteType = "GFX_KRB_state_146"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_147"
+			position = { x = 450 y = 298 }
+			spriteType = "GFX_KRB_state_147"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_148"
+			position = { x = 473 y = 284 }
+			spriteType = "GFX_KRB_state_148"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_149"
+			position = { x = 486 y = 332 }
+			spriteType = "GFX_KRB_state_149"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_150"
+			position = { x = 327 y = 263 }
+			spriteType = "GFX_KRB_state_150"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_151"
+			position = { x = 363 y = 250 }
+			spriteType = "GFX_KRB_state_151"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_152"
+			position = { x = 384 y = 293 }
+			spriteType = "GFX_KRB_state_152"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_153"
+			position = { x = 386 y = 287 }
+			spriteType = "GFX_KRB_state_153"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_154"
+			position = { x = 406 y = 225 }
+			spriteType = "GFX_KRB_state_154"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_155"
+			position = { x = 359 y = 177 }
+			spriteType = "GFX_KRB_state_155"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_156"
+			position = { x = 233 y = 132 }
+			spriteType = "GFX_KRB_state_156"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_157"
+			position = { x = 279 y = 169 }
+			spriteType = "GFX_KRB_state_157"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_158"
+			position = { x = 268 y = 249 }
+			spriteType = "GFX_KRB_state_158"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_159"
+			position = { x = 314 y = 195 }
+			spriteType = "GFX_KRB_state_159"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_160"
+			position = { x = 193 y = 418 }
+			spriteType = "GFX_KRB_state_160"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_161"
+			position = { x = 210 y = 410 }
+			spriteType = "GFX_KRB_state_161"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_162"
+			position = { x = 273 y = 441 }
+			spriteType = "GFX_KRB_state_162"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_163"
+			position = { x = 286 y = 480 }
+			spriteType = "GFX_KRB_state_163"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_164"
+			position = { x = 316 y = 490 }
+			spriteType = "GFX_KRB_state_164"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_165"
+			position = { x = 657 y = 597 }
+			spriteType = "GFX_KRB_state_165"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_166"
+			position = { x = 630 y = 547 }
+			spriteType = "GFX_KRB_state_166"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_167"
+			position = { x = 667 y = 507 }
+			spriteType = "GFX_KRB_state_167"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_168"
+			position = { x = 598 y = 522 }
+			spriteType = "GFX_KRB_state_168"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_169"
+			position = { x = 615 y = 471 }
+			spriteType = "GFX_KRB_state_169"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_170"
+			position = { x = 600 y = 422 }
+			spriteType = "GFX_KRB_state_170"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_171"
+			position = { x = 695 y = 448 }
+			spriteType = "GFX_KRB_state_171"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_172"
+			position = { x = 660 y = 320 }
+			spriteType = "GFX_KRB_state_172"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_173"
+			position = { x = 714 y = 377 }
+			spriteType = "GFX_KRB_state_173"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_174"
+			position = { x = 559 y = 87 }
+			spriteType = "GFX_KRB_state_174"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_175"
+			position = { x = 667 y = 70 }
+			spriteType = "GFX_KRB_state_175"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_176"
+			position = { x = 690 y = 144 }
+			spriteType = "GFX_KRB_state_176"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_177"
+			position = { x = 192 y = 161 }
+			spriteType = "GFX_KRB_state_177"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_178"
+			position = { x = 241 y = 207 }
+			spriteType = "GFX_KRB_state_178"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_179"
+			position = { x = 220 y = 257 }
+			spriteType = "GFX_KRB_state_179"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_180"
+			position = { x = 283 y = 304 }
+			spriteType = "GFX_KRB_state_180"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_181"
+			position = { x = 211 y = 337 }
+			spriteType = "GFX_KRB_state_181"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_182"
+			position = { x = 191 y = 268 }
+			spriteType = "GFX_KRB_state_182"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_183"
+			position = { x = 366 y = 438 }
+			spriteType = "GFX_KRB_state_183"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_184"
+			position = { x = 304 y = 399 }
+			spriteType = "GFX_KRB_state_184"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_185"
+			position = { x = 355 y = 518 }
+			spriteType = "GFX_KRB_state_185"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_186"
+			position = { x = 257 y = 381 }
+			spriteType = "GFX_KRB_state_186"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_187"
+			position = { x = 149 y = 352 }
+			spriteType = "GFX_KRB_state_187"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_188"
+			position = { x = 132 y = 353 }
+			spriteType = "GFX_KRB_state_188"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_189"
+			position = { x = 152 y = 171 }
+			spriteType = "GFX_KRB_state_189"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_190"
+			position = { x = 93 y = 213 }
+			spriteType = "GFX_KRB_state_190"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_191"
+			position = { x = 102 y = 185 }
+			spriteType = "GFX_KRB_state_191"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_192"
+			position = { x = 92 y = 170 }
+			spriteType = "GFX_KRB_state_192"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_193"
+			position = { x = 75 y = 254 }
+			spriteType = "GFX_KRB_state_193"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_194"
+			position = { x = 38 y = 265 }
+			spriteType = "GFX_KRB_state_194"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_195"
+			position = { x = 22 y = 187 }
+			spriteType = "GFX_KRB_state_195"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_196"
+			position = { x = 63 y = 181 }
+			spriteType = "GFX_KRB_state_196"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_197"
+			position = { x = 121 y = 258 }
+			spriteType = "GFX_KRB_state_197"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_198"
+			position = { x = 43 y = 290 }
+			spriteType = "GFX_KRB_state_198"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_199"
+			position = { x = 101 y = 252 }
+			spriteType = "GFX_KRB_state_199"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_200"
+			position = { x = 145 y = 259 }
+			spriteType = "GFX_KRB_state_200"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_201"
+			position = { x = 143 y = 294 }
+			spriteType = "GFX_KRB_state_201"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_202"
+			position = { x = 49 y = 329 }
+			spriteType = "GFX_KRB_state_202"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_203"
+			position = { x = 109 y = 329 }
+			spriteType = "GFX_KRB_state_203"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_204"
+			position = { x = 533 y = 364 }
+			spriteType = "GFX_KRB_state_204"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_205"
+			position = { x = 628 y = 370 }
+			spriteType = "GFX_KRB_state_205"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_206"
+			position = { x = 645 y = 354 }
+			spriteType = "GFX_KRB_state_206"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_207"
+			position = { x = 371 y = 61 }
+			spriteType = "GFX_KRB_state_207"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_208"
+			position = { x = 390 y = 78 }
+			spriteType = "GFX_KRB_state_208"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_209"
+			position = { x = 428 y = 112 }
+			spriteType = "GFX_KRB_state_209"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_210"
+			position = { x = 507 y = 165 }
+			spriteType = "GFX_KRB_state_210"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_211"
+			position = { x = 541 y = 179 }
+			spriteType = "GFX_KRB_state_211"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_212"
+			position = { x = 458 y = 237 }
+			spriteType = "GFX_KRB_state_212"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_213"
+			position = { x = 502 y = 246 }
+			spriteType = "GFX_KRB_state_213"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_214"
+			position = { x = 545 y = 263 }
+			spriteType = "GFX_KRB_state_214"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_215"
+			position = { x = 531 y = 281 }
+			spriteType = "GFX_KRB_state_215"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_216"
+			position = { x = 531 y = 307 }
+			spriteType = "GFX_KRB_state_216"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_217"
+			position = { x = 592 y = 292 }
+			spriteType = "GFX_KRB_state_217"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_218"
+			position = { x = 793 y = 266 }
+			spriteType = "GFX_KRB_state_218"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_219"
+			position = { x = 702 y = 217 }
+			spriteType = "GFX_KRB_state_219"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_220"
+			position = { x = 688 y = 249 }
+			spriteType = "GFX_KRB_state_220"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_221"
+			position = { x = 656 y = 222 }
+			spriteType = "GFX_KRB_state_221"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_222"
+			position = { x = 574 y = 202 }
+			spriteType = "GFX_KRB_state_222"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_223"
+			position = { x = 616 y = 246 }
+			spriteType = "GFX_KRB_state_223"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_224"
+			position = { x = 410 y = 439 }
+			spriteType = "GFX_KRB_state_224"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_225"
+			position = { x = 408 y = 436 }
+			spriteType = "GFX_KRB_state_225"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_229"
+			position = { x = 541 y = 215 }
+			spriteType = "GFX_KRB_state_229"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_230"
+			position = { x = 604 y = 170 }
+			spriteType = "GFX_KRB_state_230"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_231"
+			position = { x = 660 y = 145 }
+			spriteType = "GFX_KRB_state_231"
+			frame = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_ARM"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_ARM"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_ARM"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_AZR"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 2
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_AZR"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_AZR"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_RUS"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 3
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_RUS"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_RUS"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_GEO"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 4
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_GEO"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_GEO"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_LEZ"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_LEZ"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_LEZ"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_TAL"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 6
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_TAL"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_TAL"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_AVA"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 7
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_AVA"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_AVA"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_YAZ"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 8
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_YAZ"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_YAZ"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_KUR"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 9
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_KUR"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_KUR"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_JEW"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 10
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_JEW"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_JEW"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_TAT"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 11
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_TAT"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_TAT"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_UDI"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 12
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_UDI"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_UDI"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_KHI"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 13
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_KHI"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_KHI"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_TATS"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 14
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_TATS"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_TATS"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_TSA"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 15
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_TSA"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_TSA"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "swatch_NONE"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_KRB_swatch"
+			frame = 16
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "legend_NONE"
+			position = { x = 0 y = 0 }
+			text = "KRB_group_NONE"
+			font = "hoi_16mbs"
+			maxWidth = 119
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "state_name"
+			position = { x = 960 y = 48 }
+			text = "[GetKRBStateName]"
+			font = "hoi_20b"
+			maxWidth = 382
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "state_authority"
+			position = { x = 960 y = 74 }
+			text = "KRB_authority"
+			font = "hoi_16mbs"
+			maxWidth = 382
+			maxHeight = 37
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "core_groups"
+			position = { x = 960 y = 112 }
+			text = "KRB_cores"
+			font = "hoi_16mbs"
+			maxWidth = 382
+			maxHeight = 20
+			pdx_tooltip = "KRB_cores_tt"
+		}
+		instantTextBoxType = {
+			name = "extra_cores"
+			position = { x = 960 y = 133 }
+			text = "KRB_extra_cores"
+			font = "hoi_16mbs"
+			maxWidth = 382
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "population_summary"
+			position = { x = 960 y = 154 }
+			text = "KRB_totals"
+			font = "hoi_16mbs"
+			maxWidth = 205
+			maxHeight = 58
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "migration_summary"
+			position = { x = 1169 y = 154 }
+			text = "KRB_migration"
+			font = "hoi_16mbs"
+			maxWidth = 178
+			maxHeight = 58
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "tab_heading"
+			position = { x = 1120 y = 215 }
+			text = "KRB_columns"
+			font = "hoi_16mbs"
+			maxWidth = 222
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_ARM"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_ARM"
+			pdx_tooltip = "KRB_flow_ARM_tt"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_ARM"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_ARM"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_AZR"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_AZR"
+			pdx_tooltip = "KRB_flow_AZR_tt"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_AZR"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_AZR"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_RUS"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_RUS"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_RUS"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_RUS"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_GEO"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_GEO"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_GEO"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_GEO"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_LEZ"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_LEZ"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_LEZ"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_LEZ"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_TAL"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_TAL"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_TAL"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_TAL"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_AVA"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_AVA"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_AVA"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_AVA"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_YAZ"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_YAZ"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_YAZ"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_YAZ"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_KUR"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_KUR"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_KUR"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_KUR"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_JEW"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_JEW"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_JEW"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_JEW"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_TAT"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_TAT"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_TAT"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_TAT"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_UDI"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_UDI"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_UDI"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_UDI"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "group_KHI"
+			position = { x = 960 y = 0 }
+			spriteType = "GFX_KRB_group"
+			clicksound = click_ok
+			buttonText = "KRB_group_KHI"
+			buttonFont = "hoi_16mbs"
+		}
+		instantTextBoxType = {
+			name = "values_KHI"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_KHI"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "info_TATS"
+			position = { x = 965 y = 0 }
+			text = "KRB_group_TATS"
+			font = "hoi_16mbs"
+			maxWidth = 151
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "values_TATS"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_TATS"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "info_TSA"
+			position = { x = 965 y = 0 }
+			text = "KRB_group_TSA"
+			font = "hoi_16mbs"
+			maxWidth = 151
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "values_TSA"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_TSA"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "other_name"
+			position = { x = 965 y = 0 }
+			text = "KRB_group_OTH"
+			font = "hoi_16mbs"
+			maxWidth = 151
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "values_OTH"
+			position = { x = 1120 y = 0 }
+			text = "KRB_values_OTH"
+			font = "hoi_16mbs"
+			maxWidth = 220
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "unclassified"
+			position = { x = 960 y = 0 }
+			text = "KRB_unclassified"
+			font = "hoi_16mbs"
+			maxWidth = 388
+			maxHeight = 20
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "action_context"
+			position = { x = 960 y = 486 }
+			text = "KRB_action_context"
+			font = "hoi_16mbs"
+			maxWidth = 390
+			maxHeight = 34
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "evacuate"
+			position = { x = 960 y = 525 }
+			spriteType = "GFX_KRB_action"
+			clicksound = click_ok
+			buttonText = "KRB_evacuate"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "KRB_evacuate_tt"
+		}
+		buttonType = {
+			name = "protect"
+			position = { x = 1152 y = 525 }
+			spriteType = "GFX_KRB_action"
+			clicksound = click_ok
+			buttonText = "KRB_protect"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "KRB_protect_tt"
+		}
+		buttonType = {
+			name = "displace"
+			position = { x = 960 y = 559 }
+			spriteType = "GFX_KRB_action"
+			clicksound = click_ok
+			buttonText = "KRB_displace"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "KRB_displace_tt"
+		}
+		buttonType = {
+			name = "return"
+			position = { x = 1152 y = 559 }
+			spriteType = "GFX_KRB_action"
+			clicksound = click_ok
+			buttonText = "KRB_return"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "KRB_return_tt"
+		}
+		buttonType = {
+			name = "kill"
+			position = { x = 1056 y = 593 }
+			spriteType = "GFX_KRB_action"
+			clicksound = click_ok
+			buttonText = "KRB_kill"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "KRB_kill_tt"
+		}
+	}
+}

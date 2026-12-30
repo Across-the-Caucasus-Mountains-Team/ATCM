@@ -23,11 +23,9 @@ focus_tree = {
 	focus = {
 		id = SAK_gamsakhurdia_speech
 		allow_branch = {
-			NOR = {
-				has_country_flag = SAK_focus_independence
-				has_country_flag = SAK_focus_conflict
-				has_country_flag = SAK_focus_post_coup
-			}
+			NOT = { has_country_flag = SAK_focus_independence }
+			NOT = { has_country_flag = SAK_focus_conflict }
+			NOT = { has_country_flag = SAK_focus_post_coup }
 		}
 		icon = GFX_Goal_SAK_Gamsakhurdia
 		x = 5

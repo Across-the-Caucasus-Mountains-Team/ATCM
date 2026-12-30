@@ -1,0 +1,1029 @@
+scripted_gui = {
+	KRB_decision_window = {
+		context_type = decision_category
+		window_name = "KRB_decision_window"
+		visible = { KRB_available = yes }
+		effects = {
+			open_register_click = {
+				if = {
+					limit = { KRB_available = yes }
+					KRB_sync_open_states = yes
+					set_country_flag = KRB_window_open
+					if = {
+						limit = { NOT = { check_variable = { KRB_selected > 0 } } }
+						if = { limit = { tag = ARM } set_variable = { KRB_selected = 88 } 88 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+						else = { set_variable = { KRB_selected = 80 } 80 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+					}
+					else = { KRB_refresh_display = yes }
+				}
+			}
+		}
+	}
+
+	KRB_population_window = {
+		context_type = player_context
+		window_name = "KRB_population_window"
+		visible = { KRB_available = yes has_country_flag = KRB_window_open }
+		properties = {
+			stripe_44 = { frame = KRB_band_44 }
+			stripe_47 = { frame = KRB_band_47 }
+			stripe_53 = { frame = KRB_band_53 }
+			stripe_55 = { frame = KRB_band_55 }
+			stripe_56 = { frame = KRB_band_56 }
+			stripe_58 = { frame = KRB_band_58 }
+			stripe_59 = { frame = KRB_band_59 }
+			stripe_62 = { frame = KRB_band_62 }
+			stripe_64 = { frame = KRB_band_64 }
+			stripe_65 = { frame = KRB_band_65 }
+			stripe_68 = { frame = KRB_band_68 }
+			stripe_70 = { frame = KRB_band_70 }
+			stripe_71 = { frame = KRB_band_71 }
+			stripe_72 = { frame = KRB_band_72 }
+			stripe_74 = { frame = KRB_band_74 }
+			stripe_75 = { frame = KRB_band_75 }
+			stripe_76 = { frame = KRB_band_76 }
+			stripe_79 = { frame = KRB_band_79 }
+			stripe_80 = { frame = KRB_band_80 }
+			stripe_81 = { frame = KRB_band_81 }
+			stripe_82 = { frame = KRB_band_82 }
+			stripe_83 = { frame = KRB_band_83 }
+			stripe_84 = { frame = KRB_band_84 }
+			stripe_88 = { frame = KRB_band_88 }
+			stripe_89 = { frame = KRB_band_89 }
+			stripe_90 = { frame = KRB_band_90 }
+			stripe_93 = { frame = KRB_band_93 }
+			stripe_95 = { frame = KRB_band_95 }
+			stripe_96 = { frame = KRB_band_96 }
+			stripe_98 = { frame = KRB_band_98 }
+			stripe_104 = { frame = KRB_band_104 }
+			stripe_129 = { frame = KRB_band_129 }
+			stripe_135 = { frame = KRB_band_135 }
+			stripe_136 = { frame = KRB_band_136 }
+			stripe_137 = { frame = KRB_band_137 }
+			stripe_138 = { frame = KRB_band_138 }
+			stripe_139 = { frame = KRB_band_139 }
+			stripe_140 = { frame = KRB_band_140 }
+			stripe_141 = { frame = KRB_band_141 }
+			stripe_142 = { frame = KRB_band_142 }
+			stripe_143 = { frame = KRB_band_143 }
+			stripe_144 = { frame = KRB_band_144 }
+			stripe_145 = { frame = KRB_band_145 }
+			stripe_146 = { frame = KRB_band_146 }
+			stripe_147 = { frame = KRB_band_147 }
+			stripe_148 = { frame = KRB_band_148 }
+			stripe_149 = { frame = KRB_band_149 }
+			stripe_150 = { frame = KRB_band_150 }
+			stripe_151 = { frame = KRB_band_151 }
+			stripe_152 = { frame = KRB_band_152 }
+			stripe_153 = { frame = KRB_band_153 }
+			stripe_154 = { frame = KRB_band_154 }
+			stripe_155 = { frame = KRB_band_155 }
+			stripe_156 = { frame = KRB_band_156 }
+			stripe_157 = { frame = KRB_band_157 }
+			stripe_158 = { frame = KRB_band_158 }
+			stripe_159 = { frame = KRB_band_159 }
+			stripe_160 = { frame = KRB_band_160 }
+			stripe_161 = { frame = KRB_band_161 }
+			stripe_162 = { frame = KRB_band_162 }
+			stripe_163 = { frame = KRB_band_163 }
+			stripe_164 = { frame = KRB_band_164 }
+			stripe_165 = { frame = KRB_band_165 }
+			stripe_166 = { frame = KRB_band_166 }
+			stripe_167 = { frame = KRB_band_167 }
+			stripe_168 = { frame = KRB_band_168 }
+			stripe_169 = { frame = KRB_band_169 }
+			stripe_170 = { frame = KRB_band_170 }
+			stripe_171 = { frame = KRB_band_171 }
+			stripe_172 = { frame = KRB_band_172 }
+			stripe_173 = { frame = KRB_band_173 }
+			stripe_174 = { frame = KRB_band_174 }
+			stripe_175 = { frame = KRB_band_175 }
+			stripe_176 = { frame = KRB_band_176 }
+			stripe_177 = { frame = KRB_band_177 }
+			stripe_178 = { frame = KRB_band_178 }
+			stripe_179 = { frame = KRB_band_179 }
+			stripe_180 = { frame = KRB_band_180 }
+			stripe_181 = { frame = KRB_band_181 }
+			stripe_182 = { frame = KRB_band_182 }
+			stripe_183 = { frame = KRB_band_183 }
+			stripe_184 = { frame = KRB_band_184 }
+			stripe_185 = { frame = KRB_band_185 }
+			stripe_186 = { frame = KRB_band_186 }
+			stripe_187 = { frame = KRB_band_187 }
+			stripe_188 = { frame = KRB_band_188 }
+			stripe_189 = { frame = KRB_band_189 }
+			stripe_190 = { frame = KRB_band_190 }
+			stripe_191 = { frame = KRB_band_191 }
+			stripe_192 = { frame = KRB_band_192 }
+			stripe_193 = { frame = KRB_band_193 }
+			stripe_194 = { frame = KRB_band_194 }
+			stripe_195 = { frame = KRB_band_195 }
+			stripe_196 = { frame = KRB_band_196 }
+			stripe_197 = { frame = KRB_band_197 }
+			stripe_198 = { frame = KRB_band_198 }
+			stripe_199 = { frame = KRB_band_199 }
+			stripe_200 = { frame = KRB_band_200 }
+			stripe_201 = { frame = KRB_band_201 }
+			stripe_202 = { frame = KRB_band_202 }
+			stripe_203 = { frame = KRB_band_203 }
+			stripe_204 = { frame = KRB_band_204 }
+			stripe_205 = { frame = KRB_band_205 }
+			stripe_206 = { frame = KRB_band_206 }
+			stripe_207 = { frame = KRB_band_207 }
+			stripe_208 = { frame = KRB_band_208 }
+			stripe_209 = { frame = KRB_band_209 }
+			stripe_210 = { frame = KRB_band_210 }
+			stripe_211 = { frame = KRB_band_211 }
+			stripe_212 = { frame = KRB_band_212 }
+			stripe_213 = { frame = KRB_band_213 }
+			stripe_214 = { frame = KRB_band_214 }
+			stripe_215 = { frame = KRB_band_215 }
+			stripe_216 = { frame = KRB_band_216 }
+			stripe_217 = { frame = KRB_band_217 }
+			stripe_218 = { frame = KRB_band_218 }
+			stripe_219 = { frame = KRB_band_219 }
+			stripe_220 = { frame = KRB_band_220 }
+			stripe_221 = { frame = KRB_band_221 }
+			stripe_222 = { frame = KRB_band_222 }
+			stripe_223 = { frame = KRB_band_223 }
+			stripe_224 = { frame = KRB_band_224 }
+			stripe_225 = { frame = KRB_band_225 }
+			stripe_229 = { frame = KRB_band_229 }
+			stripe_230 = { frame = KRB_band_230 }
+			stripe_231 = { frame = KRB_band_231 }
+			district_tab = { frame = KRB_district_tab }
+			ethnic_tab = { frame = KRB_ethnic_tab }
+			ethnic_fill_44 = { frame = KRB_map_44 }
+			ethnic_fill_47 = { frame = KRB_map_47 }
+			ethnic_fill_53 = { frame = KRB_map_53 }
+			ethnic_fill_55 = { frame = KRB_map_55 }
+			ethnic_fill_56 = { frame = KRB_map_56 }
+			ethnic_fill_58 = { frame = KRB_map_58 }
+			ethnic_fill_59 = { frame = KRB_map_59 }
+			ethnic_fill_62 = { frame = KRB_map_62 }
+			ethnic_fill_64 = { frame = KRB_map_64 }
+			ethnic_fill_65 = { frame = KRB_map_65 }
+			ethnic_fill_68 = { frame = KRB_map_68 }
+			ethnic_fill_70 = { frame = KRB_map_70 }
+			ethnic_fill_71 = { frame = KRB_map_71 }
+			ethnic_fill_72 = { frame = KRB_map_72 }
+			ethnic_fill_74 = { frame = KRB_map_74 }
+			ethnic_fill_75 = { frame = KRB_map_75 }
+			ethnic_fill_76 = { frame = KRB_map_76 }
+			ethnic_fill_79 = { frame = KRB_map_79 }
+			ethnic_fill_80 = { frame = KRB_map_80 }
+			ethnic_fill_81 = { frame = KRB_map_81 }
+			ethnic_fill_82 = { frame = KRB_map_82 }
+			ethnic_fill_83 = { frame = KRB_map_83 }
+			ethnic_fill_84 = { frame = KRB_map_84 }
+			ethnic_fill_88 = { frame = KRB_map_88 }
+			ethnic_fill_89 = { frame = KRB_map_89 }
+			ethnic_fill_90 = { frame = KRB_map_90 }
+			ethnic_fill_93 = { frame = KRB_map_93 }
+			ethnic_fill_95 = { frame = KRB_map_95 }
+			ethnic_fill_96 = { frame = KRB_map_96 }
+			ethnic_fill_98 = { frame = KRB_map_98 }
+			ethnic_fill_104 = { frame = KRB_map_104 }
+			ethnic_fill_129 = { frame = KRB_map_129 }
+			ethnic_fill_135 = { frame = KRB_map_135 }
+			ethnic_fill_136 = { frame = KRB_map_136 }
+			ethnic_fill_137 = { frame = KRB_map_137 }
+			ethnic_fill_138 = { frame = KRB_map_138 }
+			ethnic_fill_139 = { frame = KRB_map_139 }
+			ethnic_fill_140 = { frame = KRB_map_140 }
+			ethnic_fill_141 = { frame = KRB_map_141 }
+			ethnic_fill_142 = { frame = KRB_map_142 }
+			ethnic_fill_143 = { frame = KRB_map_143 }
+			ethnic_fill_144 = { frame = KRB_map_144 }
+			ethnic_fill_145 = { frame = KRB_map_145 }
+			ethnic_fill_146 = { frame = KRB_map_146 }
+			ethnic_fill_147 = { frame = KRB_map_147 }
+			ethnic_fill_148 = { frame = KRB_map_148 }
+			ethnic_fill_149 = { frame = KRB_map_149 }
+			ethnic_fill_150 = { frame = KRB_map_150 }
+			ethnic_fill_151 = { frame = KRB_map_151 }
+			ethnic_fill_152 = { frame = KRB_map_152 }
+			ethnic_fill_153 = { frame = KRB_map_153 }
+			ethnic_fill_154 = { frame = KRB_map_154 }
+			ethnic_fill_155 = { frame = KRB_map_155 }
+			ethnic_fill_156 = { frame = KRB_map_156 }
+			ethnic_fill_157 = { frame = KRB_map_157 }
+			ethnic_fill_158 = { frame = KRB_map_158 }
+			ethnic_fill_159 = { frame = KRB_map_159 }
+			ethnic_fill_160 = { frame = KRB_map_160 }
+			ethnic_fill_161 = { frame = KRB_map_161 }
+			ethnic_fill_162 = { frame = KRB_map_162 }
+			ethnic_fill_163 = { frame = KRB_map_163 }
+			ethnic_fill_164 = { frame = KRB_map_164 }
+			ethnic_fill_165 = { frame = KRB_map_165 }
+			ethnic_fill_166 = { frame = KRB_map_166 }
+			ethnic_fill_167 = { frame = KRB_map_167 }
+			ethnic_fill_168 = { frame = KRB_map_168 }
+			ethnic_fill_169 = { frame = KRB_map_169 }
+			ethnic_fill_170 = { frame = KRB_map_170 }
+			ethnic_fill_171 = { frame = KRB_map_171 }
+			ethnic_fill_172 = { frame = KRB_map_172 }
+			ethnic_fill_173 = { frame = KRB_map_173 }
+			ethnic_fill_174 = { frame = KRB_map_174 }
+			ethnic_fill_175 = { frame = KRB_map_175 }
+			ethnic_fill_176 = { frame = KRB_map_176 }
+			ethnic_fill_177 = { frame = KRB_map_177 }
+			ethnic_fill_178 = { frame = KRB_map_178 }
+			ethnic_fill_179 = { frame = KRB_map_179 }
+			ethnic_fill_180 = { frame = KRB_map_180 }
+			ethnic_fill_181 = { frame = KRB_map_181 }
+			ethnic_fill_182 = { frame = KRB_map_182 }
+			ethnic_fill_183 = { frame = KRB_map_183 }
+			ethnic_fill_184 = { frame = KRB_map_184 }
+			ethnic_fill_185 = { frame = KRB_map_185 }
+			ethnic_fill_186 = { frame = KRB_map_186 }
+			ethnic_fill_187 = { frame = KRB_map_187 }
+			ethnic_fill_188 = { frame = KRB_map_188 }
+			ethnic_fill_189 = { frame = KRB_map_189 }
+			ethnic_fill_190 = { frame = KRB_map_190 }
+			ethnic_fill_191 = { frame = KRB_map_191 }
+			ethnic_fill_192 = { frame = KRB_map_192 }
+			ethnic_fill_193 = { frame = KRB_map_193 }
+			ethnic_fill_194 = { frame = KRB_map_194 }
+			ethnic_fill_195 = { frame = KRB_map_195 }
+			ethnic_fill_196 = { frame = KRB_map_196 }
+			ethnic_fill_197 = { frame = KRB_map_197 }
+			ethnic_fill_198 = { frame = KRB_map_198 }
+			ethnic_fill_199 = { frame = KRB_map_199 }
+			ethnic_fill_200 = { frame = KRB_map_200 }
+			ethnic_fill_201 = { frame = KRB_map_201 }
+			ethnic_fill_202 = { frame = KRB_map_202 }
+			ethnic_fill_203 = { frame = KRB_map_203 }
+			ethnic_fill_204 = { frame = KRB_map_204 }
+			ethnic_fill_205 = { frame = KRB_map_205 }
+			ethnic_fill_206 = { frame = KRB_map_206 }
+			ethnic_fill_207 = { frame = KRB_map_207 }
+			ethnic_fill_208 = { frame = KRB_map_208 }
+			ethnic_fill_209 = { frame = KRB_map_209 }
+			ethnic_fill_210 = { frame = KRB_map_210 }
+			ethnic_fill_211 = { frame = KRB_map_211 }
+			ethnic_fill_212 = { frame = KRB_map_212 }
+			ethnic_fill_213 = { frame = KRB_map_213 }
+			ethnic_fill_214 = { frame = KRB_map_214 }
+			ethnic_fill_215 = { frame = KRB_map_215 }
+			ethnic_fill_216 = { frame = KRB_map_216 }
+			ethnic_fill_217 = { frame = KRB_map_217 }
+			ethnic_fill_218 = { frame = KRB_map_218 }
+			ethnic_fill_219 = { frame = KRB_map_219 }
+			ethnic_fill_220 = { frame = KRB_map_220 }
+			ethnic_fill_221 = { frame = KRB_map_221 }
+			ethnic_fill_222 = { frame = KRB_map_222 }
+			ethnic_fill_223 = { frame = KRB_map_223 }
+			ethnic_fill_224 = { frame = KRB_map_224 }
+			ethnic_fill_225 = { frame = KRB_map_225 }
+			ethnic_fill_229 = { frame = KRB_map_229 }
+			ethnic_fill_230 = { frame = KRB_map_230 }
+			ethnic_fill_231 = { frame = KRB_map_231 }
+			swatch_ARM = { x = KRB_key_x_ARM y = KRB_key_y_ARM }
+			legend_ARM = { x = KRB_key_label_ARM y = KRB_key_y_ARM }
+			swatch_AZR = { x = KRB_key_x_AZR y = KRB_key_y_AZR }
+			legend_AZR = { x = KRB_key_label_AZR y = KRB_key_y_AZR }
+			swatch_RUS = { x = KRB_key_x_RUS y = KRB_key_y_RUS }
+			legend_RUS = { x = KRB_key_label_RUS y = KRB_key_y_RUS }
+			swatch_GEO = { x = KRB_key_x_GEO y = KRB_key_y_GEO }
+			legend_GEO = { x = KRB_key_label_GEO y = KRB_key_y_GEO }
+			swatch_LEZ = { x = KRB_key_x_LEZ y = KRB_key_y_LEZ }
+			legend_LEZ = { x = KRB_key_label_LEZ y = KRB_key_y_LEZ }
+			swatch_TAL = { x = KRB_key_x_TAL y = KRB_key_y_TAL }
+			legend_TAL = { x = KRB_key_label_TAL y = KRB_key_y_TAL }
+			swatch_AVA = { x = KRB_key_x_AVA y = KRB_key_y_AVA }
+			legend_AVA = { x = KRB_key_label_AVA y = KRB_key_y_AVA }
+			swatch_YAZ = { x = KRB_key_x_YAZ y = KRB_key_y_YAZ }
+			legend_YAZ = { x = KRB_key_label_YAZ y = KRB_key_y_YAZ }
+			swatch_KUR = { x = KRB_key_x_KUR y = KRB_key_y_KUR }
+			legend_KUR = { x = KRB_key_label_KUR y = KRB_key_y_KUR }
+			swatch_JEW = { x = KRB_key_x_JEW y = KRB_key_y_JEW }
+			legend_JEW = { x = KRB_key_label_JEW y = KRB_key_y_JEW }
+			swatch_TAT = { x = KRB_key_x_TAT y = KRB_key_y_TAT }
+			legend_TAT = { x = KRB_key_label_TAT y = KRB_key_y_TAT }
+			swatch_UDI = { x = KRB_key_x_UDI y = KRB_key_y_UDI }
+			legend_UDI = { x = KRB_key_label_UDI y = KRB_key_y_UDI }
+			swatch_KHI = { x = KRB_key_x_KHI y = KRB_key_y_KHI }
+			legend_KHI = { x = KRB_key_label_KHI y = KRB_key_y_KHI }
+			swatch_TATS = { x = KRB_key_x_TATS y = KRB_key_y_TATS }
+			legend_TATS = { x = KRB_key_label_TATS y = KRB_key_y_TATS }
+			swatch_TSA = { x = KRB_key_x_TSA y = KRB_key_y_TSA }
+			legend_TSA = { x = KRB_key_label_TSA y = KRB_key_y_TSA }
+			swatch_NONE = { x = KRB_key_x_NONE y = KRB_key_y_NONE }
+			legend_NONE = { x = KRB_key_label_NONE y = KRB_key_y_NONE }
+			group_ARM = { y = KRB_row_ARM }
+			values_ARM = { y = KRB_row_ARM }
+			group_AZR = { y = KRB_row_AZR }
+			values_AZR = { y = KRB_row_AZR }
+			group_RUS = { y = KRB_row_RUS }
+			values_RUS = { y = KRB_row_RUS }
+			group_GEO = { y = KRB_row_GEO }
+			values_GEO = { y = KRB_row_GEO }
+			group_LEZ = { y = KRB_row_LEZ }
+			values_LEZ = { y = KRB_row_LEZ }
+			group_TAL = { y = KRB_row_TAL }
+			values_TAL = { y = KRB_row_TAL }
+			group_AVA = { y = KRB_row_AVA }
+			values_AVA = { y = KRB_row_AVA }
+			group_YAZ = { y = KRB_row_YAZ }
+			values_YAZ = { y = KRB_row_YAZ }
+			group_KUR = { y = KRB_row_KUR }
+			values_KUR = { y = KRB_row_KUR }
+			group_JEW = { y = KRB_row_JEW }
+			values_JEW = { y = KRB_row_JEW }
+			group_TAT = { y = KRB_row_TAT }
+			values_TAT = { y = KRB_row_TAT }
+			group_UDI = { y = KRB_row_UDI }
+			values_UDI = { y = KRB_row_UDI }
+			group_KHI = { y = KRB_row_KHI }
+			values_KHI = { y = KRB_row_KHI }
+			info_TATS = { y = KRB_row_TATS }
+			values_TATS = { y = KRB_row_TATS }
+			info_TSA = { y = KRB_row_TSA }
+			values_TSA = { y = KRB_row_TSA }
+			other_name = { y = KRB_row_OTH }
+			values_OTH = { y = KRB_row_OTH }
+			unclassified = { y = KRB_unknown_y }
+		}
+		triggers = {
+			stripe_44_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_44 > 39 } }
+			stripe_47_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_47 > 39 } }
+			stripe_53_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_53 > 39 } }
+			stripe_55_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_55 > 39 } }
+			stripe_56_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_56 > 39 } }
+			stripe_58_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_58 > 39 } }
+			stripe_59_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_59 > 39 } }
+			stripe_62_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_62 > 39 } }
+			stripe_64_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_64 > 39 } }
+			stripe_65_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_65 > 39 } }
+			stripe_68_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_68 > 39 } }
+			stripe_70_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_70 > 39 } }
+			stripe_71_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_71 > 39 } }
+			stripe_72_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_72 > 39 } }
+			stripe_74_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_74 > 39 } }
+			stripe_75_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_75 > 39 } }
+			stripe_76_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_76 > 39 } }
+			stripe_79_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_79 > 39 } }
+			stripe_80_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_80 > 39 } }
+			stripe_81_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_81 > 39 } }
+			stripe_82_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_82 > 39 } }
+			stripe_83_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_83 > 39 } }
+			stripe_84_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_84 > 39 } }
+			stripe_88_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_88 > 39 } }
+			stripe_89_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_89 > 39 } }
+			stripe_90_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_90 > 39 } }
+			stripe_93_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_93 > 39 } }
+			stripe_95_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_95 > 39 } }
+			stripe_96_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_96 > 39 } }
+			stripe_98_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_98 > 39 } }
+			stripe_104_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_104 > 39 } }
+			stripe_129_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_129 > 39 } }
+			stripe_135_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_135 > 39 } }
+			stripe_136_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_136 > 39 } }
+			stripe_137_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_137 > 39 } }
+			stripe_138_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_138 > 39 } }
+			stripe_139_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_139 > 39 } }
+			stripe_140_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_140 > 39 } }
+			stripe_141_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_141 > 39 } }
+			stripe_142_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_142 > 39 } }
+			stripe_143_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_143 > 39 } }
+			stripe_144_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_144 > 39 } }
+			stripe_145_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_145 > 39 } }
+			stripe_146_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_146 > 39 } }
+			stripe_147_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_147 > 39 } }
+			stripe_148_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_148 > 39 } }
+			stripe_149_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_149 > 39 } }
+			stripe_150_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_150 > 39 } }
+			stripe_151_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_151 > 39 } }
+			stripe_152_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_152 > 39 } }
+			stripe_153_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_153 > 39 } }
+			stripe_154_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_154 > 39 } }
+			stripe_155_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_155 > 39 } }
+			stripe_156_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_156 > 39 } }
+			stripe_157_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_157 > 39 } }
+			stripe_158_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_158 > 39 } }
+			stripe_159_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_159 > 39 } }
+			stripe_160_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_160 > 39 } }
+			stripe_161_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_161 > 39 } }
+			stripe_162_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_162 > 39 } }
+			stripe_163_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_163 > 39 } }
+			stripe_164_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_164 > 39 } }
+			stripe_165_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_165 > 39 } }
+			stripe_166_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_166 > 39 } }
+			stripe_167_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_167 > 39 } }
+			stripe_168_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_168 > 39 } }
+			stripe_169_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_169 > 39 } }
+			stripe_170_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_170 > 39 } }
+			stripe_171_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_171 > 39 } }
+			stripe_172_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_172 > 39 } }
+			stripe_173_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_173 > 39 } }
+			stripe_174_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_174 > 39 } }
+			stripe_175_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_175 > 39 } }
+			stripe_176_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_176 > 39 } }
+			stripe_177_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_177 > 39 } }
+			stripe_178_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_178 > 39 } }
+			stripe_179_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_179 > 39 } }
+			stripe_180_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_180 > 39 } }
+			stripe_181_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_181 > 39 } }
+			stripe_182_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_182 > 39 } }
+			stripe_183_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_183 > 39 } }
+			stripe_184_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_184 > 39 } }
+			stripe_185_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_185 > 39 } }
+			stripe_186_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_186 > 39 } }
+			stripe_187_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_187 > 39 } }
+			stripe_188_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_188 > 39 } }
+			stripe_189_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_189 > 39 } }
+			stripe_190_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_190 > 39 } }
+			stripe_191_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_191 > 39 } }
+			stripe_192_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_192 > 39 } }
+			stripe_193_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_193 > 39 } }
+			stripe_194_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_194 > 39 } }
+			stripe_195_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_195 > 39 } }
+			stripe_196_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_196 > 39 } }
+			stripe_197_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_197 > 39 } }
+			stripe_198_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_198 > 39 } }
+			stripe_199_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_199 > 39 } }
+			stripe_200_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_200 > 39 } }
+			stripe_201_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_201 > 39 } }
+			stripe_202_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_202 > 39 } }
+			stripe_203_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_203 > 39 } }
+			stripe_204_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_204 > 39 } }
+			stripe_205_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_205 > 39 } }
+			stripe_206_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_206 > 39 } }
+			stripe_207_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_207 > 39 } }
+			stripe_208_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_208 > 39 } }
+			stripe_209_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_209 > 39 } }
+			stripe_210_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_210 > 39 } }
+			stripe_211_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_211 > 39 } }
+			stripe_212_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_212 > 39 } }
+			stripe_213_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_213 > 39 } }
+			stripe_214_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_214 > 39 } }
+			stripe_215_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_215 > 39 } }
+			stripe_216_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_216 > 39 } }
+			stripe_217_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_217 > 39 } }
+			stripe_218_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_218 > 39 } }
+			stripe_219_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_219 > 39 } }
+			stripe_220_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_220 > 39 } }
+			stripe_221_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_221 > 39 } }
+			stripe_222_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_222 > 39 } }
+			stripe_223_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_223 > 39 } }
+			stripe_224_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_224 > 39 } }
+			stripe_225_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_225 > 39 } }
+			stripe_229_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_229 > 39 } }
+			stripe_230_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_230 > 39 } }
+			stripe_231_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_band_231 > 39 } }
+			ethnic_fill_44_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_47_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_53_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_55_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_56_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_58_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_59_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_62_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_64_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_65_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_68_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_70_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_71_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_72_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_74_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_75_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_76_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_79_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_80_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_81_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_82_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_83_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_84_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_88_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_89_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_90_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_93_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_95_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_96_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_98_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_104_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_129_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_135_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_136_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_137_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_138_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_139_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_140_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_141_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_142_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_143_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_144_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_145_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_146_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_147_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_148_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_149_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_150_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_151_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_152_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_153_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_154_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_155_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_156_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_157_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_158_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_159_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_160_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_161_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_162_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_163_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_164_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_165_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_166_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_167_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_168_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_169_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_170_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_171_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_172_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_173_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_174_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_175_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_176_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_177_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_178_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_179_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_180_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_181_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_182_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_183_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_184_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_185_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_186_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_187_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_188_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_189_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_190_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_191_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_192_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_193_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_194_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_195_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_196_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_197_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_198_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_199_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_200_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_201_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_202_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_203_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_204_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_205_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_206_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_207_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_208_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_209_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_210_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_211_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_212_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_213_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_214_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_215_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_216_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_217_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_218_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_219_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_220_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_221_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_222_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_223_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_224_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_225_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_229_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_230_visible = { has_country_flag = KRB_map_painted }
+			ethnic_fill_231_visible = { has_country_flag = KRB_map_painted }
+			selected_44_visible = { check_variable = { KRB_selected = 44 } }
+			selected_47_visible = { check_variable = { KRB_selected = 47 } }
+			selected_53_visible = { check_variable = { KRB_selected = 53 } }
+			selected_55_visible = { check_variable = { KRB_selected = 55 } }
+			selected_56_visible = { check_variable = { KRB_selected = 56 } }
+			selected_58_visible = { check_variable = { KRB_selected = 58 } }
+			selected_59_visible = { check_variable = { KRB_selected = 59 } }
+			selected_62_visible = { check_variable = { KRB_selected = 62 } }
+			selected_64_visible = { check_variable = { KRB_selected = 64 } }
+			selected_65_visible = { check_variable = { KRB_selected = 65 } }
+			selected_68_visible = { check_variable = { KRB_selected = 68 } }
+			selected_70_visible = { check_variable = { KRB_selected = 70 } }
+			selected_71_visible = { check_variable = { KRB_selected = 71 } }
+			selected_72_visible = { check_variable = { KRB_selected = 72 } }
+			selected_74_visible = { check_variable = { KRB_selected = 74 } }
+			selected_75_visible = { check_variable = { KRB_selected = 75 } }
+			selected_76_visible = { check_variable = { KRB_selected = 76 } }
+			selected_79_visible = { check_variable = { KRB_selected = 79 } }
+			selected_80_visible = { check_variable = { KRB_selected = 80 } }
+			selected_81_visible = { check_variable = { KRB_selected = 81 } }
+			selected_82_visible = { check_variable = { KRB_selected = 82 } }
+			selected_83_visible = { check_variable = { KRB_selected = 83 } }
+			selected_84_visible = { check_variable = { KRB_selected = 84 } }
+			selected_88_visible = { check_variable = { KRB_selected = 88 } }
+			selected_89_visible = { check_variable = { KRB_selected = 89 } }
+			selected_90_visible = { check_variable = { KRB_selected = 90 } }
+			selected_93_visible = { check_variable = { KRB_selected = 93 } }
+			selected_95_visible = { check_variable = { KRB_selected = 95 } }
+			selected_96_visible = { check_variable = { KRB_selected = 96 } }
+			selected_98_visible = { check_variable = { KRB_selected = 98 } }
+			selected_104_visible = { check_variable = { KRB_selected = 104 } }
+			selected_129_visible = { check_variable = { KRB_selected = 129 } }
+			selected_135_visible = { check_variable = { KRB_selected = 135 } }
+			selected_136_visible = { check_variable = { KRB_selected = 136 } }
+			selected_137_visible = { check_variable = { KRB_selected = 137 } }
+			selected_138_visible = { check_variable = { KRB_selected = 138 } }
+			selected_139_visible = { check_variable = { KRB_selected = 139 } }
+			selected_140_visible = { check_variable = { KRB_selected = 140 } }
+			selected_141_visible = { check_variable = { KRB_selected = 141 } }
+			selected_142_visible = { check_variable = { KRB_selected = 142 } }
+			selected_143_visible = { check_variable = { KRB_selected = 143 } }
+			selected_144_visible = { check_variable = { KRB_selected = 144 } }
+			selected_145_visible = { check_variable = { KRB_selected = 145 } }
+			selected_146_visible = { check_variable = { KRB_selected = 146 } }
+			selected_147_visible = { check_variable = { KRB_selected = 147 } }
+			selected_148_visible = { check_variable = { KRB_selected = 148 } }
+			selected_149_visible = { check_variable = { KRB_selected = 149 } }
+			selected_150_visible = { check_variable = { KRB_selected = 150 } }
+			selected_151_visible = { check_variable = { KRB_selected = 151 } }
+			selected_152_visible = { check_variable = { KRB_selected = 152 } }
+			selected_153_visible = { check_variable = { KRB_selected = 153 } }
+			selected_154_visible = { check_variable = { KRB_selected = 154 } }
+			selected_155_visible = { check_variable = { KRB_selected = 155 } }
+			selected_156_visible = { check_variable = { KRB_selected = 156 } }
+			selected_157_visible = { check_variable = { KRB_selected = 157 } }
+			selected_158_visible = { check_variable = { KRB_selected = 158 } }
+			selected_159_visible = { check_variable = { KRB_selected = 159 } }
+			selected_160_visible = { check_variable = { KRB_selected = 160 } }
+			selected_161_visible = { check_variable = { KRB_selected = 161 } }
+			selected_162_visible = { check_variable = { KRB_selected = 162 } }
+			selected_163_visible = { check_variable = { KRB_selected = 163 } }
+			selected_164_visible = { check_variable = { KRB_selected = 164 } }
+			selected_165_visible = { check_variable = { KRB_selected = 165 } }
+			selected_166_visible = { check_variable = { KRB_selected = 166 } }
+			selected_167_visible = { check_variable = { KRB_selected = 167 } }
+			selected_168_visible = { check_variable = { KRB_selected = 168 } }
+			selected_169_visible = { check_variable = { KRB_selected = 169 } }
+			selected_170_visible = { check_variable = { KRB_selected = 170 } }
+			selected_171_visible = { check_variable = { KRB_selected = 171 } }
+			selected_172_visible = { check_variable = { KRB_selected = 172 } }
+			selected_173_visible = { check_variable = { KRB_selected = 173 } }
+			selected_174_visible = { check_variable = { KRB_selected = 174 } }
+			selected_175_visible = { check_variable = { KRB_selected = 175 } }
+			selected_176_visible = { check_variable = { KRB_selected = 176 } }
+			selected_177_visible = { check_variable = { KRB_selected = 177 } }
+			selected_178_visible = { check_variable = { KRB_selected = 178 } }
+			selected_179_visible = { check_variable = { KRB_selected = 179 } }
+			selected_180_visible = { check_variable = { KRB_selected = 180 } }
+			selected_181_visible = { check_variable = { KRB_selected = 181 } }
+			selected_182_visible = { check_variable = { KRB_selected = 182 } }
+			selected_183_visible = { check_variable = { KRB_selected = 183 } }
+			selected_184_visible = { check_variable = { KRB_selected = 184 } }
+			selected_185_visible = { check_variable = { KRB_selected = 185 } }
+			selected_186_visible = { check_variable = { KRB_selected = 186 } }
+			selected_187_visible = { check_variable = { KRB_selected = 187 } }
+			selected_188_visible = { check_variable = { KRB_selected = 188 } }
+			selected_189_visible = { check_variable = { KRB_selected = 189 } }
+			selected_190_visible = { check_variable = { KRB_selected = 190 } }
+			selected_191_visible = { check_variable = { KRB_selected = 191 } }
+			selected_192_visible = { check_variable = { KRB_selected = 192 } }
+			selected_193_visible = { check_variable = { KRB_selected = 193 } }
+			selected_194_visible = { check_variable = { KRB_selected = 194 } }
+			selected_195_visible = { check_variable = { KRB_selected = 195 } }
+			selected_196_visible = { check_variable = { KRB_selected = 196 } }
+			selected_197_visible = { check_variable = { KRB_selected = 197 } }
+			selected_198_visible = { check_variable = { KRB_selected = 198 } }
+			selected_199_visible = { check_variable = { KRB_selected = 199 } }
+			selected_200_visible = { check_variable = { KRB_selected = 200 } }
+			selected_201_visible = { check_variable = { KRB_selected = 201 } }
+			selected_202_visible = { check_variable = { KRB_selected = 202 } }
+			selected_203_visible = { check_variable = { KRB_selected = 203 } }
+			selected_204_visible = { check_variable = { KRB_selected = 204 } }
+			selected_205_visible = { check_variable = { KRB_selected = 205 } }
+			selected_206_visible = { check_variable = { KRB_selected = 206 } }
+			selected_207_visible = { check_variable = { KRB_selected = 207 } }
+			selected_208_visible = { check_variable = { KRB_selected = 208 } }
+			selected_209_visible = { check_variable = { KRB_selected = 209 } }
+			selected_210_visible = { check_variable = { KRB_selected = 210 } }
+			selected_211_visible = { check_variable = { KRB_selected = 211 } }
+			selected_212_visible = { check_variable = { KRB_selected = 212 } }
+			selected_213_visible = { check_variable = { KRB_selected = 213 } }
+			selected_214_visible = { check_variable = { KRB_selected = 214 } }
+			selected_215_visible = { check_variable = { KRB_selected = 215 } }
+			selected_216_visible = { check_variable = { KRB_selected = 216 } }
+			selected_217_visible = { check_variable = { KRB_selected = 217 } }
+			selected_218_visible = { check_variable = { KRB_selected = 218 } }
+			selected_219_visible = { check_variable = { KRB_selected = 219 } }
+			selected_220_visible = { check_variable = { KRB_selected = 220 } }
+			selected_221_visible = { check_variable = { KRB_selected = 221 } }
+			selected_222_visible = { check_variable = { KRB_selected = 222 } }
+			selected_223_visible = { check_variable = { KRB_selected = 223 } }
+			selected_224_visible = { check_variable = { KRB_selected = 224 } }
+			selected_225_visible = { check_variable = { KRB_selected = 225 } }
+			selected_229_visible = { check_variable = { KRB_selected = 229 } }
+			selected_230_visible = { check_variable = { KRB_selected = 230 } }
+			selected_231_visible = { check_variable = { KRB_selected = 231 } }
+			swatch_ARM_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_ARM > 0 } }
+			legend_ARM_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_ARM > 0 } }
+			swatch_AZR_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_AZR > 0 } }
+			legend_AZR_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_AZR > 0 } }
+			swatch_RUS_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_RUS > 0 } }
+			legend_RUS_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_RUS > 0 } }
+			swatch_GEO_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_GEO > 0 } }
+			legend_GEO_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_GEO > 0 } }
+			swatch_LEZ_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_LEZ > 0 } }
+			legend_LEZ_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_LEZ > 0 } }
+			swatch_TAL_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TAL > 0 } }
+			legend_TAL_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TAL > 0 } }
+			swatch_AVA_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_AVA > 0 } }
+			legend_AVA_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_AVA > 0 } }
+			swatch_YAZ_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_YAZ > 0 } }
+			legend_YAZ_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_YAZ > 0 } }
+			swatch_KUR_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_KUR > 0 } }
+			legend_KUR_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_KUR > 0 } }
+			swatch_JEW_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_JEW > 0 } }
+			legend_JEW_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_JEW > 0 } }
+			swatch_TAT_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TAT > 0 } }
+			legend_TAT_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TAT > 0 } }
+			swatch_UDI_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_UDI > 0 } }
+			legend_UDI_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_UDI > 0 } }
+			swatch_KHI_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_KHI > 0 } }
+			legend_KHI_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_KHI > 0 } }
+			swatch_TATS_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TATS > 0 } }
+			legend_TATS_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TATS > 0 } }
+			swatch_TSA_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TSA > 0 } }
+			legend_TSA_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_TSA > 0 } }
+			swatch_NONE_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_NONE > 0 } }
+			legend_NONE_visible = { has_country_flag = KRB_ethnic_view check_variable = { KRB_key_x_NONE > 0 } }
+			group_ARM_visible = { check_variable = { KRB_row_ARM > 0 } }
+			values_ARM_visible = { check_variable = { KRB_row_ARM > 0 } }
+			group_AZR_visible = { check_variable = { KRB_row_AZR > 0 } }
+			values_AZR_visible = { check_variable = { KRB_row_AZR > 0 } }
+			group_RUS_visible = { check_variable = { KRB_row_RUS > 0 } }
+			values_RUS_visible = { check_variable = { KRB_row_RUS > 0 } }
+			group_GEO_visible = { check_variable = { KRB_row_GEO > 0 } }
+			values_GEO_visible = { check_variable = { KRB_row_GEO > 0 } }
+			group_LEZ_visible = { check_variable = { KRB_row_LEZ > 0 } }
+			values_LEZ_visible = { check_variable = { KRB_row_LEZ > 0 } }
+			group_TAL_visible = { check_variable = { KRB_row_TAL > 0 } }
+			values_TAL_visible = { check_variable = { KRB_row_TAL > 0 } }
+			group_AVA_visible = { check_variable = { KRB_row_AVA > 0 } }
+			values_AVA_visible = { check_variable = { KRB_row_AVA > 0 } }
+			group_YAZ_visible = { check_variable = { KRB_row_YAZ > 0 } }
+			values_YAZ_visible = { check_variable = { KRB_row_YAZ > 0 } }
+			group_KUR_visible = { check_variable = { KRB_row_KUR > 0 } }
+			values_KUR_visible = { check_variable = { KRB_row_KUR > 0 } }
+			group_JEW_visible = { check_variable = { KRB_row_JEW > 0 } }
+			values_JEW_visible = { check_variable = { KRB_row_JEW > 0 } }
+			group_TAT_visible = { check_variable = { KRB_row_TAT > 0 } }
+			values_TAT_visible = { check_variable = { KRB_row_TAT > 0 } }
+			group_UDI_visible = { check_variable = { KRB_row_UDI > 0 } }
+			values_UDI_visible = { check_variable = { KRB_row_UDI > 0 } }
+			group_KHI_visible = { check_variable = { KRB_row_KHI > 0 } }
+			values_KHI_visible = { check_variable = { KRB_row_KHI > 0 } }
+			info_TATS_visible = { check_variable = { KRB_row_TATS > 0 } }
+			values_TATS_visible = { check_variable = { KRB_row_TATS > 0 } }
+			info_TSA_visible = { check_variable = { KRB_row_TSA > 0 } }
+			values_TSA_visible = { check_variable = { KRB_row_TSA > 0 } }
+			other_name_visible = { check_variable = { KRB_row_OTH > 0 } }
+			values_OTH_visible = { check_variable = { KRB_row_OTH > 0 } }
+			unclassified_visible = { check_variable = { KRB_ui_unknown > 0 } }
+			tab_heading_visible = { OR = { check_variable = { KRB_ui_residents > 0 } check_variable = { KRB_ui_displaced > 0 } } }
+			action_context_visible = { OR = { check_variable = { KRB_ui_residents > 0 } check_variable = { KRB_ui_displaced > 0 } } }
+			extra_cores_visible = { var:KRB_state = { OR = { is_core_of = AVR is_core_of = BFR is_core_of = IGL is_core_of = LZG is_core_of = NID is_core_of = QSL is_core_of = RDK is_core_of = TLY is_core_of = TSQ is_core_of = XNL has_state_flag = KRB_lost_AVR has_state_flag = KRB_lost_IGL has_state_flag = KRB_lost_LZG has_state_flag = KRB_lost_NID has_state_flag = KRB_lost_QSL has_state_flag = KRB_lost_TLY has_state_flag = KRB_lost_XNL } } }
+			group_ARM_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_ARM > 0 } check_variable = { KRB_dis_ARM > 0 } } } }
+			group_AZR_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_AZR > 0 } check_variable = { KRB_dis_AZR > 0 } } } }
+			group_RUS_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_RUS > 0 } check_variable = { KRB_dis_RUS > 0 } } } }
+			group_GEO_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_GEO > 0 } check_variable = { KRB_dis_GEO > 0 } } } }
+			group_LEZ_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_LEZ > 0 } check_variable = { KRB_dis_LEZ > 0 } } } }
+			group_TAL_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_TAL > 0 } check_variable = { KRB_dis_TAL > 0 } } } }
+			group_AVA_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_AVA > 0 } check_variable = { KRB_dis_AVA > 0 } } } }
+			group_YAZ_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_YAZ > 0 } check_variable = { KRB_dis_YAZ > 0 } } } }
+			group_KUR_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_KUR > 0 } check_variable = { KRB_dis_KUR > 0 } } } }
+			group_JEW_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_JEW > 0 } check_variable = { KRB_dis_JEW > 0 } } } }
+			group_TAT_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_TAT > 0 } check_variable = { KRB_dis_TAT > 0 } } } }
+			group_UDI_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_UDI > 0 } check_variable = { KRB_dis_UDI > 0 } } } }
+			group_KHI_click_enabled = { var:KRB_state = { OR = { check_variable = { KRB_res_KHI > 0 } check_variable = { KRB_dis_KHI > 0 } } } }
+			evacuate_click_enabled = { KRB_can_evacuate = yes }
+			protect_click_enabled = { KRB_can_protect = yes }
+			displace_click_enabled = { KRB_can_displace = yes }
+			return_click_enabled = { KRB_can_return = yes }
+			kill_click_enabled = { KRB_can_kill = yes }
+			kill_visible = { OR = { has_global_flag = KRB_khojaly_reported KRB_debug_access = yes } }
+		}
+		effects = {
+			close_register_click = { clr_country_flag = KRB_window_open }
+			district_tab_click = { clr_country_flag = KRB_ethnic_view clr_country_flag = KRB_layer_ready KRB_refresh_display = yes }
+			ethnic_tab_click = { set_country_flag = KRB_ethnic_view clr_country_flag = KRB_layer_ready KRB_refresh_display = yes }
+			shape_44_click = { set_variable = { KRB_selected = 44 } 44 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_47_click = { set_variable = { KRB_selected = 47 } 47 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_53_click = { set_variable = { KRB_selected = 53 } 53 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_55_click = { set_variable = { KRB_selected = 55 } 55 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_56_click = { set_variable = { KRB_selected = 56 } 56 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_58_click = { set_variable = { KRB_selected = 58 } 58 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_59_click = { set_variable = { KRB_selected = 59 } 59 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_62_click = { set_variable = { KRB_selected = 62 } 62 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_64_click = { set_variable = { KRB_selected = 64 } 64 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_65_click = { set_variable = { KRB_selected = 65 } 65 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_68_click = { set_variable = { KRB_selected = 68 } 68 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_70_click = { set_variable = { KRB_selected = 70 } 70 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_71_click = { set_variable = { KRB_selected = 71 } 71 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_72_click = { set_variable = { KRB_selected = 72 } 72 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_74_click = { set_variable = { KRB_selected = 74 } 74 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_75_click = { set_variable = { KRB_selected = 75 } 75 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_76_click = { set_variable = { KRB_selected = 76 } 76 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_79_click = { set_variable = { KRB_selected = 79 } 79 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_80_click = { set_variable = { KRB_selected = 80 } 80 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_81_click = { set_variable = { KRB_selected = 81 } 81 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_82_click = { set_variable = { KRB_selected = 82 } 82 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_83_click = { set_variable = { KRB_selected = 83 } 83 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_84_click = { set_variable = { KRB_selected = 84 } 84 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_88_click = { set_variable = { KRB_selected = 88 } 88 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_89_click = { set_variable = { KRB_selected = 89 } 89 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_90_click = { set_variable = { KRB_selected = 90 } 90 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_93_click = { set_variable = { KRB_selected = 93 } 93 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_95_click = { set_variable = { KRB_selected = 95 } 95 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_96_click = { set_variable = { KRB_selected = 96 } 96 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_98_click = { set_variable = { KRB_selected = 98 } 98 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_104_click = { set_variable = { KRB_selected = 104 } 104 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_129_click = { set_variable = { KRB_selected = 129 } 129 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_135_click = { set_variable = { KRB_selected = 135 } 135 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_136_click = { set_variable = { KRB_selected = 136 } 136 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_137_click = { set_variable = { KRB_selected = 137 } 137 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_138_click = { set_variable = { KRB_selected = 138 } 138 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_139_click = { set_variable = { KRB_selected = 139 } 139 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_140_click = { set_variable = { KRB_selected = 140 } 140 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_141_click = { set_variable = { KRB_selected = 141 } 141 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_142_click = { set_variable = { KRB_selected = 142 } 142 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_143_click = { set_variable = { KRB_selected = 143 } 143 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_144_click = { set_variable = { KRB_selected = 144 } 144 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_145_click = { set_variable = { KRB_selected = 145 } 145 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_146_click = { set_variable = { KRB_selected = 146 } 146 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_147_click = { set_variable = { KRB_selected = 147 } 147 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_148_click = { set_variable = { KRB_selected = 148 } 148 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_149_click = { set_variable = { KRB_selected = 149 } 149 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_150_click = { set_variable = { KRB_selected = 150 } 150 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_151_click = { set_variable = { KRB_selected = 151 } 151 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_152_click = { set_variable = { KRB_selected = 152 } 152 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_153_click = { set_variable = { KRB_selected = 153 } 153 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_154_click = { set_variable = { KRB_selected = 154 } 154 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_155_click = { set_variable = { KRB_selected = 155 } 155 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_156_click = { set_variable = { KRB_selected = 156 } 156 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_157_click = { set_variable = { KRB_selected = 157 } 157 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_158_click = { set_variable = { KRB_selected = 158 } 158 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_159_click = { set_variable = { KRB_selected = 159 } 159 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_160_click = { set_variable = { KRB_selected = 160 } 160 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_161_click = { set_variable = { KRB_selected = 161 } 161 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_162_click = { set_variable = { KRB_selected = 162 } 162 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_163_click = { set_variable = { KRB_selected = 163 } 163 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_164_click = { set_variable = { KRB_selected = 164 } 164 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_165_click = { set_variable = { KRB_selected = 165 } 165 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_166_click = { set_variable = { KRB_selected = 166 } 166 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_167_click = { set_variable = { KRB_selected = 167 } 167 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_168_click = { set_variable = { KRB_selected = 168 } 168 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_169_click = { set_variable = { KRB_selected = 169 } 169 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_170_click = { set_variable = { KRB_selected = 170 } 170 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_171_click = { set_variable = { KRB_selected = 171 } 171 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_172_click = { set_variable = { KRB_selected = 172 } 172 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_173_click = { set_variable = { KRB_selected = 173 } 173 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_174_click = { set_variable = { KRB_selected = 174 } 174 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_175_click = { set_variable = { KRB_selected = 175 } 175 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_176_click = { set_variable = { KRB_selected = 176 } 176 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_177_click = { set_variable = { KRB_selected = 177 } 177 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_178_click = { set_variable = { KRB_selected = 178 } 178 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_179_click = { set_variable = { KRB_selected = 179 } 179 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_180_click = { set_variable = { KRB_selected = 180 } 180 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_181_click = { set_variable = { KRB_selected = 181 } 181 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_182_click = { set_variable = { KRB_selected = 182 } 182 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_183_click = { set_variable = { KRB_selected = 183 } 183 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_184_click = { set_variable = { KRB_selected = 184 } 184 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_185_click = { set_variable = { KRB_selected = 185 } 185 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_186_click = { set_variable = { KRB_selected = 186 } 186 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_187_click = { set_variable = { KRB_selected = 187 } 187 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_188_click = { set_variable = { KRB_selected = 188 } 188 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_189_click = { set_variable = { KRB_selected = 189 } 189 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_190_click = { set_variable = { KRB_selected = 190 } 190 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_191_click = { set_variable = { KRB_selected = 191 } 191 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_192_click = { set_variable = { KRB_selected = 192 } 192 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_193_click = { set_variable = { KRB_selected = 193 } 193 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_194_click = { set_variable = { KRB_selected = 194 } 194 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_195_click = { set_variable = { KRB_selected = 195 } 195 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_196_click = { set_variable = { KRB_selected = 196 } 196 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_197_click = { set_variable = { KRB_selected = 197 } 197 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_198_click = { set_variable = { KRB_selected = 198 } 198 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_199_click = { set_variable = { KRB_selected = 199 } 199 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_200_click = { set_variable = { KRB_selected = 200 } 200 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_201_click = { set_variable = { KRB_selected = 201 } 201 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_202_click = { set_variable = { KRB_selected = 202 } 202 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_203_click = { set_variable = { KRB_selected = 203 } 203 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_204_click = { set_variable = { KRB_selected = 204 } 204 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_205_click = { set_variable = { KRB_selected = 205 } 205 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_206_click = { set_variable = { KRB_selected = 206 } 206 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_207_click = { set_variable = { KRB_selected = 207 } 207 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_208_click = { set_variable = { KRB_selected = 208 } 208 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_209_click = { set_variable = { KRB_selected = 209 } 209 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_210_click = { set_variable = { KRB_selected = 210 } 210 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_211_click = { set_variable = { KRB_selected = 211 } 211 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_212_click = { set_variable = { KRB_selected = 212 } 212 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_213_click = { set_variable = { KRB_selected = 213 } 213 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_214_click = { set_variable = { KRB_selected = 214 } 214 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_215_click = { set_variable = { KRB_selected = 215 } 215 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_216_click = { set_variable = { KRB_selected = 216 } 216 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_217_click = { set_variable = { KRB_selected = 217 } 217 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_218_click = { set_variable = { KRB_selected = 218 } 218 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_219_click = { set_variable = { KRB_selected = 219 } 219 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_220_click = { set_variable = { KRB_selected = 220 } 220 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_221_click = { set_variable = { KRB_selected = 221 } 221 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_222_click = { set_variable = { KRB_selected = 222 } 222 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_223_click = { set_variable = { KRB_selected = 223 } 223 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_224_click = { set_variable = { KRB_selected = 224 } 224 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_225_click = { set_variable = { KRB_selected = 225 } 225 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_229_click = { set_variable = { KRB_selected = 229 } 229 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_230_click = { set_variable = { KRB_selected = 230 } 230 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			shape_231_click = { set_variable = { KRB_selected = 231 } 231 = { set_variable = { PREV.KRB_state = THIS } } KRB_select_state = yes }
+			group_ARM_click = { set_variable = { KRB_selected_group = 1 } }
+			group_AZR_click = { set_variable = { KRB_selected_group = 2 } }
+			group_RUS_click = { set_variable = { KRB_selected_group = 3 } }
+			group_GEO_click = { set_variable = { KRB_selected_group = 4 } }
+			group_LEZ_click = { set_variable = { KRB_selected_group = 5 } }
+			group_TAL_click = { set_variable = { KRB_selected_group = 6 } }
+			group_AVA_click = { set_variable = { KRB_selected_group = 7 } }
+			group_YAZ_click = { set_variable = { KRB_selected_group = 8 } }
+			group_KUR_click = { set_variable = { KRB_selected_group = 9 } }
+			group_JEW_click = { set_variable = { KRB_selected_group = 10 } }
+			group_TAT_click = { set_variable = { KRB_selected_group = 11 } }
+			group_UDI_click = { set_variable = { KRB_selected_group = 12 } }
+			group_KHI_click = { set_variable = { KRB_selected_group = 13 } }
+			evacuate_click = {
+				if = {
+					limit = { KRB_can_evacuate = yes }
+					add_political_power = -15
+					var:KRB_state = {
+						set_temp_variable = { KRB_group_index = PREV.KRB_selected_group }
+						set_temp_variable = { KRB_action = 1 }
+						set_temp_variable = { KRB_fraction = 0.20 }
+						KRB_apply_change = yes
+						set_state_flag = { flag = KRB_action_cooldown value = 1 days = 30 }
+					}
+					KRB_refresh_display = yes
+				}
+			}
+			protect_click = {
+				if = {
+					limit = { KRB_can_protect = yes }
+					add_political_power = -20
+					var:KRB_state = {
+						set_state_flag = { flag = KRB_protected value = 1 days = 45 }
+					}
+					KRB_refresh_display = yes
+				}
+			}
+			displace_click = {
+				if = {
+					limit = { KRB_can_displace = yes }
+					add_political_power = -25
+					var:KRB_state = {
+						set_temp_variable = { KRB_group_index = PREV.KRB_selected_group }
+						set_temp_variable = { KRB_action = 1 }
+						set_temp_variable = { KRB_fraction = 0.30 }
+						KRB_apply_change = yes
+						set_state_flag = { flag = KRB_action_cooldown value = 1 days = 30 }
+					}
+					add_stability = -0.01
+					KRB_refresh_display = yes
+				}
+			}
+			return_click = {
+				KRB_sync_open_states = yes
+				if = {
+					limit = { KRB_can_return = yes }
+					add_political_power = -15
+					var:KRB_state = {
+						set_temp_variable = { KRB_group_index = PREV.KRB_selected_group }
+						set_temp_variable = { KRB_action = 2 }
+						set_temp_variable = { KRB_fraction = 0.25 }
+						KRB_apply_change = yes
+						set_state_flag = { flag = KRB_action_cooldown value = 1 days = 30 }
+					}
+					KRB_refresh_display = yes
+				}
+			}
+			kill_click = {
+				if = {
+					limit = { KRB_can_kill = yes }
+					add_political_power = -40
+					var:KRB_state = {
+						set_temp_variable = { KRB_group_index = PREV.KRB_selected_group }
+						set_temp_variable = { KRB_action = 3 }
+						set_temp_variable = { KRB_fraction = 0.10 }
+						KRB_apply_change = yes
+						set_state_flag = { flag = KRB_action_cooldown value = 1 days = 30 }
+					}
+					add_stability = -0.08
+					KRB_refresh_display = yes
+				}
+			}
+		}
+	}
+}

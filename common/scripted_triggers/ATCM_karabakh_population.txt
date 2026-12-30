@@ -1,0 +1,105 @@
+KRB_debug_access = {
+	is_debug = yes
+	is_ai = no
+	has_country_flag = KRB_debug_unlocked
+}
+
+KRB_available = {
+	OR = { tag = ARM tag = AZR }
+	OR = { has_country_flag = KRB_register_access KRB_debug_access = yes }
+}
+
+KRB_controlled = {
+	KRB_available = yes
+	check_variable = { KRB_selected > 0 }
+	var:KRB_state = { has_state_flag = KRB_registered is_fully_controlled_by = ROOT }
+}
+
+KRB_action_cooldown_clear = {
+	var:KRB_state = { NOT = { has_state_flag = KRB_action_cooldown } }
+}
+
+KRB_unprotected = {
+	var:KRB_state = { NOT = { has_state_flag = KRB_protected } }
+}
+
+KRB_resident_group = {
+	OR = {
+		AND = { check_variable = { KRB_selected_group = 1 } var:KRB_state = { check_variable = { KRB_res_ARM > KRB_guest_ARM } } }
+		AND = { check_variable = { KRB_selected_group = 2 } var:KRB_state = { check_variable = { KRB_res_AZR > KRB_guest_AZR } } }
+		AND = { check_variable = { KRB_selected_group = 3 } var:KRB_state = { check_variable = { KRB_res_RUS > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 4 } var:KRB_state = { check_variable = { KRB_res_GEO > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 5 } var:KRB_state = { check_variable = { KRB_res_LEZ > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 6 } var:KRB_state = { check_variable = { KRB_res_TAL > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 7 } var:KRB_state = { check_variable = { KRB_res_AVA > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 8 } var:KRB_state = { check_variable = { KRB_res_YAZ > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 9 } var:KRB_state = { check_variable = { KRB_res_KUR > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 10 } var:KRB_state = { check_variable = { KRB_res_JEW > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 11 } var:KRB_state = { check_variable = { KRB_res_TAT > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 12 } var:KRB_state = { check_variable = { KRB_res_UDI > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 13 } var:KRB_state = { check_variable = { KRB_res_KHI > 0 } } }
+	}
+}
+
+KRB_displaced_group = {
+	OR = {
+		AND = { check_variable = { KRB_selected_group = 1 } var:KRB_state = { check_variable = { KRB_dis_ARM > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 2 } var:KRB_state = { check_variable = { KRB_dis_AZR > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 3 } var:KRB_state = { check_variable = { KRB_dis_RUS > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 4 } var:KRB_state = { check_variable = { KRB_dis_GEO > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 5 } var:KRB_state = { check_variable = { KRB_dis_LEZ > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 6 } var:KRB_state = { check_variable = { KRB_dis_TAL > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 7 } var:KRB_state = { check_variable = { KRB_dis_AVA > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 8 } var:KRB_state = { check_variable = { KRB_dis_YAZ > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 9 } var:KRB_state = { check_variable = { KRB_dis_KUR > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 10 } var:KRB_state = { check_variable = { KRB_dis_JEW > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 11 } var:KRB_state = { check_variable = { KRB_dis_TAT > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 12 } var:KRB_state = { check_variable = { KRB_dis_UDI > 0 } } }
+		AND = { check_variable = { KRB_selected_group = 13 } var:KRB_state = { check_variable = { KRB_dis_KHI > 0 } } }
+	}
+}
+
+KRB_can_evacuate = {
+	KRB_controlled = yes
+	NOT = { has_political_power < 15 }
+	KRB_action_cooldown_clear = yes
+	KRB_resident_group = yes
+}
+
+KRB_can_protect = {
+	KRB_controlled = yes
+	NOT = { has_political_power < 20 }
+	KRB_unprotected = yes
+	var:KRB_state = { check_variable = { KRB_residents > 0 } }
+}
+
+KRB_can_displace = {
+	KRB_controlled = yes
+	NOT = { has_political_power < 25 }
+	KRB_action_cooldown_clear = yes
+	KRB_resident_group = yes
+	KRB_unprotected = yes
+}
+
+KRB_can_return = {
+	KRB_controlled = yes
+	var:KRB_state = { state_population < 2147483 }
+	NOT = { has_political_power < 15 }
+	KRB_action_cooldown_clear = yes
+	KRB_displaced_group = yes
+}
+
+KRB_can_kill = {
+	KRB_controlled = yes
+	NOT = { has_political_power < 40 }
+	KRB_action_cooldown_clear = yes
+	KRB_resident_group = yes
+	KRB_unprotected = yes
+	OR = {
+		KRB_debug_access = yes
+		AND = {
+			has_global_flag = KRB_khojaly_reported
+			OR = { has_war_with = ARM has_war_with = AZR has_war_with = ARS }
+		}
+	}
+}

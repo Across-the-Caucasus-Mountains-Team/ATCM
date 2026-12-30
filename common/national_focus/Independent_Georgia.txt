@@ -29,10 +29,8 @@ shared_focus = {
 			has_country_flag = SAK_focus_independence
 			has_focus_tree = Independent_Georgia_focus
 		}
-		NOR = {
-			has_country_flag = SAK_focus_conflict
-			has_country_flag = SAK_focus_post_coup
-		}
+		NOT = { has_country_flag = SAK_focus_conflict }
+		NOT = { has_country_flag = SAK_focus_post_coup }
 	}
 	icon = GFX_Goal_SAK_Rise_from_Death
 	x = 5

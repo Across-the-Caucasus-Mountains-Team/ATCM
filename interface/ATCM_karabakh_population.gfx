@@ -1,0 +1,914 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_KRB_map"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/map.dds"
+		noOfFrames = 1
+	}
+	textSpriteType = {
+		name = "GFX_KRB_group"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/group.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	textSpriteType = {
+		name = "GFX_KRB_action"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/action.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	textSpriteType = {
+		name = "GFX_KRB_map_tab"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/tabs.dds"
+		noOfFrames = 2
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_KRB_swatch"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/legend.dds"
+		noOfFrames = 16
+	}
+	# 1: hit mask. 2-16: shared colours. 17: unknown. 18: selection.
+	# 19-39: controller colours. 40+: state-clipped diagonal community bands.
+	spriteType = {
+		name = "GFX_KRB_state_44"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/44.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_47"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/47.dds"
+		noOfFrames = 75
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_53"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/53.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_55"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/55.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_56"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/56.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_58"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/58.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_59"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/59.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_62"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/62.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_64"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/64.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_65"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/65.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_68"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/68.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_70"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/70.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_71"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/71.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_72"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/72.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_74"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/74.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_75"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/75.dds"
+		noOfFrames = 93
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_76"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/76.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_79"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/79.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_80"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/80.dds"
+		noOfFrames = 93
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_81"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/81.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_82"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/82.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_83"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/83.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_84"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/84.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_88"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/88.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_89"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/89.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_90"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/90.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_93"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/93.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_95"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/95.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_96"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/96.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_98"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/98.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_104"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/104.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_129"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/129.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_135"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/135.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_136"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/136.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_137"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/137.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_138"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/138.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_139"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/139.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_140"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/140.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_141"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/141.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_142"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/142.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_143"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/143.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_144"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/144.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_145"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/145.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_146"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/146.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_147"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/147.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_148"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/148.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_149"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/149.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_150"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/150.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_151"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/151.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_152"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/152.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_153"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/153.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_154"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/154.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_155"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/155.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_156"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/156.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_157"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/157.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_158"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/158.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_159"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/159.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_160"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/160.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_161"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/161.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_162"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/162.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_163"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/163.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_164"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/164.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_165"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/165.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_166"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/166.dds"
+		noOfFrames = 84
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_167"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/167.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_168"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/168.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_169"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/169.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_170"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/170.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_171"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/171.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_172"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/172.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_173"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/173.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_174"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/174.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_175"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/175.dds"
+		noOfFrames = 84
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_176"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/176.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_177"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/177.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_178"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/178.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_179"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/179.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_180"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/180.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_181"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/181.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_182"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/182.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_183"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/183.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_184"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/184.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_185"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/185.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_186"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/186.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_187"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/187.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_188"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/188.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_189"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/189.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_190"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/190.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_191"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/191.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_192"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/192.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_193"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/193.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_194"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/194.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_195"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/195.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_196"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/196.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_197"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/197.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_198"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/198.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_199"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/199.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_200"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/200.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_201"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/201.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_202"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/202.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_203"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/203.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_204"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/204.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_205"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/205.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_206"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/206.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_207"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/207.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_208"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/208.dds"
+		noOfFrames = 111
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_209"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/209.dds"
+		noOfFrames = 111
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_210"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/210.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_211"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/211.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_212"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/212.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_213"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/213.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_214"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/214.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_215"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/215.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_216"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/216.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_217"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/217.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_218"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/218.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_219"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/219.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_220"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/220.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_221"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/221.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_222"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/222.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_223"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/223.dds"
+		noOfFrames = 57
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_224"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/224.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_225"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/225.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_229"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/229.dds"
+		noOfFrames = 93
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_230"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/230.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_KRB_state_231"
+		texturefile = "gfx/interface/scripted_guis/karabakh_population/states/231.dds"
+		noOfFrames = 66
+		effectFile = "gfx/FX/buttonstate.lua"
+		transparencecheck = yes
+	}
+}

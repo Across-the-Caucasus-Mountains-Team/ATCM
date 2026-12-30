@@ -1,120 +1,140 @@
 on_actions = {
-	on_daily = {
+	on_daily_CHE = {
 		effect = {
 			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_1 } date > 1994.11.25 }
+				limit = { NOT = { has_global_flag = che_g_1 } NOT = { date < 1994.11.26 } date < 1994.11.27 }
 				set_global_flag = che_g_1
 				every_country = { news_event = { id = che_grozny.1 } }
 			}
+			# The November opposition raid predates the federal intervention.
+			# Later reports are sent once, with no backlog in the 1996 bookmark.
 			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_24 } date > 1994.12.16 }
-				set_global_flag = che_g_24
-				every_country = { news_event = { id = che_grozny.24 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_11 } date > 1994.12.17 }
-				set_global_flag = che_g_11
-				every_country = { news_event = { id = che_grozny.11 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_25 } date > 1994.12.25 }
-				set_global_flag = che_g_25
-				every_country = { news_event = { id = che_grozny.25 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_26 } date > 1994.12.30 }
-				set_global_flag = che_g_26
-				every_country = { news_event = { id = che_grozny.26 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_3 } date > 1994.12.31 }
-				set_global_flag = che_g_3
-				every_country = { news_event = { id = che_grozny.3 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_4 } date > 1994.12.31 }
-				set_global_flag = che_g_4
-				every_country = { news_event = { id = che_grozny.4 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_5 } date > 1994.12.31 }
-				set_global_flag = che_g_5
-				every_country = { news_event = { id = che_grozny.5 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_6 } date > 1994.12.31 }
-				set_global_flag = che_g_6
-				every_country = { news_event = { id = che_grozny.6 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_2 } date > 1995.1.1 }
-				set_global_flag = che_g_2
-				every_country = { news_event = { id = che_grozny.2 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_12 } date > 1995.1.2 }
-				set_global_flag = che_g_12
-				every_country = { news_event = { id = che_grozny.12 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_13 } date > 1995.1.6 }
-				set_global_flag = che_g_13
-				every_country = { news_event = { id = che_grozny.13 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_7 } date > 1995.1.10 }
-				set_global_flag = che_g_7
-				every_country = { news_event = { id = che_grozny.7 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_14 } date > 1995.2.3 }
-				set_global_flag = che_g_14
-				every_country = { news_event = { id = che_grozny.14 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_18 } date > 1995.6.29 }
-				set_global_flag = che_g_18
-				every_country = { news_event = { id = che_grozny.18 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_19 } date > 1995.10.5 }
-				set_global_flag = che_g_19
-				every_country = { news_event = { id = che_grozny.19 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_20 } date > 1996.1.18 }
-				set_global_flag = che_g_20
-				every_country = { news_event = { id = che_grozny.20 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_21 } date > 1996.2.14 }
-				set_global_flag = che_g_21
-				every_country = { news_event = { id = che_grozny.21 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_8 } date > 1996.3.7 }
-				set_global_flag = che_g_8
-				every_country = { news_event = { id = che_grozny.8 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_22 } date > 1996.3.19 }
-				set_global_flag = che_g_22
-				every_country = { news_event = { id = che_grozny.22 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_23 } date > 1996.4.15 }
-				set_global_flag = che_g_23
-				every_country = { news_event = { id = che_grozny.23 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_9 } date > 1996.8.10 }
-				set_global_flag = che_g_9
-				every_country = { news_event = { id = che_grozny.9 } }
-			}
-			if = {
-				limit = { tag = CHE NOT = { has_global_flag = che_g_10 } date > 1996.8.9 }
-				set_global_flag = che_g_10
-				every_country = { news_event = { id = che_grozny.10 } }
+				limit = { has_global_flag = FirstChechenWar }
+				if = {
+					limit = { NOT = { has_global_flag = che_g_24 } NOT = { date < 1994.12.17 } date < 1994.12.18 }
+					set_global_flag = che_g_24
+					every_country = { news_event = { id = che_grozny.24 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_11 } NOT = { date < 1994.12.18 } date < 1994.12.19 }
+					set_global_flag = che_g_11
+					every_country = { news_event = { id = che_grozny.11 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_25 } NOT = { date < 1994.12.26 } date < 1994.12.27 }
+					set_global_flag = che_g_25
+					every_country = { news_event = { id = che_grozny.25 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_26 } NOT = { date < 1994.12.31 } date < 1995.1.1 }
+					set_global_flag = che_g_26
+					every_country = { news_event = { id = che_grozny.26 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_3 } NOT = { date < 1995.1.1 } date < 1995.1.2 }
+					set_global_flag = che_g_3
+					every_country = { news_event = { id = che_grozny.3 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_4 } NOT = { date < 1995.1.1 } date < 1995.1.2 }
+					set_global_flag = che_g_4
+					every_country = { news_event = { id = che_grozny.4 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_5 } NOT = { date < 1995.1.1 } date < 1995.1.2 }
+					set_global_flag = che_g_5
+					every_country = { news_event = { id = che_grozny.5 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_6 } NOT = { date < 1995.1.1 } date < 1995.1.2 }
+					set_global_flag = che_g_6
+					every_country = { news_event = { id = che_grozny.6 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_2 } NOT = { date < 1995.1.2 } date < 1995.1.3 }
+					set_global_flag = che_g_2
+					every_country = { news_event = { id = che_grozny.2 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_12 } NOT = { date < 1995.1.3 } date < 1995.1.4 }
+					set_global_flag = che_g_12
+					every_country = { news_event = { id = che_grozny.12 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_13 } NOT = { date < 1995.1.7 } date < 1995.1.8 }
+					set_global_flag = che_g_13
+					every_country = { news_event = { id = che_grozny.13 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_7 } NOT = { date < 1995.1.11 } date < 1995.1.12 }
+					set_global_flag = che_g_7
+					every_country = { news_event = { id = che_grozny.7 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_14 } NOT = { date < 1995.2.4 } date < 1995.2.5 }
+					set_global_flag = che_g_14
+					every_country = { news_event = { id = che_grozny.14 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_18 } NOT = { date < 1995.6.30 } date < 1995.7.1 }
+					set_global_flag = che_g_18
+					every_country = { news_event = { id = che_grozny.18 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_19 } NOT = { date < 1995.10.6 } date < 1995.10.7 }
+					set_global_flag = che_g_19
+					every_country = { news_event = { id = che_grozny.19 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_20 } NOT = { date < 1996.1.19 } date < 1996.1.20 }
+					set_global_flag = che_g_20
+					every_country = { news_event = { id = che_grozny.20 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_21 } NOT = { date < 1996.2.15 } date < 1996.2.16 }
+					set_global_flag = che_g_21
+					every_country = { news_event = { id = che_grozny.21 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_8 } NOT = { date < 1996.3.8 } date < 1996.3.9 }
+					set_global_flag = che_g_8
+					every_country = { news_event = { id = che_grozny.8 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_22 } NOT = { date < 1996.3.20 } date < 1996.3.21 }
+					set_global_flag = che_g_22
+					every_country = { news_event = { id = che_grozny.22 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_23 } NOT = { date < 1996.4.16 } date < 1996.4.17 }
+					set_global_flag = che_g_23
+					every_country = { news_event = { id = che_grozny.23 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_9 } NOT = { date < 1996.8.11 } date < 1996.8.12 }
+					set_global_flag = che_g_9
+					every_country = { news_event = { id = che_grozny.9 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_10 } NOT = { date < 1996.8.10 } date < 1996.8.11 }
+					set_global_flag = che_g_10
+					every_country = { news_event = { id = che_grozny.10 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_15 } RAS = { controls_province = 9129 } }
+					set_global_flag = che_g_15
+					every_country = { news_event = { id = che_grozny.15 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_16 } RAS = { controls_state = 21 } }
+					set_global_flag = che_g_16
+					every_country = { news_event = { id = che_grozny.16 } }
+				}
+				if = {
+					limit = { NOT = { has_global_flag = che_g_17 } RAS = { controls_province = 10724 controls_province = 2481 } }
+					set_global_flag = che_g_17
+					every_country = { news_event = { id = che_grozny.17 } }
+				}
 			}
 		}
 	}

@@ -1,4 +1,4 @@
-﻿namespace = che_grozny
+﻿add_namespace = che_grozny
 
 news_event = {
 	id = che_grozny.1
@@ -13,7 +13,7 @@ news_event = {
 			limit = { tag = CHE }
 			add_manpower = -120
 			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = 12 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = 6 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = 6 }
 			add_equipment_to_stockpile = { type = ifv_0_equipment amount = 4 }
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 350 }
 			add_equipment_to_stockpile = { type = grenade_launcher_equipment_0 amount = 45 }
@@ -22,7 +22,7 @@ news_event = {
 			limit = { tag = CHI }
 			add_manpower = -650
 			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = -35 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -10 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -10 }
 			add_equipment_to_stockpile = { type = ifv_0_equipment amount = -6 }
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -500 }
 			add_equipment_to_stockpile = { type = grenade_launcher_equipment_0 amount = -60 }
@@ -48,11 +48,11 @@ news_event = {
 			add_equipment_to_stockpile = { type = grenade_launcher_equipment_0 amount = 30 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -789
 			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = -20 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -102 }
-			add_equipment_to_stockpile = { type = portable_anti_aircraft_missile_system amount = -6 }
+			add_equipment_to_stockpile = { type = manpads_equipment_0 amount = -6 }
 		}
 	}
 }
@@ -73,7 +73,7 @@ news_event = {
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 120 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -320
 			add_equipment_to_stockpile = { type = modern_tank_equipment_4 amount = -12 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -28 }
@@ -96,10 +96,10 @@ news_event = {
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 60 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -140
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -9 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -4 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -4 }
 		}
 	}
 }
@@ -119,10 +119,10 @@ news_event = {
 			add_equipment_to_stockpile = { type = airborne_combat_vehicle_1 amount = 1 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -75
 			add_equipment_to_stockpile = { type = airborne_combat_vehicle_1 amount = -3 }
-			add_equipment_to_stockpile = { type = selfmortar_equipment_0 amount = -2 }
+			add_equipment_to_stockpile = { type = sau_equipment_0 amount = -2 }
 		}
 	}
 }
@@ -139,13 +139,13 @@ news_event = {
 		if = {
 			limit = { tag = CHE }
 			add_manpower = -10
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = 1 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = 1 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -55
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -3 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -3 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -3 }
 		}
 	}
 }
@@ -166,7 +166,7 @@ news_event = {
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = 4 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -260
 			add_equipment_to_stockpile = { type = modern_tank_equipment_4 amount = -10 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -19 }
@@ -186,13 +186,13 @@ news_event = {
 		if = {
 			limit = { tag = CHE }
 			add_manpower = -60
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = 5 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = 5 }
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 140 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -210
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -22 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -22 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -11 }
 		}
 	}
@@ -213,7 +213,7 @@ news_event = {
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = 3 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -290
 			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = -8 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -17 }
@@ -233,15 +233,15 @@ news_event = {
 		if = {
 			limit = { tag = CHE }
 			add_manpower = -50
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = 6 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = 6 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = 4 }
 		}
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -195
 			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = -9 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -14 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -11 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -11 }
 		}
 	}
 }
@@ -289,7 +289,7 @@ news_event = {
 	option = {
 		name = che_grozny.13.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -48
 		}
 		if = {
@@ -311,7 +311,7 @@ news_event = {
 		if = {
 			limit = { tag = CHE }
 			add_manpower = -40
-			add_equipment_to_stockpile = { type = portable_anti_aircraft_missile_system amount = 1 }
+			add_equipment_to_stockpile = { type = manpads_equipment_0 amount = 1 }
 		}
 	}
 }
@@ -321,24 +321,7 @@ news_event = {
 	title = che_grozny.15.t
 	desc = che_grozny.15.d
 	picture = GFX_Report_event_RAS_failed_blitz
-
-	fire_only_once = yes
-
-	trigger = {
-		tag = CHE
-		RAS = { controls_province = 9192 }
-	}
-
-	mean_time_to_happen = {
-		days = 1
-	}
-
-	immediate = {
-		every_country = {
-			limit = { NOT = { tag = CHE } }
-			news_event = { id = che_grozny.15 }
-		}
-	}
+	is_triggered_only = yes
 
 	option = {
 		name = che_grozny.15.a
@@ -359,24 +342,7 @@ news_event = {
 	title = che_grozny.16.t
 	desc = che_grozny.16.d
 	picture = GFX_Report_event_RAS_failed_blitz
-
-	fire_only_once = yes
-
-	trigger = {
-		tag = CHE
-		RAS = { controls_state = 21 }
-	}
-
-	mean_time_to_happen = {
-		days = 1
-	}
-
-	immediate = {
-		every_country = {
-			limit = { NOT = { tag = CHE } }
-			news_event = { id = che_grozny.16 }
-		}
-	}
+	is_triggered_only = yes
 
 	option = {
 		name = che_grozny.16.a
@@ -392,27 +358,7 @@ news_event = {
 	title = che_grozny.17.t
 	desc = che_grozny.17.d
 	picture = GFX_Report_event_RAS_failed_blitz
-
-	fire_only_once = yes
-
-	trigger = {
-		tag = CHE
-		RAS = {
-			controls_province = 10724
-			controls_province = 2481
-		}
-	}
-
-	mean_time_to_happen = {
-		days = 1
-	}
-
-	immediate = {
-		every_country = {
-			limit = { NOT = { tag = CHE } }
-			news_event = { id = che_grozny.17 }
-		}
-	}
+	is_triggered_only = yes
 
 	option = {
 		name = che_grozny.17.a
@@ -438,7 +384,7 @@ news_event = {
 	option = {
 		name = che_grozny.18.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_stability = 0.01
 		}
 		if = {
@@ -458,7 +404,7 @@ news_event = {
 	option = {
 		name = che_grozny.19.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_stability = -0.02
 		}
 		if = {
@@ -478,7 +424,7 @@ news_event = {
 	option = {
 		name = che_grozny.20.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_stability = -0.01
 		}
 	}
@@ -510,10 +456,10 @@ news_event = {
 	option = {
 		name = che_grozny.22.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -95
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -4 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -3 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -3 }
 		}
 		if = {
 			limit = { tag = CHE }
@@ -533,11 +479,11 @@ news_event = {
 	option = {
 		name = che_grozny.23.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_manpower = -130
 			add_equipment_to_stockpile = { type = modern_tank_equipment_3 amount = -4 }
 			add_equipment_to_stockpile = { type = ifv_1_equipment amount = -9 }
-			add_equipment_to_stockpile = { type = apc_equipment_3 amount = -5 }
+			add_equipment_to_stockpile = { type = apc_3_equipment amount = -5 }
 		}
 		if = {
 			limit = { tag = CHE }
@@ -558,7 +504,7 @@ news_event = {
 	option = {
 		name = che_grozny.24.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_stability = 0.01
 		}
 	}
@@ -574,7 +520,7 @@ news_event = {
 	option = {
 		name = che_grozny.25.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_war_support = 0.02
 		}
 	}
@@ -590,7 +536,7 @@ news_event = {
 	option = {
 		name = che_grozny.26.a
 		if = {
-			limit = { tag = RUS }
+			limit = { tag = RAS }
 			add_stability = -0.02
 			add_war_support = -0.02
 		}

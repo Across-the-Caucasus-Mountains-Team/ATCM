@@ -1,0 +1,120 @@
+on_actions = {
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = KRB_live_ledger
+					FROM.FROM = {
+						has_state_flag = KRB_registered
+						check_variable = { KRB_start_population > 0 }
+					}
+				}
+				if = {
+					limit = { country_exists = ARM ARM = { has_country_flag = KRB_window_open } }
+					ARM = {
+						if = {
+							limit = { NOT = { has_country_flag = KRB_ethnic_view } }
+							KRB_paint_controllers = yes
+						}
+						var:KRB_state = { controller = { set_variable = { ARM.KRB_ui_controller = THIS } } }
+					}
+				}
+				if = {
+					limit = { country_exists = AZR AZR = { has_country_flag = KRB_window_open } }
+					AZR = {
+						if = {
+							limit = { NOT = { has_country_flag = KRB_ethnic_view } }
+							KRB_paint_controllers = yes
+						}
+						var:KRB_state = { controller = { set_variable = { AZR.KRB_ui_controller = THIS } } }
+					}
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = KRB_register_open }
+					OR = {
+						AND = { tag = AZR FROM = { OR = { tag = ARM tag = ARS } } }
+						AND = { OR = { tag = ARM tag = ARS } FROM = { tag = AZR } }
+					}
+				}
+				KRB_open_register = yes
+			}
+		}
+	}
+
+	# Catch up after installation in a running campaign.
+	on_daily_RAS = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = KRB_ring_started }
+					has_completed_focus = RAS_counduct_operation_ring
+				}
+				country_event = { id = soviet_union.30 }
+				KRB_start_ring = yes
+			}
+		}
+	}
+
+	on_daily_ARM = {
+		effect = {
+			if = { limit = { has_global_flag = KRB_routes_pending } KRB_retry_routes = yes }
+			if = {
+				limit = { has_global_flag = KRB_register_open }
+				KRB_send_intro = yes
+				KRB_update_cores_daily = yes
+			}
+			if = {
+				limit = { has_country_flag = KRB_window_open KRB_available = yes }
+				KRB_sync_open_states = yes
+				KRB_refresh_display = yes
+			}
+		}
+	}
+
+	on_daily_AZR = {
+		effect = {
+			if = { limit = { NOT = { country_exists = ARM } has_global_flag = KRB_routes_pending } KRB_retry_routes = yes }
+			if = {
+				limit = {
+					NOT = { has_global_flag = KRB_register_open }
+					OR = { has_war_with = ARM has_war_with = ARS }
+					# Let the Soviet report take precedence if both entry points predate this save.
+					NOT = { AND = { country_exists = RAS RAS = { has_completed_focus = RAS_counduct_operation_ring } } }
+				}
+				KRB_open_register = yes
+			}
+			if = {
+				limit = { has_global_flag = KRB_register_open }
+				KRB_send_intro = yes
+				if = {
+					limit = { NOT = { country_exists = ARM } }
+					KRB_update_cores_daily = yes
+				}
+				if = {
+					limit = {
+						date > 1992.2.25
+						date < 1992.3.5
+						NOT = { has_global_flag = KRB_khojaly_reported }
+						OR = {
+							AND = { has_war_with = ARM 136 = { is_controlled_by = ARM } }
+							AND = { has_war_with = ARS 136 = { is_controlled_by = ARS } }
+						}
+					}
+					country_event = { id = karabakh.3 }
+				}
+			}
+			if = {
+				limit = { has_country_flag = KRB_window_open KRB_available = yes }
+				KRB_sync_open_states = yes
+				KRB_refresh_display = yes
+			}
+		}
+	}
+}

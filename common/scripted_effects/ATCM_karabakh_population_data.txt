@@ -1,0 +1,1692 @@
+# Only the register is initialized here. State history, province files and manpower stay in the base map.
+# Counts scaled to scenario state totals. A majority-only proxy always leaves the balance unclassified.
+# Armenia: https://ru.wikipedia.org/wiki/Этнический_состав_населения_Армении (1989 republic census).
+# Azerbaijan: https://ru.wikipedia.org/wiki/Население_Азербайджана (1989; excludes Baku and NKAO from the proxy).
+# NKAO: https://ru.wikipedia.org/wiki/Нагорно-Карабахская_автономная_область (1989 oblast census).
+# Local 1979 series: Askeran, Stepanakert, Martuni and Hadrut in the respective historical district articles.
+# Local observations around 1989: Baku, Yerevan, Shusha, Khojaly and Kusary (Lezgins in Azerbaijan).
+KRB_initialize_population = {
+	44 = {
+		set_variable = { KRB_residents = 140285 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 127555 }
+		set_variable = { KRB_initial_AZR = 127555 }
+		subtract_from_variable = { KRB_unknown = 127555 }
+	}
+	47 = {
+		set_variable = { KRB_residents = 111966 }
+		KRB_register_state = yes
+	}
+	53 = {
+		set_variable = { KRB_residents = 74187 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 67455 }
+		set_variable = { KRB_initial_AZR = 67455 }
+		subtract_from_variable = { KRB_unknown = 67455 }
+	}
+	55 = {
+		set_variable = { KRB_residents = 74967 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 69944 }
+		set_variable = { KRB_initial_ARM = 69944 }
+		subtract_from_variable = { KRB_unknown = 69944 }
+	}
+	56 = {
+		set_variable = { KRB_residents = 182062 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 169863 }
+		set_variable = { KRB_initial_ARM = 169863 }
+		subtract_from_variable = { KRB_unknown = 169863 }
+	}
+	58 = {
+		set_variable = { KRB_residents = 279267 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 253925 }
+		set_variable = { KRB_initial_AZR = 253925 }
+		subtract_from_variable = { KRB_unknown = 253925 }
+	}
+	59 = {
+		set_variable = { KRB_residents = 220823 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 206027 }
+		set_variable = { KRB_initial_ARM = 206027 }
+		subtract_from_variable = { KRB_unknown = 206027 }
+	}
+	62 = {
+		set_variable = { KRB_residents = 500 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 454 }
+		set_variable = { KRB_initial_AZR = 454 }
+		subtract_from_variable = { KRB_unknown = 454 }
+	}
+	64 = {
+		set_variable = { KRB_residents = 44307 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 40286 }
+		set_variable = { KRB_initial_AZR = 40286 }
+		subtract_from_variable = { KRB_unknown = 40286 }
+	}
+	65 = {
+		set_variable = { KRB_residents = 145 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 131 }
+		set_variable = { KRB_initial_AZR = 131 }
+		subtract_from_variable = { KRB_unknown = 131 }
+	}
+	68 = {
+		set_variable = { KRB_residents = 96016 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 87303 }
+		set_variable = { KRB_initial_AZR = 87303 }
+		subtract_from_variable = { KRB_unknown = 87303 }
+	}
+	70 = {
+		set_variable = { KRB_residents = 70161 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 65460 }
+		set_variable = { KRB_initial_ARM = 65460 }
+		subtract_from_variable = { KRB_unknown = 65460 }
+	}
+	71 = {
+		set_variable = { KRB_residents = 59434 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 55451 }
+		set_variable = { KRB_initial_ARM = 55451 }
+		subtract_from_variable = { KRB_unknown = 55451 }
+	}
+	72 = {
+		set_variable = { KRB_residents = 121916 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 113747 }
+		set_variable = { KRB_initial_ARM = 113747 }
+		subtract_from_variable = { KRB_unknown = 113747 }
+	}
+	74 = {
+		set_variable = { KRB_residents = 2800 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 2612 }
+		set_variable = { KRB_initial_ARM = 2612 }
+		subtract_from_variable = { KRB_unknown = 2612 }
+	}
+	75 = {
+		set_variable = { KRB_residents = 150000 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_AZR = 98961 }
+		set_variable = { KRB_initial_AZR = 98961 }
+		subtract_from_variable = { KRB_unknown = 98961 }
+		set_variable = { KRB_res_RUS = 24695 }
+		set_variable = { KRB_initial_RUS = 24695 }
+		subtract_from_variable = { KRB_unknown = 24695 }
+		set_variable = { KRB_res_JEW = 1907 }
+		set_variable = { KRB_initial_JEW = 1907 }
+		subtract_from_variable = { KRB_unknown = 1907 }
+		set_variable = { KRB_res_LEZ = 3184 }
+		set_variable = { KRB_initial_LEZ = 3184 }
+		subtract_from_variable = { KRB_unknown = 3184 }
+		set_variable = { KRB_res_TAT = 2033 }
+		set_variable = { KRB_initial_TAT = 2033 }
+		subtract_from_variable = { KRB_unknown = 2033 }
+		set_variable = { KRB_res_OTH = 4179 }
+		set_variable = { KRB_initial_OTH = 4179 }
+		subtract_from_variable = { KRB_unknown = 4179 }
+	}
+	76 = {
+		set_variable = { KRB_residents = 136234 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 123871 }
+		set_variable = { KRB_initial_AZR = 123871 }
+		subtract_from_variable = { KRB_unknown = 123871 }
+	}
+	79 = {
+		set_variable = { KRB_residents = 16000 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 14548 }
+		set_variable = { KRB_initial_AZR = 14548 }
+		subtract_from_variable = { KRB_unknown = 14548 }
+	}
+	80 = {
+		set_variable = { KRB_residents = 1547300 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_AZR = 1020824 }
+		set_variable = { KRB_initial_AZR = 1020824 }
+		subtract_from_variable = { KRB_unknown = 1020824 }
+		set_variable = { KRB_res_RUS = 254740 }
+		set_variable = { KRB_initial_RUS = 254740 }
+		subtract_from_variable = { KRB_unknown = 254740 }
+		set_variable = { KRB_res_JEW = 19677 }
+		set_variable = { KRB_initial_JEW = 19677 }
+		subtract_from_variable = { KRB_unknown = 19677 }
+		set_variable = { KRB_res_LEZ = 32844 }
+		set_variable = { KRB_initial_LEZ = 32844 }
+		subtract_from_variable = { KRB_unknown = 32844 }
+		set_variable = { KRB_res_TAT = 20974 }
+		set_variable = { KRB_initial_TAT = 20974 }
+		subtract_from_variable = { KRB_unknown = 20974 }
+		set_variable = { KRB_res_OTH = 43109 }
+		set_variable = { KRB_initial_OTH = 43109 }
+		subtract_from_variable = { KRB_unknown = 43109 }
+	}
+	81 = {
+		set_variable = { KRB_residents = 20667 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local79
+		set_variable = { KRB_res_ARM = 15193 }
+		set_variable = { KRB_initial_ARM = 15193 }
+		subtract_from_variable = { KRB_unknown = 15193 }
+		set_variable = { KRB_res_AZR = 5380 }
+		set_variable = { KRB_initial_AZR = 5380 }
+		subtract_from_variable = { KRB_unknown = 5380 }
+		set_variable = { KRB_res_RUS = 54 }
+		set_variable = { KRB_initial_RUS = 54 }
+		subtract_from_variable = { KRB_unknown = 54 }
+	}
+	82 = {
+		set_variable = { KRB_residents = 103843 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 94420 }
+		set_variable = { KRB_initial_AZR = 94420 }
+		subtract_from_variable = { KRB_unknown = 94420 }
+	}
+	83 = {
+		set_variable = { KRB_residents = 46963 }
+		KRB_register_state = yes
+	}
+	84 = {
+		set_variable = { KRB_residents = 124956 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 116583 }
+		set_variable = { KRB_initial_ARM = 116583 }
+		subtract_from_variable = { KRB_unknown = 116583 }
+	}
+	88 = {
+		set_variable = { KRB_residents = 1251600 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_ARM = 1207042 }
+		set_variable = { KRB_initial_ARM = 1207042 }
+		subtract_from_variable = { KRB_unknown = 1207042 }
+		set_variable = { KRB_res_RUS = 24369 }
+		set_variable = { KRB_initial_RUS = 24369 }
+		subtract_from_variable = { KRB_unknown = 24369 }
+		set_variable = { KRB_res_AZR = 983 }
+		set_variable = { KRB_initial_AZR = 983 }
+		subtract_from_variable = { KRB_unknown = 983 }
+		set_variable = { KRB_res_OTH = 19204 }
+		set_variable = { KRB_initial_OTH = 19204 }
+		subtract_from_variable = { KRB_unknown = 19204 }
+	}
+	89 = {
+		set_variable = { KRB_residents = 94222 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 87909 }
+		set_variable = { KRB_initial_ARM = 87909 }
+		subtract_from_variable = { KRB_unknown = 87909 }
+	}
+	90 = {
+		set_variable = { KRB_residents = 90416 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 82211 }
+		set_variable = { KRB_initial_AZR = 82211 }
+		subtract_from_variable = { KRB_unknown = 82211 }
+	}
+	93 = {
+		set_variable = { KRB_residents = 37255 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 34758 }
+		set_variable = { KRB_initial_ARM = 34758 }
+		subtract_from_variable = { KRB_unknown = 34758 }
+	}
+	95 = {
+		set_variable = { KRB_residents = 69601 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 64937 }
+		set_variable = { KRB_initial_ARM = 64937 }
+		subtract_from_variable = { KRB_unknown = 64937 }
+	}
+	96 = {
+		set_variable = { KRB_residents = 333 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 302 }
+		set_variable = { KRB_initial_AZR = 302 }
+		subtract_from_variable = { KRB_unknown = 302 }
+	}
+	98 = {
+		set_variable = { KRB_residents = 55315 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 50295 }
+		set_variable = { KRB_initial_AZR = 50295 }
+		subtract_from_variable = { KRB_unknown = 50295 }
+	}
+	104 = {
+		set_variable = { KRB_residents = 167128 }
+		KRB_register_state = yes
+	}
+	129 = {
+		set_variable = { KRB_residents = 56900 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local79
+		set_variable = { KRB_res_ARM = 49522 }
+		set_variable = { KRB_initial_ARM = 49522 }
+		subtract_from_variable = { KRB_unknown = 49522 }
+		set_variable = { KRB_res_AZR = 6286 }
+		set_variable = { KRB_initial_AZR = 6286 }
+		subtract_from_variable = { KRB_unknown = 6286 }
+		set_variable = { KRB_res_RUS = 802 }
+		set_variable = { KRB_initial_RUS = 802 }
+		subtract_from_variable = { KRB_unknown = 802 }
+		set_variable = { KRB_res_OTH = 289 }
+		set_variable = { KRB_initial_OTH = 289 }
+		subtract_from_variable = { KRB_unknown = 289 }
+	}
+	135 = {
+		set_variable = { KRB_residents = 17000 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_AZR = 16660 }
+		set_variable = { KRB_initial_AZR = 16660 }
+		subtract_from_variable = { KRB_unknown = 16660 }
+	}
+	136 = {
+		set_variable = { KRB_residents = 1661 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_AZR = 1661 }
+		set_variable = { KRB_initial_AZR = 1661 }
+		subtract_from_variable = { KRB_unknown = 1661 }
+	}
+	137 = {
+		set_variable = { KRB_residents = 60000 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 54555 }
+		set_variable = { KRB_initial_AZR = 54555 }
+		subtract_from_variable = { KRB_unknown = 54555 }
+	}
+	138 = {
+		set_variable = { KRB_residents = 46989 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 36145 }
+		set_variable = { KRB_initial_ARM = 36145 }
+		subtract_from_variable = { KRB_unknown = 36145 }
+	}
+	139 = {
+		set_variable = { KRB_residents = 28481 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local79
+		set_variable = { KRB_res_ARM = 22571 }
+		set_variable = { KRB_initial_ARM = 22571 }
+		subtract_from_variable = { KRB_unknown = 22571 }
+		set_variable = { KRB_res_AZR = 5632 }
+		set_variable = { KRB_initial_AZR = 5632 }
+		subtract_from_variable = { KRB_unknown = 5632 }
+		set_variable = { KRB_res_RUS = 159 }
+		set_variable = { KRB_initial_RUS = 159 }
+		subtract_from_variable = { KRB_unknown = 159 }
+	}
+	140 = {
+		set_variable = { KRB_residents = 14600 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local79
+		set_variable = { KRB_res_ARM = 12326 }
+		set_variable = { KRB_initial_ARM = 12326 }
+		subtract_from_variable = { KRB_unknown = 12326 }
+		set_variable = { KRB_res_AZR = 2209 }
+		set_variable = { KRB_initial_AZR = 2209 }
+		subtract_from_variable = { KRB_unknown = 2209 }
+		set_variable = { KRB_res_RUS = 38 }
+		set_variable = { KRB_initial_RUS = 38 }
+		subtract_from_variable = { KRB_unknown = 38 }
+	}
+	141 = {
+		set_variable = { KRB_residents = 3702 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_AZR = 2750 }
+		set_variable = { KRB_initial_AZR = 2750 }
+		subtract_from_variable = { KRB_unknown = 2750 }
+		set_variable = { KRB_res_ARM = 769 }
+		set_variable = { KRB_initial_ARM = 769 }
+		subtract_from_variable = { KRB_unknown = 769 }
+	}
+	142 = {
+		set_variable = { KRB_residents = 60064 }
+		KRB_register_state = yes
+	}
+	143 = {
+		set_variable = { KRB_residents = 29200 }
+		KRB_register_state = yes
+	}
+	144 = {
+		set_variable = { KRB_residents = 32525 }
+		KRB_register_state = yes
+	}
+	145 = {
+		set_variable = { KRB_residents = 50191 }
+		KRB_register_state = yes
+	}
+	146 = {
+		set_variable = { KRB_residents = 92759 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 84341 }
+		set_variable = { KRB_initial_AZR = 84341 }
+		subtract_from_variable = { KRB_unknown = 84341 }
+	}
+	147 = {
+		set_variable = { KRB_residents = 62462 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 56794 }
+		set_variable = { KRB_initial_AZR = 56794 }
+		subtract_from_variable = { KRB_unknown = 56794 }
+	}
+	148 = {
+		set_variable = { KRB_residents = 111228 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 101134 }
+		set_variable = { KRB_initial_AZR = 101134 }
+		subtract_from_variable = { KRB_unknown = 101134 }
+	}
+	149 = {
+		set_variable = { KRB_residents = 88817 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 80757 }
+		set_variable = { KRB_initial_AZR = 80757 }
+		subtract_from_variable = { KRB_unknown = 80757 }
+	}
+	150 = {
+		set_variable = { KRB_residents = 28365 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 25791 }
+		set_variable = { KRB_initial_AZR = 25791 }
+		subtract_from_variable = { KRB_unknown = 25791 }
+	}
+	151 = {
+		set_variable = { KRB_residents = 38417 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 34930 }
+		set_variable = { KRB_initial_AZR = 34930 }
+		subtract_from_variable = { KRB_unknown = 34930 }
+	}
+	152 = {
+		set_variable = { KRB_residents = 4479 }
+		KRB_register_state = yes
+	}
+	153 = {
+		set_variable = { KRB_residents = 19905 }
+		KRB_register_state = yes
+	}
+	154 = {
+		set_variable = { KRB_residents = 74843 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 68051 }
+		set_variable = { KRB_initial_AZR = 68051 }
+		subtract_from_variable = { KRB_unknown = 68051 }
+	}
+	155 = {
+		set_variable = { KRB_residents = 36924 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 33573 }
+		set_variable = { KRB_initial_AZR = 33573 }
+		subtract_from_variable = { KRB_unknown = 33573 }
+	}
+	156 = {
+		set_variable = { KRB_residents = 63075 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 57351 }
+		set_variable = { KRB_initial_AZR = 57351 }
+		subtract_from_variable = { KRB_unknown = 57351 }
+	}
+	157 = {
+		set_variable = { KRB_residents = 131653 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 119706 }
+		set_variable = { KRB_initial_AZR = 119706 }
+		subtract_from_variable = { KRB_unknown = 119706 }
+	}
+	158 = {
+		set_variable = { KRB_residents = 80114 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 72844 }
+		set_variable = { KRB_initial_AZR = 72844 }
+		subtract_from_variable = { KRB_unknown = 72844 }
+	}
+	159 = {
+		set_variable = { KRB_residents = 149326 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 135775 }
+		set_variable = { KRB_initial_AZR = 135775 }
+		subtract_from_variable = { KRB_unknown = 135775 }
+	}
+	160 = {
+		set_variable = { KRB_residents = 10541 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 9584 }
+		set_variable = { KRB_initial_AZR = 9584 }
+		subtract_from_variable = { KRB_unknown = 9584 }
+	}
+	161 = {
+		set_variable = { KRB_residents = 94139 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 85596 }
+		set_variable = { KRB_initial_AZR = 85596 }
+		subtract_from_variable = { KRB_unknown = 85596 }
+	}
+	162 = {
+		set_variable = { KRB_residents = 18890 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 17175 }
+		set_variable = { KRB_initial_AZR = 17175 }
+		subtract_from_variable = { KRB_unknown = 17175 }
+	}
+	163 = {
+		set_variable = { KRB_residents = 30580 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 27805 }
+		set_variable = { KRB_initial_AZR = 27805 }
+		subtract_from_variable = { KRB_unknown = 27805 }
+	}
+	164 = {
+		set_variable = { KRB_residents = 35902 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 32644 }
+		set_variable = { KRB_initial_AZR = 32644 }
+		subtract_from_variable = { KRB_unknown = 32644 }
+	}
+	165 = {
+		set_variable = { KRB_residents = 71203 }
+		KRB_register_state = yes
+	}
+	166 = {
+		set_variable = { KRB_residents = 54960 }
+		KRB_register_state = yes
+	}
+	167 = {
+		set_variable = { KRB_residents = 146390 }
+		KRB_register_state = yes
+	}
+	168 = {
+		set_variable = { KRB_residents = 40862 }
+		KRB_register_state = yes
+	}
+	169 = {
+		set_variable = { KRB_residents = 135357 }
+		KRB_register_state = yes
+	}
+	170 = {
+		set_variable = { KRB_residents = 62388 }
+		KRB_register_state = yes
+	}
+	171 = {
+		set_variable = { KRB_residents = 62695 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 57005 }
+		set_variable = { KRB_initial_AZR = 57005 }
+		subtract_from_variable = { KRB_unknown = 57005 }
+	}
+	172 = {
+		set_variable = { KRB_residents = 51613 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 46929 }
+		set_variable = { KRB_initial_AZR = 46929 }
+		subtract_from_variable = { KRB_unknown = 46929 }
+	}
+	173 = {
+		set_variable = { KRB_residents = 61361 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 55792 }
+		set_variable = { KRB_initial_AZR = 55792 }
+		subtract_from_variable = { KRB_unknown = 55792 }
+	}
+	174 = {
+		set_variable = { KRB_residents = 69093 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_local89
+		set_variable = { KRB_res_LEZ = 60000 }
+		set_variable = { KRB_initial_LEZ = 60000 }
+		subtract_from_variable = { KRB_unknown = 60000 }
+	}
+	175 = {
+		set_variable = { KRB_residents = 119521 }
+		KRB_register_state = yes
+	}
+	176 = {
+		set_variable = { KRB_residents = 69196 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 62917 }
+		set_variable = { KRB_initial_AZR = 62917 }
+		subtract_from_variable = { KRB_unknown = 62917 }
+	}
+	177 = {
+		set_variable = { KRB_residents = 35943 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 33534 }
+		set_variable = { KRB_initial_ARM = 33534 }
+		subtract_from_variable = { KRB_unknown = 33534 }
+	}
+	178 = {
+		set_variable = { KRB_residents = 35490 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 33112 }
+		set_variable = { KRB_initial_ARM = 33112 }
+		subtract_from_variable = { KRB_unknown = 33112 }
+	}
+	179 = {
+		set_variable = { KRB_residents = 16521 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 15414 }
+		set_variable = { KRB_initial_ARM = 15414 }
+		subtract_from_variable = { KRB_unknown = 15414 }
+	}
+	180 = {
+		set_variable = { KRB_residents = 46842 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 43703 }
+		set_variable = { KRB_initial_ARM = 43703 }
+		subtract_from_variable = { KRB_unknown = 43703 }
+	}
+	181 = {
+		set_variable = { KRB_residents = 77565 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 72368 }
+		set_variable = { KRB_initial_ARM = 72368 }
+		subtract_from_variable = { KRB_unknown = 72368 }
+	}
+	182 = {
+		set_variable = { KRB_residents = 46338 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 43233 }
+		set_variable = { KRB_initial_ARM = 43233 }
+		subtract_from_variable = { KRB_unknown = 43233 }
+	}
+	183 = {
+		set_variable = { KRB_residents = 40600 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 37879 }
+		set_variable = { KRB_initial_ARM = 37879 }
+		subtract_from_variable = { KRB_unknown = 37879 }
+	}
+	184 = {
+		set_variable = { KRB_residents = 28776 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 26848 }
+		set_variable = { KRB_initial_ARM = 26848 }
+		subtract_from_variable = { KRB_unknown = 26848 }
+	}
+	185 = {
+		set_variable = { KRB_residents = 13823 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 12896 }
+		set_variable = { KRB_initial_ARM = 12896 }
+		subtract_from_variable = { KRB_unknown = 12896 }
+	}
+	186 = {
+		set_variable = { KRB_residents = 23745 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 22154 }
+		set_variable = { KRB_initial_ARM = 22154 }
+		subtract_from_variable = { KRB_unknown = 22154 }
+	}
+	187 = {
+		set_variable = { KRB_residents = 104992 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 97957 }
+		set_variable = { KRB_initial_ARM = 97957 }
+		subtract_from_variable = { KRB_unknown = 97957 }
+	}
+	188 = {
+		set_variable = { KRB_residents = 79686 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 74347 }
+		set_variable = { KRB_initial_ARM = 74347 }
+		subtract_from_variable = { KRB_unknown = 74347 }
+	}
+	189 = {
+		set_variable = { KRB_residents = 66902 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 62419 }
+		set_variable = { KRB_initial_ARM = 62419 }
+		subtract_from_variable = { KRB_unknown = 62419 }
+	}
+	190 = {
+		set_variable = { KRB_residents = 47160 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 44000 }
+		set_variable = { KRB_initial_ARM = 44000 }
+		subtract_from_variable = { KRB_unknown = 44000 }
+	}
+	191 = {
+		set_variable = { KRB_residents = 40580 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 37861 }
+		set_variable = { KRB_initial_ARM = 37861 }
+		subtract_from_variable = { KRB_unknown = 37861 }
+	}
+	192 = {
+		set_variable = { KRB_residents = 35096 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 32744 }
+		set_variable = { KRB_initial_ARM = 32744 }
+		subtract_from_variable = { KRB_unknown = 32744 }
+	}
+	193 = {
+		set_variable = { KRB_residents = 62284 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 58110 }
+		set_variable = { KRB_initial_ARM = 58110 }
+		subtract_from_variable = { KRB_unknown = 58110 }
+	}
+	194 = {
+		set_variable = { KRB_residents = 24914 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 23244 }
+		set_variable = { KRB_initial_ARM = 23244 }
+		subtract_from_variable = { KRB_unknown = 23244 }
+	}
+	195 = {
+		set_variable = { KRB_residents = 12457 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 11622 }
+		set_variable = { KRB_initial_ARM = 11622 }
+		subtract_from_variable = { KRB_unknown = 11622 }
+	}
+	196 = {
+		set_variable = { KRB_residents = 14722 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 13735 }
+		set_variable = { KRB_initial_ARM = 13735 }
+		subtract_from_variable = { KRB_unknown = 13735 }
+	}
+	197 = {
+		set_variable = { KRB_residents = 21443 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 20006 }
+		set_variable = { KRB_initial_ARM = 20006 }
+		subtract_from_variable = { KRB_unknown = 20006 }
+	}
+	198 = {
+		set_variable = { KRB_residents = 36562 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 34112 }
+		set_variable = { KRB_initial_ARM = 34112 }
+		subtract_from_variable = { KRB_unknown = 34112 }
+	}
+	199 = {
+		set_variable = { KRB_residents = 13834 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 12907 }
+		set_variable = { KRB_initial_ARM = 12907 }
+		subtract_from_variable = { KRB_unknown = 12907 }
+	}
+	200 = {
+		set_variable = { KRB_residents = 121916 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 113747 }
+		set_variable = { KRB_initial_ARM = 113747 }
+		subtract_from_variable = { KRB_unknown = 113747 }
+	}
+	201 = {
+		set_variable = { KRB_residents = 58168 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 54270 }
+		set_variable = { KRB_initial_ARM = 54270 }
+		subtract_from_variable = { KRB_unknown = 54270 }
+	}
+	202 = {
+		set_variable = { KRB_residents = 20393 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 19026 }
+		set_variable = { KRB_initial_ARM = 19026 }
+		subtract_from_variable = { KRB_unknown = 19026 }
+	}
+	203 = {
+		set_variable = { KRB_residents = 137951 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_ARM = 128708 }
+		set_variable = { KRB_initial_ARM = 128708 }
+		subtract_from_variable = { KRB_unknown = 128708 }
+	}
+	204 = {
+		set_variable = { KRB_residents = 71487 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 65000 }
+		set_variable = { KRB_initial_AZR = 65000 }
+		subtract_from_variable = { KRB_unknown = 65000 }
+	}
+	205 = {
+		set_variable = { KRB_residents = 69266 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 62980 }
+		set_variable = { KRB_initial_AZR = 62980 }
+		subtract_from_variable = { KRB_unknown = 62980 }
+	}
+	206 = {
+		set_variable = { KRB_residents = 116431 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 105865 }
+		set_variable = { KRB_initial_AZR = 105865 }
+		subtract_from_variable = { KRB_unknown = 105865 }
+	}
+	207 = {
+		set_variable = { KRB_residents = 69381 }
+		KRB_register_state = yes
+	}
+	208 = {
+		set_variable = { KRB_residents = 93659 }
+		KRB_register_state = yes
+	}
+	209 = {
+		set_variable = { KRB_residents = 45103 }
+		KRB_register_state = yes
+	}
+	210 = {
+		set_variable = { KRB_residents = 32303 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 29371 }
+		set_variable = { KRB_initial_AZR = 29371 }
+		subtract_from_variable = { KRB_unknown = 29371 }
+	}
+	211 = {
+		set_variable = { KRB_residents = 69069 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 62801 }
+		set_variable = { KRB_initial_AZR = 62801 }
+		subtract_from_variable = { KRB_unknown = 62801 }
+	}
+	212 = {
+		set_variable = { KRB_residents = 85800 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 78014 }
+		set_variable = { KRB_initial_AZR = 78014 }
+		subtract_from_variable = { KRB_unknown = 78014 }
+	}
+	213 = {
+		set_variable = { KRB_residents = 77043 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 70051 }
+		set_variable = { KRB_initial_AZR = 70051 }
+		subtract_from_variable = { KRB_unknown = 70051 }
+	}
+	214 = {
+		set_variable = { KRB_residents = 88302 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 80289 }
+		set_variable = { KRB_initial_AZR = 80289 }
+		subtract_from_variable = { KRB_unknown = 80289 }
+	}
+	215 = {
+		set_variable = { KRB_residents = 65575 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 59624 }
+		set_variable = { KRB_initial_AZR = 59624 }
+		subtract_from_variable = { KRB_unknown = 59624 }
+	}
+	216 = {
+		set_variable = { KRB_residents = 40658 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 36968 }
+		set_variable = { KRB_initial_AZR = 36968 }
+		subtract_from_variable = { KRB_unknown = 36968 }
+	}
+	217 = {
+		set_variable = { KRB_residents = 78606 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 71473 }
+		set_variable = { KRB_initial_AZR = 71473 }
+		subtract_from_variable = { KRB_unknown = 71473 }
+	}
+	218 = {
+		set_variable = { KRB_residents = 160110 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 145581 }
+		set_variable = { KRB_initial_AZR = 145581 }
+		subtract_from_variable = { KRB_unknown = 145581 }
+	}
+	219 = {
+		set_variable = { KRB_residents = 6042 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 5493 }
+		set_variable = { KRB_initial_AZR = 5493 }
+		subtract_from_variable = { KRB_unknown = 5493 }
+	}
+	220 = {
+		set_variable = { KRB_residents = 19259 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 17511 }
+		set_variable = { KRB_initial_AZR = 17511 }
+		subtract_from_variable = { KRB_unknown = 17511 }
+	}
+	221 = {
+		set_variable = { KRB_residents = 40531 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 36853 }
+		set_variable = { KRB_initial_AZR = 36853 }
+		subtract_from_variable = { KRB_unknown = 36853 }
+	}
+	222 = {
+		set_variable = { KRB_residents = 38454 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 34964 }
+		set_variable = { KRB_initial_AZR = 34964 }
+		subtract_from_variable = { KRB_unknown = 34964 }
+	}
+	223 = {
+		set_variable = { KRB_residents = 33797 }
+		KRB_register_state = yes
+		set_state_flag = KRB_basis_regional
+		set_variable = { KRB_res_AZR = 30730 }
+		set_variable = { KRB_initial_AZR = 30730 }
+		subtract_from_variable = { KRB_unknown = 30730 }
+	}
+	224 = {
+		set_variable = { KRB_residents = 884 }
+		KRB_register_state = yes
+	}
+	225 = {
+		set_variable = { KRB_residents = 5773 }
+		KRB_register_state = yes
+	}
+	229 = {
+		set_variable = { KRB_residents = 6000 }
+		KRB_register_state = yes
+	}
+	230 = {
+		set_variable = { KRB_residents = 2000 }
+		KRB_register_state = yes
+	}
+	231 = {
+		set_variable = { KRB_residents = 4524 }
+		KRB_register_state = yes
+	}
+	276 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	277 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	278 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	279 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	280 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	281 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	282 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	283 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	284 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	285 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	286 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	287 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	288 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	289 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	290 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	291 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	292 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	293 = {
+		set_variable = { KRB_residents = 0 }
+		KRB_register_state = yes
+	}
+	KRB_complete_profiles = yes
+}
+
+# Shared by fresh starts and the one-time upgrade of a running campaign.
+# These are scenario estimates. Keep the existing ledger if even one person was accounted for.
+# District / locality names below refer to https://ru.wikipedia.org/wiki/ (population tables).
+# South-east: Clifton et al., Sociolinguistic Situation of the Talysh in Azerbaijan (2005),
+# https://www.sil.org/silesr/2005/silesr2005-009.pdf (district estimates as cited in Талыши).
+# Late census data are proxies, never observations for January 1991. TAT = Tatars, TATS = Tats.
+KRB_complete_profiles = {
+	if = {
+		limit = { NOT = { has_global_flag = KRB_profiles_v2 } }
+
+		# Губинский район. Omit the separate settlements (231, 230) and reweight remaining district shares.
+		47 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 111966 }
+					check_variable = { KRB_residents = 111966 }
+					check_variable = { KRB_unknown = 111966 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_late
+				set_variable = { KRB_res_AZR = 91632 }
+				set_variable = { KRB_initial_AZR = 91632 }
+				subtract_from_variable = { KRB_unknown = 91632 }
+				set_state_flag = KRB_has_TATS
+				set_variable = { KRB_res_TATS = 10526 }
+				set_variable = { KRB_initial_TATS = 10526 }
+				subtract_from_variable = { KRB_unknown = 10526 }
+				set_variable = { KRB_res_LEZ = 6789 }
+				set_variable = { KRB_initial_LEZ = 6789 }
+				subtract_from_variable = { KRB_unknown = 6789 }
+				set_variable = { KRB_res_OTH = 3019 }
+				set_variable = { KRB_initial_OTH = 3019 }
+				subtract_from_variable = { KRB_unknown = 3019 }
+			}
+		}
+
+		# Лачынский район. One district ratio across the three map subdivisions. Combined Russian/Ukrainian row in OTH.
+		83 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 46963 }
+					check_variable = { KRB_residents = 46963 }
+					check_variable = { KRB_unknown = 46963 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 44383 }
+				set_variable = { KRB_initial_AZR = 44383 }
+				subtract_from_variable = { KRB_unknown = 44383 }
+				set_variable = { KRB_res_KUR = 2422 }
+				set_variable = { KRB_initial_KUR = 2422 }
+				subtract_from_variable = { KRB_unknown = 2422 }
+				set_variable = { KRB_res_ARM = 34 }
+				set_variable = { KRB_initial_ARM = 34 }
+				subtract_from_variable = { KRB_unknown = 34 }
+				set_variable = { KRB_res_OTH = 124 }
+				set_variable = { KRB_initial_OTH = 124 }
+				subtract_from_variable = { KRB_unknown = 124 }
+			}
+		}
+
+		# Ленкоранский район. District estimate, not the percentage for the town alone. AZR proxy on the balance only (1989 republic series).
+		104 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 167128 }
+					check_variable = { KRB_residents = 167128 }
+					check_variable = { KRB_unknown = 167128 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_field
+				set_variable = { KRB_res_TAL = 125346 }
+				set_variable = { KRB_initial_TAL = 125346 }
+				subtract_from_variable = { KRB_unknown = 125346 }
+				set_variable = { KRB_res_AZR = 37991 }
+				set_variable = { KRB_initial_AZR = 37991 }
+				subtract_from_variable = { KRB_unknown = 37991 }
+			}
+		}
+
+		# Кельбаджарский район. Combined Russian/Ukrainian row in OTH.
+		142 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 60064 }
+					check_variable = { KRB_residents = 60064 }
+					check_variable = { KRB_unknown = 60064 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 59787 }
+				set_variable = { KRB_initial_AZR = 59787 }
+				subtract_from_variable = { KRB_unknown = 59787 }
+				set_variable = { KRB_res_ARM = 72 }
+				set_variable = { KRB_initial_ARM = 72 }
+				subtract_from_variable = { KRB_unknown = 72 }
+				set_variable = { KRB_res_KUR = 6 }
+				set_variable = { KRB_initial_KUR = 6 }
+				subtract_from_variable = { KRB_unknown = 6 }
+				set_variable = { KRB_res_OTH = 199 }
+				set_variable = { KRB_initial_OTH = 199 }
+				subtract_from_variable = { KRB_unknown = 199 }
+			}
+		}
+
+		# Губадлинский район. Published lines total 26373. Leave the difference from 26673 unassigned.
+		143 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 29200 }
+					check_variable = { KRB_residents = 29200 }
+					check_variable = { KRB_unknown = 29200 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 28723 }
+				set_variable = { KRB_initial_AZR = 28723 }
+				subtract_from_variable = { KRB_unknown = 28723 }
+				set_variable = { KRB_res_ARM = 29 }
+				set_variable = { KRB_initial_ARM = 29 }
+				subtract_from_variable = { KRB_unknown = 29 }
+				set_variable = { KRB_res_RUS = 49 }
+				set_variable = { KRB_initial_RUS = 49 }
+				subtract_from_variable = { KRB_unknown = 49 }
+				set_variable = { KRB_res_OTH = 71 }
+				set_variable = { KRB_initial_OTH = 71 }
+				subtract_from_variable = { KRB_unknown = 71 }
+			}
+		}
+
+		# Зангеланский район.
+		144 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 32525 }
+					check_variable = { KRB_residents = 32525 }
+					check_variable = { KRB_unknown = 32525 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 31759 }
+				set_variable = { KRB_initial_AZR = 31759 }
+				subtract_from_variable = { KRB_unknown = 31759 }
+				set_variable = { KRB_res_ARM = 39 }
+				set_variable = { KRB_initial_ARM = 39 }
+				subtract_from_variable = { KRB_unknown = 39 }
+				set_variable = { KRB_res_RUS = 653 }
+				set_variable = { KRB_initial_RUS = 653 }
+				subtract_from_variable = { KRB_unknown = 653 }
+				set_variable = { KRB_res_OTH = 74 }
+				set_variable = { KRB_initial_OTH = 74 }
+				subtract_from_variable = { KRB_unknown = 74 }
+			}
+		}
+
+		# Джебраильский район.
+		145 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 50191 }
+					check_variable = { KRB_residents = 50191 }
+					check_variable = { KRB_unknown = 50191 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 49454 }
+				set_variable = { KRB_initial_AZR = 49454 }
+				subtract_from_variable = { KRB_unknown = 49454 }
+				set_variable = { KRB_res_RUS = 430 }
+				set_variable = { KRB_initial_RUS = 430 }
+				subtract_from_variable = { KRB_unknown = 430 }
+				set_variable = { KRB_res_ARM = 48 }
+				set_variable = { KRB_initial_ARM = 48 }
+				subtract_from_variable = { KRB_unknown = 48 }
+				set_variable = { KRB_res_OTH = 259 }
+				set_variable = { KRB_initial_OTH = 259 }
+				subtract_from_variable = { KRB_unknown = 259 }
+			}
+		}
+
+		# Чайкенд (Гёйгёльский район), Гарабулаг (Гёйгёльский район). Village proxy before Operation Ring.
+		152 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 4479 }
+					check_variable = { KRB_residents = 4479 }
+					check_variable = { KRB_unknown = 4479 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_village
+				set_variable = { KRB_res_ARM = 4479 }
+				set_variable = { KRB_initial_ARM = 4479 }
+				subtract_from_variable = { KRB_unknown = 4479 }
+			}
+		}
+
+		# Шаумяновский район (Азербайджанская ССР). Mixed district outside the NKAO. Neighbouring oblast proxy only.
+		153 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 19905 }
+					check_variable = { KRB_residents = 19905 }
+					check_variable = { KRB_unknown = 19905 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_neighbour
+				set_variable = { KRB_res_ARM = 15312 }
+				set_variable = { KRB_initial_ARM = 15312 }
+				subtract_from_variable = { KRB_unknown = 15312 }
+				set_variable = { KRB_res_AZR = 4283 }
+				set_variable = { KRB_initial_AZR = 4283 }
+				subtract_from_variable = { KRB_unknown = 4283 }
+			}
+		}
+
+		# Астаринский район. Field estimate for Talysh. No separate counts for the remaining residents. AZR proxy on the balance only (1989 republic series).
+		165 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 71203 }
+					check_variable = { KRB_residents = 71203 }
+					check_variable = { KRB_unknown = 71203 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_astara
+				set_variable = { KRB_res_TAL = 69779 }
+				set_variable = { KRB_initial_TAL = 69779 }
+				subtract_from_variable = { KRB_unknown = 69779 }
+				set_variable = { KRB_res_AZR = 1295 }
+				set_variable = { KRB_initial_AZR = 1295 }
+				subtract_from_variable = { KRB_unknown = 1295 }
+			}
+		}
+
+		# Лерикский район. Use the 1999 census table, not the inconsistent infobox.
+		166 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 54960 }
+					check_variable = { KRB_residents = 54960 }
+					check_variable = { KRB_unknown = 54960 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local99
+				set_variable = { KRB_res_AZR = 48782 }
+				set_variable = { KRB_initial_AZR = 48782 }
+				subtract_from_variable = { KRB_unknown = 48782 }
+				set_variable = { KRB_res_TAL = 6143 }
+				set_variable = { KRB_initial_TAL = 6143 }
+				subtract_from_variable = { KRB_unknown = 6143 }
+				set_variable = { KRB_res_RUS = 7 }
+				set_variable = { KRB_initial_RUS = 7 }
+				subtract_from_variable = { KRB_unknown = 7 }
+				set_variable = { KRB_res_LEZ = 4 }
+				set_variable = { KRB_initial_LEZ = 4 }
+				subtract_from_variable = { KRB_unknown = 4 }
+				set_variable = { KRB_res_OTH = 24 }
+				set_variable = { KRB_initial_OTH = 24 }
+				subtract_from_variable = { KRB_unknown = 24 }
+			}
+		}
+
+		# Масаллинский район. Later district shares by declared nationality.
+		167 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 146390 }
+					check_variable = { KRB_residents = 146390 }
+					check_variable = { KRB_unknown = 146390 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_late
+				set_variable = { KRB_res_AZR = 134664 }
+				set_variable = { KRB_initial_AZR = 134664 }
+				subtract_from_variable = { KRB_unknown = 134664 }
+				set_variable = { KRB_res_TAL = 11638 }
+				set_variable = { KRB_initial_TAL = 11638 }
+				subtract_from_variable = { KRB_unknown = 11638 }
+			}
+		}
+
+		# Ярдымлинский район. No district share for Talysh. Use the existing republic proxy for AZR only.
+		168 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 40862 }
+					check_variable = { KRB_residents = 40862 }
+					check_variable = { KRB_unknown = 40862 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_yard
+				set_variable = { KRB_res_AZR = 37154 }
+				set_variable = { KRB_initial_AZR = 37154 }
+				subtract_from_variable = { KRB_unknown = 37154 }
+			}
+		}
+
+		# Талыши. Джалильабадский район. Midpoint of the reported 5-10% interval. AZR proxy on the balance only (1989 republic series).
+		169 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 135357 }
+					check_variable = { KRB_residents = 135357 }
+					check_variable = { KRB_unknown = 135357 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_field
+				set_variable = { KRB_res_TAL = 10152 }
+				set_variable = { KRB_initial_TAL = 10152 }
+				subtract_from_variable = { KRB_unknown = 10152 }
+				set_variable = { KRB_res_AZR = 113844 }
+				set_variable = { KRB_initial_AZR = 113844 }
+				subtract_from_variable = { KRB_unknown = 113844 }
+			}
+		}
+
+		# Талыши. Билясуварский район (Пушкино). Midpoint of 10-15%. AZR proxy on the balance only (1989 republic series).
+		170 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 62388 }
+					check_variable = { KRB_residents = 62388 }
+					check_variable = { KRB_unknown = 62388 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_field
+				set_variable = { KRB_res_TAL = 7798 }
+				set_variable = { KRB_initial_TAL = 7798 }
+				subtract_from_variable = { KRB_unknown = 7798 }
+				set_variable = { KRB_res_AZR = 49636 }
+				set_variable = { KRB_initial_AZR = 49636 }
+				subtract_from_variable = { KRB_unknown = 49636 }
+			}
+		}
+
+		# Хачмазский район. Later district shares.
+		175 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 119521 }
+					check_variable = { KRB_residents = 119521 }
+					check_variable = { KRB_unknown = 119521 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_late
+				set_variable = { KRB_res_AZR = 86892 }
+				set_variable = { KRB_initial_AZR = 86892 }
+				subtract_from_variable = { KRB_unknown = 86892 }
+				set_variable = { KRB_res_LEZ = 18526 }
+				set_variable = { KRB_initial_LEZ = 18526 }
+				subtract_from_variable = { KRB_unknown = 18526 }
+				set_state_flag = KRB_has_TATS
+				set_variable = { KRB_res_TATS = 6813 }
+				set_variable = { KRB_initial_TATS = 6813 }
+				subtract_from_variable = { KRB_unknown = 6813 }
+				set_variable = { KRB_res_RUS = 478 }
+				set_variable = { KRB_initial_RUS = 478 }
+				subtract_from_variable = { KRB_unknown = 478 }
+				set_variable = { KRB_res_OTH = 6812 }
+				set_variable = { KRB_initial_OTH = 6812 }
+				subtract_from_variable = { KRB_unknown = 6812 }
+			}
+		}
+
+		# Балакенский район. Later district shares.
+		207 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 69381 }
+					check_variable = { KRB_residents = 69381 }
+					check_variable = { KRB_unknown = 69381 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_late
+				set_variable = { KRB_res_AZR = 50475 }
+				set_variable = { KRB_initial_AZR = 50475 }
+				subtract_from_variable = { KRB_unknown = 50475 }
+				set_variable = { KRB_res_AVA = 18441 }
+				set_variable = { KRB_initial_AVA = 18441 }
+				subtract_from_variable = { KRB_unknown = 18441 }
+				set_variable = { KRB_res_OTH = 465 }
+				set_variable = { KRB_initial_OTH = 465 }
+				subtract_from_variable = { KRB_unknown = 465 }
+			}
+		}
+
+		# Загатальский район. Denominator is the sum of the 2009 ethnic breakdown. Ingiloys counted under GEO.
+		208 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 93659 }
+					check_variable = { KRB_residents = 93659 }
+					check_variable = { KRB_unknown = 93659 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local09
+				set_variable = { KRB_res_AZR = 64814 }
+				set_variable = { KRB_initial_AZR = 64814 }
+				subtract_from_variable = { KRB_unknown = 64814 }
+				set_variable = { KRB_res_AVA = 20810 }
+				set_variable = { KRB_initial_AVA = 20810 }
+				subtract_from_variable = { KRB_unknown = 20810 }
+				set_state_flag = KRB_has_TSA
+				set_variable = { KRB_res_TSA = 7253 }
+				set_variable = { KRB_initial_TSA = 7253 }
+				subtract_from_variable = { KRB_unknown = 7253 }
+				set_variable = { KRB_res_RUS = 188 }
+				set_variable = { KRB_initial_RUS = 188 }
+				subtract_from_variable = { KRB_unknown = 188 }
+				set_variable = { KRB_res_GEO = 47 }
+				set_variable = { KRB_initial_GEO = 47 }
+				subtract_from_variable = { KRB_unknown = 47 }
+				set_variable = { KRB_res_LEZ = 40 }
+				set_variable = { KRB_initial_LEZ = 40 }
+				subtract_from_variable = { KRB_unknown = 40 }
+				set_variable = { KRB_res_TAT = 9 }
+				set_variable = { KRB_initial_TAT = 9 }
+				subtract_from_variable = { KRB_unknown = 9 }
+				set_variable = { KRB_res_OTH = 498 }
+				set_variable = { KRB_initial_OTH = 498 }
+				subtract_from_variable = { KRB_unknown = 498 }
+			}
+		}
+
+		# Гахский район. Census by nationality.
+		209 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 45103 }
+					check_variable = { KRB_residents = 45103 }
+					check_variable = { KRB_unknown = 45103 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local99
+				set_variable = { KRB_res_AZR = 34695 }
+				set_variable = { KRB_initial_AZR = 34695 }
+				subtract_from_variable = { KRB_unknown = 34695 }
+				set_variable = { KRB_res_GEO = 6568 }
+				set_variable = { KRB_initial_GEO = 6568 }
+				subtract_from_variable = { KRB_unknown = 6568 }
+				set_state_flag = KRB_has_TSA
+				set_variable = { KRB_res_TSA = 2303 }
+				set_variable = { KRB_initial_TSA = 2303 }
+				subtract_from_variable = { KRB_unknown = 2303 }
+				set_variable = { KRB_res_LEZ = 537 }
+				set_variable = { KRB_initial_LEZ = 537 }
+				subtract_from_variable = { KRB_unknown = 537 }
+				set_variable = { KRB_res_RUS = 80 }
+				set_variable = { KRB_initial_RUS = 80 }
+				subtract_from_variable = { KRB_unknown = 80 }
+				set_variable = { KRB_res_AVA = 10 }
+				set_variable = { KRB_initial_AVA = 10 }
+				subtract_from_variable = { KRB_unknown = 10 }
+				set_variable = { KRB_res_TAT = 6 }
+				set_variable = { KRB_initial_TAT = 6 }
+				subtract_from_variable = { KRB_unknown = 6 }
+				set_variable = { KRB_res_OTH = 900 }
+				set_variable = { KRB_initial_OTH = 900 }
+				subtract_from_variable = { KRB_unknown = 900 }
+			}
+		}
+
+		# Лачынский район. One district ratio across the three map subdivisions. Combined Russian/Ukrainian row in OTH.
+		224 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 884 }
+					check_variable = { KRB_residents = 884 }
+					check_variable = { KRB_unknown = 884 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 835 }
+				set_variable = { KRB_initial_AZR = 835 }
+				subtract_from_variable = { KRB_unknown = 835 }
+				set_variable = { KRB_res_KUR = 46 }
+				set_variable = { KRB_initial_KUR = 46 }
+				subtract_from_variable = { KRB_unknown = 46 }
+				set_variable = { KRB_res_ARM = 1 }
+				set_variable = { KRB_initial_ARM = 1 }
+				subtract_from_variable = { KRB_unknown = 1 }
+				set_variable = { KRB_res_OTH = 2 }
+				set_variable = { KRB_initial_OTH = 2 }
+				subtract_from_variable = { KRB_unknown = 2 }
+			}
+		}
+
+		# Лачынский район. One district ratio across the three map subdivisions. Combined Russian/Ukrainian row in OTH.
+		225 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 5773 }
+					check_variable = { KRB_residents = 5773 }
+					check_variable = { KRB_unknown = 5773 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_AZR = 5456 }
+				set_variable = { KRB_initial_AZR = 5456 }
+				subtract_from_variable = { KRB_unknown = 5456 }
+				set_variable = { KRB_res_KUR = 298 }
+				set_variable = { KRB_initial_KUR = 298 }
+				subtract_from_variable = { KRB_unknown = 298 }
+				set_variable = { KRB_res_ARM = 4 }
+				set_variable = { KRB_initial_ARM = 4 }
+				subtract_from_variable = { KRB_unknown = 4 }
+				set_variable = { KRB_res_OTH = 15 }
+				set_variable = { KRB_initial_OTH = 15 }
+				subtract_from_variable = { KRB_unknown = 15 }
+			}
+		}
+
+		# Нидж. Breakdown for the village, not the surrounding district.
+		229 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 6000 }
+					check_variable = { KRB_residents = 6000 }
+					check_variable = { KRB_unknown = 6000 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_local79
+				set_variable = { KRB_res_UDI = 4594 }
+				set_variable = { KRB_initial_UDI = 4594 }
+				subtract_from_variable = { KRB_unknown = 4594 }
+				set_variable = { KRB_res_AZR = 1125 }
+				set_variable = { KRB_initial_AZR = 1125 }
+				subtract_from_variable = { KRB_unknown = 1125 }
+				set_variable = { KRB_res_ARM = 139 }
+				set_variable = { KRB_initial_ARM = 139 }
+				subtract_from_variable = { KRB_unknown = 139 }
+				set_variable = { KRB_res_LEZ = 83 }
+				set_variable = { KRB_initial_LEZ = 83 }
+				subtract_from_variable = { KRB_unknown = 83 }
+				set_variable = { KRB_res_RUS = 18 }
+				set_variable = { KRB_initial_RUS = 18 }
+				subtract_from_variable = { KRB_unknown = 18 }
+				set_variable = { KRB_res_JEW = 8 }
+				set_variable = { KRB_initial_JEW = 8 }
+				subtract_from_variable = { KRB_unknown = 8 }
+				set_variable = { KRB_res_OTH = 33 }
+				set_variable = { KRB_initial_OTH = 33 }
+				subtract_from_variable = { KRB_unknown = 33 }
+			}
+		}
+
+		# Хыналыг, Хиналугцы. Single-community approximation for the map settlement.
+		230 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 2000 }
+					check_variable = { KRB_residents = 2000 }
+					check_variable = { KRB_unknown = 2000 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_village
+				set_variable = { KRB_res_KHI = 2000 }
+				set_variable = { KRB_initial_KHI = 2000 }
+				subtract_from_variable = { KRB_unknown = 2000 }
+			}
+		}
+
+		# Красная Слобода (Азербайджан), Горские евреи. Single-community approximation for the map settlement.
+		231 = {
+			if = {
+				limit = {
+					has_state_flag = KRB_registered
+					check_variable = { KRB_start_population = 4524 }
+					check_variable = { KRB_residents = 4524 }
+					check_variable = { KRB_unknown = 4524 }
+					check_variable = { KRB_displaced = 0 }
+					check_variable = { KRB_deaths = 0 }
+				}
+				set_state_flag = KRB_basis_village
+				set_variable = { KRB_res_JEW = 4524 }
+				set_variable = { KRB_initial_JEW = 4524 }
+				subtract_from_variable = { KRB_unknown = 4524 }
+			}
+		}
+		set_global_flag = KRB_profiles_v2
+	}
+}

@@ -602,19 +602,51 @@ CHE_iw_unity = {
 }
 
 # Adjacent districts can change hands, including between rival groups.
-CHE_iw_expand = {
+CHE_iw_expand_jamaat = {
 	random_owned_state = {
 		limit = {
 			CHE_iw_local = yes
 			NOT = { has_state_flag = CHE_iw_accord }
-			NOT = { has_dynamic_modifier = { modifier = CHE_iw_$SIDE$ } }
+			NOT = { has_dynamic_modifier = { modifier = CHE_iw_jamaat } }
 			any_neighbor_state = {
 				CHE_iw_local = yes
-				has_dynamic_modifier = { modifier = CHE_iw_$SIDE$ }
+				has_dynamic_modifier = { modifier = CHE_iw_jamaat }
 			}
 		}
 		CHE_iw_clear_district = yes
-		add_dynamic_modifier = { modifier = CHE_iw_$SIDE$ }
+		add_dynamic_modifier = { modifier = CHE_iw_jamaat }
+	}
+}
+
+CHE_iw_expand_clan = {
+	random_owned_state = {
+		limit = {
+			CHE_iw_local = yes
+			NOT = { has_state_flag = CHE_iw_accord }
+			NOT = { has_dynamic_modifier = { modifier = CHE_iw_clan } }
+			any_neighbor_state = {
+				CHE_iw_local = yes
+				has_dynamic_modifier = { modifier = CHE_iw_clan }
+			}
+		}
+		CHE_iw_clear_district = yes
+		add_dynamic_modifier = { modifier = CHE_iw_clan }
+	}
+}
+
+CHE_iw_expand_chief = {
+	random_owned_state = {
+		limit = {
+			CHE_iw_local = yes
+			NOT = { has_state_flag = CHE_iw_accord }
+			NOT = { has_dynamic_modifier = { modifier = CHE_iw_chief } }
+			any_neighbor_state = {
+				CHE_iw_local = yes
+				has_dynamic_modifier = { modifier = CHE_iw_chief }
+			}
+		}
+		CHE_iw_clear_district = yes
+		add_dynamic_modifier = { modifier = CHE_iw_chief }
 	}
 }
 
@@ -624,17 +656,17 @@ CHE_iw_month = {
 			modifier = { factor = 0 check_variable = { CHE_iw_jamaat_count < 1 } }
 			modifier = { factor = 0.5 has_completed_focus = CHE_wahhabism_outlawed }
 			modifier = { factor = 1.5 has_variable = CHE_the_radicalism_of_islamists_value check_variable = { CHE_the_radicalism_of_islamists_value > 69 } }
-			CHE_iw_expand = { SIDE = jamaat }
+			CHE_iw_expand_jamaat = yes
 		}
 		20 = {
 			modifier = { factor = 0 check_variable = { CHE_iw_clan_count < 1 } }
 			modifier = { factor = 0.5 has_completed_focus = CHE_community_accord }
-			CHE_iw_expand = { SIDE = clan }
+			CHE_iw_expand_clan = yes
 		}
 		15 = {
 			modifier = { factor = 0 check_variable = { CHE_iw_chief_count < 1 } }
 			modifier = { factor = 0.5 has_completed_focus = CHE_fulfill_their_demands }
-			CHE_iw_expand = { SIDE = chief }
+			CHE_iw_expand_chief = yes
 		}
 		25 = {
 			modifier = { factor = 2 has_completed_focus = CHE_district_congress }
@@ -680,15 +712,39 @@ CHE_iw_invade = {
 	}
 }
 
-CHE_iw_bulletin = {
-	country_event = { id = chechnya.$NEWS$ hours = 1 }
+CHE_iw_bulletin_107 = {
+	country_event = { id = chechnya.107 hours = 1 }
 	if = {
 		limit = { country_exists = RAS }
-		RAS = { country_event = { id = chechnya.$NEWS$ hours = 1 } }
+		RAS = { country_event = { id = chechnya.107 hours = 1 } }
 	}
 	if = {
 		limit = { country_exists = DAG }
-		DAG = { country_event = { id = chechnya.$NEWS$ hours = 1 } }
+		DAG = { country_event = { id = chechnya.107 hours = 1 } }
+	}
+}
+
+CHE_iw_bulletin_108 = {
+	country_event = { id = chechnya.108 hours = 1 }
+	if = {
+		limit = { country_exists = RAS }
+		RAS = { country_event = { id = chechnya.108 hours = 1 } }
+	}
+	if = {
+		limit = { country_exists = DAG }
+		DAG = { country_event = { id = chechnya.108 hours = 1 } }
+	}
+}
+
+CHE_iw_bulletin_109 = {
+	country_event = { id = chechnya.109 hours = 1 }
+	if = {
+		limit = { country_exists = RAS }
+		RAS = { country_event = { id = chechnya.109 hours = 1 } }
+	}
+	if = {
+		limit = { country_exists = DAG }
+		DAG = { country_event = { id = chechnya.109 hours = 1 } }
 	}
 }
 
@@ -701,7 +757,7 @@ CHE_iw_progress = {
 			238 = { CHE_iw_border = yes }
 		}
 		238 = { add_dynamic_modifier = { modifier = CHE_iw_incursion days = 31 } }
-		CHE_iw_bulletin = { NEWS = 107 }
+		CHE_iw_bulletin_107 = yes
 	}
 	if = {
 		limit = { check_variable = { CHE_iw_days < 1 } }
@@ -712,14 +768,14 @@ CHE_iw_progress = {
 				CHE_iw_restore = yes
 			}
 			add_stability = 0.03
-			CHE_iw_bulletin = { NEWS = 108 }
+			CHE_iw_bulletin_108 = yes
 		}
 		else = {
-			CHE_iw_expand = { SIDE = jamaat }
+			CHE_iw_expand_jamaat = yes
 			add_stability = -0.05
 			if = { limit = { country_exists = DAG } DAG = { add_stability = -0.04 } }
 			if = { limit = { country_exists = RAS } RAS = { add_political_power = -30 } }
-			CHE_iw_bulletin = { NEWS = 109 }
+			CHE_iw_bulletin_109 = yes
 		}
 		CHE_iw_end_incursion = yes
 		CHE_iw_count = yes

@@ -2643,7 +2643,7 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		tag = RAS
-		exists = CHE
+		country_exists = CHE
 		has_global_flag = AfterFirstChechenWar
 		NOT = { has_war_with = CHE }
 		NOT = { has_global_flag = ATCM_second_war_announced }

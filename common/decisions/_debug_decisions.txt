@@ -1,4 +1,32 @@
 debug_decisions = {
+	KRB_debug_unlock = {
+		priority = 90
+		allowed = { OR = { tag = ARM tag = AZR } }
+		visible = {
+			is_ai = no
+			is_debug = yes
+			has_global_flag = show_debug_decisions_flag
+			NOT = { has_country_flag = KRB_debug_unlocked }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_debug = yes is_ai = no OR = { tag = ARM tag = AZR } }
+					KRB_ensure_ledger = yes
+					set_country_flag = KRB_debug_unlocked
+					if = {
+						limit = { NOT = { has_country_flag = KRB_register_access } }
+						set_variable = { KRB_selected = 0 }
+						set_variable = { KRB_selected_group = 0 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 
 	debug_show_decisions = {
 		priority = 100
