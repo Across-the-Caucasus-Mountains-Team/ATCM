@@ -1,11 +1,21 @@
 scripted_gui = {
+	# Keep law arguments explicit here. HOI4 parses parameter blocks as GUI effects.
 	ATCM_ip_anchor = {
 		window_name = "ATCM_ip_entry"
 		context_type = player_context
 		parent_window_token = politics_tab
 		visible = { NOT = { tag = WAL } NOT = { tag = BFR } }
 		effects = {
+			ipl_toggle_click = {
+				if = { limit = { has_country_flag = ipl_open } clr_country_flag = ipl_open }
+				else = {
+					ATCM_economy_setup = yes
+					clr_country_flag = ip_panel_open
+					set_country_flag = ipl_open
+				}
+			}
 			ip_toggle_click = {
+				clr_country_flag = ipl_open
 				if = {
 					limit = { has_country_flag = ip_panel_open }
 					clr_country_flag = ip_panel_open
@@ -37,29 +47,29 @@ scripted_gui = {
 		}
 		triggers = {
 			ip_set_courts_0_on_visible = { check_variable = { ip_policy_courts = 0 } }
-			ip_set_courts_0_click_enabled = { NOT = { check_variable = { ip_policy_courts = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_courts_0_click_enabled = { NOT = { check_variable = { ip_policy_courts = 0 } } ipl_can_file = yes }
 			ip_set_courts_1_on_visible = { check_variable = { ip_policy_courts = 1 } }
-			ip_set_courts_1_click_enabled = { NOT = { check_variable = { ip_policy_courts = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_courts_1_click_enabled = { NOT = { check_variable = { ip_policy_courts = 1 } } ipl_can_file = yes }
 			ip_set_courts_2_on_visible = { check_variable = { ip_policy_courts = 2 } }
-			ip_set_courts_2_click_enabled = { NOT = { check_variable = { ip_policy_courts = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_courts_2_click_enabled = { NOT = { check_variable = { ip_policy_courts = 2 } } ipl_can_file = yes }
 			ip_set_justice_0_on_visible = { check_variable = { ip_policy_justice = 0 } }
-			ip_set_justice_0_click_enabled = { NOT = { check_variable = { ip_policy_justice = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_justice_0_click_enabled = { NOT = { check_variable = { ip_policy_justice = 0 } } ipl_can_file = yes }
 			ip_set_justice_1_on_visible = { check_variable = { ip_policy_justice = 1 } }
-			ip_set_justice_1_click_enabled = { NOT = { check_variable = { ip_policy_justice = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_justice_1_click_enabled = { NOT = { check_variable = { ip_policy_justice = 1 } } ipl_can_file = yes }
 			ip_set_justice_2_on_visible = { check_variable = { ip_policy_justice = 2 } }
-			ip_set_justice_2_click_enabled = { NOT = { check_variable = { ip_policy_justice = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_justice_2_click_enabled = { NOT = { check_variable = { ip_policy_justice = 2 } } ipl_can_file = yes }
 			ip_set_corruption_0_on_visible = { check_variable = { ip_policy_corruption = 0 } }
-			ip_set_corruption_0_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_corruption_0_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 0 } } ipl_can_file = yes }
 			ip_set_corruption_1_on_visible = { check_variable = { ip_policy_corruption = 1 } }
-			ip_set_corruption_1_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_corruption_1_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 1 } } ipl_can_file = yes }
 			ip_set_corruption_2_on_visible = { check_variable = { ip_policy_corruption = 2 } }
-			ip_set_corruption_2_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_corruption_2_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 2 } } ipl_can_file = yes }
 			ip_set_admin_0_on_visible = { check_variable = { ip_policy_admin = 0 } }
-			ip_set_admin_0_click_enabled = { NOT = { check_variable = { ip_policy_admin = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_admin_0_click_enabled = { NOT = { check_variable = { ip_policy_admin = 0 } } ipl_can_file = yes }
 			ip_set_admin_1_on_visible = { check_variable = { ip_policy_admin = 1 } }
-			ip_set_admin_1_click_enabled = { NOT = { check_variable = { ip_policy_admin = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_admin_1_click_enabled = { NOT = { check_variable = { ip_policy_admin = 1 } } ipl_can_file = yes }
 			ip_set_admin_2_on_visible = { check_variable = { ip_policy_admin = 2 } }
-			ip_set_admin_2_click_enabled = { NOT = { check_variable = { ip_policy_admin = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_admin_2_click_enabled = { NOT = { check_variable = { ip_policy_admin = 2 } } ipl_can_file = yes }
 			ip_set_trust_0_on_visible = { check_variable = { ip_policy_trust = 0 } }
 			ip_set_trust_0_click_enabled = { NOT = { check_variable = { ip_policy_trust = 0 } } NOT = { has_political_power < 25 } }
 			ip_set_trust_1_on_visible = { check_variable = { ip_policy_trust = 1 } }
@@ -74,98 +84,122 @@ scripted_gui = {
 			ip_p1_tab_4_click = { set_variable = { ip_page = 4 } }
 			ip_set_courts_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_courts = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_courts }
+					set_variable = { ipl_bill = 13 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_courts_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_courts = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_courts }
+					set_variable = { ipl_bill = 13 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_courts_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_courts = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_courts }
+					set_variable = { ipl_bill = 13 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_justice_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_justice = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_justice }
+					set_variable = { ipl_bill = 14 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_justice_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_justice = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_justice }
+					set_variable = { ipl_bill = 14 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_justice_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_justice = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_justice }
+					set_variable = { ipl_bill = 14 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_corruption_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_corruption = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_corruption_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_corruption = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_corruption_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_corruption = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_admin_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_admin = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_admin }
+					set_variable = { ipl_bill = 21 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_admin_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_admin = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_admin }
+					set_variable = { ipl_bill = 21 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_admin_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_admin = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_admin }
+					set_variable = { ipl_bill = 21 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_trust_0_click = {
@@ -191,6 +225,11 @@ scripted_gui = {
 					set_variable = { ip_policy_trust = 2 }
 					ATCM_update_budget = yes
 				}
+			}
+			ip_p1_laws_click = {
+				ATCM_economy_setup = yes
+				clr_country_flag = ip_panel_open
+				set_country_flag = ipl_open
 			}
 			ip_p1_back_click = { clr_country_flag = ip_panel_open }
 		}
@@ -367,6 +406,11 @@ scripted_gui = {
 					ATCM_update_budget = yes
 				}
 			}
+			ip_p2_laws_click = {
+				ATCM_economy_setup = yes
+				clr_country_flag = ip_panel_open
+				set_country_flag = ipl_open
+			}
 			ip_p2_back_click = { clr_country_flag = ip_panel_open }
 		}
 	}
@@ -383,23 +427,23 @@ scripted_gui = {
 		}
 		triggers = {
 			ip_set_speech_0_on_visible = { check_variable = { ip_policy_speech = 0 } }
-			ip_set_speech_0_click_enabled = { NOT = { check_variable = { ip_policy_speech = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_speech_0_click_enabled = { NOT = { check_variable = { ip_policy_speech = 0 } } ipl_can_file = yes }
 			ip_set_speech_1_on_visible = { check_variable = { ip_policy_speech = 1 } }
-			ip_set_speech_1_click_enabled = { NOT = { check_variable = { ip_policy_speech = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_speech_1_click_enabled = { NOT = { check_variable = { ip_policy_speech = 1 } } ipl_can_file = yes }
 			ip_set_speech_2_on_visible = { check_variable = { ip_policy_speech = 2 } }
-			ip_set_speech_2_click_enabled = { NOT = { check_variable = { ip_policy_speech = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_speech_2_click_enabled = { NOT = { check_variable = { ip_policy_speech = 2 } } ipl_can_file = yes }
 			ip_set_liberty_0_on_visible = { check_variable = { ip_policy_liberty = 0 } }
-			ip_set_liberty_0_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_liberty_0_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 0 } } ipl_can_file = yes }
 			ip_set_liberty_1_on_visible = { check_variable = { ip_policy_liberty = 1 } }
-			ip_set_liberty_1_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_liberty_1_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 1 } } ipl_can_file = yes }
 			ip_set_liberty_2_on_visible = { check_variable = { ip_policy_liberty = 2 } }
-			ip_set_liberty_2_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_liberty_2_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 2 } } ipl_can_file = yes }
 			ip_set_democracy_0_on_visible = { check_variable = { ip_policy_democracy = 0 } }
-			ip_set_democracy_0_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_democracy_0_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 0 } } ipl_can_file = yes }
 			ip_set_democracy_1_on_visible = { check_variable = { ip_policy_democracy = 1 } }
-			ip_set_democracy_1_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_democracy_1_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 1 } } ipl_can_file = yes }
 			ip_set_democracy_2_on_visible = { check_variable = { ip_policy_democracy = 2 } }
-			ip_set_democracy_2_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_democracy_2_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 2 } } ipl_can_file = yes }
 		}
 		effects = {
 			ip_p3_tab_1_click = { set_variable = { ip_page = 1 } }
@@ -408,75 +452,98 @@ scripted_gui = {
 			ip_p3_tab_4_click = { set_variable = { ip_page = 4 } }
 			ip_set_speech_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_speech = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_speech }
+					set_variable = { ipl_bill = 42 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_speech_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_speech = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_speech }
+					set_variable = { ipl_bill = 42 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_speech_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_speech = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_speech }
+					set_variable = { ipl_bill = 42 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_liberty_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_liberty = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_liberty }
+					set_variable = { ipl_bill = 44 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_liberty_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_liberty = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_liberty }
+					set_variable = { ipl_bill = 44 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_liberty_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_liberty = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_liberty }
+					set_variable = { ipl_bill = 44 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_democracy_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_democracy = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_democracy }
+					set_variable = { ipl_bill = 2 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_democracy_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_democracy = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_democracy }
+					set_variable = { ipl_bill = 2 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_democracy_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_democracy = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_democracy }
+					set_variable = { ipl_bill = 2 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
 				}
+			}
+			ip_p3_laws_click = {
+				ATCM_economy_setup = yes
+				clr_country_flag = ip_panel_open
+				set_country_flag = ipl_open
 			}
 			ip_p3_back_click = { clr_country_flag = ip_panel_open }
 		}
@@ -501,11 +568,11 @@ scripted_gui = {
 			ip_set_police_2_on_visible = { check_variable = { ip_policy_police = 2 } }
 			ip_set_police_2_click_enabled = { NOT = { check_variable = { ip_policy_police = 2 } } NOT = { has_political_power < 25 } }
 			ip_set_safety_0_on_visible = { check_variable = { ip_policy_safety = 0 } }
-			ip_set_safety_0_click_enabled = { NOT = { check_variable = { ip_policy_safety = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_safety_0_click_enabled = { NOT = { check_variable = { ip_policy_safety = 0 } } ipl_can_file = yes }
 			ip_set_safety_1_on_visible = { check_variable = { ip_policy_safety = 1 } }
-			ip_set_safety_1_click_enabled = { NOT = { check_variable = { ip_policy_safety = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_safety_1_click_enabled = { NOT = { check_variable = { ip_policy_safety = 1 } } ipl_can_file = yes }
 			ip_set_safety_2_on_visible = { check_variable = { ip_policy_safety = 2 } }
-			ip_set_safety_2_click_enabled = { NOT = { check_variable = { ip_policy_safety = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_safety_2_click_enabled = { NOT = { check_variable = { ip_policy_safety = 2 } } ipl_can_file = yes }
 			ip_set_crime_0_on_visible = { check_variable = { ip_policy_crime = 0 } }
 			ip_set_crime_0_click_enabled = { NOT = { check_variable = { ip_policy_crime = 0 } } NOT = { has_political_power < 25 } }
 			ip_set_crime_1_on_visible = { check_variable = { ip_policy_crime = 1 } }
@@ -513,11 +580,11 @@ scripted_gui = {
 			ip_set_crime_2_on_visible = { check_variable = { ip_policy_crime = 2 } }
 			ip_set_crime_2_click_enabled = { NOT = { check_variable = { ip_policy_crime = 2 } } NOT = { has_political_power < 25 } }
 			ip_set_control_0_on_visible = { check_variable = { ip_policy_control = 0 } }
-			ip_set_control_0_click_enabled = { NOT = { check_variable = { ip_policy_control = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_control_0_click_enabled = { NOT = { check_variable = { ip_policy_control = 0 } } ipl_can_file = yes }
 			ip_set_control_1_on_visible = { check_variable = { ip_policy_control = 1 } }
-			ip_set_control_1_click_enabled = { NOT = { check_variable = { ip_policy_control = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_control_1_click_enabled = { NOT = { check_variable = { ip_policy_control = 1 } } ipl_can_file = yes }
 			ip_set_control_2_on_visible = { check_variable = { ip_policy_control = 2 } }
-			ip_set_control_2_click_enabled = { NOT = { check_variable = { ip_policy_control = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_control_2_click_enabled = { NOT = { check_variable = { ip_policy_control = 2 } } ipl_can_file = yes }
 		}
 		effects = {
 			ip_p4_tab_1_click = { set_variable = { ip_page = 1 } }
@@ -550,26 +617,32 @@ scripted_gui = {
 			}
 			ip_set_safety_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_safety = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_safety }
+					set_variable = { ipl_bill = 20 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_safety_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_safety = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_safety }
+					set_variable = { ipl_bill = 20 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_safety_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_safety = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_safety }
+					set_variable = { ipl_bill = 20 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_crime_0_click = {
@@ -598,29 +671,2273 @@ scripted_gui = {
 			}
 			ip_set_control_0_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 0 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_control = 0 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_control }
+					set_variable = { ipl_bill = 10 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_control_1_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 1 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_control = 1 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_control }
+					set_variable = { ipl_bill = 10 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
 				}
 			}
 			ip_set_control_2_click = {
 				if = {
-					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 2 } } NOT = { has_political_power < 25 } }
-					add_political_power = -25
-					set_variable = { ip_policy_control = 2 }
-					ATCM_update_budget = yes
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_control }
+					set_variable = { ipl_bill = 10 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
 				}
 			}
+			ip_p4_laws_click = {
+				ATCM_economy_setup = yes
+				clr_country_flag = ip_panel_open
+				set_country_flag = ipl_open
+			}
 			ip_p4_back_click = { clr_country_flag = ip_panel_open }
+		}
+	}
+
+	ATCM_ipl_panel_1 = {
+		window_name = "ATCM_ipl_view_1"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ipl_open check_variable = { ipl_group = 1 } }
+		triggers = {
+			ipl_pick_form_0_on_visible = { check_variable = { ipl_form = 0 } }
+			ipl_pick_form_0_click_enabled = { NOT = { check_variable = { ipl_form = 0 } } ipl_can_file = yes }
+			ipl_pick_form_1_on_visible = { check_variable = { ipl_form = 1 } }
+			ipl_pick_form_1_click_enabled = { NOT = { check_variable = { ipl_form = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+			ipl_pick_form_2_on_visible = { check_variable = { ipl_form = 2 } }
+			ipl_pick_form_2_click_enabled = { NOT = { check_variable = { ipl_form = 2 } } ipl_can_file = yes }
+			ipl_pick_form_3_on_visible = { check_variable = { ipl_form = 3 } }
+			ipl_pick_form_3_click_enabled = { NOT = { check_variable = { ipl_form = 3 } } ipl_can_file = yes }
+			ipl_pick_democracy_0_on_visible = { check_variable = { ip_policy_democracy = 0 } }
+			ipl_pick_democracy_0_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 0 } } ipl_can_file = yes }
+			ipl_pick_democracy_1_on_visible = { check_variable = { ip_policy_democracy = 1 } }
+			ipl_pick_democracy_1_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 1 } } ipl_can_file = yes }
+			ipl_pick_democracy_2_on_visible = { check_variable = { ip_policy_democracy = 2 } }
+			ipl_pick_democracy_2_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 2 } } ipl_can_file = yes }
+			ipl_pick_house_0_on_visible = { check_variable = { ipl_house = 0 } }
+			ipl_pick_house_0_click_enabled = { NOT = { check_variable = { ipl_house = 0 } } ipl_can_file = yes NOT = { check_variable = { ipl_form = 1 } } }
+			ipl_pick_house_1_on_visible = { check_variable = { ipl_house = 1 } }
+			ipl_pick_house_1_click_enabled = { NOT = { check_variable = { ipl_house = 1 } } ipl_free_docket = yes }
+			ipl_pick_house_2_on_visible = { check_variable = { ipl_house = 2 } }
+			ipl_pick_house_2_click_enabled = { NOT = { check_variable = { ipl_house = 2 } } ipl_free_docket = yes }
+			ipl_pick_parties_0_on_visible = { check_variable = { ipl_parties = 0 } }
+			ipl_pick_parties_0_click_enabled = { NOT = { check_variable = { ipl_parties = 0 } } ipl_can_file = yes }
+			ipl_pick_parties_1_on_visible = { check_variable = { ipl_parties = 1 } }
+			ipl_pick_parties_1_click_enabled = { NOT = { check_variable = { ipl_parties = 1 } } ipl_can_file = yes }
+			ipl_pick_parties_2_on_visible = { check_variable = { ipl_parties = 2 } }
+			ipl_pick_parties_2_click_enabled = { NOT = { check_variable = { ipl_parties = 2 } } ipl_can_file = yes }
+			ipl_pick_contest_0_on_visible = { check_variable = { ipl_contest = 0 } }
+			ipl_pick_contest_0_click_enabled = { NOT = { check_variable = { ipl_contest = 0 } } ipl_can_file = yes check_variable = { ipl_parties > 0 } }
+			ipl_pick_contest_1_on_visible = { check_variable = { ipl_contest = 1 } }
+			ipl_pick_contest_1_click_enabled = { NOT = { check_variable = { ipl_contest = 1 } } ipl_can_file = yes check_variable = { ipl_parties > 0 } }
+			ipl_pick_contest_2_on_visible = { check_variable = { ipl_contest = 2 } }
+			ipl_pick_contest_2_click_enabled = { NOT = { check_variable = { ipl_contest = 2 } } ipl_can_file = yes check_variable = { ipl_parties > 0 } }
+			ipl_pick_term_0_on_visible = { check_variable = { ipl_term = 0 } }
+			ipl_pick_term_0_click_enabled = { NOT = { check_variable = { ipl_term = 0 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+			ipl_pick_term_1_on_visible = { check_variable = { ipl_term = 1 } }
+			ipl_pick_term_1_click_enabled = { NOT = { check_variable = { ipl_term = 1 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+			ipl_pick_term_2_on_visible = { check_variable = { ipl_term = 2 } }
+			ipl_pick_term_2_click_enabled = { NOT = { check_variable = { ipl_term = 2 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+			ipl_pick_term_3_on_visible = { check_variable = { ipl_term = 3 } }
+			ipl_pick_term_3_click_enabled = { NOT = { check_variable = { ipl_term = 3 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+			ipl_pick_term_4_on_visible = { check_variable = { ipl_term = 4 } }
+			ipl_pick_term_4_click_enabled = { NOT = { check_variable = { ipl_term = 4 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+			ipl_pick_president_0_on_visible = { check_variable = { ipl_president = 0 } }
+			ipl_pick_president_0_click_enabled = { NOT = { check_variable = { ipl_president = 0 } } ipl_can_file = yes check_variable = { ipl_form < 2 } }
+			ipl_pick_president_1_on_visible = { check_variable = { ipl_president = 1 } }
+			ipl_pick_president_1_click_enabled = { NOT = { check_variable = { ipl_president = 1 } } ipl_can_file = yes check_variable = { ipl_form < 2 } }
+			ipl_pick_president_2_on_visible = { check_variable = { ipl_president = 2 } }
+			ipl_pick_president_2_click_enabled = { NOT = { check_variable = { ipl_president = 2 } } ipl_can_file = yes check_variable = { ipl_form < 2 } }
+			ipl_pick_mandate_0_on_visible = { check_variable = { ipl_mandate = 0 } }
+			ipl_pick_mandate_0_click_enabled = { NOT = { check_variable = { ipl_mandate = 0 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+			ipl_pick_mandate_1_on_visible = { check_variable = { ipl_mandate = 1 } }
+			ipl_pick_mandate_1_click_enabled = { NOT = { check_variable = { ipl_mandate = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+			ipl_pick_mandate_2_on_visible = { check_variable = { ipl_mandate = 2 } }
+			ipl_pick_mandate_2_click_enabled = { NOT = { check_variable = { ipl_mandate = 2 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+			ipl_pick_cabinet_0_on_visible = { check_variable = { ipl_cabinet = 0 } }
+			ipl_pick_cabinet_0_click_enabled = { NOT = { check_variable = { ipl_cabinet = 0 } } ipl_can_file = yes }
+			ipl_pick_cabinet_1_on_visible = { check_variable = { ipl_cabinet = 1 } }
+			ipl_pick_cabinet_1_click_enabled = { NOT = { check_variable = { ipl_cabinet = 1 } } ipl_can_file = yes }
+			ipl_pick_cabinet_2_on_visible = { check_variable = { ipl_cabinet = 2 } }
+			ipl_pick_cabinet_2_click_enabled = { NOT = { check_variable = { ipl_cabinet = 2 } } ipl_can_file = yes }
+			ipl_pick_control_0_on_visible = { check_variable = { ip_policy_control = 0 } }
+			ipl_pick_control_0_click_enabled = { NOT = { check_variable = { ip_policy_control = 0 } } ipl_can_file = yes }
+			ipl_pick_control_1_on_visible = { check_variable = { ip_policy_control = 1 } }
+			ipl_pick_control_1_click_enabled = { NOT = { check_variable = { ip_policy_control = 1 } } ipl_can_file = yes }
+			ipl_pick_control_2_on_visible = { check_variable = { ip_policy_control = 2 } }
+			ipl_pick_control_2_click_enabled = { NOT = { check_variable = { ip_policy_control = 2 } } ipl_can_file = yes }
+			ipl_pick_constitution_0_on_visible = { ipl_emergency_active = no }
+			ipl_pick_constitution_0_click_enabled = { NOT = { check_variable = { ipl_constitution = 0 } } NOT = { has_country_flag = rp_emergency } ipl_can_file = yes }
+			ipl_pick_constitution_1_on_visible = { ipl_emergency_active = yes }
+			ipl_pick_constitution_1_click_enabled = { NOT = { check_variable = { ipl_constitution = 1 } } NOT = { has_country_flag = rp_emergency } ipl_can_file = yes }
+			ipl_pick_referendum_0_on_visible = { check_variable = { ipl_referendum = 0 } }
+			ipl_pick_referendum_0_click_enabled = { NOT = { check_variable = { ipl_referendum = 0 } } ipl_can_file = yes }
+			ipl_pick_referendum_1_on_visible = { check_variable = { ipl_referendum = 1 } }
+			ipl_pick_referendum_1_click_enabled = { NOT = { check_variable = { ipl_referendum = 1 } } ipl_can_file = yes }
+			ipl_pick_referendum_2_on_visible = { check_variable = { ipl_referendum = 2 } }
+			ipl_pick_referendum_2_click_enabled = { NOT = { check_variable = { ipl_referendum = 2 } } ipl_can_file = yes }
+			ipl_g1_repeal_click_enabled = { OR = { has_country_flag = ipl_pending AND = { check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } } } }
+		}
+		effects = {
+			ipl_g1_back_click = {
+				clr_country_flag = ipl_open
+				set_country_flag = ip_panel_open
+			}
+			ipl_g1_close_click = { clr_country_flag = ipl_open }
+			ipl_g1_page1_click = { set_variable = { ipl_group = 1 } }
+			ipl_g1_page2_click = { set_variable = { ipl_group = 2 } }
+			ipl_g1_page3_click = { set_variable = { ipl_group = 3 } }
+			ipl_g1_page4_click = { set_variable = { ipl_group = 4 } }
+			ipl_g1_page5_click = { set_variable = { ipl_group = 5 } }
+			ipl_pick_form_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_form = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_form }
+					set_variable = { ipl_bill = 1 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_form_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_form = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+					set_variable = { ipl_before = var:ipl_form }
+					set_variable = { ipl_bill = 1 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_form_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_form = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_form }
+					set_variable = { ipl_bill = 1 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_form_3_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_form = 3 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_form }
+					set_variable = { ipl_bill = 1 }
+					set_variable = { ipl_choice = 3 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_democracy_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ip_policy_democracy = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_democracy }
+					set_variable = { ipl_bill = 2 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_democracy_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ip_policy_democracy = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_democracy }
+					set_variable = { ipl_bill = 2 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_democracy_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ip_policy_democracy = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_democracy }
+					set_variable = { ipl_bill = 2 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_house_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_house = 0 } } ipl_can_file = yes NOT = { check_variable = { ipl_form = 1 } } }
+					set_variable = { ipl_before = var:ipl_house }
+					set_variable = { ipl_bill = 3 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_house_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_house = 1 } } ipl_free_docket = yes }
+					set_variable = { ipl_before = var:ipl_house }
+					set_variable = { ipl_bill = 3 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_house_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_house = 2 } } ipl_free_docket = yes }
+					set_variable = { ipl_before = var:ipl_house }
+					set_variable = { ipl_bill = 3 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_parties_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_parties = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_parties }
+					set_variable = { ipl_bill = 4 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_parties_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_parties = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_parties }
+					set_variable = { ipl_bill = 4 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_parties_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_parties = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_parties }
+					set_variable = { ipl_bill = 4 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_contest_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_contest = 0 } } ipl_can_file = yes check_variable = { ipl_parties > 0 } }
+					set_variable = { ipl_before = var:ipl_contest }
+					set_variable = { ipl_bill = 5 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_contest_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_contest = 1 } } ipl_can_file = yes check_variable = { ipl_parties > 0 } }
+					set_variable = { ipl_before = var:ipl_contest }
+					set_variable = { ipl_bill = 5 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_contest_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_contest = 2 } } ipl_can_file = yes check_variable = { ipl_parties > 0 } }
+					set_variable = { ipl_before = var:ipl_contest }
+					set_variable = { ipl_bill = 5 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_term_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_term = 0 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+					set_variable = { ipl_before = var:ipl_term }
+					set_variable = { ipl_bill = 6 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_term_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_term = 1 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+					set_variable = { ipl_before = var:ipl_term }
+					set_variable = { ipl_bill = 6 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_term_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_term = 2 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+					set_variable = { ipl_before = var:ipl_term }
+					set_variable = { ipl_bill = 6 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_term_3_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_term = 3 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+					set_variable = { ipl_before = var:ipl_term }
+					set_variable = { ipl_bill = 6 }
+					set_variable = { ipl_choice = 3 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_term_4_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_term = 4 } } ipl_can_file = yes check_variable = { ip_policy_democracy > 0 } }
+					set_variable = { ipl_before = var:ipl_term }
+					set_variable = { ipl_bill = 6 }
+					set_variable = { ipl_choice = 4 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_president_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_president = 0 } } ipl_can_file = yes check_variable = { ipl_form < 2 } }
+					set_variable = { ipl_before = var:ipl_president }
+					set_variable = { ipl_bill = 7 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_president_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_president = 1 } } ipl_can_file = yes check_variable = { ipl_form < 2 } }
+					set_variable = { ipl_before = var:ipl_president }
+					set_variable = { ipl_bill = 7 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_president_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_president = 2 } } ipl_can_file = yes check_variable = { ipl_form < 2 } }
+					set_variable = { ipl_before = var:ipl_president }
+					set_variable = { ipl_bill = 7 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_mandate_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_mandate = 0 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+					set_variable = { ipl_before = var:ipl_mandate }
+					set_variable = { ipl_bill = 8 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_mandate_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_mandate = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+					set_variable = { ipl_before = var:ipl_mandate }
+					set_variable = { ipl_bill = 8 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_mandate_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_mandate = 2 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+					set_variable = { ipl_before = var:ipl_mandate }
+					set_variable = { ipl_bill = 8 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_cabinet_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_cabinet = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_cabinet }
+					set_variable = { ipl_bill = 9 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_cabinet_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_cabinet = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_cabinet }
+					set_variable = { ipl_bill = 9 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_cabinet_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_cabinet = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_cabinet }
+					set_variable = { ipl_bill = 9 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_control_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ip_policy_control = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_control }
+					set_variable = { ipl_bill = 10 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_control_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ip_policy_control = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_control }
+					set_variable = { ipl_bill = 10 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_control_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ip_policy_control = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_control }
+					set_variable = { ipl_bill = 10 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_constitution_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_constitution = 0 } } NOT = { has_country_flag = rp_emergency } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_constitution }
+					set_variable = { ipl_bill = 11 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_constitution_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_constitution = 1 } } NOT = { has_country_flag = rp_emergency } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_constitution }
+					set_variable = { ipl_bill = 11 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_referendum_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_referendum = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_referendum }
+					set_variable = { ipl_bill = 12 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_referendum_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_referendum = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_referendum }
+					set_variable = { ipl_bill = 12 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_referendum_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } NOT = { check_variable = { ipl_referendum = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_referendum }
+					set_variable = { ipl_bill = 12 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 1 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_g1_repeal_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 1 } }
+					if = { limit = { has_country_flag = ipl_pending } set_country_flag = ipl_hearing }
+					else = { ATCM_ipl_repeal = yes }
+				}
+			}
+		}
+	}
+
+	ATCM_ipl_panel_2 = {
+		window_name = "ATCM_ipl_view_2"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ipl_open check_variable = { ipl_group = 2 } }
+		triggers = {
+			ipl_pick_courts_0_on_visible = { check_variable = { ip_policy_courts = 0 } }
+			ipl_pick_courts_0_click_enabled = { NOT = { check_variable = { ip_policy_courts = 0 } } ipl_can_file = yes }
+			ipl_pick_courts_1_on_visible = { check_variable = { ip_policy_courts = 1 } }
+			ipl_pick_courts_1_click_enabled = { NOT = { check_variable = { ip_policy_courts = 1 } } ipl_can_file = yes }
+			ipl_pick_courts_2_on_visible = { check_variable = { ip_policy_courts = 2 } }
+			ipl_pick_courts_2_click_enabled = { NOT = { check_variable = { ip_policy_courts = 2 } } ipl_can_file = yes }
+			ipl_pick_justice_0_on_visible = { check_variable = { ip_policy_justice = 0 } }
+			ipl_pick_justice_0_click_enabled = { NOT = { check_variable = { ip_policy_justice = 0 } } ipl_can_file = yes }
+			ipl_pick_justice_1_on_visible = { check_variable = { ip_policy_justice = 1 } }
+			ipl_pick_justice_1_click_enabled = { NOT = { check_variable = { ip_policy_justice = 1 } } ipl_can_file = yes }
+			ipl_pick_justice_2_on_visible = { check_variable = { ip_policy_justice = 2 } }
+			ipl_pick_justice_2_click_enabled = { NOT = { check_variable = { ip_policy_justice = 2 } } ipl_can_file = yes }
+			ipl_pick_reform_0_on_visible = { check_variable = { ipl_reform = 0 } }
+			ipl_pick_reform_0_click_enabled = { NOT = { check_variable = { ipl_reform = 0 } } ipl_can_file = yes }
+			ipl_pick_reform_1_on_visible = { check_variable = { ipl_reform = 1 } }
+			ipl_pick_reform_1_click_enabled = { NOT = { check_variable = { ipl_reform = 1 } } ipl_can_file = yes }
+			ipl_pick_reform_2_on_visible = { check_variable = { ipl_reform = 2 } }
+			ipl_pick_reform_2_click_enabled = { NOT = { check_variable = { ipl_reform = 2 } } ipl_can_file = yes }
+			ipl_pick_court_0_on_visible = { check_variable = { ipl_court = 0 } }
+			ipl_pick_court_0_click_enabled = { NOT = { check_variable = { ipl_court = 0 } } ipl_can_file = yes }
+			ipl_pick_court_1_on_visible = { check_variable = { ipl_court = 1 } }
+			ipl_pick_court_1_click_enabled = { NOT = { check_variable = { ipl_court = 1 } } ipl_can_file = yes }
+			ipl_pick_court_2_on_visible = { check_variable = { ipl_court = 2 } }
+			ipl_pick_court_2_click_enabled = { NOT = { check_variable = { ipl_court = 2 } } ipl_can_file = yes }
+			ipl_pick_bench_0_on_visible = { check_variable = { ipl_bench = 0 } }
+			ipl_pick_bench_0_click_enabled = { NOT = { check_variable = { ipl_bench = 0 } } ipl_can_file = yes }
+			ipl_pick_bench_1_on_visible = { check_variable = { ipl_bench = 1 } }
+			ipl_pick_bench_1_click_enabled = { NOT = { check_variable = { ipl_bench = 1 } } ipl_can_file = yes }
+			ipl_pick_annul_0_on_visible = { check_variable = { ipl_annul = 0 } }
+			ipl_pick_annul_0_click_enabled = { NOT = { check_variable = { ipl_annul = 0 } } ipl_can_file = yes }
+			ipl_pick_annul_1_on_visible = { check_variable = { ipl_annul = 1 } }
+			ipl_pick_annul_1_click_enabled = { NOT = { check_variable = { ipl_annul = 1 } } ipl_can_file = yes }
+			ipl_pick_prosecutor_0_on_visible = { check_variable = { ipl_prosecutor = 0 } }
+			ipl_pick_prosecutor_0_click_enabled = { NOT = { check_variable = { ipl_prosecutor = 0 } } ipl_can_file = yes }
+			ipl_pick_prosecutor_1_on_visible = { check_variable = { ipl_prosecutor = 1 } }
+			ipl_pick_prosecutor_1_click_enabled = { NOT = { check_variable = { ipl_prosecutor = 1 } } ipl_can_file = yes }
+			ipl_pick_safety_0_on_visible = { check_variable = { ip_policy_safety = 0 } }
+			ipl_pick_safety_0_click_enabled = { NOT = { check_variable = { ip_policy_safety = 0 } } ipl_can_file = yes }
+			ipl_pick_safety_1_on_visible = { check_variable = { ip_policy_safety = 1 } }
+			ipl_pick_safety_1_click_enabled = { NOT = { check_variable = { ip_policy_safety = 1 } } ipl_can_file = yes }
+			ipl_pick_safety_2_on_visible = { check_variable = { ip_policy_safety = 2 } }
+			ipl_pick_safety_2_click_enabled = { NOT = { check_variable = { ip_policy_safety = 2 } } ipl_can_file = yes }
+			ipl_pick_admin_0_on_visible = { check_variable = { ip_policy_admin = 0 } }
+			ipl_pick_admin_0_click_enabled = { NOT = { check_variable = { ip_policy_admin = 0 } } ipl_can_file = yes }
+			ipl_pick_admin_1_on_visible = { check_variable = { ip_policy_admin = 1 } }
+			ipl_pick_admin_1_click_enabled = { NOT = { check_variable = { ip_policy_admin = 1 } } ipl_can_file = yes }
+			ipl_pick_admin_2_on_visible = { check_variable = { ip_policy_admin = 2 } }
+			ipl_pick_admin_2_click_enabled = { NOT = { check_variable = { ip_policy_admin = 2 } } ipl_can_file = yes }
+			ipl_pick_corruption_0_on_visible = { check_variable = { ip_policy_corruption = 0 } }
+			ipl_pick_corruption_0_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 0 } } ipl_can_file = yes }
+			ipl_pick_corruption_1_on_visible = { check_variable = { ip_policy_corruption = 1 } }
+			ipl_pick_corruption_1_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 1 } } ipl_can_file = yes }
+			ipl_pick_corruption_2_on_visible = { check_variable = { ip_policy_corruption = 2 } }
+			ipl_pick_corruption_2_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 2 } } ipl_can_file = yes }
+			ipl_pick_agency_0_on_visible = { check_variable = { ipl_agency = 0 } }
+			ipl_pick_agency_0_click_enabled = { NOT = { check_variable = { ipl_agency = 0 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+			ipl_pick_agency_1_on_visible = { check_variable = { ipl_agency = 1 } }
+			ipl_pick_agency_1_click_enabled = { NOT = { check_variable = { ipl_agency = 1 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+			ipl_pick_fund_0_on_visible = { check_variable = { ipl_fund = 0 } }
+			ipl_pick_fund_0_click_enabled = { NOT = { check_variable = { ipl_fund = 0 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+			ipl_pick_fund_1_on_visible = { check_variable = { ipl_fund = 1 } }
+			ipl_pick_fund_1_click_enabled = { NOT = { check_variable = { ipl_fund = 1 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+			ipl_pick_fund_2_on_visible = { check_variable = { ipl_fund = 2 } }
+			ipl_pick_fund_2_click_enabled = { NOT = { check_variable = { ipl_fund = 2 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+			ipl_pick_audit_0_on_visible = { check_variable = { ipl_audit = 0 } }
+			ipl_pick_audit_0_click_enabled = { NOT = { check_variable = { ipl_audit = 0 } } ipl_can_file = yes }
+			ipl_pick_audit_1_on_visible = { check_variable = { ipl_audit = 1 } }
+			ipl_pick_audit_1_click_enabled = { NOT = { check_variable = { ipl_audit = 1 } } ipl_can_file = yes }
+			ipl_pick_audit_2_on_visible = { check_variable = { ipl_audit = 2 } }
+			ipl_pick_audit_2_click_enabled = { NOT = { check_variable = { ipl_audit = 2 } } ipl_can_file = yes }
+			ipl_pick_auditor_0_on_visible = { check_variable = { ipl_auditor = 0 } }
+			ipl_pick_auditor_0_click_enabled = { NOT = { check_variable = { ipl_auditor = 0 } } ipl_can_file = yes }
+			ipl_pick_auditor_1_on_visible = { check_variable = { ipl_auditor = 1 } }
+			ipl_pick_auditor_1_click_enabled = { NOT = { check_variable = { ipl_auditor = 1 } } ipl_can_file = yes }
+			ipl_pick_bank_0_on_visible = { check_variable = { ipl_bank = 0 } }
+			ipl_pick_bank_0_click_enabled = { NOT = { check_variable = { ipl_bank = 0 } } ipl_can_file = yes }
+			ipl_pick_bank_1_on_visible = { check_variable = { ipl_bank = 1 } }
+			ipl_pick_bank_1_click_enabled = { NOT = { check_variable = { ipl_bank = 1 } } ipl_can_file = yes }
+			ipl_pick_bank_2_on_visible = { check_variable = { ipl_bank = 2 } }
+			ipl_pick_bank_2_click_enabled = { NOT = { check_variable = { ipl_bank = 2 } } ipl_can_file = yes }
+			ipl_pick_commission_0_on_visible = { check_variable = { ipl_commission = 0 } }
+			ipl_pick_commission_0_click_enabled = { NOT = { check_variable = { ipl_commission = 0 } } ipl_can_file = yes }
+			ipl_pick_commission_1_on_visible = { check_variable = { ipl_commission = 1 } }
+			ipl_pick_commission_1_click_enabled = { NOT = { check_variable = { ipl_commission = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+			ipl_pick_commission_2_on_visible = { check_variable = { ipl_commission = 2 } }
+			ipl_pick_commission_2_click_enabled = { NOT = { check_variable = { ipl_commission = 2 } } ipl_can_file = yes }
+			ipl_pick_security_0_on_visible = { check_variable = { ipl_security = 0 } }
+			ipl_pick_security_0_click_enabled = { NOT = { check_variable = { ipl_security = 0 } } ipl_can_file = yes }
+			ipl_pick_security_1_on_visible = { check_variable = { ipl_security = 1 } }
+			ipl_pick_security_1_click_enabled = { NOT = { check_variable = { ipl_security = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+			ipl_pick_regions_0_on_visible = { check_variable = { ipl_regions = 0 } }
+			ipl_pick_regions_0_click_enabled = { NOT = { check_variable = { ipl_regions = 0 } } ipl_can_file = yes }
+			ipl_pick_regions_1_on_visible = { check_variable = { ipl_regions = 1 } }
+			ipl_pick_regions_1_click_enabled = { NOT = { check_variable = { ipl_regions = 1 } } ipl_can_file = yes }
+			ipl_pick_regions_2_on_visible = { check_variable = { ipl_regions = 2 } }
+			ipl_pick_regions_2_click_enabled = { NOT = { check_variable = { ipl_regions = 2 } } ipl_can_file = yes }
+			ipl_g2_repeal_click_enabled = { OR = { has_country_flag = ipl_pending AND = { check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } } } }
+		}
+		effects = {
+			ipl_g2_back_click = {
+				clr_country_flag = ipl_open
+				set_country_flag = ip_panel_open
+			}
+			ipl_g2_close_click = { clr_country_flag = ipl_open }
+			ipl_g2_page1_click = { set_variable = { ipl_group = 1 } }
+			ipl_g2_page2_click = { set_variable = { ipl_group = 2 } }
+			ipl_g2_page3_click = { set_variable = { ipl_group = 3 } }
+			ipl_g2_page4_click = { set_variable = { ipl_group = 4 } }
+			ipl_g2_page5_click = { set_variable = { ipl_group = 5 } }
+			ipl_pick_courts_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_courts = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_courts }
+					set_variable = { ipl_bill = 13 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_courts_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_courts = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_courts }
+					set_variable = { ipl_bill = 13 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_courts_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_courts = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_courts }
+					set_variable = { ipl_bill = 13 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_justice_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_justice = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_justice }
+					set_variable = { ipl_bill = 14 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_justice_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_justice = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_justice }
+					set_variable = { ipl_bill = 14 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_justice_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_justice = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_justice }
+					set_variable = { ipl_bill = 14 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_reform_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_reform = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_reform }
+					set_variable = { ipl_bill = 15 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_reform_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_reform = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_reform }
+					set_variable = { ipl_bill = 15 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_reform_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_reform = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_reform }
+					set_variable = { ipl_bill = 15 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_court_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_court = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_court }
+					set_variable = { ipl_bill = 16 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_court_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_court = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_court }
+					set_variable = { ipl_bill = 16 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_court_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_court = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_court }
+					set_variable = { ipl_bill = 16 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_bench_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_bench = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_bench }
+					set_variable = { ipl_bill = 17 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_bench_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_bench = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_bench }
+					set_variable = { ipl_bill = 17 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_annul_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_annul = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_annul }
+					set_variable = { ipl_bill = 18 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_annul_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_annul = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_annul }
+					set_variable = { ipl_bill = 18 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_prosecutor_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_prosecutor = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_prosecutor }
+					set_variable = { ipl_bill = 19 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_prosecutor_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_prosecutor = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_prosecutor }
+					set_variable = { ipl_bill = 19 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_safety_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_safety = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_safety }
+					set_variable = { ipl_bill = 20 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_safety_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_safety = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_safety }
+					set_variable = { ipl_bill = 20 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_safety_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_safety = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_safety }
+					set_variable = { ipl_bill = 20 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_admin_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_admin = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_admin }
+					set_variable = { ipl_bill = 21 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_admin_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_admin = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_admin }
+					set_variable = { ipl_bill = 21 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_admin_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_admin = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_admin }
+					set_variable = { ipl_bill = 21 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_corruption_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_corruption = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_corruption_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_corruption = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_corruption_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ip_policy_corruption = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_agency_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_agency = 0 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+					set_variable = { ipl_before = var:ipl_agency }
+					set_variable = { ipl_bill = 23 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_agency_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_agency = 1 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+					set_variable = { ipl_before = var:ipl_agency }
+					set_variable = { ipl_bill = 23 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_fund_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_fund = 0 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+					set_variable = { ipl_before = var:ipl_fund }
+					set_variable = { ipl_bill = 24 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_fund_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_fund = 1 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+					set_variable = { ipl_before = var:ipl_fund }
+					set_variable = { ipl_bill = 24 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_fund_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_fund = 2 } } ipl_can_file = yes check_variable = { ip_policy_corruption > 0 } }
+					set_variable = { ipl_before = var:ipl_fund }
+					set_variable = { ipl_bill = 24 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_audit_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_audit = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_audit }
+					set_variable = { ipl_bill = 25 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_audit_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_audit = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_audit }
+					set_variable = { ipl_bill = 25 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_audit_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_audit = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_audit }
+					set_variable = { ipl_bill = 25 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_auditor_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_auditor = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_auditor }
+					set_variable = { ipl_bill = 26 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_auditor_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_auditor = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_auditor }
+					set_variable = { ipl_bill = 26 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_bank_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_bank = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_bank }
+					set_variable = { ipl_bill = 27 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_bank_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_bank = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_bank }
+					set_variable = { ipl_bill = 27 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_bank_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_bank = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_bank }
+					set_variable = { ipl_bill = 27 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_commission_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_commission = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_commission }
+					set_variable = { ipl_bill = 28 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_commission_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_commission = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+					set_variable = { ipl_before = var:ipl_commission }
+					set_variable = { ipl_bill = 28 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_commission_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_commission = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_commission }
+					set_variable = { ipl_bill = 28 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_security_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_security = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_security }
+					set_variable = { ipl_bill = 29 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_security_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_security = 1 } } ipl_can_file = yes check_variable = { ipl_house > 0 } }
+					set_variable = { ipl_before = var:ipl_security }
+					set_variable = { ipl_bill = 29 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_regions_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_regions = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_regions }
+					set_variable = { ipl_bill = 30 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_regions_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_regions = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_regions }
+					set_variable = { ipl_bill = 30 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_regions_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } NOT = { check_variable = { ipl_regions = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_regions }
+					set_variable = { ipl_bill = 30 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 2 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_g2_repeal_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 2 } }
+					if = { limit = { has_country_flag = ipl_pending } set_country_flag = ipl_hearing }
+					else = { ATCM_ipl_repeal = yes }
+				}
+			}
+		}
+	}
+
+	ATCM_ipl_panel_3 = {
+		window_name = "ATCM_ipl_view_3"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ipl_open check_variable = { ipl_group = 3 } }
+		triggers = {
+			ipl_pick_hours_0_on_visible = { check_variable = { ipl_hours = 0 } }
+			ipl_pick_hours_0_click_enabled = { NOT = { check_variable = { ipl_hours = 0 } } ipl_can_file = yes }
+			ipl_pick_hours_1_on_visible = { check_variable = { ipl_hours = 1 } }
+			ipl_pick_hours_1_click_enabled = { NOT = { check_variable = { ipl_hours = 1 } } ipl_can_file = yes }
+			ipl_pick_hours_2_on_visible = { check_variable = { ipl_hours = 2 } }
+			ipl_pick_hours_2_click_enabled = { NOT = { check_variable = { ipl_hours = 2 } } ipl_can_file = yes }
+			ipl_pick_hours_3_on_visible = { check_variable = { ipl_hours = 3 } }
+			ipl_pick_hours_3_click_enabled = { NOT = { check_variable = { ipl_hours = 3 } } ipl_can_file = yes }
+			ipl_pick_week_0_on_visible = { check_variable = { ipl_week = 0 } }
+			ipl_pick_week_0_click_enabled = { NOT = { check_variable = { ipl_week = 0 } } ipl_can_file = yes }
+			ipl_pick_week_1_on_visible = { check_variable = { ipl_week = 1 } }
+			ipl_pick_week_1_click_enabled = { NOT = { check_variable = { ipl_week = 1 } } ipl_can_file = yes }
+			ipl_pick_minimum_0_on_visible = { check_variable = { ipl_minimum = 0 } }
+			ipl_pick_minimum_0_click_enabled = { NOT = { check_variable = { ipl_minimum = 0 } } ipl_can_file = yes }
+			ipl_pick_minimum_1_on_visible = { check_variable = { ipl_minimum = 1 } }
+			ipl_pick_minimum_1_click_enabled = { NOT = { check_variable = { ipl_minimum = 1 } } ipl_can_file = yes }
+			ipl_pick_minimum_2_on_visible = { check_variable = { ipl_minimum = 2 } }
+			ipl_pick_minimum_2_click_enabled = { NOT = { check_variable = { ipl_minimum = 2 } } ipl_can_file = yes }
+			ipl_pick_leave_0_on_visible = { check_variable = { ipl_leave = 0 } }
+			ipl_pick_leave_0_click_enabled = { NOT = { check_variable = { ipl_leave = 0 } } ipl_can_file = yes }
+			ipl_pick_leave_1_on_visible = { check_variable = { ipl_leave = 1 } }
+			ipl_pick_leave_1_click_enabled = { NOT = { check_variable = { ipl_leave = 1 } } ipl_can_file = yes }
+			ipl_pick_leave_2_on_visible = { check_variable = { ipl_leave = 2 } }
+			ipl_pick_leave_2_click_enabled = { NOT = { check_variable = { ipl_leave = 2 } } ipl_can_file = yes }
+			ipl_pick_sick_0_on_visible = { check_variable = { ipl_sick = 0 } }
+			ipl_pick_sick_0_click_enabled = { NOT = { check_variable = { ipl_sick = 0 } } ipl_can_file = yes }
+			ipl_pick_sick_1_on_visible = { check_variable = { ipl_sick = 1 } }
+			ipl_pick_sick_1_click_enabled = { NOT = { check_variable = { ipl_sick = 1 } } ipl_can_file = yes }
+			ipl_pick_sick_2_on_visible = { check_variable = { ipl_sick = 2 } }
+			ipl_pick_sick_2_click_enabled = { NOT = { check_variable = { ipl_sick = 2 } } ipl_can_file = yes }
+			ipl_pick_dismissal_0_on_visible = { check_variable = { ipl_dismissal = 0 } }
+			ipl_pick_dismissal_0_click_enabled = { NOT = { check_variable = { ipl_dismissal = 0 } } ipl_can_file = yes }
+			ipl_pick_dismissal_1_on_visible = { check_variable = { ipl_dismissal = 1 } }
+			ipl_pick_dismissal_1_click_enabled = { NOT = { check_variable = { ipl_dismissal = 1 } } ipl_can_file = yes }
+			ipl_pick_dismissal_2_on_visible = { check_variable = { ipl_dismissal = 2 } }
+			ipl_pick_dismissal_2_click_enabled = { NOT = { check_variable = { ipl_dismissal = 2 } } ipl_can_file = yes }
+			ipl_pick_strike_0_on_visible = { check_variable = { ipl_strike = 0 } }
+			ipl_pick_strike_0_click_enabled = { NOT = { check_variable = { ipl_strike = 0 } } ipl_can_file = yes }
+			ipl_pick_strike_1_on_visible = { check_variable = { ipl_strike = 1 } }
+			ipl_pick_strike_1_click_enabled = { NOT = { check_variable = { ipl_strike = 1 } } ipl_can_file = yes }
+			ipl_pick_strike_2_on_visible = { check_variable = { ipl_strike = 2 } }
+			ipl_pick_strike_2_click_enabled = { NOT = { check_variable = { ipl_strike = 2 } } ipl_can_file = yes }
+			ipl_pick_unions_0_on_visible = { check_variable = { ipl_unions = 0 } }
+			ipl_pick_unions_0_click_enabled = { NOT = { check_variable = { ipl_unions = 0 } } ipl_can_file = yes }
+			ipl_pick_unions_1_on_visible = { check_variable = { ipl_unions = 1 } }
+			ipl_pick_unions_1_click_enabled = { NOT = { check_variable = { ipl_unions = 1 } } ipl_can_file = yes }
+			ipl_pick_unions_2_on_visible = { check_variable = { ipl_unions = 2 } }
+			ipl_pick_unions_2_click_enabled = { NOT = { check_variable = { ipl_unions = 2 } } ipl_can_file = yes }
+			ipl_pick_workplace_0_on_visible = { check_variable = { ipl_workplace = 0 } }
+			ipl_pick_workplace_0_click_enabled = { NOT = { check_variable = { ipl_workplace = 0 } } ipl_can_file = yes }
+			ipl_pick_workplace_1_on_visible = { check_variable = { ipl_workplace = 1 } }
+			ipl_pick_workplace_1_click_enabled = { NOT = { check_variable = { ipl_workplace = 1 } } ipl_can_file = yes }
+			ipl_pick_workplace_2_on_visible = { check_variable = { ipl_workplace = 2 } }
+			ipl_pick_workplace_2_click_enabled = { NOT = { check_variable = { ipl_workplace = 2 } } ipl_can_file = yes }
+			ipl_pick_retire_0_on_visible = { check_variable = { ipl_retire = 0 } }
+			ipl_pick_retire_0_click_enabled = { NOT = { check_variable = { ipl_retire = 0 } } ipl_can_file = yes }
+			ipl_pick_retire_1_on_visible = { check_variable = { ipl_retire = 1 } }
+			ipl_pick_retire_1_click_enabled = { NOT = { check_variable = { ipl_retire = 1 } } ipl_can_file = yes }
+			ipl_pick_retire_2_on_visible = { check_variable = { ipl_retire = 2 } }
+			ipl_pick_retire_2_click_enabled = { NOT = { check_variable = { ipl_retire = 2 } } ipl_can_file = yes }
+			ipl_pick_child_0_on_visible = { check_variable = { ipl_child = 0 } }
+			ipl_pick_child_0_click_enabled = { NOT = { check_variable = { ipl_child = 0 } } ipl_can_file = yes }
+			ipl_pick_child_1_on_visible = { check_variable = { ipl_child = 1 } }
+			ipl_pick_child_1_click_enabled = { NOT = { check_variable = { ipl_child = 1 } } ipl_can_file = yes }
+			ipl_g3_repeal_click_enabled = { OR = { has_country_flag = ipl_pending AND = { check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } } } }
+		}
+		effects = {
+			ipl_g3_back_click = {
+				clr_country_flag = ipl_open
+				set_country_flag = ip_panel_open
+			}
+			ipl_g3_close_click = { clr_country_flag = ipl_open }
+			ipl_g3_page1_click = { set_variable = { ipl_group = 1 } }
+			ipl_g3_page2_click = { set_variable = { ipl_group = 2 } }
+			ipl_g3_page3_click = { set_variable = { ipl_group = 3 } }
+			ipl_g3_page4_click = { set_variable = { ipl_group = 4 } }
+			ipl_g3_page5_click = { set_variable = { ipl_group = 5 } }
+			ipl_pick_hours_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_hours = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_hours }
+					set_variable = { ipl_bill = 31 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_hours_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_hours = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_hours }
+					set_variable = { ipl_bill = 31 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_hours_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_hours = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_hours }
+					set_variable = { ipl_bill = 31 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_hours_3_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_hours = 3 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_hours }
+					set_variable = { ipl_bill = 31 }
+					set_variable = { ipl_choice = 3 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_week_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_week = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_week }
+					set_variable = { ipl_bill = 32 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_week_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_week = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_week }
+					set_variable = { ipl_bill = 32 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_minimum_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_minimum = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_minimum }
+					set_variable = { ipl_bill = 33 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_minimum_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_minimum = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_minimum }
+					set_variable = { ipl_bill = 33 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_minimum_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_minimum = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_minimum }
+					set_variable = { ipl_bill = 33 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_leave_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_leave = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_leave }
+					set_variable = { ipl_bill = 34 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_leave_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_leave = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_leave }
+					set_variable = { ipl_bill = 34 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_leave_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_leave = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_leave }
+					set_variable = { ipl_bill = 34 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_sick_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_sick = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_sick }
+					set_variable = { ipl_bill = 35 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_sick_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_sick = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_sick }
+					set_variable = { ipl_bill = 35 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_sick_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_sick = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_sick }
+					set_variable = { ipl_bill = 35 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_dismissal_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_dismissal = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_dismissal }
+					set_variable = { ipl_bill = 36 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_dismissal_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_dismissal = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_dismissal }
+					set_variable = { ipl_bill = 36 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_dismissal_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_dismissal = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_dismissal }
+					set_variable = { ipl_bill = 36 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_strike_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_strike = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_strike }
+					set_variable = { ipl_bill = 37 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_strike_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_strike = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_strike }
+					set_variable = { ipl_bill = 37 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_strike_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_strike = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_strike }
+					set_variable = { ipl_bill = 37 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_unions_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_unions = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_unions }
+					set_variable = { ipl_bill = 38 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_unions_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_unions = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_unions }
+					set_variable = { ipl_bill = 38 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_unions_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_unions = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_unions }
+					set_variable = { ipl_bill = 38 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_workplace_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_workplace = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_workplace }
+					set_variable = { ipl_bill = 39 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_workplace_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_workplace = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_workplace }
+					set_variable = { ipl_bill = 39 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_workplace_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_workplace = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_workplace }
+					set_variable = { ipl_bill = 39 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_retire_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_retire = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_retire }
+					set_variable = { ipl_bill = 40 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_retire_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_retire = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_retire }
+					set_variable = { ipl_bill = 40 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_retire_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_retire = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_retire }
+					set_variable = { ipl_bill = 40 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_child_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_child = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_child }
+					set_variable = { ipl_bill = 41 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_child_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } NOT = { check_variable = { ipl_child = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_child }
+					set_variable = { ipl_bill = 41 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 3 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_g3_repeal_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 3 } }
+					if = { limit = { has_country_flag = ipl_pending } set_country_flag = ipl_hearing }
+					else = { ATCM_ipl_repeal = yes }
+				}
+			}
+		}
+	}
+
+	ATCM_ipl_panel_4 = {
+		window_name = "ATCM_ipl_view_4"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ipl_open check_variable = { ipl_group = 4 } }
+		triggers = {
+			ipl_pick_speech_0_on_visible = { check_variable = { ip_policy_speech = 0 } }
+			ipl_pick_speech_0_click_enabled = { NOT = { check_variable = { ip_policy_speech = 0 } } ipl_can_file = yes }
+			ipl_pick_speech_1_on_visible = { check_variable = { ip_policy_speech = 1 } }
+			ipl_pick_speech_1_click_enabled = { NOT = { check_variable = { ip_policy_speech = 1 } } ipl_can_file = yes }
+			ipl_pick_speech_2_on_visible = { check_variable = { ip_policy_speech = 2 } }
+			ipl_pick_speech_2_click_enabled = { NOT = { check_variable = { ip_policy_speech = 2 } } ipl_can_file = yes }
+			ipl_pick_press_0_on_visible = { check_variable = { ipl_press = 0 } }
+			ipl_pick_press_0_click_enabled = { NOT = { check_variable = { ipl_press = 0 } } ipl_can_file = yes }
+			ipl_pick_press_1_on_visible = { check_variable = { ipl_press = 1 } }
+			ipl_pick_press_1_click_enabled = { NOT = { check_variable = { ipl_press = 1 } } ipl_can_file = yes }
+			ipl_pick_press_2_on_visible = { check_variable = { ipl_press = 2 } }
+			ipl_pick_press_2_click_enabled = { NOT = { check_variable = { ipl_press = 2 } } ipl_can_file = yes }
+			ipl_pick_liberty_0_on_visible = { check_variable = { ip_policy_liberty = 0 } }
+			ipl_pick_liberty_0_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 0 } } ipl_can_file = yes }
+			ipl_pick_liberty_1_on_visible = { check_variable = { ip_policy_liberty = 1 } }
+			ipl_pick_liberty_1_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 1 } } ipl_can_file = yes }
+			ipl_pick_liberty_2_on_visible = { check_variable = { ip_policy_liberty = 2 } }
+			ipl_pick_liberty_2_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 2 } } ipl_can_file = yes }
+			ipl_pick_association_0_on_visible = { check_variable = { ipl_association = 0 } }
+			ipl_pick_association_0_click_enabled = { NOT = { check_variable = { ipl_association = 0 } } ipl_can_file = yes }
+			ipl_pick_association_1_on_visible = { check_variable = { ipl_association = 1 } }
+			ipl_pick_association_1_click_enabled = { NOT = { check_variable = { ipl_association = 1 } } ipl_can_file = yes }
+			ipl_pick_association_2_on_visible = { check_variable = { ipl_association = 2 } }
+			ipl_pick_association_2_click_enabled = { NOT = { check_variable = { ipl_association = 2 } } ipl_can_file = yes }
+			ipl_pick_privacy_0_on_visible = { check_variable = { ipl_privacy = 0 } }
+			ipl_pick_privacy_0_click_enabled = { NOT = { check_variable = { ipl_privacy = 0 } } ipl_can_file = yes }
+			ipl_pick_privacy_1_on_visible = { check_variable = { ipl_privacy = 1 } }
+			ipl_pick_privacy_1_click_enabled = { NOT = { check_variable = { ipl_privacy = 1 } } ipl_can_file = yes }
+			ipl_pick_privacy_2_on_visible = { check_variable = { ipl_privacy = 2 } }
+			ipl_pick_privacy_2_click_enabled = { NOT = { check_variable = { ipl_privacy = 2 } } ipl_can_file = yes }
+			ipl_pick_home_0_on_visible = { check_variable = { ipl_home = 0 } }
+			ipl_pick_home_0_click_enabled = { NOT = { check_variable = { ipl_home = 0 } } ipl_can_file = yes }
+			ipl_pick_home_1_on_visible = { check_variable = { ipl_home = 1 } }
+			ipl_pick_home_1_click_enabled = { NOT = { check_variable = { ipl_home = 1 } } ipl_can_file = yes }
+			ipl_pick_protest_0_on_visible = { check_variable = { ipl_protest = 0 } }
+			ipl_pick_protest_0_click_enabled = { NOT = { check_variable = { ipl_protest = 0 } } ipl_can_file = yes }
+			ipl_pick_protest_1_on_visible = { check_variable = { ipl_protest = 1 } }
+			ipl_pick_protest_1_click_enabled = { NOT = { check_variable = { ipl_protest = 1 } } ipl_can_file = yes }
+			ipl_pick_protest_2_on_visible = { check_variable = { ipl_protest = 2 } }
+			ipl_pick_protest_2_click_enabled = { NOT = { check_variable = { ipl_protest = 2 } } ipl_can_file = yes }
+			ipl_pick_religion_0_on_visible = { check_variable = { ipl_religion = 0 } }
+			ipl_pick_religion_0_click_enabled = { NOT = { check_variable = { ipl_religion = 0 } } ipl_can_file = yes }
+			ipl_pick_religion_1_on_visible = { check_variable = { ipl_religion = 1 } }
+			ipl_pick_religion_1_click_enabled = { NOT = { check_variable = { ipl_religion = 1 } } ipl_can_file = yes }
+			ipl_pick_religion_2_on_visible = { check_variable = { ipl_religion = 2 } }
+			ipl_pick_religion_2_click_enabled = { NOT = { check_variable = { ipl_religion = 2 } } ipl_can_file = yes }
+			ipl_pick_travel_0_on_visible = { check_variable = { ipl_travel = 0 } }
+			ipl_pick_travel_0_click_enabled = { NOT = { check_variable = { ipl_travel = 0 } } ipl_can_file = yes }
+			ipl_pick_travel_1_on_visible = { check_variable = { ipl_travel = 1 } }
+			ipl_pick_travel_1_click_enabled = { NOT = { check_variable = { ipl_travel = 1 } } ipl_can_file = yes }
+			ipl_pick_travel_2_on_visible = { check_variable = { ipl_travel = 2 } }
+			ipl_pick_travel_2_click_enabled = { NOT = { check_variable = { ipl_travel = 2 } } ipl_can_file = yes }
+			ipl_pick_citizen_0_on_visible = { check_variable = { ipl_citizen = 0 } }
+			ipl_pick_citizen_0_click_enabled = { NOT = { check_variable = { ipl_citizen = 0 } } ipl_can_file = yes }
+			ipl_pick_citizen_1_on_visible = { check_variable = { ipl_citizen = 1 } }
+			ipl_pick_citizen_1_click_enabled = { NOT = { check_variable = { ipl_citizen = 1 } } ipl_can_file = yes }
+			ipl_pick_citizen_2_on_visible = { check_variable = { ipl_citizen = 2 } }
+			ipl_pick_citizen_2_click_enabled = { NOT = { check_variable = { ipl_citizen = 2 } } ipl_can_file = yes }
+			ipl_g4_repeal_click_enabled = { OR = { has_country_flag = ipl_pending AND = { check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } } } }
+		}
+		effects = {
+			ipl_g4_back_click = {
+				clr_country_flag = ipl_open
+				set_country_flag = ip_panel_open
+			}
+			ipl_g4_close_click = { clr_country_flag = ipl_open }
+			ipl_g4_page1_click = { set_variable = { ipl_group = 1 } }
+			ipl_g4_page2_click = { set_variable = { ipl_group = 2 } }
+			ipl_g4_page3_click = { set_variable = { ipl_group = 3 } }
+			ipl_g4_page4_click = { set_variable = { ipl_group = 4 } }
+			ipl_g4_page5_click = { set_variable = { ipl_group = 5 } }
+			ipl_pick_speech_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ip_policy_speech = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_speech }
+					set_variable = { ipl_bill = 42 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_speech_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ip_policy_speech = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_speech }
+					set_variable = { ipl_bill = 42 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_speech_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ip_policy_speech = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_speech }
+					set_variable = { ipl_bill = 42 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_press_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_press = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_press }
+					set_variable = { ipl_bill = 43 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_press_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_press = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_press }
+					set_variable = { ipl_bill = 43 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_press_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_press = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_press }
+					set_variable = { ipl_bill = 43 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_liberty_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ip_policy_liberty = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_liberty }
+					set_variable = { ipl_bill = 44 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_liberty_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ip_policy_liberty = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_liberty }
+					set_variable = { ipl_bill = 44 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_liberty_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ip_policy_liberty = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ip_policy_liberty }
+					set_variable = { ipl_bill = 44 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_association_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_association = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_association }
+					set_variable = { ipl_bill = 45 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_association_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_association = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_association }
+					set_variable = { ipl_bill = 45 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_association_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_association = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_association }
+					set_variable = { ipl_bill = 45 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_privacy_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_privacy = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_privacy }
+					set_variable = { ipl_bill = 46 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_privacy_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_privacy = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_privacy }
+					set_variable = { ipl_bill = 46 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_privacy_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_privacy = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_privacy }
+					set_variable = { ipl_bill = 46 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_home_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_home = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_home }
+					set_variable = { ipl_bill = 47 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_home_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_home = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_home }
+					set_variable = { ipl_bill = 47 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_protest_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_protest = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_protest }
+					set_variable = { ipl_bill = 48 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_protest_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_protest = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_protest }
+					set_variable = { ipl_bill = 48 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_protest_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_protest = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_protest }
+					set_variable = { ipl_bill = 48 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_religion_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_religion = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_religion }
+					set_variable = { ipl_bill = 49 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_religion_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_religion = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_religion }
+					set_variable = { ipl_bill = 49 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_religion_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_religion = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_religion }
+					set_variable = { ipl_bill = 49 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_travel_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_travel = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_travel }
+					set_variable = { ipl_bill = 50 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_travel_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_travel = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_travel }
+					set_variable = { ipl_bill = 50 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_travel_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_travel = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_travel }
+					set_variable = { ipl_bill = 50 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_citizen_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_citizen = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_citizen }
+					set_variable = { ipl_bill = 51 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_citizen_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_citizen = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_citizen }
+					set_variable = { ipl_bill = 51 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_citizen_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } NOT = { check_variable = { ipl_citizen = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_citizen }
+					set_variable = { ipl_bill = 51 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 4 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_g4_repeal_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 4 } }
+					if = { limit = { has_country_flag = ipl_pending } set_country_flag = ipl_hearing }
+					else = { ATCM_ipl_repeal = yes }
+				}
+			}
+		}
+	}
+
+	ATCM_ipl_panel_5 = {
+		window_name = "ATCM_ipl_view_5"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ipl_open check_variable = { ipl_group = 5 } }
+		triggers = {
+			ipl_pick_immigration_0_on_visible = { check_variable = { ipl_immigration = 0 } }
+			ipl_pick_immigration_0_click_enabled = { NOT = { check_variable = { ipl_immigration = 0 } } ipl_can_file = yes }
+			ipl_pick_immigration_1_on_visible = { check_variable = { ipl_immigration = 1 } }
+			ipl_pick_immigration_1_click_enabled = { NOT = { check_variable = { ipl_immigration = 1 } } ipl_can_file = yes }
+			ipl_pick_immigration_2_on_visible = { check_variable = { ipl_immigration = 2 } }
+			ipl_pick_immigration_2_click_enabled = { NOT = { check_variable = { ipl_immigration = 2 } } ipl_can_file = yes }
+			ipl_pick_natural_0_on_visible = { check_variable = { ipl_natural = 0 } }
+			ipl_pick_natural_0_click_enabled = { NOT = { check_variable = { ipl_natural = 0 } } ipl_can_file = yes }
+			ipl_pick_natural_1_on_visible = { check_variable = { ipl_natural = 1 } }
+			ipl_pick_natural_1_click_enabled = { NOT = { check_variable = { ipl_natural = 1 } } ipl_can_file = yes }
+			ipl_pick_natural_2_on_visible = { check_variable = { ipl_natural = 2 } }
+			ipl_pick_natural_2_click_enabled = { NOT = { check_variable = { ipl_natural = 2 } } ipl_can_file = yes }
+			ipl_pick_experts_0_on_visible = { check_variable = { ipl_experts = 0 } }
+			ipl_pick_experts_0_click_enabled = { NOT = { check_variable = { ipl_experts = 0 } } ipl_can_file = yes }
+			ipl_pick_experts_1_on_visible = { check_variable = { ipl_experts = 1 } }
+			ipl_pick_experts_1_click_enabled = { NOT = { check_variable = { ipl_experts = 1 } } ipl_can_file = yes }
+			ipl_pick_experts_2_on_visible = { check_variable = { ipl_experts = 2 } }
+			ipl_pick_experts_2_click_enabled = { NOT = { check_variable = { ipl_experts = 2 } } ipl_can_file = yes }
+			ipl_pick_births_0_on_visible = { check_variable = { ipl_births = 0 } }
+			ipl_pick_births_0_click_enabled = { NOT = { check_variable = { ipl_births = 0 } } ipl_can_file = yes }
+			ipl_pick_births_1_on_visible = { check_variable = { ipl_births = 1 } }
+			ipl_pick_births_1_click_enabled = { NOT = { check_variable = { ipl_births = 1 } } ipl_can_file = yes }
+			ipl_pick_births_2_on_visible = { check_variable = { ipl_births = 2 } }
+			ipl_pick_births_2_click_enabled = { NOT = { check_variable = { ipl_births = 2 } } ipl_can_file = yes }
+			ipl_pick_pension_0_on_visible = { check_variable = { ipl_pension = 0 } }
+			ipl_pick_pension_0_click_enabled = { NOT = { check_variable = { ipl_pension = 0 } } ipl_can_file = yes }
+			ipl_pick_pension_1_on_visible = { check_variable = { ipl_pension = 1 } }
+			ipl_pick_pension_1_click_enabled = { NOT = { check_variable = { ipl_pension = 1 } } ipl_can_file = yes }
+			ipl_pick_pension_2_on_visible = { check_variable = { ipl_pension = 2 } }
+			ipl_pick_pension_2_click_enabled = { NOT = { check_variable = { ipl_pension = 2 } } ipl_can_file = yes }
+			ipl_pick_families_0_on_visible = { check_variable = { ipl_families = 0 } }
+			ipl_pick_families_0_click_enabled = { NOT = { check_variable = { ipl_families = 0 } } ipl_can_file = yes }
+			ipl_pick_families_1_on_visible = { check_variable = { ipl_families = 1 } }
+			ipl_pick_families_1_click_enabled = { NOT = { check_variable = { ipl_families = 1 } } ipl_can_file = yes }
+			ipl_pick_families_2_on_visible = { check_variable = { ipl_families = 2 } }
+			ipl_pick_families_2_click_enabled = { NOT = { check_variable = { ipl_families = 2 } } ipl_can_file = yes }
+			ipl_pick_labour_0_on_visible = { check_variable = { ipl_labour = 0 } }
+			ipl_pick_labour_0_click_enabled = { NOT = { check_variable = { ipl_labour = 0 } } ipl_can_file = yes }
+			ipl_pick_labour_1_on_visible = { check_variable = { ipl_labour = 1 } }
+			ipl_pick_labour_1_click_enabled = { NOT = { check_variable = { ipl_labour = 1 } } ipl_can_file = yes }
+			ipl_pick_labour_2_on_visible = { check_variable = { ipl_labour = 2 } }
+			ipl_pick_labour_2_click_enabled = { NOT = { check_variable = { ipl_labour = 2 } } ipl_can_file = yes }
+			ipl_pick_integration_0_on_visible = { check_variable = { ipl_integration = 0 } }
+			ipl_pick_integration_0_click_enabled = { NOT = { check_variable = { ipl_integration = 0 } } ipl_can_file = yes }
+			ipl_pick_integration_1_on_visible = { check_variable = { ipl_integration = 1 } }
+			ipl_pick_integration_1_click_enabled = { NOT = { check_variable = { ipl_integration = 1 } } ipl_can_file = yes }
+			ipl_pick_integration_2_on_visible = { check_variable = { ipl_integration = 2 } }
+			ipl_pick_integration_2_click_enabled = { NOT = { check_variable = { ipl_integration = 2 } } ipl_can_file = yes }
+			ipl_pick_returnees_0_on_visible = { check_variable = { ipl_returnees = 0 } }
+			ipl_pick_returnees_0_click_enabled = { NOT = { check_variable = { ipl_returnees = 0 } } ipl_can_file = yes }
+			ipl_pick_returnees_1_on_visible = { check_variable = { ipl_returnees = 1 } }
+			ipl_pick_returnees_1_click_enabled = { NOT = { check_variable = { ipl_returnees = 1 } } ipl_can_file = yes }
+			ipl_pick_returnees_2_on_visible = { check_variable = { ipl_returnees = 2 } }
+			ipl_pick_returnees_2_click_enabled = { NOT = { check_variable = { ipl_returnees = 2 } } ipl_can_file = yes }
+			ipl_g5_repeal_click_enabled = { OR = { has_country_flag = ipl_pending AND = { check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } } } }
+		}
+		effects = {
+			ipl_g5_back_click = {
+				clr_country_flag = ipl_open
+				set_country_flag = ip_panel_open
+			}
+			ipl_g5_close_click = { clr_country_flag = ipl_open }
+			ipl_g5_page1_click = { set_variable = { ipl_group = 1 } }
+			ipl_g5_page2_click = { set_variable = { ipl_group = 2 } }
+			ipl_g5_page3_click = { set_variable = { ipl_group = 3 } }
+			ipl_g5_page4_click = { set_variable = { ipl_group = 4 } }
+			ipl_g5_page5_click = { set_variable = { ipl_group = 5 } }
+			ipl_pick_immigration_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_immigration = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_immigration }
+					set_variable = { ipl_bill = 52 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_immigration_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_immigration = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_immigration }
+					set_variable = { ipl_bill = 52 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_immigration_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_immigration = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_immigration }
+					set_variable = { ipl_bill = 52 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_natural_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_natural = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_natural }
+					set_variable = { ipl_bill = 53 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_natural_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_natural = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_natural }
+					set_variable = { ipl_bill = 53 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_natural_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_natural = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_natural }
+					set_variable = { ipl_bill = 53 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_experts_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_experts = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_experts }
+					set_variable = { ipl_bill = 54 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_experts_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_experts = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_experts }
+					set_variable = { ipl_bill = 54 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_experts_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_experts = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_experts }
+					set_variable = { ipl_bill = 54 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_births_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_births = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_births }
+					set_variable = { ipl_bill = 55 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_births_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_births = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_births }
+					set_variable = { ipl_bill = 55 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_births_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_births = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_births }
+					set_variable = { ipl_bill = 55 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_pension_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_pension = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_pension }
+					set_variable = { ipl_bill = 56 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_pension_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_pension = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_pension }
+					set_variable = { ipl_bill = 56 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_pension_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_pension = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_pension }
+					set_variable = { ipl_bill = 56 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_families_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_families = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_families }
+					set_variable = { ipl_bill = 57 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_families_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_families = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_families }
+					set_variable = { ipl_bill = 57 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_families_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_families = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_families }
+					set_variable = { ipl_bill = 57 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_labour_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_labour = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_labour }
+					set_variable = { ipl_bill = 58 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_labour_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_labour = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_labour }
+					set_variable = { ipl_bill = 58 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_labour_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_labour = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_labour }
+					set_variable = { ipl_bill = 58 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_integration_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_integration = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_integration }
+					set_variable = { ipl_bill = 59 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_integration_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_integration = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_integration }
+					set_variable = { ipl_bill = 59 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_integration_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_integration = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_integration }
+					set_variable = { ipl_bill = 59 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_returnees_0_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_returnees = 0 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_returnees }
+					set_variable = { ipl_bill = 60 }
+					set_variable = { ipl_choice = 0 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_returnees_1_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_returnees = 1 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_returnees }
+					set_variable = { ipl_bill = 60 }
+					set_variable = { ipl_choice = 1 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_pick_returnees_2_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } NOT = { check_variable = { ipl_returnees = 2 } } ipl_can_file = yes }
+					set_variable = { ipl_before = var:ipl_returnees }
+					set_variable = { ipl_bill = 60 }
+					set_variable = { ipl_choice = 2 }
+					set_variable = { ipl_section = 5 }
+					ATCM_ipl_submit = yes
+				}
+			}
+			ipl_g5_repeal_click = {
+				if = {
+					limit = { has_country_flag = ipl_open check_variable = { ipl_group = 5 } }
+					if = { limit = { has_country_flag = ipl_pending } set_country_flag = ipl_hearing }
+					else = { ATCM_ipl_repeal = yes }
+				}
+			}
 		}
 	}
 }

@@ -8,11 +8,14 @@ defined_text = {
 }
 defined_text = {
 	name = RpHouse
+	text = { trigger = { check_variable = { ipl_house = 1 } } localization_key = ipl_single_house }
 	text = { trigger = { has_country_flag = rp_duma } localization_key = RpHouse_0 }
 	text = { localization_key = RpHouse_1 }
 }
 defined_text = {
 	name = RpRegime
+	text = { trigger = { check_variable = { ipl_form = 2 } } localization_key = ipl_monarchy }
+	text = { trigger = { check_variable = { ipl_form = 3 } } localization_key = ipl_absolute }
 	text = { trigger = { has_country_flag = rp_republic } localization_key = RpRegime_0 }
 	text = { trigger = { check_variable = { rp_regime = 3 } } localization_key = RpRegime_1 }
 	text = { trigger = { has_country_flag = rp_duma } localization_key = RpRegime_2 }
@@ -20,7 +23,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpDate
-	text = { trigger = { has_country_flag = rp_emergency } localization_key = RpDate_0 }
+	text = { trigger = { ipl_emergency_active = yes } localization_key = RpDate_0 }
 	text = { trigger = { check_variable = { rp_next = 1993 } } localization_key = RpDate_1 }
 	text = { trigger = { check_variable = { rp_next = 1995 } } localization_key = RpDate_2 }
 	text = { localization_key = RpDate_3 }
@@ -69,6 +72,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpBill
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_motion_label }
 	text = { trigger = { check_variable = { rp_bill = 1 } } localization_key = RpBill_0 }
 	text = { trigger = { check_variable = { rp_bill = 2 } } localization_key = RpBill_1 }
 	text = { trigger = { check_variable = { rp_bill = 3 } } localization_key = RpBill_2 }
@@ -84,6 +88,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpPrevious
+	text = { trigger = { check_variable = { rp_last = 12 } } localization_key = ipl_recorded_name }
 	text = { trigger = { check_variable = { rp_last = 1 } } localization_key = RpPrevious_0 }
 	text = { trigger = { check_variable = { rp_last = 2 } } localization_key = RpPrevious_1 }
 	text = { trigger = { check_variable = { rp_last = 3 } } localization_key = RpPrevious_2 }
@@ -119,16 +124,18 @@ defined_text = {
 }
 defined_text = {
 	name = RpStatus
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_schedule_short }
 	text = { trigger = { check_variable = { rp_bill = 0 } } localization_key = RpStatus_0 }
 	text = { trigger = { check_variable = { rp_vote_days > 0 } } localization_key = RpStatus_1 }
 	text = { trigger = { OR = { AND = { check_variable = { rp_bill = 1 } NOT = { NOT = { has_political_power < 45 } } } AND = { check_variable = { rp_bill = 2 } NOT = { NOT = { has_political_power < 35 } } } AND = { check_variable = { rp_bill = 3 } NOT = { NOT = { has_political_power < 25 } } } AND = { check_variable = { rp_bill = 4 } NOT = { NOT = { has_political_power < 30 } } } AND = { check_variable = { rp_bill = 5 } NOT = { NOT = { has_political_power < 35 } } } AND = { check_variable = { rp_bill = 6 } NOT = { NOT = { has_political_power < 20 } } } AND = { check_variable = { rp_bill = 7 } NOT = { NOT = { has_political_power < 30 } } } AND = { check_variable = { rp_bill = 8 } NOT = { NOT = { has_political_power < 40 } } } AND = { check_variable = { rp_bill = 9 } NOT = { NOT = { has_political_power < 35 } } } AND = { check_variable = { rp_bill = 10 } NOT = { NOT = { has_political_power < 25 } } } AND = { check_variable = { rp_bill = 11 } NOT = { NOT = { has_political_power < 50 } } } } } localization_key = RpStatus_2 }
 	text = { trigger = { NOT = { check_variable = { rp_missing < 1 } } } localization_key = RpStatus_3 }
-	text = { trigger = { has_country_flag = rp_duma check_variable = { rp_council < 51 } check_variable = { rp_yes < 300 } } localization_key = RpStatus_4 }
-	text = { trigger = { check_variable = { rp_bill = 9 } NOT = { has_country_flag = rp_republic } check_variable = { rp_yes < var:rp_veto } } localization_key = RpStatus_5 }
+	text = { trigger = { ipl_two_chambers = yes check_variable = { rp_council < 51 } check_variable = { rp_yes < 300 } } localization_key = RpStatus_4 }
+	text = { trigger = { check_variable = { rp_bill = 9 } ipl_can_veto = yes check_variable = { rp_yes < var:rp_veto } } localization_key = RpStatus_5 }
 	text = { localization_key = RpStatus_6 }
 }
 defined_text = {
 	name = RpLine
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_option_label }
 	text = { trigger = { check_variable = { rp_bill = 1 } } localization_key = RpLine_0 }
 	text = { trigger = { check_variable = { rp_bill = 2 } } localization_key = RpLine_1 }
 	text = { trigger = { check_variable = { rp_bill = 3 } } localization_key = RpLine_2 }
@@ -143,6 +150,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpSummary
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_consultation_tip }
 	text = { trigger = { check_variable = { rp_bill = 1 } } localization_key = RpSummary_0 }
 	text = { trigger = { check_variable = { rp_bill = 2 } } localization_key = RpSummary_1 }
 	text = { trigger = { check_variable = { rp_bill = 3 } } localization_key = RpSummary_2 }
@@ -157,6 +165,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpTitle1
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_motion_label }
 	text = { trigger = { check_variable = { rp_slot1 = 1 } } localization_key = RpTitle1_0 }
 	text = { trigger = { check_variable = { rp_slot1 = 2 } } localization_key = RpTitle1_1 }
 	text = { trigger = { check_variable = { rp_slot1 = 3 } } localization_key = RpTitle1_2 }
@@ -167,6 +176,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpTip1
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_consultation_tip }
 	text = { trigger = { check_variable = { rp_slot1 = 1 } } localization_key = RpTip1_0 }
 	text = { trigger = { check_variable = { rp_slot1 = 2 } } localization_key = RpTip1_1 }
 	text = { trigger = { check_variable = { rp_slot1 = 3 } } localization_key = RpTip1_2 }
@@ -367,6 +377,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpProcedure
+	text = { trigger = { check_variable = { ipl_house = 1 } } localization_key = ipl_single_procedure }
 	text = { trigger = { NOT = { has_country_flag = rp_duma } } localization_key = RpProcedure_0 }
 	text = { localization_key = RpProcedure_1 }
 }
@@ -393,11 +404,13 @@ defined_text = {
 }
 defined_text = {
 	name = RpNoticeTitle
+	text = { trigger = { ipl_notice_active = yes } localization_key = ipl_noticehead }
 	text = { trigger = { has_country_flag = rp_popup NOT = { check_variable = { rp_result = 1 } } } localization_key = RpNoticeTitle_0 }
 	text = { localization_key = RpNoticeTitle_1 }
 }
 defined_text = {
 	name = RpNoticeMotion
+	text = { trigger = { ipl_notice_active = yes } localization_key = ipl_noticename }
 	text = { trigger = { has_country_flag = rp_popup } localization_key = RpNoticeMotion_0 }
 	text = { trigger = { check_variable = { rp_focus_id = 1 } } localization_key = RpNoticeMotion_1 }
 	text = { trigger = { check_variable = { rp_focus_id = 2 } } localization_key = RpNoticeMotion_2 }
@@ -407,6 +420,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpExplanation
+	text = { trigger = { ipl_notice_active = yes } localization_key = ipl_noticewhy }
 	text = { trigger = { NOT = { has_country_flag = rp_popup } } localization_key = RpExplanation_0 }
 	text = { trigger = { check_variable = { rp_result = 1 } } localization_key = RpExplanation_1 }
 	text = { trigger = { check_variable = { rp_result = 3 } } localization_key = RpExplanation_2 }
@@ -415,16 +429,19 @@ defined_text = {
 }
 defined_text = {
 	name = RpNoticeCount
+	text = { trigger = { ipl_notice_active = yes } localization_key = ipl_noticevotes }
 	text = { trigger = { has_country_flag = rp_popup } localization_key = RpNoticeCount_0 }
 	text = { localization_key = RpNoticeCount_1 }
 }
 defined_text = {
 	name = RpNoticeOther
+	text = { trigger = { ipl_notice_active = yes } localization_key = ipl_noticeother }
 	text = { trigger = { has_country_flag = rp_popup } localization_key = RpNoticeOther_0 }
 	text = { localization_key = RpNoticeOther_1 }
 }
 defined_text = {
 	name = RpNextStep
+	text = { trigger = { ipl_notice_active = yes } localization_key = ipl_noticenext }
 	text = { trigger = { has_country_flag = rp_popup check_variable = { rp_vote_days > 0 } } localization_key = RpStatus_1 }
 	text = { trigger = { has_country_flag = rp_popup NOT = { check_variable = { rp_result = 1 } } } localization_key = RpNextStep_0 }
 	text = { localization_key = RpNextStep_1 }
@@ -443,6 +460,410 @@ defined_text = {
 
 defined_text = {
 	name = RpVoteButton
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_schedule_button }
 	text = { trigger = { check_variable = { rp_vote_days > 0 } } localization_key = rp_clock }
 	text = { localization_key = rp_vote_now }
+}
+
+# Domestic bills in the legislative chamber
+defined_text = {
+	name = IplMotion
+	text = { trigger = { check_variable = { ipl_bill = 1 } } localization_key = ipl_l_form }
+	text = { trigger = { check_variable = { ipl_bill = 2 } } localization_key = ipl_l_democracy }
+	text = { trigger = { check_variable = { ipl_bill = 3 } } localization_key = ipl_l_house }
+	text = { trigger = { check_variable = { ipl_bill = 4 } } localization_key = ipl_l_parties }
+	text = { trigger = { check_variable = { ipl_bill = 5 } } localization_key = ipl_l_contest }
+	text = { trigger = { check_variable = { ipl_bill = 6 } } localization_key = ipl_l_term }
+	text = { trigger = { check_variable = { ipl_bill = 7 } } localization_key = ipl_l_president }
+	text = { trigger = { check_variable = { ipl_bill = 8 } } localization_key = ipl_l_mandate }
+	text = { trigger = { check_variable = { ipl_bill = 9 } } localization_key = ipl_l_cabinet }
+	text = { trigger = { check_variable = { ipl_bill = 10 } } localization_key = ipl_l_control }
+	text = { trigger = { check_variable = { ipl_bill = 11 } } localization_key = ipl_l_constitution }
+	text = { trigger = { check_variable = { ipl_bill = 12 } } localization_key = ipl_l_referendum }
+	text = { trigger = { check_variable = { ipl_bill = 13 } } localization_key = ipl_l_courts }
+	text = { trigger = { check_variable = { ipl_bill = 14 } } localization_key = ipl_l_justice }
+	text = { trigger = { check_variable = { ipl_bill = 15 } } localization_key = ipl_l_reform }
+	text = { trigger = { check_variable = { ipl_bill = 16 } } localization_key = ipl_l_court }
+	text = { trigger = { check_variable = { ipl_bill = 17 } } localization_key = ipl_l_bench }
+	text = { trigger = { check_variable = { ipl_bill = 18 } } localization_key = ipl_l_annul }
+	text = { trigger = { check_variable = { ipl_bill = 19 } } localization_key = ipl_l_prosecutor }
+	text = { trigger = { check_variable = { ipl_bill = 20 } } localization_key = ipl_l_safety }
+	text = { trigger = { check_variable = { ipl_bill = 21 } } localization_key = ipl_l_admin }
+	text = { trigger = { check_variable = { ipl_bill = 22 } } localization_key = ipl_l_corruption }
+	text = { trigger = { check_variable = { ipl_bill = 23 } } localization_key = ipl_l_agency }
+	text = { trigger = { check_variable = { ipl_bill = 24 } } localization_key = ipl_l_fund }
+	text = { trigger = { check_variable = { ipl_bill = 25 } } localization_key = ipl_l_audit }
+	text = { trigger = { check_variable = { ipl_bill = 26 } } localization_key = ipl_l_auditor }
+	text = { trigger = { check_variable = { ipl_bill = 27 } } localization_key = ipl_l_bank }
+	text = { trigger = { check_variable = { ipl_bill = 28 } } localization_key = ipl_l_commission }
+	text = { trigger = { check_variable = { ipl_bill = 29 } } localization_key = ipl_l_security }
+	text = { trigger = { check_variable = { ipl_bill = 30 } } localization_key = ipl_l_regions }
+	text = { trigger = { check_variable = { ipl_bill = 31 } } localization_key = ipl_l_hours }
+	text = { trigger = { check_variable = { ipl_bill = 32 } } localization_key = ipl_l_week }
+	text = { trigger = { check_variable = { ipl_bill = 33 } } localization_key = ipl_l_minimum }
+	text = { trigger = { check_variable = { ipl_bill = 34 } } localization_key = ipl_l_leave }
+	text = { trigger = { check_variable = { ipl_bill = 35 } } localization_key = ipl_l_sick }
+	text = { trigger = { check_variable = { ipl_bill = 36 } } localization_key = ipl_l_dismissal }
+	text = { trigger = { check_variable = { ipl_bill = 37 } } localization_key = ipl_l_strike }
+	text = { trigger = { check_variable = { ipl_bill = 38 } } localization_key = ipl_l_unions }
+	text = { trigger = { check_variable = { ipl_bill = 39 } } localization_key = ipl_l_workplace }
+	text = { trigger = { check_variable = { ipl_bill = 40 } } localization_key = ipl_l_retire }
+	text = { trigger = { check_variable = { ipl_bill = 41 } } localization_key = ipl_l_child }
+	text = { trigger = { check_variable = { ipl_bill = 42 } } localization_key = ipl_l_speech }
+	text = { trigger = { check_variable = { ipl_bill = 43 } } localization_key = ipl_l_press }
+	text = { trigger = { check_variable = { ipl_bill = 44 } } localization_key = ipl_l_liberty }
+	text = { trigger = { check_variable = { ipl_bill = 45 } } localization_key = ipl_l_association }
+	text = { trigger = { check_variable = { ipl_bill = 46 } } localization_key = ipl_l_privacy }
+	text = { trigger = { check_variable = { ipl_bill = 47 } } localization_key = ipl_l_home }
+	text = { trigger = { check_variable = { ipl_bill = 48 } } localization_key = ipl_l_protest }
+	text = { trigger = { check_variable = { ipl_bill = 49 } } localization_key = ipl_l_religion }
+	text = { trigger = { check_variable = { ipl_bill = 50 } } localization_key = ipl_l_travel }
+	text = { trigger = { check_variable = { ipl_bill = 51 } } localization_key = ipl_l_citizen }
+	text = { trigger = { check_variable = { ipl_bill = 52 } } localization_key = ipl_l_immigration }
+	text = { trigger = { check_variable = { ipl_bill = 53 } } localization_key = ipl_l_natural }
+	text = { trigger = { check_variable = { ipl_bill = 54 } } localization_key = ipl_l_experts }
+	text = { trigger = { check_variable = { ipl_bill = 55 } } localization_key = ipl_l_births }
+	text = { trigger = { check_variable = { ipl_bill = 56 } } localization_key = ipl_l_pension }
+	text = { trigger = { check_variable = { ipl_bill = 57 } } localization_key = ipl_l_families }
+	text = { trigger = { check_variable = { ipl_bill = 58 } } localization_key = ipl_l_labour }
+	text = { trigger = { check_variable = { ipl_bill = 59 } } localization_key = ipl_l_integration }
+	text = { trigger = { check_variable = { ipl_bill = 60 } } localization_key = ipl_l_returnees }
+	text = { localization_key = ipl_none }
+}
+defined_text = {
+	name = IplRecorded
+	text = { trigger = { check_variable = { ipl_recorded = 1 } } localization_key = ipl_l_form }
+	text = { trigger = { check_variable = { ipl_recorded = 2 } } localization_key = ipl_l_democracy }
+	text = { trigger = { check_variable = { ipl_recorded = 3 } } localization_key = ipl_l_house }
+	text = { trigger = { check_variable = { ipl_recorded = 4 } } localization_key = ipl_l_parties }
+	text = { trigger = { check_variable = { ipl_recorded = 5 } } localization_key = ipl_l_contest }
+	text = { trigger = { check_variable = { ipl_recorded = 6 } } localization_key = ipl_l_term }
+	text = { trigger = { check_variable = { ipl_recorded = 7 } } localization_key = ipl_l_president }
+	text = { trigger = { check_variable = { ipl_recorded = 8 } } localization_key = ipl_l_mandate }
+	text = { trigger = { check_variable = { ipl_recorded = 9 } } localization_key = ipl_l_cabinet }
+	text = { trigger = { check_variable = { ipl_recorded = 10 } } localization_key = ipl_l_control }
+	text = { trigger = { check_variable = { ipl_recorded = 11 } } localization_key = ipl_l_constitution }
+	text = { trigger = { check_variable = { ipl_recorded = 12 } } localization_key = ipl_l_referendum }
+	text = { trigger = { check_variable = { ipl_recorded = 13 } } localization_key = ipl_l_courts }
+	text = { trigger = { check_variable = { ipl_recorded = 14 } } localization_key = ipl_l_justice }
+	text = { trigger = { check_variable = { ipl_recorded = 15 } } localization_key = ipl_l_reform }
+	text = { trigger = { check_variable = { ipl_recorded = 16 } } localization_key = ipl_l_court }
+	text = { trigger = { check_variable = { ipl_recorded = 17 } } localization_key = ipl_l_bench }
+	text = { trigger = { check_variable = { ipl_recorded = 18 } } localization_key = ipl_l_annul }
+	text = { trigger = { check_variable = { ipl_recorded = 19 } } localization_key = ipl_l_prosecutor }
+	text = { trigger = { check_variable = { ipl_recorded = 20 } } localization_key = ipl_l_safety }
+	text = { trigger = { check_variable = { ipl_recorded = 21 } } localization_key = ipl_l_admin }
+	text = { trigger = { check_variable = { ipl_recorded = 22 } } localization_key = ipl_l_corruption }
+	text = { trigger = { check_variable = { ipl_recorded = 23 } } localization_key = ipl_l_agency }
+	text = { trigger = { check_variable = { ipl_recorded = 24 } } localization_key = ipl_l_fund }
+	text = { trigger = { check_variable = { ipl_recorded = 25 } } localization_key = ipl_l_audit }
+	text = { trigger = { check_variable = { ipl_recorded = 26 } } localization_key = ipl_l_auditor }
+	text = { trigger = { check_variable = { ipl_recorded = 27 } } localization_key = ipl_l_bank }
+	text = { trigger = { check_variable = { ipl_recorded = 28 } } localization_key = ipl_l_commission }
+	text = { trigger = { check_variable = { ipl_recorded = 29 } } localization_key = ipl_l_security }
+	text = { trigger = { check_variable = { ipl_recorded = 30 } } localization_key = ipl_l_regions }
+	text = { trigger = { check_variable = { ipl_recorded = 31 } } localization_key = ipl_l_hours }
+	text = { trigger = { check_variable = { ipl_recorded = 32 } } localization_key = ipl_l_week }
+	text = { trigger = { check_variable = { ipl_recorded = 33 } } localization_key = ipl_l_minimum }
+	text = { trigger = { check_variable = { ipl_recorded = 34 } } localization_key = ipl_l_leave }
+	text = { trigger = { check_variable = { ipl_recorded = 35 } } localization_key = ipl_l_sick }
+	text = { trigger = { check_variable = { ipl_recorded = 36 } } localization_key = ipl_l_dismissal }
+	text = { trigger = { check_variable = { ipl_recorded = 37 } } localization_key = ipl_l_strike }
+	text = { trigger = { check_variable = { ipl_recorded = 38 } } localization_key = ipl_l_unions }
+	text = { trigger = { check_variable = { ipl_recorded = 39 } } localization_key = ipl_l_workplace }
+	text = { trigger = { check_variable = { ipl_recorded = 40 } } localization_key = ipl_l_retire }
+	text = { trigger = { check_variable = { ipl_recorded = 41 } } localization_key = ipl_l_child }
+	text = { trigger = { check_variable = { ipl_recorded = 42 } } localization_key = ipl_l_speech }
+	text = { trigger = { check_variable = { ipl_recorded = 43 } } localization_key = ipl_l_press }
+	text = { trigger = { check_variable = { ipl_recorded = 44 } } localization_key = ipl_l_liberty }
+	text = { trigger = { check_variable = { ipl_recorded = 45 } } localization_key = ipl_l_association }
+	text = { trigger = { check_variable = { ipl_recorded = 46 } } localization_key = ipl_l_privacy }
+	text = { trigger = { check_variable = { ipl_recorded = 47 } } localization_key = ipl_l_home }
+	text = { trigger = { check_variable = { ipl_recorded = 48 } } localization_key = ipl_l_protest }
+	text = { trigger = { check_variable = { ipl_recorded = 49 } } localization_key = ipl_l_religion }
+	text = { trigger = { check_variable = { ipl_recorded = 50 } } localization_key = ipl_l_travel }
+	text = { trigger = { check_variable = { ipl_recorded = 51 } } localization_key = ipl_l_citizen }
+	text = { trigger = { check_variable = { ipl_recorded = 52 } } localization_key = ipl_l_immigration }
+	text = { trigger = { check_variable = { ipl_recorded = 53 } } localization_key = ipl_l_natural }
+	text = { trigger = { check_variable = { ipl_recorded = 54 } } localization_key = ipl_l_experts }
+	text = { trigger = { check_variable = { ipl_recorded = 55 } } localization_key = ipl_l_births }
+	text = { trigger = { check_variable = { ipl_recorded = 56 } } localization_key = ipl_l_pension }
+	text = { trigger = { check_variable = { ipl_recorded = 57 } } localization_key = ipl_l_families }
+	text = { trigger = { check_variable = { ipl_recorded = 58 } } localization_key = ipl_l_labour }
+	text = { trigger = { check_variable = { ipl_recorded = 59 } } localization_key = ipl_l_integration }
+	text = { trigger = { check_variable = { ipl_recorded = 60 } } localization_key = ipl_l_returnees }
+	text = { localization_key = ipl_none }
+}
+defined_text = {
+	name = IplProposal
+	text = { trigger = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_form_0 }
+	text = { trigger = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_form_1 }
+	text = { trigger = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_form_2 }
+	text = { trigger = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 3 } } localization_key = ipl_pick_form_3 }
+	text = { trigger = { check_variable = { ipl_bill = 2 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_democracy_0 }
+	text = { trigger = { check_variable = { ipl_bill = 2 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_democracy_1 }
+	text = { trigger = { check_variable = { ipl_bill = 2 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_democracy_2 }
+	text = { trigger = { check_variable = { ipl_bill = 3 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_house_0 }
+	text = { trigger = { check_variable = { ipl_bill = 3 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_house_1 }
+	text = { trigger = { check_variable = { ipl_bill = 3 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_house_2 }
+	text = { trigger = { check_variable = { ipl_bill = 4 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_parties_0 }
+	text = { trigger = { check_variable = { ipl_bill = 4 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_parties_1 }
+	text = { trigger = { check_variable = { ipl_bill = 4 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_parties_2 }
+	text = { trigger = { check_variable = { ipl_bill = 5 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_contest_0 }
+	text = { trigger = { check_variable = { ipl_bill = 5 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_contest_1 }
+	text = { trigger = { check_variable = { ipl_bill = 5 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_contest_2 }
+	text = { trigger = { check_variable = { ipl_bill = 6 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_term_0 }
+	text = { trigger = { check_variable = { ipl_bill = 6 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_term_1 }
+	text = { trigger = { check_variable = { ipl_bill = 6 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_term_2 }
+	text = { trigger = { check_variable = { ipl_bill = 6 } check_variable = { ipl_choice = 3 } } localization_key = ipl_pick_term_3 }
+	text = { trigger = { check_variable = { ipl_bill = 6 } check_variable = { ipl_choice = 4 } } localization_key = ipl_pick_term_4 }
+	text = { trigger = { check_variable = { ipl_bill = 7 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_president_0 }
+	text = { trigger = { check_variable = { ipl_bill = 7 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_president_1 }
+	text = { trigger = { check_variable = { ipl_bill = 7 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_president_2 }
+	text = { trigger = { check_variable = { ipl_bill = 8 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_mandate_0 }
+	text = { trigger = { check_variable = { ipl_bill = 8 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_mandate_1 }
+	text = { trigger = { check_variable = { ipl_bill = 8 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_mandate_2 }
+	text = { trigger = { check_variable = { ipl_bill = 9 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_cabinet_0 }
+	text = { trigger = { check_variable = { ipl_bill = 9 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_cabinet_1 }
+	text = { trigger = { check_variable = { ipl_bill = 9 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_cabinet_2 }
+	text = { trigger = { check_variable = { ipl_bill = 10 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_control_0 }
+	text = { trigger = { check_variable = { ipl_bill = 10 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_control_1 }
+	text = { trigger = { check_variable = { ipl_bill = 10 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_control_2 }
+	text = { trigger = { check_variable = { ipl_bill = 11 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_constitution_0 }
+	text = { trigger = { check_variable = { ipl_bill = 11 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_constitution_1 }
+	text = { trigger = { check_variable = { ipl_bill = 12 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_referendum_0 }
+	text = { trigger = { check_variable = { ipl_bill = 12 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_referendum_1 }
+	text = { trigger = { check_variable = { ipl_bill = 12 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_referendum_2 }
+	text = { trigger = { check_variable = { ipl_bill = 13 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_courts_0 }
+	text = { trigger = { check_variable = { ipl_bill = 13 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_courts_1 }
+	text = { trigger = { check_variable = { ipl_bill = 13 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_courts_2 }
+	text = { trigger = { check_variable = { ipl_bill = 14 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_justice_0 }
+	text = { trigger = { check_variable = { ipl_bill = 14 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_justice_1 }
+	text = { trigger = { check_variable = { ipl_bill = 14 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_justice_2 }
+	text = { trigger = { check_variable = { ipl_bill = 15 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_reform_0 }
+	text = { trigger = { check_variable = { ipl_bill = 15 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_reform_1 }
+	text = { trigger = { check_variable = { ipl_bill = 15 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_reform_2 }
+	text = { trigger = { check_variable = { ipl_bill = 16 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_court_0 }
+	text = { trigger = { check_variable = { ipl_bill = 16 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_court_1 }
+	text = { trigger = { check_variable = { ipl_bill = 16 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_court_2 }
+	text = { trigger = { check_variable = { ipl_bill = 17 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_bench_0 }
+	text = { trigger = { check_variable = { ipl_bill = 17 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_bench_1 }
+	text = { trigger = { check_variable = { ipl_bill = 18 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_annul_0 }
+	text = { trigger = { check_variable = { ipl_bill = 18 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_annul_1 }
+	text = { trigger = { check_variable = { ipl_bill = 19 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_prosecutor_0 }
+	text = { trigger = { check_variable = { ipl_bill = 19 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_prosecutor_1 }
+	text = { trigger = { check_variable = { ipl_bill = 20 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_safety_0 }
+	text = { trigger = { check_variable = { ipl_bill = 20 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_safety_1 }
+	text = { trigger = { check_variable = { ipl_bill = 20 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_safety_2 }
+	text = { trigger = { check_variable = { ipl_bill = 21 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_admin_0 }
+	text = { trigger = { check_variable = { ipl_bill = 21 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_admin_1 }
+	text = { trigger = { check_variable = { ipl_bill = 21 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_admin_2 }
+	text = { trigger = { check_variable = { ipl_bill = 22 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_corruption_0 }
+	text = { trigger = { check_variable = { ipl_bill = 22 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_corruption_1 }
+	text = { trigger = { check_variable = { ipl_bill = 22 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_corruption_2 }
+	text = { trigger = { check_variable = { ipl_bill = 23 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_agency_0 }
+	text = { trigger = { check_variable = { ipl_bill = 23 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_agency_1 }
+	text = { trigger = { check_variable = { ipl_bill = 24 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_fund_0 }
+	text = { trigger = { check_variable = { ipl_bill = 24 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_fund_1 }
+	text = { trigger = { check_variable = { ipl_bill = 24 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_fund_2 }
+	text = { trigger = { check_variable = { ipl_bill = 25 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_audit_0 }
+	text = { trigger = { check_variable = { ipl_bill = 25 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_audit_1 }
+	text = { trigger = { check_variable = { ipl_bill = 25 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_audit_2 }
+	text = { trigger = { check_variable = { ipl_bill = 26 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_auditor_0 }
+	text = { trigger = { check_variable = { ipl_bill = 26 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_auditor_1 }
+	text = { trigger = { check_variable = { ipl_bill = 27 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_bank_0 }
+	text = { trigger = { check_variable = { ipl_bill = 27 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_bank_1 }
+	text = { trigger = { check_variable = { ipl_bill = 27 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_bank_2 }
+	text = { trigger = { check_variable = { ipl_bill = 28 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_commission_0 }
+	text = { trigger = { check_variable = { ipl_bill = 28 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_commission_1 }
+	text = { trigger = { check_variable = { ipl_bill = 28 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_commission_2 }
+	text = { trigger = { check_variable = { ipl_bill = 29 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_security_0 }
+	text = { trigger = { check_variable = { ipl_bill = 29 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_security_1 }
+	text = { trigger = { check_variable = { ipl_bill = 30 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_regions_0 }
+	text = { trigger = { check_variable = { ipl_bill = 30 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_regions_1 }
+	text = { trigger = { check_variable = { ipl_bill = 30 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_regions_2 }
+	text = { trigger = { check_variable = { ipl_bill = 31 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_hours_0 }
+	text = { trigger = { check_variable = { ipl_bill = 31 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_hours_1 }
+	text = { trigger = { check_variable = { ipl_bill = 31 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_hours_2 }
+	text = { trigger = { check_variable = { ipl_bill = 31 } check_variable = { ipl_choice = 3 } } localization_key = ipl_pick_hours_3 }
+	text = { trigger = { check_variable = { ipl_bill = 32 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_week_0 }
+	text = { trigger = { check_variable = { ipl_bill = 32 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_week_1 }
+	text = { trigger = { check_variable = { ipl_bill = 33 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_minimum_0 }
+	text = { trigger = { check_variable = { ipl_bill = 33 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_minimum_1 }
+	text = { trigger = { check_variable = { ipl_bill = 33 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_minimum_2 }
+	text = { trigger = { check_variable = { ipl_bill = 34 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_leave_0 }
+	text = { trigger = { check_variable = { ipl_bill = 34 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_leave_1 }
+	text = { trigger = { check_variable = { ipl_bill = 34 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_leave_2 }
+	text = { trigger = { check_variable = { ipl_bill = 35 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_sick_0 }
+	text = { trigger = { check_variable = { ipl_bill = 35 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_sick_1 }
+	text = { trigger = { check_variable = { ipl_bill = 35 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_sick_2 }
+	text = { trigger = { check_variable = { ipl_bill = 36 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_dismissal_0 }
+	text = { trigger = { check_variable = { ipl_bill = 36 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_dismissal_1 }
+	text = { trigger = { check_variable = { ipl_bill = 36 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_dismissal_2 }
+	text = { trigger = { check_variable = { ipl_bill = 37 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_strike_0 }
+	text = { trigger = { check_variable = { ipl_bill = 37 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_strike_1 }
+	text = { trigger = { check_variable = { ipl_bill = 37 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_strike_2 }
+	text = { trigger = { check_variable = { ipl_bill = 38 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_unions_0 }
+	text = { trigger = { check_variable = { ipl_bill = 38 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_unions_1 }
+	text = { trigger = { check_variable = { ipl_bill = 38 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_unions_2 }
+	text = { trigger = { check_variable = { ipl_bill = 39 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_workplace_0 }
+	text = { trigger = { check_variable = { ipl_bill = 39 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_workplace_1 }
+	text = { trigger = { check_variable = { ipl_bill = 39 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_workplace_2 }
+	text = { trigger = { check_variable = { ipl_bill = 40 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_retire_0 }
+	text = { trigger = { check_variable = { ipl_bill = 40 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_retire_1 }
+	text = { trigger = { check_variable = { ipl_bill = 40 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_retire_2 }
+	text = { trigger = { check_variable = { ipl_bill = 41 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_child_0 }
+	text = { trigger = { check_variable = { ipl_bill = 41 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_child_1 }
+	text = { trigger = { check_variable = { ipl_bill = 42 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_speech_0 }
+	text = { trigger = { check_variable = { ipl_bill = 42 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_speech_1 }
+	text = { trigger = { check_variable = { ipl_bill = 42 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_speech_2 }
+	text = { trigger = { check_variable = { ipl_bill = 43 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_press_0 }
+	text = { trigger = { check_variable = { ipl_bill = 43 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_press_1 }
+	text = { trigger = { check_variable = { ipl_bill = 43 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_press_2 }
+	text = { trigger = { check_variable = { ipl_bill = 44 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_liberty_0 }
+	text = { trigger = { check_variable = { ipl_bill = 44 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_liberty_1 }
+	text = { trigger = { check_variable = { ipl_bill = 44 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_liberty_2 }
+	text = { trigger = { check_variable = { ipl_bill = 45 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_association_0 }
+	text = { trigger = { check_variable = { ipl_bill = 45 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_association_1 }
+	text = { trigger = { check_variable = { ipl_bill = 45 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_association_2 }
+	text = { trigger = { check_variable = { ipl_bill = 46 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_privacy_0 }
+	text = { trigger = { check_variable = { ipl_bill = 46 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_privacy_1 }
+	text = { trigger = { check_variable = { ipl_bill = 46 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_privacy_2 }
+	text = { trigger = { check_variable = { ipl_bill = 47 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_home_0 }
+	text = { trigger = { check_variable = { ipl_bill = 47 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_home_1 }
+	text = { trigger = { check_variable = { ipl_bill = 48 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_protest_0 }
+	text = { trigger = { check_variable = { ipl_bill = 48 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_protest_1 }
+	text = { trigger = { check_variable = { ipl_bill = 48 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_protest_2 }
+	text = { trigger = { check_variable = { ipl_bill = 49 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_religion_0 }
+	text = { trigger = { check_variable = { ipl_bill = 49 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_religion_1 }
+	text = { trigger = { check_variable = { ipl_bill = 49 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_religion_2 }
+	text = { trigger = { check_variable = { ipl_bill = 50 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_travel_0 }
+	text = { trigger = { check_variable = { ipl_bill = 50 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_travel_1 }
+	text = { trigger = { check_variable = { ipl_bill = 50 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_travel_2 }
+	text = { trigger = { check_variable = { ipl_bill = 51 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_citizen_0 }
+	text = { trigger = { check_variable = { ipl_bill = 51 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_citizen_1 }
+	text = { trigger = { check_variable = { ipl_bill = 51 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_citizen_2 }
+	text = { trigger = { check_variable = { ipl_bill = 52 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_immigration_0 }
+	text = { trigger = { check_variable = { ipl_bill = 52 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_immigration_1 }
+	text = { trigger = { check_variable = { ipl_bill = 52 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_immigration_2 }
+	text = { trigger = { check_variable = { ipl_bill = 53 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_natural_0 }
+	text = { trigger = { check_variable = { ipl_bill = 53 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_natural_1 }
+	text = { trigger = { check_variable = { ipl_bill = 53 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_natural_2 }
+	text = { trigger = { check_variable = { ipl_bill = 54 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_experts_0 }
+	text = { trigger = { check_variable = { ipl_bill = 54 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_experts_1 }
+	text = { trigger = { check_variable = { ipl_bill = 54 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_experts_2 }
+	text = { trigger = { check_variable = { ipl_bill = 55 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_births_0 }
+	text = { trigger = { check_variable = { ipl_bill = 55 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_births_1 }
+	text = { trigger = { check_variable = { ipl_bill = 55 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_births_2 }
+	text = { trigger = { check_variable = { ipl_bill = 56 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_pension_0 }
+	text = { trigger = { check_variable = { ipl_bill = 56 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_pension_1 }
+	text = { trigger = { check_variable = { ipl_bill = 56 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_pension_2 }
+	text = { trigger = { check_variable = { ipl_bill = 57 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_families_0 }
+	text = { trigger = { check_variable = { ipl_bill = 57 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_families_1 }
+	text = { trigger = { check_variable = { ipl_bill = 57 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_families_2 }
+	text = { trigger = { check_variable = { ipl_bill = 58 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_labour_0 }
+	text = { trigger = { check_variable = { ipl_bill = 58 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_labour_1 }
+	text = { trigger = { check_variable = { ipl_bill = 58 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_labour_2 }
+	text = { trigger = { check_variable = { ipl_bill = 59 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_integration_0 }
+	text = { trigger = { check_variable = { ipl_bill = 59 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_integration_1 }
+	text = { trigger = { check_variable = { ipl_bill = 59 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_integration_2 }
+	text = { trigger = { check_variable = { ipl_bill = 60 } check_variable = { ipl_choice = 0 } } localization_key = ipl_pick_returnees_0 }
+	text = { trigger = { check_variable = { ipl_bill = 60 } check_variable = { ipl_choice = 1 } } localization_key = ipl_pick_returnees_1 }
+	text = { trigger = { check_variable = { ipl_bill = 60 } check_variable = { ipl_choice = 2 } } localization_key = ipl_pick_returnees_2 }
+	text = { localization_key = ipl_none }
+}
+defined_text = {
+	name = IplSubject
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_docket }
+	text = { trigger = { ipl_has_chamber = no } localization_key = ipl_suspended }
+	text = { localization_key = ipl_regular_price }
+}
+defined_text = {
+	name = IplProgress
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_pending_balance }
+	text = { localization_key = ipl_regular_balance }
+}
+defined_text = {
+	name = IplDomestic
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_dom_days }
+	text = { localization_key = ipl_dom_budget }
+}
+defined_text = {
+	name = IplAction
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_hearing_button }
+	text = { localization_key = ipl_court_button }
+}
+defined_text = {
+	name = IplActionTip
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_consultation_tip }
+	text = { localization_key = ipl_court_tip }
+}
+defined_text = {
+	name = IplHeading
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_debate }
+	text = { trigger = { check_variable = { ipl_outcome = 1 } } localization_key = ipl_passed }
+	text = { trigger = { check_variable = { ipl_outcome = 4 } } localization_key = ipl_withdrawn }
+	text = { localization_key = ipl_rejected }
+}
+defined_text = {
+	name = IplReason
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_schedule }
+	text = { trigger = { check_variable = { ipl_outcome = 1 } } localization_key = ipl_applied }
+	text = { trigger = { check_variable = { ipl_outcome = 3 } } localization_key = ipl_upper_reject }
+	text = { trigger = { check_variable = { ipl_outcome = 5 } } localization_key = ipl_president_reject }
+	text = { trigger = { check_variable = { ipl_outcome = 4 } } localization_key = ipl_lapsed }
+	text = { localization_key = ipl_no_majority }
+}
+defined_text = {
+	name = IplAssembly
+	text = { trigger = { check_variable = { ipl_body = 1 } } localization_key = ipl_ras_body }
+	text = { trigger = { check_variable = { ipl_body = 2 } } localization_key = ipl_che_body }
+	text = { trigger = { check_variable = { ipl_body = 4 } } localization_key = ipl_founders }
+	text = { localization_key = ipl_other_body }
+}
+defined_text = {
+	name = IplDiscussion
+	text = { trigger = { ipl_notice_active = no } localization_key = ipl_enter_rp }
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_enter_rp }
+	text = { trigger = { check_variable = { ipl_lobby > 0 } } localization_key = ipl_discussed }
+	text = { localization_key = ipl_talk }
+}
+defined_text = {
+	name = IplDiscussionTip
+	text = { trigger = { ipl_notice_active = no } localization_key = ipl_enter_rp }
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_ras_lobby }
+	text = { localization_key = ipl_lobby_tip }
+}
+defined_text = {
+	name = IplTally
+	text = { trigger = { has_country_flag = ipl_pending } localization_key = ipl_projection }
+	text = { localization_key = ipl_final_count }
+}
+defined_text = {
+	name = IplCheFooter
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = ipl_che_motion }
+	text = { localization_key = rp_chefoot }
+}
+defined_text = {
+	name = IplCheTip
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = ipl_consultation_tip }
+	text = { localization_key = rp_chesize }
+}
+defined_text = {
+	name = IplRpPrice
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_paid }
+	text = { localization_key = rp_price }
+}
+defined_text = {
+	name = IplRpVoteTip
+	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_consultation_tip }
+	text = { localization_key = rp_adopt_tt }
+}
+defined_text = {
+	name = IplDetail
+	text = { trigger = { check_variable = { ipl_body = 1 } } localization_key = ipl_ras_detail }
+	text = { trigger = { check_variable = { ipl_body = 2 } } localization_key = ipl_che_detail }
+	text = { trigger = { check_variable = { ipl_body = 4 } } localization_key = ipl_constituent_detail }
+	text = { trigger = { check_variable = { ipl_house = 2 } } localization_key = ipl_senate_detail }
+	text = { localization_key = ipl_generic_detail }
 }

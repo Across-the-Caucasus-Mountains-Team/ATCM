@@ -120,6 +120,10 @@ ATCM_update_budget = {
 	ATCM_ip_quote = yes
 	set_variable = { ATCM_wages = var:ATCM_population_k }
 	divide_variable = { ATCM_wages = 20 }
+	if = {
+		limit = { has_variable = ipl_tax_factor }
+		multiply_variable = { ATCM_wages = var:ipl_tax_factor }
+	}
 	set_variable = { ATCM_consumption = var:ATCM_wages }
 	multiply_variable = { ATCM_consumption = 0.6 }
 	add_to_variable = { ATCM_consumption = var:civ_factories_income }
@@ -190,6 +194,10 @@ ATCM_finance_quote = {
 
 	# A deficit adds up to 1.2 points, a surplus offsets at most 0.12.
 	set_variable = { ATCM_cpi_forecast = 0.18 }
+	if = {
+		limit = { has_variable = ipl_price }
+		add_to_variable = { ATCM_cpi_forecast = var:ipl_price }
+	}
 	if = {
 		limit = { tag = RAS has_completed_focus = RAS_central_bank_tough_policy }
 		subtract_from_variable = { ATCM_cpi_forecast = 0.06 }

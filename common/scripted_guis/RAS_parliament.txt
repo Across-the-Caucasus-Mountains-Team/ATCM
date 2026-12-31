@@ -3,7 +3,7 @@ scripted_gui = {
 		window_name = "rp_launcher"
 		context_type = player_context
 		parent_window_token = top_bar
-		visible = { tag = RAS }
+		visible = { tag = RAS ipl_has_chamber = yes }
 		effects = { rp_toggle_click = {
 				rp_init = yes
 				if = {
@@ -20,7 +20,7 @@ scripted_gui = {
 	rp_house_gui = {
 		window_name = "rp_house"
 		context_type = player_context
-		visible = { tag = RAS NOT = { has_country_flag = rp_popup } NOT = { has_country_flag = rp_focus_notice } has_country_flag = rp_open NOT = { has_country_flag = economy_tab_on } }
+		visible = { tag = RAS ipl_has_chamber = yes NOT = { has_country_flag = ipl_hearing } NOT = { has_country_flag = rp_popup } NOT = { has_country_flag = rp_focus_notice } has_country_flag = rp_open NOT = { has_country_flag = economy_tab_on } }
 		properties = {
 			rp_d0 = { frame = rp_dot0 }
 			rp_d1 = { frame = rp_dot1 }
@@ -134,7 +134,7 @@ scripted_gui = {
 			rp_bill9_visible = { NOT = { check_variable = { rp_slot9 < 1 } } }
 			rp_bill10_visible = { NOT = { check_variable = { rp_slot10 < 1 } } }
 			rp_bill11_visible = { NOT = { check_variable = { rp_slot11 < 1 } } }
-			rp_empty7_visible = { check_variable = { rp_slot7 = 0 } }
+			rp_empty7_visible = { NOT = { ipl_ras_hearing = yes } check_variable = { rp_slot7 = 0 } }
 			rp_line_visible = { check_variable = { rp_bill > 0 } }
 			rp_public_visible = { check_variable = { rp_bill > 0 } }
 			rp_price_visible = { check_variable = { rp_bill > 0 } }
@@ -303,27 +303,58 @@ scripted_gui = {
 	rp_notice_gui = {
 		window_name = "rp_notice"
 		context_type = player_context
-		visible = { tag = RAS OR = { has_country_flag = rp_popup has_country_flag = rp_focus_notice } }
-		effects = {
-			rp_back_click = { if = {
-					limit = { has_country_flag = rp_popup }
-					clr_country_flag = rp_popup
-				}
-				else = {
-					clr_country_flag = rp_focus_notice
-				}
-				set_country_flag = rp_open
-				clr_country_flag = economy_tab_on
-				rp_count = yes
+		visible = {
+			OR = {
+				ipl_notice_active = yes
+				AND = { tag = RAS OR = { has_country_flag = rp_popup has_country_flag = rp_focus_notice } }
 			}
-			rp_dismiss_click = { if = {
-					limit = { has_country_flag = rp_popup }
-					clr_country_flag = rp_popup
+		}
+		triggers = {
+			rp_back_visible = {
+				OR = { ipl_notice_active = no has_country_flag = ipl_pending }
+			}
+			rp_back_click_enabled = {
+				OR = { ipl_notice_active = no ipl_ras_hearing = yes AND = { check_variable = { ipl_lobby = 0 } NOT = { has_political_power < 10 } } }
+			}
+		}
+		effects = {
+			rp_back_click = {
+				if = {
+					limit = { ipl_notice_active = yes }
+					if = {
+						limit = { ipl_ras_hearing = yes }
+						clr_country_flag = ipl_hearing
+						clr_country_flag = economy_tab_on
+						set_country_flag = rp_open
+						rp_count = yes
+					}
+					else_if = {
+						limit = { has_country_flag = ipl_pending check_variable = { ipl_lobby = 0 } NOT = { has_political_power < 10 } }
+						add_political_power = -10
+						set_variable = { ipl_lobby = 8 }
+						ATCM_ipl_forecast = yes
+					}
+				}
+				else_if = {
+					limit = { tag = RAS }
+					if = { limit = { has_country_flag = rp_popup } clr_country_flag = rp_popup }
+					else = { clr_country_flag = rp_focus_notice }
+					if = { limit = { ipl_has_chamber = yes } set_country_flag = rp_open }
+					clr_country_flag = economy_tab_on
+					rp_count = yes
+				}
+			}
+			rp_dismiss_click = {
+				if = {
+					limit = { ipl_notice_active = yes }
+					clr_country_flag = ipl_hearing
+					clr_country_flag = ipl_verdict
 				}
 				else = {
-					clr_country_flag = rp_focus_notice
+					if = { limit = { has_country_flag = rp_popup } clr_country_flag = rp_popup }
+					else = { clr_country_flag = rp_focus_notice }
+					clr_country_flag = rp_open
 				}
-				clr_country_flag = rp_open
 			}
 		}
 	}
@@ -348,7 +379,7 @@ scripted_gui = {
 	rp_che_gui = {
 		window_name = "rp_che"
 		context_type = player_context
-		visible = { rp_check_che_house = yes has_country_flag = rp_che_open NOT = { has_country_flag = CHE_market_open } NOT = { has_country_flag = economy_tab_on } }
+		visible = { rp_check_che_house = yes NOT = { has_country_flag = ipl_hearing } has_country_flag = rp_che_open NOT = { has_country_flag = CHE_market_open } NOT = { has_country_flag = economy_tab_on } }
 		effects = {
 			rp_che_close_click = { clr_country_flag = rp_che_open
 			}

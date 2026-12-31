@@ -179,12 +179,12 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_proposal" position = { x = 681 y = 74 } font = "hoi_18mbs" maxWidth = 331 maxHeight = 21 format = center text = "rp_proposal" }
 		instantTextBoxType = { name = "rp_line" position = { x = 690 y = 119 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_line" pdx_tooltip = "rp_line_tt" }
 		instantTextBoxType = { name = "rp_public" position = { x = 690 y = 140 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_public" }
-		instantTextBoxType = { name = "rp_price" position = { x = 690 y = 161 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_price" }
+		instantTextBoxType = { name = "rp_price" position = { x = 690 y = 161 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "ipl_rp_price" }
 		instantTextBoxType = { name = "rp_procedure" position = { x = 690 y = 182 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_procedure" pdx_tooltip = "rp_procedure_tt" }
 		instantTextBoxType = { name = "rp_forecast" position = { x = 684 y = 209 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_forecast" }
 		instantTextBoxType = { name = "rp_absent" position = { x = 684 y = 228 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_absent" }
 		instantTextBoxType = { name = "rp_status" position = { x = 684 y = 247 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_status" }
-		buttonType = { name = "rp_adopt" position = { x = 690 y = 269 } spriteType = "GFX_rp_vote" buttonText = "rp_adopt_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_adopt_tt" clicksound = click_ok }
+		buttonType = { name = "rp_adopt" position = { x = 690 y = 269 } spriteType = "GFX_rp_vote" buttonText = "rp_adopt_label" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_rp_vote_tip" clicksound = click_ok }
 		buttonType = { name = "rp_undo" position = { x = 899 y = 269 } spriteType = "GFX_rp_reset" buttonText = "rp_undo_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_undo_tt" clicksound = click_ok }
 		instantTextBoxType = { name = "rp_dialog" position = { x = 685 y = 311 } font = "hoi_16mbs" maxWidth = 322 maxHeight = 21 format = center text = "rp_dialog" }
 		buttonType = { name = "rp_act_talk" position = { x = 690 y = 336 } spriteType = "GFX_rp_act" buttonText = "rp_act_talk_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_talk_tt" clicksound = click_ok }
@@ -210,7 +210,7 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_noticevotes" position = { x = 12 y = 133 } font = "hoi_16mbs" maxWidth = 464 maxHeight = 21 format = center text = "rp_noticevotes" }
 		instantTextBoxType = { name = "rp_noticeother" position = { x = 12 y = 156 } font = "hoi_16mbs" maxWidth = 464 maxHeight = 21 format = center text = "rp_noticeother" }
 		instantTextBoxType = { name = "rp_noticenext" position = { x = 10 y = 179 } font = "hoi_16mbs" maxWidth = 468 maxHeight = 21 format = center text = "rp_noticenext" }
-		buttonType = { name = "rp_back" position = { x = 79 y = 219 } spriteType = "GFX_rp_vote" buttonText = "rp_btn_back" buttonFont = "hoi_16mbs" clicksound = click_ok }
+		buttonType = { name = "rp_back" position = { x = 79 y = 219 } spriteType = "GFX_rp_vote" buttonText = "rp_btn_back" pdx_tooltip = "ipl_consult_tt" buttonFont = "hoi_16mbs" clicksound = click_ok }
 		buttonType = { name = "rp_dismiss" position = { x = 299 y = 219 } spriteType = "GFX_rp_reset" buttonText = "rp_btn_dismiss" buttonFont = "hoi_16mbs" clicksound = click_ok }
 	}
 	containerWindowType = { name = "rp_che_launcher" position = { x = 1285 y = 5 } size = { width = 78 height = 29 }
@@ -272,7 +272,7 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_chemajority" position = { x = 52 y = 215 } font = "hoi_16mbs" maxWidth = 211 maxHeight = 21 format = center text = "rp_chemajority" }
 		instantTextBoxType = { name = "rp_cheopp" position = { x = 14 y = 269 } font = "hoi_16mbs" maxWidth = 282 maxHeight = 21 format = center text = "rp_cheopp" }
 		instantTextBoxType = { name = "rp_chelaw" position = { x = 316 y = 282 } font = "hoi_16mbs" maxWidth = 342 maxHeight = 21 format = center text = "rp_chelaw" }
-		instantTextBoxType = { name = "rp_chefoot" position = { x = 24 y = 337 } font = "hoi_16mbs" maxWidth = 489 maxHeight = 21 format = left text = "rp_chefoot" }
+		instantTextBoxType = { name = "rp_chefoot" position = { x = 24 y = 337 } font = "hoi_16mbs" maxWidth = 489 maxHeight = 21 format = left text = "ipl_che_footer" pdx_tooltip = "ipl_che_tip" }
 		buttonType = { name = "rp_che_close" position = { x = 542 y = 331 } spriteType = "GFX_rp_reset" buttonText = "rp_btn_che_close" buttonFont = "hoi_16mbs" clicksound = click_ok }
 	}
 }

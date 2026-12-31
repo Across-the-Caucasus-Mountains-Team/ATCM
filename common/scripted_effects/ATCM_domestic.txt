@@ -147,6 +147,7 @@ ATCM_ip_quote = {
 	if = {
 		limit = { NOT = { tag = WAL } NOT = { tag = BFR } }
 		ATCM_ip_init = yes
+		ATCM_ipl_init = yes
 		set_variable = { ip_unit = var:ATCM_population_k }
 		divide_variable = { ip_unit = 10000 }
 		set_variable = { ip_term = var:ATCM_industry }
@@ -220,6 +221,7 @@ ATCM_ip_quote = {
 		set_variable = { ip_term = var:ip_policy_control }
 		multiply_variable = { ip_term = var:ip_rate_1 }
 		add_to_variable = { ip_programs = var:ip_term }
+		ATCM_ipl_quote = yes
 		multiply_variable = { ip_programs = 100 }
 		round_variable = ip_programs
 		divide_variable = { ip_programs = 100 }
@@ -249,6 +251,7 @@ ATCM_ip_effects = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.16 }
 	add_to_variable = { ip_investment = var:ip_term }
+	add_to_variable = { ip_investment = var:ipl_effect_investment }
 	clamp_variable = { var = ip_investment min = 0 max = 100 }
 	set_variable = { ip_build_pct = -2 }
 	set_variable = { ip_term = var:ip_roads }
@@ -267,6 +270,8 @@ ATCM_ip_effects = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.08 }
 	add_to_variable = { ip_build_pct = var:ip_term }
+	add_to_variable = { ip_build_pct = var:ipl_effect_build }
+	add_to_variable = { ip_build_pct = var:ipl_eff_build }
 	clamp_variable = { var = ip_build_pct min = -20 max = 14 }
 	set_variable = { ip_mod_build = var:ip_build_pct }
 	divide_variable = { ip_mod_build = 100 }
@@ -287,6 +292,7 @@ ATCM_ip_effects = {
 	subtract_from_variable = { ip_term = 8 }
 	multiply_variable = { ip_term = -0.2 }
 	add_to_variable = { ip_output_pct = var:ip_term }
+	add_to_variable = { ip_output_pct = var:ipl_effect_output }
 	clamp_variable = { var = ip_output_pct min = -18 max = 12 }
 	set_variable = { ip_mod_output = var:ip_output_pct }
 	divide_variable = { ip_mod_output = 100 }
@@ -299,6 +305,7 @@ ATCM_ip_effects = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.03 }
 	add_to_variable = { ip_research_pct = var:ip_term }
+	add_to_variable = { ip_research_pct = var:ipl_effect_research }
 	clamp_variable = { var = ip_research_pct min = -6 max = 6 }
 	set_variable = { ip_mod_research = var:ip_research_pct }
 	divide_variable = { ip_mod_research = 100 }
@@ -326,6 +333,7 @@ ATCM_ip_effects = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.05 }
 	add_to_variable = { ip_stability_pct = var:ip_term }
+	add_to_variable = { ip_stability_pct = var:ipl_effect_stab }
 	clamp_variable = { var = ip_stability_pct min = -20 max = 13 }
 	set_variable = { ip_mod_stability = var:ip_stability_pct }
 	divide_variable = { ip_mod_stability = 100 }
@@ -346,6 +354,7 @@ ATCM_ip_effects = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.04 }
 	add_to_variable = { ip_power_pct = var:ip_term }
+	add_to_variable = { ip_power_pct = var:ipl_effect_power }
 	clamp_variable = { var = ip_power_pct min = -12 max = 12 }
 	set_variable = { ip_mod_power = var:ip_power_pct }
 	divide_variable = { ip_mod_power = 100 }
@@ -488,6 +497,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 30 }
 	multiply_variable = { ip_term = -0.15 }
 	add_to_variable = { ip_goal_courts = var:ip_term }
+	add_to_variable = { ip_goal_courts = var:ipl_effect_courts }
 	clamp_variable = { var = ip_goal_courts min = 0 max = 100 }
 	set_variable = { ip_change_courts = var:ip_goal_courts }
 	subtract_from_variable = { ip_change_courts = var:ip_courts }
@@ -510,6 +520,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.15 }
 	add_to_variable = { ip_goal_justice = var:ip_term }
+	add_to_variable = { ip_goal_justice = var:ipl_effect_justice }
 	clamp_variable = { var = ip_goal_justice min = 0 max = 100 }
 	set_variable = { ip_change_justice = var:ip_goal_justice }
 	subtract_from_variable = { ip_change_justice = var:ip_justice }
@@ -529,6 +540,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = -0.12 }
 	add_to_variable = { ip_goal_corruption = var:ip_term }
+	add_to_variable = { ip_goal_corruption = var:ipl_effect_corruption }
 	clamp_variable = { var = ip_goal_corruption min = 0 max = 100 }
 	set_variable = { ip_change_corruption = var:ip_goal_corruption }
 	subtract_from_variable = { ip_change_corruption = var:ATCM_corruption }
@@ -551,6 +563,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 30 }
 	multiply_variable = { ip_term = -0.23 }
 	add_to_variable = { ip_goal_admin = var:ip_term }
+	add_to_variable = { ip_goal_admin = var:ipl_effect_admin }
 	clamp_variable = { var = ip_goal_admin min = 0 max = 100 }
 	set_variable = { ip_change_admin = var:ip_goal_admin }
 	subtract_from_variable = { ip_change_admin = var:ip_admin }
@@ -585,6 +598,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = -0.1 }
 	add_to_variable = { ip_goal_trust = var:ip_term }
+	add_to_variable = { ip_goal_trust = var:ipl_effect_trust }
 	clamp_variable = { var = ip_goal_trust min = 0 max = 100 }
 	set_variable = { ip_change_trust = var:ip_goal_trust }
 	subtract_from_variable = { ip_change_trust = var:ip_trust }
@@ -622,6 +636,7 @@ ATCM_ip_targets = {
 		limit = { has_idea = welfare_state }
 		add_to_variable = { ip_goal_poverty = -6 }
 	}
+	add_to_variable = { ip_goal_poverty = var:ipl_effect_poverty }
 	clamp_variable = { var = ip_goal_poverty min = 0 max = 100 }
 	set_variable = { ip_change_poverty = var:ip_goal_poverty }
 	subtract_from_variable = { ip_change_poverty = var:ip_poverty }
@@ -647,6 +662,7 @@ ATCM_ip_targets = {
 	set_variable = { ip_term = var:ip_stress }
 	multiply_variable = { ip_term = 0.15 }
 	add_to_variable = { ip_goal_jobs = var:ip_term }
+	add_to_variable = { ip_goal_jobs = var:ipl_effect_jobs }
 	clamp_variable = { var = ip_goal_jobs min = 1 max = 30 }
 	set_variable = { ip_change_jobs = var:ip_goal_jobs }
 	subtract_from_variable = { ip_change_jobs = var:rp_jobs }
@@ -676,6 +692,7 @@ ATCM_ip_targets = {
 	set_variable = { ip_term = var:ip_stress }
 	multiply_variable = { ip_term = -0.25 }
 	add_to_variable = { ip_goal_living = var:ip_term }
+	add_to_variable = { ip_goal_living = var:ipl_effect_living }
 	clamp_variable = { var = ip_goal_living min = 0 max = 100 }
 	set_variable = { ip_change_living = var:ip_goal_living }
 	subtract_from_variable = { ip_change_living = var:ip_living }
@@ -699,6 +716,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 8 }
 	multiply_variable = { ip_term = 0.25 }
 	add_to_variable = { ip_goal_inequality = var:ip_term }
+	add_to_variable = { ip_goal_inequality = var:ipl_effect_inequality }
 	clamp_variable = { var = ip_goal_inequality min = 0 max = 100 }
 	set_variable = { ip_change_inequality = var:ip_goal_inequality }
 	subtract_from_variable = { ip_change_inequality = var:ip_inequality }
@@ -724,6 +742,7 @@ ATCM_ip_targets = {
 	set_variable = { ip_term = var:ip_stress }
 	multiply_variable = { ip_term = -0.16 }
 	add_to_variable = { ip_goal_roads = var:ip_term }
+	add_to_variable = { ip_goal_roads = var:ipl_effect_roads }
 	clamp_variable = { var = ip_goal_roads min = 0 max = 100 }
 	set_variable = { ip_change_roads = var:ip_goal_roads }
 	subtract_from_variable = { ip_change_roads = var:ip_roads }
@@ -762,6 +781,7 @@ ATCM_ip_targets = {
 		limit = { has_idea = free_universities }
 		add_to_variable = { ip_goal_education = 21 }
 	}
+	add_to_variable = { ip_goal_education = var:ipl_effect_education }
 	clamp_variable = { var = ip_goal_education min = 0 max = 100 }
 	set_variable = { ip_change_education = var:ip_goal_education }
 	subtract_from_variable = { ip_change_education = var:ip_education }
@@ -800,6 +820,7 @@ ATCM_ip_targets = {
 		limit = { has_idea = universal_health_care }
 		add_to_variable = { ip_goal_medicine = 23 }
 	}
+	add_to_variable = { ip_goal_medicine = var:ipl_effect_medicine }
 	clamp_variable = { var = ip_goal_medicine min = 0 max = 100 }
 	set_variable = { ip_change_medicine = var:ip_goal_medicine }
 	subtract_from_variable = { ip_change_medicine = var:ip_medicine }
@@ -819,6 +840,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.1 }
 	add_to_variable = { ip_goal_speech = var:ip_term }
+	add_to_variable = { ip_goal_speech = var:ipl_effect_speech }
 	clamp_variable = { var = ip_goal_speech min = 0 max = 100 }
 	set_variable = { ip_change_speech = var:ip_goal_speech }
 	subtract_from_variable = { ip_change_speech = var:ip_speech }
@@ -838,6 +860,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = -0.15 }
 	add_to_variable = { ip_goal_liberty = var:ip_term }
+	add_to_variable = { ip_goal_liberty = var:ipl_effect_liberty }
 	clamp_variable = { var = ip_goal_liberty min = 0 max = 100 }
 	set_variable = { ip_change_liberty = var:ip_goal_liberty }
 	subtract_from_variable = { ip_change_liberty = var:ip_liberty }
@@ -857,6 +880,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.18 }
 	add_to_variable = { ip_goal_democracy = var:ip_term }
+	add_to_variable = { ip_goal_democracy = var:ipl_effect_democracy }
 	clamp_variable = { var = ip_goal_democracy min = 0 max = 100 }
 	set_variable = { ip_change_democracy = var:ip_goal_democracy }
 	subtract_from_variable = { ip_change_democracy = var:ip_democracy }
@@ -916,6 +940,7 @@ ATCM_ip_targets = {
 	set_variable = { ip_term = var:ip_stress }
 	multiply_variable = { ip_term = -0.32 }
 	add_to_variable = { ip_goal_safety = var:ip_term }
+	add_to_variable = { ip_goal_safety = var:ipl_effect_safety }
 	clamp_variable = { var = ip_goal_safety min = 0 max = 100 }
 	set_variable = { ip_change_safety = var:ip_goal_safety }
 	subtract_from_variable = { ip_change_safety = var:ip_safety }
@@ -961,6 +986,7 @@ ATCM_ip_targets = {
 	subtract_from_variable = { ip_term = 50 }
 	multiply_variable = { ip_term = 0.2 }
 	add_to_variable = { ip_goal_control = var:ip_term }
+	add_to_variable = { ip_goal_control = var:ipl_effect_control }
 	clamp_variable = { var = ip_goal_control min = 0 max = 100 }
 	set_variable = { ip_change_control = var:ip_goal_control }
 	subtract_from_variable = { ip_change_control = var:ip_control }
@@ -969,6 +995,7 @@ ATCM_ip_targets = {
 }
 
 ATCM_ip_month = {
+	set_variable = { ipl_review = 0 }
 	ATCM_ip_targets = yes
 	add_to_variable = { ip_months = 1 }
 	add_to_variable = { ip_courts = var:ip_change_courts }
@@ -1029,9 +1056,12 @@ ATCM_ip_month = {
 					add_political_power = -25
 				}
 				else_if = {
-					limit = { check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_corruption < 2 } check_variable = { ATCM_corruption > 38 } }
-					set_variable = { ip_policy_corruption = 2 }
-					add_political_power = -25
+					limit = { ipl_can_file = yes check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_corruption < 2 } check_variable = { ATCM_corruption > 38 } }
+					set_variable = { ipl_before = var:ip_policy_corruption }
+					set_variable = { ipl_bill = 22 }
+					set_variable = { ipl_section = 2 }
+					set_variable = { ipl_choice = 2 }
+					ATCM_ipl_submit = yes
 				}
 				else_if = {
 					limit = { check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_jobs < 2 } check_variable = { rp_jobs > 10 } }
@@ -1057,4 +1087,1655 @@ ATCM_ip_month = {
 		}
 	}
 	ATCM_update_budget = yes
+}
+
+# Domestic law book
+ATCM_ipl_init = {
+	if = {
+		limit = { NOT = { has_variable = ipl_group } }
+		set_variable = { ipl_group = 1 }
+		set_variable = { ipl_review = 0 }
+		set_variable = { ipl_form = 0 }
+		set_variable = { ipl_house = 1 }
+		set_variable = { ipl_parties = 2 }
+		set_variable = { ipl_contest = 1 }
+		set_variable = { ipl_term = 1 }
+		set_variable = { ipl_president = 1 }
+		set_variable = { ipl_mandate = 1 }
+		set_variable = { ipl_cabinet = 0 }
+		set_variable = { ipl_constitution = 0 }
+		set_variable = { ipl_referendum = 1 }
+		set_variable = { ipl_reform = 1 }
+		set_variable = { ipl_court = 1 }
+		set_variable = { ipl_bench = 1 }
+		set_variable = { ipl_annul = 0 }
+		set_variable = { ipl_prosecutor = 0 }
+		set_variable = { ipl_agency = 0 }
+		set_variable = { ipl_fund = 1 }
+		set_variable = { ipl_audit = 1 }
+		set_variable = { ipl_auditor = 1 }
+		set_variable = { ipl_bank = 1 }
+		set_variable = { ipl_commission = 0 }
+		set_variable = { ipl_security = 0 }
+		set_variable = { ipl_regions = 1 }
+		set_variable = { ipl_hours = 1 }
+		set_variable = { ipl_week = 0 }
+		set_variable = { ipl_minimum = 1 }
+		set_variable = { ipl_leave = 1 }
+		set_variable = { ipl_sick = 1 }
+		set_variable = { ipl_dismissal = 1 }
+		set_variable = { ipl_strike = 1 }
+		set_variable = { ipl_unions = 1 }
+		set_variable = { ipl_workplace = 1 }
+		set_variable = { ipl_retire = 1 }
+		set_variable = { ipl_child = 1 }
+		set_variable = { ipl_press = 1 }
+		set_variable = { ipl_association = 1 }
+		set_variable = { ipl_privacy = 1 }
+		set_variable = { ipl_home = 1 }
+		set_variable = { ipl_protest = 1 }
+		set_variable = { ipl_religion = 0 }
+		set_variable = { ipl_travel = 2 }
+		set_variable = { ipl_citizen = 2 }
+		set_variable = { ipl_immigration = 1 }
+		set_variable = { ipl_natural = 1 }
+		set_variable = { ipl_experts = 0 }
+		set_variable = { ipl_births = 1 }
+		set_variable = { ipl_pension = 0 }
+		set_variable = { ipl_families = 1 }
+		set_variable = { ipl_labour = 1 }
+		set_variable = { ipl_integration = 1 }
+		set_variable = { ipl_returnees = 0 }
+		if = {
+			limit = { tag = RAS }
+			set_variable = { ipl_house = 2 }
+			if = { limit = { has_country_flag = rp_republic } set_variable = { ipl_form = 1 } }
+			if = {
+				limit = { has_country_flag = rp_law5 }
+				set_variable = { ipl_pension = 1 }
+			}
+		}
+	}
+	# Scenario events can turn elections on or off between budget updates.
+	if = {
+		limit = { has_elections = no check_variable = { ip_policy_democracy > 0 } }
+		set_variable = { ip_policy_democracy = 0 }
+		if = { limit = { check_variable = { ipl_review = 2 } } set_variable = { ipl_review = 0 } }
+	}
+	else_if = {
+		limit = { has_elections = yes check_variable = { ip_policy_democracy = 0 } }
+		set_variable = { ip_policy_democracy = 2 }
+		if = { limit = { check_variable = { ipl_review = 2 } } set_variable = { ipl_review = 0 } }
+	}
+}
+
+ATCM_ipl_quote = {
+	# Start with a clean ledger. The original nine selectors are priced by ATCM_ip_quote.
+	set_variable = { ipl_effect_control = 0 }
+	set_variable = { ipl_effect_power = 0 }
+	set_variable = { ipl_effect_democracy = 0 }
+	set_variable = { ipl_effect_trust = 0 }
+	set_variable = { ipl_effect_stab = 0 }
+	set_variable = { ipl_effect_liberty = 0 }
+	set_variable = { ipl_effect_admin = 0 }
+	set_variable = { ipl_effect_budget = 0 }
+	set_variable = { ipl_effect_courts = 0 }
+	set_variable = { ipl_effect_justice = 0 }
+	set_variable = { ipl_effect_research = 0 }
+	set_variable = { ipl_effect_safety = 0 }
+	set_variable = { ipl_effect_corruption = 0 }
+	set_variable = { ipl_effect_prices = 0 }
+	set_variable = { ipl_effect_roads = 0 }
+	set_variable = { ipl_effect_output = 0 }
+	set_variable = { ipl_effect_living = 0 }
+	set_variable = { ipl_effect_jobs = 0 }
+	set_variable = { ipl_effect_medicine = 0 }
+	set_variable = { ipl_effect_poverty = 0 }
+	set_variable = { ipl_effect_wages = 0 }
+	set_variable = { ipl_effect_inequality = 0 }
+	set_variable = { ipl_effect_education = 0 }
+	set_variable = { ipl_effect_speech = 0 }
+	set_variable = { ipl_effect_growth = 0 }
+	set_variable = { ipl_effect_investment = 0 }
+	set_variable = { ipl_effect_build = 0 }
+	# form
+	if = {
+		limit = { check_variable = { ipl_form = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_power = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_form = 1 } }
+		add_to_variable = { ipl_effect_democracy = 6 }
+		add_to_variable = { ipl_effect_trust = 3 }
+		add_to_variable = { ipl_effect_power = -1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_form = 2 } }
+		add_to_variable = { ipl_effect_control = 3 }
+		add_to_variable = { ipl_effect_stab = 2 }
+		add_to_variable = { ipl_effect_democracy = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_form = 3 } }
+		add_to_variable = { ipl_effect_control = 12 }
+		add_to_variable = { ipl_effect_power = 5 }
+		add_to_variable = { ipl_effect_liberty = -10 }
+		add_to_variable = { ipl_effect_democracy = -12 }
+	}
+	# house
+	if = {
+		limit = { check_variable = { ipl_house = 0 } }
+		add_to_variable = { ipl_effect_control = 8 }
+		add_to_variable = { ipl_effect_democracy = -12 }
+		add_to_variable = { ipl_effect_trust = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_house = 1 } }
+		add_to_variable = { ipl_effect_admin = 3 }
+		add_to_variable = { ipl_effect_democracy = 3 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_house = 2 } }
+		add_to_variable = { ipl_effect_democracy = 5 }
+		add_to_variable = { ipl_effect_courts = 3 }
+		add_to_variable = { ipl_effect_control = -2 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# parties
+	if = {
+		limit = { check_variable = { ipl_parties = 0 } }
+		add_to_variable = { ipl_effect_control = 9 }
+		add_to_variable = { ipl_effect_democracy = -9 }
+		add_to_variable = { ipl_effect_liberty = -6 }
+	}
+	if = {
+		limit = { check_variable = { ipl_parties = 1 } }
+		add_to_variable = { ipl_effect_power = 2 }
+		add_to_variable = { ipl_effect_democracy = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_parties = 2 } }
+		add_to_variable = { ipl_effect_democracy = 6 }
+		add_to_variable = { ipl_effect_liberty = 4 }
+		add_to_variable = { ipl_effect_power = -2 }
+	}
+	# contest
+	if = {
+		limit = { check_variable = { ipl_contest = 0 } check_variable = { ipl_parties > 0 } }
+		add_to_variable = { ipl_effect_control = 6 }
+		add_to_variable = { ipl_effect_democracy = -8 }
+	}
+	if = {
+		limit = { check_variable = { ipl_contest = 1 } check_variable = { ipl_parties > 0 } }
+		add_to_variable = { ipl_effect_control = 2 }
+		add_to_variable = { ipl_effect_democracy = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_contest = 2 } check_variable = { ipl_parties > 0 } }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_democracy = 6 }
+		add_to_variable = { ipl_effect_control = -4 }
+	}
+	# term
+	if = {
+		limit = { check_variable = { ipl_term = 0 } check_variable = { ip_policy_democracy > 0 } }
+		add_to_variable = { ipl_effect_democracy = 6 }
+		add_to_variable = { ipl_effect_power = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_term = 1 } check_variable = { ip_policy_democracy > 0 } }
+		add_to_variable = { ipl_effect_democracy = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_term = 2 } check_variable = { ip_policy_democracy > 0 } }
+		add_to_variable = { ipl_effect_power = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_term = 3 } check_variable = { ip_policy_democracy > 0 } }
+		add_to_variable = { ipl_effect_power = 2 }
+		add_to_variable = { ipl_effect_democracy = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_term = 4 } check_variable = { ip_policy_democracy > 0 } }
+		add_to_variable = { ipl_effect_power = 3 }
+		add_to_variable = { ipl_effect_democracy = -6 }
+	}
+	# president
+	if = {
+		limit = { check_variable = { ipl_president = 0 } check_variable = { ipl_form < 2 } }
+		add_to_variable = { ipl_effect_democracy = 4 }
+		add_to_variable = { ipl_effect_control = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_president = 1 } check_variable = { ipl_form < 2 } }
+		add_to_variable = { ipl_effect_trust = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_president = 2 } check_variable = { ipl_form < 2 } }
+		add_to_variable = { ipl_effect_control = 6 }
+		add_to_variable = { ipl_effect_power = 2 }
+		add_to_variable = { ipl_effect_democracy = -4 }
+	}
+	# mandate
+	if = {
+		limit = { check_variable = { ipl_mandate = 0 } check_variable = { ipl_house > 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_democracy = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_mandate = 1 } check_variable = { ipl_house > 0 } }
+		add_to_variable = { ipl_effect_democracy = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_mandate = 2 } check_variable = { ipl_house > 0 } }
+		add_to_variable = { ipl_effect_democracy = 5 }
+		add_to_variable = { ipl_effect_justice = 3 }
+		add_to_variable = { ipl_effect_power = -1 }
+	}
+	# cabinet
+	if = {
+		limit = { check_variable = { ipl_cabinet = 0 } }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_power = -1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_cabinet = 1 } }
+		add_to_variable = { ipl_effect_power = 3 }
+		add_to_variable = { ipl_effect_democracy = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_cabinet = 2 } }
+		add_to_variable = { ipl_effect_admin = 6 }
+		add_to_variable = { ipl_effect_research = 1 }
+		add_to_variable = { ipl_effect_trust = -2 }
+	}
+	# constitution
+	if = {
+		limit = { ipl_emergency_active = no }
+		add_to_variable = { ipl_effect_courts = 4 }
+		add_to_variable = { ipl_effect_liberty = 3 }
+	}
+	if = {
+		limit = { ipl_emergency_active = yes }
+		add_to_variable = { ipl_effect_control = 9 }
+		add_to_variable = { ipl_effect_safety = 5 }
+		add_to_variable = { ipl_effect_liberty = -10 }
+		add_to_variable = { ipl_effect_trust = -5 }
+	}
+	# referendum
+	if = {
+		limit = { check_variable = { ipl_referendum = 0 } }
+		add_to_variable = { ipl_effect_control = 3 }
+		add_to_variable = { ipl_effect_democracy = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_referendum = 1 } }
+		add_to_variable = { ipl_effect_democracy = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_referendum = 2 } }
+		add_to_variable = { ipl_effect_democracy = 4 }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# reform
+	if = {
+		limit = { check_variable = { ipl_reform = 0 } }
+		add_to_variable = { ipl_effect_admin = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_reform = 1 } }
+		add_to_variable = { ipl_effect_courts = 4 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_reform = 2 } }
+		add_to_variable = { ipl_effect_courts = 6 }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# court
+	if = {
+		limit = { check_variable = { ipl_court = 0 } }
+		add_to_variable = { ipl_effect_control = 3 }
+		add_to_variable = { ipl_effect_courts = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_court = 1 } }
+		add_to_variable = { ipl_effect_courts = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_court = 2 } }
+		add_to_variable = { ipl_effect_courts = 6 }
+		add_to_variable = { ipl_effect_control = -3 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# bench
+	if = {
+		limit = { check_variable = { ipl_bench = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_justice = -5 }
+	}
+	if = {
+		limit = { check_variable = { ipl_bench = 1 } }
+		add_to_variable = { ipl_effect_justice = 6 }
+		add_to_variable = { ipl_effect_control = -2 }
+	}
+	# annul
+	if = {
+		limit = { check_variable = { ipl_annul = 0 } }
+		add_to_variable = { ipl_effect_control = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_annul = 1 } }
+		add_to_variable = { ipl_effect_courts = 4 }
+		add_to_variable = { ipl_effect_trust = 3 }
+		add_to_variable = { ipl_effect_control = -3 }
+	}
+	# prosecutor
+	if = {
+		limit = { check_variable = { ipl_prosecutor = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_corruption = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_prosecutor = 1 } }
+		add_to_variable = { ipl_effect_justice = 4 }
+		add_to_variable = { ipl_effect_corruption = -4 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# agency
+	if = {
+		limit = { check_variable = { ipl_agency = 0 } check_variable = { ip_policy_corruption > 0 } }
+		add_to_variable = { ipl_effect_control = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_agency = 1 } check_variable = { ip_policy_corruption > 0 } }
+		add_to_variable = { ipl_effect_corruption = -4 }
+		add_to_variable = { ipl_effect_trust = 2 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# fund
+	if = {
+		limit = { check_variable = { ipl_fund = 0 } check_variable = { ip_policy_corruption > 0 } }
+		add_to_variable = { ipl_effect_corruption = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_fund = 1 } check_variable = { ip_policy_corruption > 0 } }
+		add_to_variable = { ipl_effect_corruption = -2 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_fund = 2 } check_variable = { ip_policy_corruption > 0 } }
+		add_to_variable = { ipl_effect_corruption = -6 }
+		add_to_variable = { ipl_effect_budget = 3 }
+	}
+	# audit
+	if = {
+		limit = { check_variable = { ipl_audit = 0 } }
+		add_to_variable = { ipl_effect_admin = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_audit = 1 } }
+		add_to_variable = { ipl_effect_admin = 3 }
+		add_to_variable = { ipl_effect_corruption = -2 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_audit = 2 } }
+		add_to_variable = { ipl_effect_admin = 5 }
+		add_to_variable = { ipl_effect_corruption = -4 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# auditor
+	if = {
+		limit = { check_variable = { ipl_auditor = 0 } }
+		add_to_variable = { ipl_effect_control = 3 }
+		add_to_variable = { ipl_effect_corruption = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_auditor = 1 } }
+		add_to_variable = { ipl_effect_trust = 3 }
+		add_to_variable = { ipl_effect_corruption = -3 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# bank
+	if = {
+		limit = { check_variable = { ipl_bank = 0 } }
+		add_to_variable = { ipl_effect_power = 2 }
+		add_to_variable = { ipl_effect_prices = 8 }
+	}
+	if = {
+		limit = { check_variable = { ipl_bank = 2 } }
+		add_to_variable = { ipl_effect_prices = -6 }
+		add_to_variable = { ipl_effect_power = -2 }
+	}
+	# commission
+	if = {
+		limit = { check_variable = { ipl_commission = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_democracy = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_commission = 1 } check_variable = { ipl_house > 0 } }
+		add_to_variable = { ipl_effect_democracy = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_commission = 2 } }
+		add_to_variable = { ipl_effect_democracy = 6 }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# security
+	if = {
+		limit = { check_variable = { ipl_security = 0 } }
+		add_to_variable = { ipl_effect_control = 5 }
+		add_to_variable = { ipl_effect_safety = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_security = 1 } check_variable = { ipl_house > 0 } }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_liberty = 4 }
+		add_to_variable = { ipl_effect_control = -2 }
+	}
+	# regions
+	if = {
+		limit = { check_variable = { ipl_regions = 0 } }
+		add_to_variable = { ipl_effect_control = 6 }
+		add_to_variable = { ipl_effect_admin = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_regions = 1 } }
+		add_to_variable = { ipl_effect_admin = 3 }
+		add_to_variable = { ipl_effect_trust = 2 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_regions = 2 } }
+		add_to_variable = { ipl_effect_trust = 5 }
+		add_to_variable = { ipl_effect_control = -6 }
+		add_to_variable = { ipl_effect_roads = 4 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# hours
+	if = {
+		limit = { check_variable = { ipl_hours = 0 } }
+		add_to_variable = { ipl_effect_output = -4 }
+		add_to_variable = { ipl_effect_living = 6 }
+		add_to_variable = { ipl_effect_jobs = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_hours = 1 } }
+		add_to_variable = { ipl_effect_living = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_hours = 2 } }
+		add_to_variable = { ipl_effect_output = 3 }
+		add_to_variable = { ipl_effect_living = -4 }
+		add_to_variable = { ipl_effect_jobs = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_hours = 3 } }
+		add_to_variable = { ipl_effect_output = 5 }
+		add_to_variable = { ipl_effect_living = -9 }
+		add_to_variable = { ipl_effect_jobs = 2 }
+		add_to_variable = { ipl_effect_medicine = -4 }
+	}
+	# week
+	if = {
+		limit = { check_variable = { ipl_week = 0 } }
+		add_to_variable = { ipl_effect_living = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_week = 1 } }
+		add_to_variable = { ipl_effect_output = 3 }
+		add_to_variable = { ipl_effect_living = -4 }
+	}
+	# minimum
+	if = {
+		limit = { check_variable = { ipl_minimum = 0 } }
+		add_to_variable = { ipl_effect_poverty = 6 }
+		add_to_variable = { ipl_effect_jobs = -1 }
+		add_to_variable = { ipl_effect_wages = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_minimum = 1 } }
+		add_to_variable = { ipl_effect_poverty = -3 }
+		add_to_variable = { ipl_effect_wages = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_minimum = 2 } }
+		add_to_variable = { ipl_effect_poverty = -7 }
+		add_to_variable = { ipl_effect_jobs = 2 }
+		add_to_variable = { ipl_effect_wages = 5 }
+		add_to_variable = { ipl_effect_inequality = -4 }
+	}
+	# leave
+	if = {
+		limit = { check_variable = { ipl_leave = 0 } }
+		add_to_variable = { ipl_effect_output = 2 }
+		add_to_variable = { ipl_effect_living = -6 }
+	}
+	if = {
+		limit = { check_variable = { ipl_leave = 1 } }
+		add_to_variable = { ipl_effect_living = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_leave = 2 } }
+		add_to_variable = { ipl_effect_living = 5 }
+		add_to_variable = { ipl_effect_output = -1 }
+	}
+	# sick
+	if = {
+		limit = { check_variable = { ipl_sick = 0 } }
+		add_to_variable = { ipl_effect_living = -4 }
+		add_to_variable = { ipl_effect_medicine = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_sick = 1 } }
+		add_to_variable = { ipl_effect_living = 2 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_sick = 2 } }
+		add_to_variable = { ipl_effect_living = 4 }
+		add_to_variable = { ipl_effect_medicine = 4 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# dismissal
+	if = {
+		limit = { check_variable = { ipl_dismissal = 0 } }
+		add_to_variable = { ipl_effect_living = -4 }
+		add_to_variable = { ipl_effect_output = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_dismissal = 1 } }
+		add_to_variable = { ipl_effect_trust = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_dismissal = 2 } }
+		add_to_variable = { ipl_effect_jobs = -1 }
+		add_to_variable = { ipl_effect_trust = 5 }
+		add_to_variable = { ipl_effect_output = -1 }
+	}
+	# strike
+	if = {
+		limit = { check_variable = { ipl_strike = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_trust = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_strike = 1 } }
+		add_to_variable = { ipl_effect_liberty = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_strike = 2 } }
+		add_to_variable = { ipl_effect_liberty = 5 }
+		add_to_variable = { ipl_effect_trust = 3 }
+		add_to_variable = { ipl_effect_output = -1 }
+	}
+	# unions
+	if = {
+		limit = { check_variable = { ipl_unions = 0 } }
+		add_to_variable = { ipl_effect_control = 5 }
+		add_to_variable = { ipl_effect_inequality = 4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_unions = 1 } }
+		add_to_variable = { ipl_effect_inequality = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_unions = 2 } }
+		add_to_variable = { ipl_effect_liberty = 5 }
+		add_to_variable = { ipl_effect_inequality = -6 }
+		add_to_variable = { ipl_effect_power = -1 }
+	}
+	# workplace
+	if = {
+		limit = { check_variable = { ipl_workplace = 0 } }
+		add_to_variable = { ipl_effect_living = -4 }
+		add_to_variable = { ipl_effect_output = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_workplace = 1 } }
+		add_to_variable = { ipl_effect_living = 3 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_workplace = 2 } }
+		add_to_variable = { ipl_effect_medicine = 5 }
+		add_to_variable = { ipl_effect_living = 5 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# retire
+	if = {
+		limit = { check_variable = { ipl_retire = 0 } }
+		add_to_variable = { ipl_effect_jobs = -2 }
+		add_to_variable = { ipl_effect_living = 4 }
+		add_to_variable = { ipl_effect_budget = 4 }
+		add_to_variable = { ipl_effect_wages = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_retire = 1 } }
+		add_to_variable = { ipl_effect_budget = 2 }
+		add_to_variable = { ipl_effect_living = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_retire = 2 } }
+		add_to_variable = { ipl_effect_output = 2 }
+		add_to_variable = { ipl_effect_living = -3 }
+		add_to_variable = { ipl_effect_wages = 3 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	# child
+	if = {
+		limit = { check_variable = { ipl_child = 0 } }
+		add_to_variable = { ipl_effect_output = 1 }
+		add_to_variable = { ipl_effect_education = -6 }
+		add_to_variable = { ipl_effect_living = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_child = 1 } }
+		add_to_variable = { ipl_effect_education = 4 }
+		add_to_variable = { ipl_effect_trust = 2 }
+	}
+	# press
+	if = {
+		limit = { check_variable = { ipl_press = 0 } }
+		add_to_variable = { ipl_effect_speech = -10 }
+		add_to_variable = { ipl_effect_control = 5 }
+	}
+	if = {
+		limit = { check_variable = { ipl_press = 1 } }
+		add_to_variable = { ipl_effect_speech = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_press = 2 } }
+		add_to_variable = { ipl_effect_speech = 8 }
+		add_to_variable = { ipl_effect_corruption = -3 }
+		add_to_variable = { ipl_effect_control = -3 }
+	}
+	# association
+	if = {
+		limit = { check_variable = { ipl_association = 0 } }
+		add_to_variable = { ipl_effect_liberty = -8 }
+		add_to_variable = { ipl_effect_control = 4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_association = 1 } }
+		add_to_variable = { ipl_effect_control = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_association = 2 } }
+		add_to_variable = { ipl_effect_liberty = 6 }
+		add_to_variable = { ipl_effect_trust = 3 }
+	}
+	# privacy
+	if = {
+		limit = { check_variable = { ipl_privacy = 0 } }
+		add_to_variable = { ipl_effect_control = 6 }
+		add_to_variable = { ipl_effect_trust = -6 }
+	}
+	if = {
+		limit = { check_variable = { ipl_privacy = 1 } }
+		add_to_variable = { ipl_effect_safety = 2 }
+		add_to_variable = { ipl_effect_liberty = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_privacy = 2 } }
+		add_to_variable = { ipl_effect_liberty = 5 }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_control = -2 }
+	}
+	# home
+	if = {
+		limit = { check_variable = { ipl_home = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_trust = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_home = 1 } }
+		add_to_variable = { ipl_effect_liberty = 4 }
+		add_to_variable = { ipl_effect_courts = 3 }
+	}
+	# protest
+	if = {
+		limit = { check_variable = { ipl_protest = 0 } }
+		add_to_variable = { ipl_effect_control = 5 }
+		add_to_variable = { ipl_effect_trust = -4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_protest = 1 } }
+		add_to_variable = { ipl_effect_safety = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_protest = 2 } }
+		add_to_variable = { ipl_effect_liberty = 6 }
+		add_to_variable = { ipl_effect_control = -2 }
+	}
+	# religion
+	if = {
+		limit = { check_variable = { ipl_religion = 0 } }
+		add_to_variable = { ipl_effect_liberty = 4 }
+	}
+	if = {
+		limit = { check_variable = { ipl_religion = 1 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_liberty = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_religion = 2 } }
+		add_to_variable = { ipl_effect_control = 6 }
+		add_to_variable = { ipl_effect_liberty = -5 }
+		add_to_variable = { ipl_effect_trust = -3 }
+	}
+	# travel
+	if = {
+		limit = { check_variable = { ipl_travel = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_jobs = 2 }
+		add_to_variable = { ipl_effect_liberty = -6 }
+	}
+	if = {
+		limit = { check_variable = { ipl_travel = 1 } }
+		add_to_variable = { ipl_effect_safety = 2 }
+		add_to_variable = { ipl_effect_liberty = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_travel = 2 } }
+		add_to_variable = { ipl_effect_jobs = -1 }
+		add_to_variable = { ipl_effect_liberty = 4 }
+	}
+	# citizen
+	if = {
+		limit = { check_variable = { ipl_citizen = 0 } }
+		add_to_variable = { ipl_effect_trust = 2 }
+		add_to_variable = { ipl_effect_growth = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_citizen = 1 } }
+		add_to_variable = { ipl_effect_control = 3 }
+		add_to_variable = { ipl_effect_growth = -1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_citizen = 2 } }
+		add_to_variable = { ipl_effect_growth = 4 }
+		add_to_variable = { ipl_effect_admin = -2 }
+	}
+	# immigration
+	if = {
+		limit = { check_variable = { ipl_immigration = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_growth = -5 }
+	}
+	if = {
+		limit = { check_variable = { ipl_immigration = 1 } }
+		add_to_variable = { ipl_effect_growth = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_immigration = 2 } }
+		add_to_variable = { ipl_effect_growth = 9 }
+		add_to_variable = { ipl_effect_jobs = 1 }
+	}
+	# natural
+	if = {
+		limit = { check_variable = { ipl_natural = 0 } }
+		add_to_variable = { ipl_effect_control = 3 }
+		add_to_variable = { ipl_effect_growth = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_natural = 1 } }
+		add_to_variable = { ipl_effect_trust = 1 }
+		add_to_variable = { ipl_effect_growth = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_natural = 2 } }
+		add_to_variable = { ipl_effect_growth = 5 }
+		add_to_variable = { ipl_effect_admin = -2 }
+	}
+	# experts
+	if = {
+		limit = { check_variable = { ipl_experts = 0 } }
+		add_to_variable = { ipl_effect_control = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_experts = 1 } }
+		add_to_variable = { ipl_effect_research = 1 }
+		add_to_variable = { ipl_effect_wages = 1 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_experts = 2 } }
+		add_to_variable = { ipl_effect_research = 2 }
+		add_to_variable = { ipl_effect_output = 1 }
+		add_to_variable = { ipl_effect_budget = 3 }
+	}
+	# births
+	if = {
+		limit = { check_variable = { ipl_births = 0 } }
+		add_to_variable = { ipl_effect_growth = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_births = 1 } }
+		add_to_variable = { ipl_effect_growth = 5 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_births = 2 } }
+		add_to_variable = { ipl_effect_growth = 11 }
+		add_to_variable = { ipl_effect_living = 2 }
+		add_to_variable = { ipl_effect_budget = 4 }
+	}
+	# pension
+	if = {
+		limit = { check_variable = { ipl_pension = 0 } }
+		add_to_variable = { ipl_effect_poverty = -3 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_pension = 1 } }
+		add_to_variable = { ipl_effect_living = 3 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_pension = 2 } }
+		add_to_variable = { ipl_effect_investment = 4 }
+		add_to_variable = { ipl_effect_inequality = 3 }
+	}
+	# families
+	if = {
+		limit = { check_variable = { ipl_families = 0 } }
+		add_to_variable = { ipl_effect_poverty = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_families = 1 } }
+		add_to_variable = { ipl_effect_growth = 4 }
+		add_to_variable = { ipl_effect_living = 2 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_families = 2 } }
+		add_to_variable = { ipl_effect_growth = 7 }
+		add_to_variable = { ipl_effect_poverty = -4 }
+		add_to_variable = { ipl_effect_build = -1 }
+		add_to_variable = { ipl_effect_budget = 4 }
+	}
+	# labour
+	if = {
+		limit = { check_variable = { ipl_labour = 0 } }
+		add_to_variable = { ipl_effect_control = 4 }
+		add_to_variable = { ipl_effect_wages = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_labour = 1 } }
+		add_to_variable = { ipl_effect_wages = 2 }
+		add_to_variable = { ipl_effect_admin = -1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_labour = 2 } }
+		add_to_variable = { ipl_effect_output = 2 }
+		add_to_variable = { ipl_effect_wages = 3 }
+		add_to_variable = { ipl_effect_jobs = 1 }
+	}
+	# integration
+	if = {
+		limit = { check_variable = { ipl_integration = 0 } }
+		add_to_variable = { ipl_effect_admin = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_integration = 1 } }
+		add_to_variable = { ipl_effect_trust = 2 }
+		add_to_variable = { ipl_effect_education = 2 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_integration = 2 } }
+		add_to_variable = { ipl_effect_safety = 4 }
+		add_to_variable = { ipl_effect_jobs = -1 }
+		add_to_variable = { ipl_effect_trust = 4 }
+		add_to_variable = { ipl_effect_budget = 2 }
+	}
+	# returnees
+	if = {
+		limit = { check_variable = { ipl_returnees = 0 } }
+		add_to_variable = { ipl_effect_growth = -1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_returnees = 1 } }
+		add_to_variable = { ipl_effect_growth = 3 }
+		add_to_variable = { ipl_effect_wages = 1 }
+		add_to_variable = { ipl_effect_budget = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_returnees = 2 } }
+		add_to_variable = { ipl_effect_growth = 6 }
+		add_to_variable = { ipl_effect_research = 1 }
+		add_to_variable = { ipl_effect_budget = 3 }
+	}
+	# Cross-policy effects
+	if = {
+		limit = { check_variable = { ipl_immigration = 2 } check_variable = { ipl_integration = 0 } }
+		add_to_variable = { ipl_effect_safety = -5 }
+		add_to_variable = { ipl_effect_jobs = 1 }
+	}
+	if = {
+		limit = { check_variable = { ipl_integration = 2 } check_variable = { ipl_immigration > 0 } }
+		add_to_variable = { ipl_effect_jobs = -1 }
+		add_to_variable = { ipl_effect_wages = 2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_hours = 3 } check_variable = { ipl_week = 1 } }
+		add_to_variable = { ipl_effect_living = -6 }
+		add_to_variable = { ipl_effect_output = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_court = 2 } check_variable = { ipl_bench = 1 } }
+		add_to_variable = { ipl_effect_justice = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_agency = 1 } check_variable = { ipl_fund = 2 } check_variable = { ip_policy_corruption = 2 } }
+		add_to_variable = { ipl_effect_corruption = -3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_audit = 2 } check_variable = { ipl_auditor = 1 } }
+		add_to_variable = { ipl_effect_corruption = -2 }
+	}
+	if = {
+		limit = { check_variable = { ipl_families = 2 } check_variable = { ipl_births = 2 } }
+		add_to_variable = { ipl_effect_growth = 3 }
+	}
+	if = {
+		limit = { check_variable = { ipl_retire = 2 } check_variable = { ipl_pension = 2 } }
+		add_to_variable = { ipl_effect_poverty = 3 }
+	}
+	clamp_variable = { var = ipl_effect_control min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_power min = -10 max = 10 }
+	clamp_variable = { var = ipl_effect_democracy min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_trust min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_stab min = -5 max = 5 }
+	clamp_variable = { var = ipl_effect_liberty min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_admin min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_courts min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_justice min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_research min = -5 max = 5 }
+	clamp_variable = { var = ipl_effect_safety min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_corruption min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_prices min = -12 max = 12 }
+	clamp_variable = { var = ipl_effect_roads min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_output min = -9 max = 9 }
+	clamp_variable = { var = ipl_effect_living min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_jobs min = -6 max = 6 }
+	clamp_variable = { var = ipl_effect_medicine min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_poverty min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_wages min = -15 max = 15 }
+	clamp_variable = { var = ipl_effect_inequality min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_education min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_speech min = -24 max = 24 }
+	clamp_variable = { var = ipl_effect_growth min = -35 max = 35 }
+	clamp_variable = { var = ipl_effect_investment min = -12 max = 12 }
+	clamp_variable = { var = ipl_effect_build min = -6 max = 6 }
+	set_variable = { ipl_expense = var:ip_unit }
+	multiply_variable = { ipl_expense = var:ipl_effect_budget }
+	add_to_variable = { ip_programs = var:ipl_expense }
+	set_variable = { ipl_growth = var:ipl_effect_growth }
+	divide_variable = { ipl_growth = 100 }
+	set_variable = { ipl_price = var:ipl_effect_prices }
+	divide_variable = { ipl_price = 100 }
+	set_variable = { ipl_tax_factor = var:ipl_effect_wages }
+	divide_variable = { ipl_tax_factor = 100 }
+	add_to_variable = { ipl_tax_factor = 1 }
+	set_variable = { ipl_efficiency = 100 }
+	subtract_from_variable = { ipl_efficiency = var:ATCM_corruption }
+	add_to_variable = { ipl_efficiency = var:ip_admin }
+	add_to_variable = { ipl_efficiency = var:ip_justice }
+	add_to_variable = { ipl_efficiency = var:ip_police }
+	add_to_variable = { ipl_efficiency = var:ip_trust }
+	divide_variable = { ipl_efficiency = 5 }
+	clamp_variable = { var = ipl_efficiency min = 0 max = 100 }
+	set_variable = { ipl_eff_build = var:ipl_efficiency }
+	subtract_from_variable = { ipl_eff_build = 50 }
+	multiply_variable = { ipl_eff_build = 0.05 }
+}
+
+ATCM_ipl_elections = {
+	if = {
+		limit = { check_variable = { ip_policy_democracy = 0 } }
+		set_politics = { elections_allowed = no }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_term = 0 } }
+		set_politics = { elections_allowed = yes election_frequency = 24 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_term = 1 } }
+		set_politics = { elections_allowed = yes election_frequency = 48 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_term = 2 } }
+		set_politics = { elections_allowed = yes election_frequency = 60 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_term = 3 } }
+		set_politics = { elections_allowed = yes election_frequency = 72 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_term = 4 } }
+		set_politics = { elections_allowed = yes election_frequency = 84 }
+	}
+}
+
+ATCM_ipl_refresh = {
+	if = {
+		limit = { tag = RAS check_variable = { ipl_review = 1 } }
+		if = {
+			limit = { check_variable = { ipl_form = 1 } }
+			set_country_flag = rp_republic
+		}
+		else = { clr_country_flag = rp_republic }
+		if = { limit = { has_variable = rp_bill } rp_institutions = yes }
+	}
+	if = {
+		limit = { OR = { check_variable = { ipl_review = 2 } check_variable = { ipl_review = 6 } } }
+		ATCM_ipl_elections = yes
+	}
+	if = {
+		limit = { check_variable = { ipl_house = 0 } }
+		clr_country_flag = rp_open
+		clr_country_flag = rp_che_open
+	}
+	ATCM_update_budget = yes
+	if = {
+		limit = { tag = RAS has_variable = rp_bill }
+		rp_count = yes
+	}
+}
+
+ATCM_ipl_write = {
+	if = {
+		limit = { check_variable = { ipl_review = 1 } }
+		set_variable = { ipl_form = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 2 } }
+		set_variable = { ip_policy_democracy = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 3 } }
+		set_variable = { ipl_house = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 4 } }
+		set_variable = { ipl_parties = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 5 } }
+		set_variable = { ipl_contest = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 6 } }
+		set_variable = { ipl_term = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 7 } }
+		set_variable = { ipl_president = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 8 } }
+		set_variable = { ipl_mandate = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 9 } }
+		set_variable = { ipl_cabinet = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 10 } }
+		set_variable = { ip_policy_control = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 11 } }
+		set_variable = { ipl_constitution = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 12 } }
+		set_variable = { ipl_referendum = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 13 } }
+		set_variable = { ip_policy_courts = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 14 } }
+		set_variable = { ip_policy_justice = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 15 } }
+		set_variable = { ipl_reform = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 16 } }
+		set_variable = { ipl_court = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 17 } }
+		set_variable = { ipl_bench = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 18 } }
+		set_variable = { ipl_annul = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 19 } }
+		set_variable = { ipl_prosecutor = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 20 } }
+		set_variable = { ip_policy_safety = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 21 } }
+		set_variable = { ip_policy_admin = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 22 } }
+		set_variable = { ip_policy_corruption = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 23 } }
+		set_variable = { ipl_agency = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 24 } }
+		set_variable = { ipl_fund = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 25 } }
+		set_variable = { ipl_audit = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 26 } }
+		set_variable = { ipl_auditor = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 27 } }
+		set_variable = { ipl_bank = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 28 } }
+		set_variable = { ipl_commission = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 29 } }
+		set_variable = { ipl_security = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 30 } }
+		set_variable = { ipl_regions = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 31 } }
+		set_variable = { ipl_hours = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 32 } }
+		set_variable = { ipl_week = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 33 } }
+		set_variable = { ipl_minimum = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 34 } }
+		set_variable = { ipl_leave = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 35 } }
+		set_variable = { ipl_sick = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 36 } }
+		set_variable = { ipl_dismissal = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 37 } }
+		set_variable = { ipl_strike = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 38 } }
+		set_variable = { ipl_unions = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 39 } }
+		set_variable = { ipl_workplace = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 40 } }
+		set_variable = { ipl_retire = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 41 } }
+		set_variable = { ipl_child = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 42 } }
+		set_variable = { ip_policy_speech = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 43 } }
+		set_variable = { ipl_press = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 44 } }
+		set_variable = { ip_policy_liberty = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 45 } }
+		set_variable = { ipl_association = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 46 } }
+		set_variable = { ipl_privacy = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 47 } }
+		set_variable = { ipl_home = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 48 } }
+		set_variable = { ipl_protest = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 49 } }
+		set_variable = { ipl_religion = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 50 } }
+		set_variable = { ipl_travel = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 51 } }
+		set_variable = { ipl_citizen = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 52 } }
+		set_variable = { ipl_immigration = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 53 } }
+		set_variable = { ipl_natural = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 54 } }
+		set_variable = { ipl_experts = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 55 } }
+		set_variable = { ipl_births = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 56 } }
+		set_variable = { ipl_pension = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 57 } }
+		set_variable = { ipl_families = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 58 } }
+		set_variable = { ipl_labour = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 59 } }
+		set_variable = { ipl_integration = var:ipl_write_value }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_review = 60 } }
+		set_variable = { ipl_returnees = var:ipl_write_value }
+	}
+	ATCM_ipl_refresh = yes
+}
+
+ATCM_ipl_repeal = {
+	if = {
+		limit = { NOT = { has_country_flag = ipl_pending } check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } }
+		set_variable = { ipl_write_value = var:ipl_old }
+		ATCM_ipl_write = yes
+		set_variable = { ipl_review = 0 }
+	}
+}
+
+# Parliament retains the old law until a successful recorded vote.
+ATCM_ipl_profile = {
+	set_variable = { ipl_popular = 57 }
+	set_variable = { ipl_att = 1 }
+	if = {
+		limit = { OR = { check_variable = { ipl_choice = 1 } check_variable = { ipl_choice = 2 } } }
+		add_to_variable = { ipl_popular = 3 }
+	}
+	if = {
+		limit = { OR = { check_variable = { ipl_bill = 18 } check_variable = { ipl_bill = 17 } check_variable = { ipl_bill = 23 } check_variable = { ipl_bill = 26 } check_variable = { ipl_bill = 16 } check_variable = { ipl_bill = 13 } check_variable = { ipl_bill = 14 } check_variable = { ipl_bill = 43 } check_variable = { ipl_bill = 44 } check_variable = { ipl_bill = 22 } check_variable = { ipl_bill = 42 } check_variable = { ipl_bill = 20 } } check_variable = { ipl_choice > 0 } }
+		add_to_variable = { ipl_popular = 4 }
+	}
+	if = {
+		limit = { OR = { check_variable = { ipl_bill = 31 } check_variable = { ipl_bill = 32 } check_variable = { ipl_bill = 40 } } check_variable = { ipl_choice > var:ipl_before } }
+		add_to_variable = { ipl_popular = -12 }
+	}
+	if = {
+		limit = { OR = { check_variable = { ipl_bill = 35 } check_variable = { ipl_bill = 33 } check_variable = { ipl_bill = 57 } check_variable = { ipl_bill = 34 } check_variable = { ipl_bill = 59 } check_variable = { ipl_bill = 55 } check_variable = { ipl_bill = 39 } check_variable = { ipl_bill = 36 } } check_variable = { ipl_choice > var:ipl_before } }
+		add_to_variable = { ipl_popular = 7 }
+	}
+	if = {
+		limit = { OR = { check_variable = { ipl_bill = 7 } check_variable = { ipl_bill = 8 } check_variable = { ipl_bill = 5 } check_variable = { ipl_bill = 11 } check_variable = { ipl_bill = 3 } check_variable = { ipl_bill = 2 } check_variable = { ipl_bill = 1 } } }
+		add_to_variable = { ipl_popular = -4 }
+	}
+	if = {
+		limit = { OR = { AND = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 1 } } AND = { check_variable = { ipl_bill = 7 } check_variable = { ipl_choice = 0 } } AND = { check_variable = { ipl_bill = 8 } check_variable = { ipl_choice = 2 } } } }
+		set_variable = { ipl_att = -1 }
+	}
+	if = {
+		limit = { ipl_special_majority = yes }
+		add_to_variable = { ipl_popular = -5 }
+	}
+	if = {
+		limit = { OR = { AND = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 3 } } AND = { check_variable = { ipl_bill = 3 } check_variable = { ipl_choice = 0 } } } }
+		add_to_variable = { ipl_popular = -9 }
+	}
+	if = {
+		limit = { has_war = yes check_variable = { ipl_bill = 11 } }
+		add_to_variable = { ipl_popular = 12 }
+	}
+}
+
+ATCM_ipl_floor = {
+	set_variable = { rp_cost = 0 }
+	set_variable = { rp_money = 0 }
+	set_variable = { rp_att = var:ipl_att }
+	set_variable = { rp_public = var:ipl_popular }
+	if = {
+		limit = { ipl_special_majority = yes }
+		set_variable = { rp_threshold = var:rp_veto }
+	}
+	if = {
+		limit = { check_variable = { ipl_section = 1 } }
+		set_variable = { rp_f0 = 57 }
+		set_variable = { rp_f1 = 74 }
+		set_variable = { rp_f2 = 60 }
+		set_variable = { rp_f3 = 55 }
+		set_variable = { rp_f4 = 66 }
+		set_variable = { rp_f5 = 61 }
+		set_variable = { rp_f6 = 57 }
+		set_variable = { rp_f7 = 62 }
+	}
+	if = {
+		limit = { check_variable = { ipl_section = 2 } }
+		set_variable = { rp_f0 = 55 }
+		set_variable = { rp_f1 = 57 }
+		set_variable = { rp_f2 = 85 }
+		set_variable = { rp_f3 = 68 }
+		set_variable = { rp_f4 = 53 }
+		set_variable = { rp_f5 = 75 }
+		set_variable = { rp_f6 = 60 }
+		set_variable = { rp_f7 = 72 }
+	}
+	if = {
+		limit = { check_variable = { ipl_section = 3 } }
+		set_variable = { rp_f0 = 86 }
+		set_variable = { rp_f1 = 65 }
+		set_variable = { rp_f2 = 56 }
+		set_variable = { rp_f3 = 52 }
+		set_variable = { rp_f4 = 81 }
+		set_variable = { rp_f5 = 69 }
+		set_variable = { rp_f6 = 55 }
+		set_variable = { rp_f7 = 77 }
+	}
+	if = {
+		limit = { check_variable = { ipl_section = 4 } }
+		set_variable = { rp_f0 = 53 }
+		set_variable = { rp_f1 = 52 }
+		set_variable = { rp_f2 = 86 }
+		set_variable = { rp_f3 = 75 }
+		set_variable = { rp_f4 = 58 }
+		set_variable = { rp_f5 = 77 }
+		set_variable = { rp_f6 = 59 }
+		set_variable = { rp_f7 = 68 }
+	}
+	if = {
+		limit = { check_variable = { ipl_section = 5 } }
+		set_variable = { rp_f0 = 67 }
+		set_variable = { rp_f1 = 60 }
+		set_variable = { rp_f2 = 69 }
+		set_variable = { rp_f3 = 58 }
+		set_variable = { rp_f4 = 66 }
+		set_variable = { rp_f5 = 74 }
+		set_variable = { rp_f6 = 66 }
+		set_variable = { rp_f7 = 65 }
+	}
+	if = {
+		limit = { ipl_special_majority = yes }
+		add_to_variable = { rp_f0 = 9 }
+		add_to_variable = { rp_f1 = 9 }
+		add_to_variable = { rp_f2 = 9 }
+		add_to_variable = { rp_f3 = 9 }
+		add_to_variable = { rp_f4 = 9 }
+		add_to_variable = { rp_f5 = 9 }
+		add_to_variable = { rp_f6 = 9 }
+		add_to_variable = { rp_f7 = 9 }
+	}
+	if = {
+		limit = { OR = { AND = { check_variable = { ipl_bill = 3 } check_variable = { ipl_choice = 0 } } AND = { check_variable = { ipl_bill = 1 } check_variable = { ipl_choice = 3 } } } }
+		add_to_variable = { rp_f0 = -8 }
+		add_to_variable = { rp_f1 = -8 }
+		add_to_variable = { rp_f2 = -8 }
+		add_to_variable = { rp_f3 = -8 }
+		add_to_variable = { rp_f4 = -8 }
+		add_to_variable = { rp_f5 = -8 }
+		add_to_variable = { rp_f6 = -8 }
+		add_to_variable = { rp_f7 = -8 }
+	}
+}
+
+ATCM_ipl_roll_call = {
+	set_variable = { ipl_yes = var:rp_yes }
+	set_variable = { ipl_no = var:rp_no }
+	set_variable = { ipl_threshold = var:rp_threshold }
+	set_variable = { ipl_total = var:rp_total }
+	set_variable = { ipl_upper = var:rp_council }
+	set_variable = { ipl_absent = var:rp_absent }
+	set_variable = { ipl_abstain = var:rp_abstain }
+}
+
+ATCM_ipl_forecast = {
+	if = {
+		limit = { ipl_ras_hearing = yes }
+		rp_count = yes
+	}
+	else = {
+		set_variable = { ipl_total = 100 }
+		set_variable = { ipl_threshold = 51 }
+		set_variable = { ipl_absent = 0 }
+		set_variable = { ipl_abstain = 0 }
+		if = {
+			limit = { ipl_special_majority = yes }
+			set_variable = { ipl_threshold = 67 }
+		}
+		set_variable = { ipl_score_vote = var:ipl_popular }
+		add_to_variable = { ipl_score_vote = var:ipl_lobby }
+		set_variable = { ipl_part = var:ip_trust }
+		subtract_from_variable = { ipl_part = 50 }
+		multiply_variable = { ipl_part = 0.32 }
+		add_to_variable = { ipl_score_vote = var:ipl_part }
+		set_variable = { ipl_part = var:ipl_efficiency }
+		subtract_from_variable = { ipl_part = 50 }
+		multiply_variable = { ipl_part = 0.17 }
+		add_to_variable = { ipl_score_vote = var:ipl_part }
+		set_variable = { ipl_part = var:ATCM_corruption }
+		subtract_from_variable = { ipl_part = 50 }
+		multiply_variable = { ipl_part = -0.13 }
+		add_to_variable = { ipl_score_vote = var:ipl_part }
+		set_variable = { ipl_part = var:ip_control }
+		subtract_from_variable = { ipl_part = 50 }
+		multiply_variable = { ipl_part = 0.09 }
+		add_to_variable = { ipl_score_vote = var:ipl_part }
+		if = {
+			limit = { check_variable = { ipl_mandate = 2 } }
+			add_to_variable = { ipl_score_vote = -3 }
+		}
+		if = {
+			limit = { check_variable = { ipl_mandate = 0 } }
+			add_to_variable = { ipl_score_vote = 4 }
+		}
+		if = {
+			limit = { ipl_special_majority = yes }
+			add_to_variable = { ipl_score_vote = 10 }
+		}
+		if = {
+			limit = { check_variable = { ipl_body = 2 } }
+			set_variable = { ipl_total = 33 }
+			set_variable = { ipl_threshold = 17 }
+			if = {
+				limit = { ipl_special_majority = yes }
+				set_variable = { ipl_threshold = 22 }
+			}
+			set_variable = { ipl_part = 0 }
+			if = {
+				limit = { has_variable = CHE_power_of_opposition_value }
+				set_variable = { ipl_part = var:CHE_power_of_opposition_value }
+			}
+			else_if = {
+				limit = { has_variable = CHE_opposition_support_1991_value }
+				set_variable = { ipl_part = var:CHE_opposition_support_1991_value }
+			}
+			multiply_variable = { ipl_part = 0.21 }
+			subtract_from_variable = { ipl_score_vote = var:ipl_part }
+		}
+		clamp_variable = { var = ipl_score_vote min = 0 max = 100 }
+		set_variable = { ipl_upper = var:ipl_score_vote }
+		subtract_from_variable = { ipl_upper = 5 }
+		clamp_variable = { var = ipl_upper min = 0 max = 100 }
+		round_variable = ipl_upper
+		set_variable = { ipl_yes = var:ipl_score_vote }
+		multiply_variable = { ipl_yes = var:ipl_total }
+		divide_variable = { ipl_yes = 100 }
+		round_variable = ipl_yes
+		set_variable = { ipl_no = var:ipl_total }
+		subtract_from_variable = { ipl_no = var:ipl_yes }
+	}
+}
+
+ATCM_ipl_submit = {
+	if = {
+		limit = { ipl_free_docket = yes OR = { ipl_has_chamber = yes check_variable = { ipl_bill = 3 } } }
+		add_political_power = -25
+		set_variable = { ipl_days = 14 }
+		set_variable = { ipl_outcome = 0 }
+		set_variable = { ipl_lobby = 0 }
+		set_variable = { ipl_body = 3 }
+		if = {
+			limit = { ipl_has_chamber = no }
+			set_variable = { ipl_body = 4 }
+		}
+		else_if = {
+			limit = { tag = RAS }
+			rp_init = yes
+			rp_reset = yes
+			set_variable = { ipl_body = 1 }
+			set_variable = { ipl_previous_bill = var:rp_bill }
+		}
+		else_if = {
+			limit = { rp_check_che_house = yes }
+			set_variable = { ipl_body = 2 }
+		}
+		set_country_flag = ipl_pending
+		ATCM_ipl_profile = yes
+		ATCM_ipl_forecast = yes
+		if = {
+			limit = { is_ai = no }
+			set_country_flag = ipl_hearing
+		}
+	}
+}
+
+ATCM_ipl_decide = {
+	ATCM_ipl_forecast = yes
+	set_variable = { ipl_outcome = 1 }
+	if = {
+		limit = { ipl_still_valid = no }
+		set_variable = { ipl_outcome = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_yes < var:ipl_threshold } }
+		set_variable = { ipl_outcome = 2 }
+	}
+	else_if = {
+		limit = { ipl_ras_hearing = yes ipl_two_chambers = yes check_variable = { ipl_upper < 51 } check_variable = { ipl_yes < var:rp_veto } }
+		set_variable = { ipl_outcome = 3 }
+	}
+	else_if = {
+		limit = { ipl_ras_hearing = yes ipl_can_veto = yes check_variable = { ipl_att = -1 } check_variable = { ipl_yes < var:rp_veto } }
+		set_variable = { ipl_outcome = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_body = 3 } check_variable = { ipl_house = 2 } check_variable = { ipl_upper < 51 } check_variable = { ipl_yes < 67 } }
+		set_variable = { ipl_outcome = 3 }
+	}
+	clr_country_flag = ipl_pending
+	clr_country_flag = ipl_hearing
+	set_variable = { ipl_days = 0 }
+	if = {
+		limit = { check_variable = { ipl_body = 1 } }
+		rp_record_ballot = yes
+		set_variable = { rp_result = var:ipl_outcome }
+		if = { limit = { check_variable = { ipl_outcome = 1 } has_country_flag = rp_amended } add_to_variable = { cash = -350 } }
+		rp_reset = yes
+		set_variable = { rp_vote_days = 14 }
+		set_variable = { rp_bill = var:ipl_previous_bill }
+		if = {
+			limit = { check_variable = { ipl_outcome = 1 } }
+			add_to_variable = { RAS_parliament_support = 1 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { ipl_outcome = 4 } } }
+			add_to_variable = { RAS_constitutional_crisis = 2 }
+			add_to_variable = { RAS_parliament_support = -1 }
+		}
+		rp_bounds = yes
+	}
+	if = {
+		limit = { check_variable = { ipl_outcome = 1 } }
+		set_variable = { ipl_old = var:ipl_before }
+		set_variable = { ipl_review = var:ipl_bill }
+		set_variable = { ipl_write_value = var:ipl_choice }
+		ATCM_ipl_write = yes
+	}
+	else_if = {
+		limit = { check_variable = { ipl_body = 1 } }
+		rp_count = yes
+	}
+	if = {
+		limit = { check_variable = { ipl_body = 1 } }
+		rp_institutions = yes
+	}
+	if = {
+		limit = { is_ai = no }
+		set_country_flag = ipl_verdict
+		clr_country_flag = rp_open
+		clr_country_flag = rp_che_open
+	}
+}
+
+# The generic daily hook excludes Russia. rp_daily advances its bill after the session clock.
+ATCM_ipl_day = {
+	if = {
+		limit = { has_country_flag = ipl_pending }
+		subtract_from_variable = { ipl_days = 1 }
+		if = {
+			limit = { check_variable = { ipl_days < 1 } }
+			ATCM_ipl_decide = yes
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = rp_open } }
+			ATCM_ipl_forecast = yes
+		}
+	}
 }

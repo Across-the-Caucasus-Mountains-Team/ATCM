@@ -2,6 +2,11 @@ on_actions = {
 	on_startup = {
 		effect = { RAS = { rp_init = yes } }
 	}
+	on_daily = {
+		effect = {
+			if = { limit = { NOT = { tag = RAS } has_country_flag = ipl_pending } ATCM_ipl_day = yes }
+		}
+	}
 	on_daily_RAS = {
 		effect = { rp_daily = yes }
 	}

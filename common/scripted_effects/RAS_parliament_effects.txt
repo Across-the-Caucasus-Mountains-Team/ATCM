@@ -961,7 +961,23 @@ rp_reset = {
 	clr_country_flag = rp_appeal
 }
 rp_count = {
-	rp_agenda = yes
+	# Reserve the floor for one domestic bill until the automatic vote.
+	if = {
+		limit = { ipl_ras_hearing = yes }
+		set_variable = { rp_bill = 12 }
+		set_variable = { rp_slot1 = 12 }
+		set_variable = { rp_slot2 = 0 }
+		set_variable = { rp_slot3 = 0 }
+		set_variable = { rp_slot4 = 0 }
+		set_variable = { rp_slot5 = 0 }
+		set_variable = { rp_slot6 = 0 }
+		set_variable = { rp_slot7 = 0 }
+		set_variable = { rp_slot8 = 0 }
+		set_variable = { rp_slot9 = 0 }
+		set_variable = { rp_slot10 = 0 }
+		set_variable = { rp_slot11 = 0 }
+	}
+	else = { rp_agenda = yes }
 	rp_bounds = yes
 	set_variable = { rp_yes = 0 }
 	set_variable = { rp_abstain = 0 }
@@ -1146,6 +1162,7 @@ rp_count = {
 		set_variable = { rp_f6 = 44 }
 		set_variable = { rp_f7 = 42 }
 	}
+	if = { limit = { ipl_ras_hearing = yes } ATCM_ipl_floor = yes }
 	if = {
 		limit = { has_country_flag = rp_amended }
 		add_to_variable = { rp_money = -350 }
@@ -1166,6 +1183,16 @@ rp_count = {
 	add_to_variable = { rp_bias = var:rp_x }
 	round_variable = rp_bias
 	set_variable = { rp_turn = var:RAS_parliament_turnout }
+	if = {
+		limit = { has_variable = ipl_efficiency ipl_has_chamber = yes }
+		set_variable = { rp_x = var:ipl_efficiency }
+		subtract_from_variable = { rp_x = 50 }
+		multiply_variable = { rp_x = 0.1 }
+		add_to_variable = { rp_turn = var:rp_x }
+		if = { limit = { check_variable = { ipl_mandate = 2 } } add_to_variable = { rp_turn = 3 } }
+		if = { limit = { check_variable = { ipl_mandate = 0 } } add_to_variable = { rp_turn = -3 } }
+		clamp_variable = { var = rp_turn min = 0 max = 100 }
+	}
 	multiply_variable = { rp_turn = 0.01 }
 	add_to_variable = { rp_f0 = var:rp_bias }
 	add_to_variable = { rp_f0 = var:rp_bonus0 }
@@ -1386,6 +1413,7 @@ rp_count = {
 	}
 	round_variable = rp_council
 	clamp_variable = { var = rp_council min = 0 max = 100 }
+	if = { limit = { ipl_ras_hearing = yes } ATCM_ipl_roll_call = yes }
 }
 rp_institutions = {
 	if = {
@@ -1604,6 +1632,7 @@ rp_init = {
 			if = {
 				limit = { NOT = { date < 1996.1.1 } }
 				set_country_flag = rp_law5
+				set_variable = { ipl_pension = 1 }
 			}
 		}
 		if = {
@@ -1688,6 +1717,8 @@ rp_pass = {
 	if = {
 		limit = { check_variable = { rp_bill = 5 } }
 		set_country_flag = rp_law5
+		set_variable = { ipl_pension = 1 }
+		if = { limit = { check_variable = { ipl_review = 56 } } set_variable = { ipl_review = 0 } }
 		add_stability = 0.025
 		add_to_variable = { RAS_president_support = 5 }
 	}
@@ -1731,28 +1762,34 @@ rp_pass = {
 		add_to_variable = { RAS_constitutional_crisis = -18 }
 		add_to_variable = { ATCM_crime = -9 }
 		set_country_flag = { flag = rp_emergency days = 90 }
+		if = { limit = { check_variable = { ipl_review = 11 } } set_variable = { ipl_review = 0 } }
 	}
 	clamp_variable = { var = ATCM_vat_rate min = 0 max = 40 }
 	clamp_variable = { var = ATCM_pit_rate min = 0 max = 45 }
 	clamp_variable = { var = ATCM_crime min = 0 max = 100 }
 	ATCM_economy_setup = yes
 }
+rp_record_ballot = {
+	set_variable = { rp_older = var:rp_last }
+	set_variable = { rp_older_yes = var:rp_last_yes }
+	set_variable = { rp_older_no = var:rp_last_no }
+	set_variable = { rp_last_yes = var:rp_yes }
+	set_variable = { rp_last_no = var:rp_no }
+	set_variable = { rp_last_absent = var:rp_absent }
+	set_variable = { rp_last_abstain = var:rp_abstain }
+	set_variable = { rp_last_threshold = var:rp_threshold }
+	set_variable = { rp_last_missing = var:rp_missing }
+	set_variable = { rp_last_council = var:rp_council }
+	set_variable = { rp_last = var:rp_bill }
+	if = { limit = { check_variable = { rp_bill = 12 } } set_variable = { ipl_recorded = var:ipl_bill } }
+}
+
 rp_vote = {
 	rp_count = yes
 	if = {
 		limit = { rp_check_vote = yes }
 		set_variable = { rp_vote_days = 14 }
-		set_variable = { rp_older = var:rp_last }
-		set_variable = { rp_older_yes = var:rp_last_yes }
-		set_variable = { rp_older_no = var:rp_last_no }
-		set_variable = { rp_last_yes = var:rp_yes }
-		set_variable = { rp_last_no = var:rp_no }
-		set_variable = { rp_last_absent = var:rp_absent }
-		set_variable = { rp_last_abstain = var:rp_abstain }
-		set_variable = { rp_last_threshold = var:rp_threshold }
-		set_variable = { rp_last_missing = var:rp_missing }
-		set_variable = { rp_last_council = var:rp_council }
-		set_variable = { rp_last = var:rp_bill }
+		rp_record_ballot = yes
 		if = {
 			limit = { check_variable = { rp_bill = 1 } }
 			add_political_power = -45
@@ -1801,12 +1838,12 @@ rp_vote = {
 		if = {
 			limit = { check_variable = { rp_missing = 0 } }
 			if = {
-				limit = { has_country_flag = rp_duma check_variable = { rp_council < 51 } check_variable = { rp_yes < 300 } }
+				limit = { ipl_two_chambers = yes check_variable = { rp_council < 51 } check_variable = { rp_yes < 300 } }
 				set_variable = { rp_result = 3 }
 			}
 			else = {
 				if = {
-					limit = { check_variable = { rp_att = -1 } NOT = { has_country_flag = rp_republic } check_variable = { rp_yes < var:rp_veto } }
+					limit = { check_variable = { rp_att = -1 } ipl_can_veto = yes check_variable = { rp_yes < var:rp_veto } }
 					set_variable = { rp_result = 5 }
 				}
 				else = {
@@ -2370,6 +2407,21 @@ rp_early = {
 	}
 }
 rp_settle = {
+	# Keep the constitution chosen in the October settlement and the law book in sync.
+	if = {
+		limit = { has_variable = ipl_form }
+		if = {
+			limit = { has_country_flag = rp_republic }
+			set_variable = { ipl_form = 1 }
+			if = { limit = { check_variable = { ipl_house = 0 } } set_variable = { ipl_house = 1 } }
+		}
+		else_if = { limit = { check_variable = { ipl_form = 1 } } set_variable = { ipl_form = 0 } }
+		if = {
+			limit = { OR = { check_variable = { ipl_review = 1 } check_variable = { ipl_review = 3 } } }
+			set_variable = { ipl_review = 0 }
+		}
+		ATCM_update_budget = yes
+	}
 	set_country_flag = rp_settled
 	add_to_variable = { RAS_constitutional_crisis = -20 }
 	rp_institutions = yes
@@ -2662,7 +2714,7 @@ rp_daily = {
 		country_event = raschamber.2
 	}
 	if = {
-		limit = { has_country_flag = rp_settled NOT = { has_country_flag = rp_emergency } OR = { AND = { check_variable = { rp_next = 1993 } NOT = { date < 1993.12.12 } } AND = { check_variable = { rp_next = 1995 } NOT = { date < 1995.12.17 } } AND = { check_variable = { rp_next = 1999 } NOT = { date < 1999.12.19 } } AND = { check_variable = { rp_next = 2003 } NOT = { date < 2003.12.19 } } AND = { check_variable = { rp_next = 2007 } NOT = { date < 2007.12.19 } } AND = { check_variable = { rp_next = 2011 } NOT = { date < 2011.12.19 } } AND = { check_variable = { rp_next = 2015 } NOT = { date < 2015.12.19 } } AND = { check_variable = { rp_next = 2019 } NOT = { date < 2019.12.19 } } AND = { check_variable = { rp_next = 2023 } NOT = { date < 2023.12.19 } } AND = { check_variable = { rp_next = 2027 } NOT = { date < 2027.12.19 } } AND = { check_variable = { rp_next = 2031 } NOT = { date < 2031.12.19 } } AND = { check_variable = { rp_next = 2035 } NOT = { date < 2035.12.19 } } AND = { check_variable = { rp_next = 2039 } NOT = { date < 2039.12.19 } } AND = { check_variable = { rp_next = 2043 } NOT = { date < 2043.12.19 } } } }
+		limit = { ipl_has_chamber = yes has_country_flag = rp_settled ipl_emergency_active = no OR = { AND = { check_variable = { rp_next = 1993 } NOT = { date < 1993.12.12 } } AND = { check_variable = { rp_next = 1995 } NOT = { date < 1995.12.17 } } AND = { check_variable = { rp_next = 1999 } NOT = { date < 1999.12.19 } } AND = { check_variable = { rp_next = 2003 } NOT = { date < 2003.12.19 } } AND = { check_variable = { rp_next = 2007 } NOT = { date < 2007.12.19 } } AND = { check_variable = { rp_next = 2011 } NOT = { date < 2011.12.19 } } AND = { check_variable = { rp_next = 2015 } NOT = { date < 2015.12.19 } } AND = { check_variable = { rp_next = 2019 } NOT = { date < 2019.12.19 } } AND = { check_variable = { rp_next = 2023 } NOT = { date < 2023.12.19 } } AND = { check_variable = { rp_next = 2027 } NOT = { date < 2027.12.19 } } AND = { check_variable = { rp_next = 2031 } NOT = { date < 2031.12.19 } } AND = { check_variable = { rp_next = 2035 } NOT = { date < 2035.12.19 } } AND = { check_variable = { rp_next = 2039 } NOT = { date < 2039.12.19 } } AND = { check_variable = { rp_next = 2043 } NOT = { date < 2043.12.19 } } } }
 		rp_calendar = yes
 		rp_election = yes
 	}
@@ -2696,6 +2748,7 @@ rp_daily = {
 			rp_file10 = yes
 		}
 	}
+	if = { limit = { has_country_flag = ipl_pending } ATCM_ipl_day = yes }
 }
 rp_month = {
 	rp_init = yes
@@ -2766,7 +2819,7 @@ rp_month = {
 	rp_count = yes
 	rp_institutions = yes
 	if = {
-		limit = { is_ai = yes NOT = { check_variable = { rp_vote_days > 0 } } }
+		limit = { is_ai = yes ipl_has_chamber = yes NOT = { has_country_flag = ipl_pending } NOT = { check_variable = { rp_vote_days > 0 } } }
 		rp_ai = yes
 		rp_institutions = yes
 	}

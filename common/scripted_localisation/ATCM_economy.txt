@@ -114,3 +114,68 @@ defined_text = {
 	text = { trigger = { has_idea = universal_health_care } localization_key = universal_health_care }
 	text = { localization_key = ip_no_service_law }
 }
+
+defined_text = {
+	name = ATCMLastStatute
+	text = { trigger = { check_variable = { ipl_review = 1 } } localization_key = ipl_l_form }
+	text = { trigger = { check_variable = { ipl_review = 2 } } localization_key = ipl_l_democracy }
+	text = { trigger = { check_variable = { ipl_review = 3 } } localization_key = ipl_l_house }
+	text = { trigger = { check_variable = { ipl_review = 4 } } localization_key = ipl_l_parties }
+	text = { trigger = { check_variable = { ipl_review = 5 } } localization_key = ipl_l_contest }
+	text = { trigger = { check_variable = { ipl_review = 6 } } localization_key = ipl_l_term }
+	text = { trigger = { check_variable = { ipl_review = 7 } } localization_key = ipl_l_president }
+	text = { trigger = { check_variable = { ipl_review = 8 } } localization_key = ipl_l_mandate }
+	text = { trigger = { check_variable = { ipl_review = 9 } } localization_key = ipl_l_cabinet }
+	text = { trigger = { check_variable = { ipl_review = 10 } } localization_key = ipl_l_control }
+	text = { trigger = { check_variable = { ipl_review = 11 } } localization_key = ipl_l_constitution }
+	text = { trigger = { check_variable = { ipl_review = 12 } } localization_key = ipl_l_referendum }
+	text = { trigger = { check_variable = { ipl_review = 13 } } localization_key = ipl_l_courts }
+	text = { trigger = { check_variable = { ipl_review = 14 } } localization_key = ipl_l_justice }
+	text = { trigger = { check_variable = { ipl_review = 15 } } localization_key = ipl_l_reform }
+	text = { trigger = { check_variable = { ipl_review = 16 } } localization_key = ipl_l_court }
+	text = { trigger = { check_variable = { ipl_review = 17 } } localization_key = ipl_l_bench }
+	text = { trigger = { check_variable = { ipl_review = 18 } } localization_key = ipl_l_annul }
+	text = { trigger = { check_variable = { ipl_review = 19 } } localization_key = ipl_l_prosecutor }
+	text = { trigger = { check_variable = { ipl_review = 20 } } localization_key = ipl_l_safety }
+	text = { trigger = { check_variable = { ipl_review = 21 } } localization_key = ipl_l_admin }
+	text = { trigger = { check_variable = { ipl_review = 22 } } localization_key = ipl_l_corruption }
+	text = { trigger = { check_variable = { ipl_review = 23 } } localization_key = ipl_l_agency }
+	text = { trigger = { check_variable = { ipl_review = 24 } } localization_key = ipl_l_fund }
+	text = { trigger = { check_variable = { ipl_review = 25 } } localization_key = ipl_l_audit }
+	text = { trigger = { check_variable = { ipl_review = 26 } } localization_key = ipl_l_auditor }
+	text = { trigger = { check_variable = { ipl_review = 27 } } localization_key = ipl_l_bank }
+	text = { trigger = { check_variable = { ipl_review = 28 } } localization_key = ipl_l_commission }
+	text = { trigger = { check_variable = { ipl_review = 29 } } localization_key = ipl_l_security }
+	text = { trigger = { check_variable = { ipl_review = 30 } } localization_key = ipl_l_regions }
+	text = { trigger = { check_variable = { ipl_review = 31 } } localization_key = ipl_l_hours }
+	text = { trigger = { check_variable = { ipl_review = 32 } } localization_key = ipl_l_week }
+	text = { trigger = { check_variable = { ipl_review = 33 } } localization_key = ipl_l_minimum }
+	text = { trigger = { check_variable = { ipl_review = 34 } } localization_key = ipl_l_leave }
+	text = { trigger = { check_variable = { ipl_review = 35 } } localization_key = ipl_l_sick }
+	text = { trigger = { check_variable = { ipl_review = 36 } } localization_key = ipl_l_dismissal }
+	text = { trigger = { check_variable = { ipl_review = 37 } } localization_key = ipl_l_strike }
+	text = { trigger = { check_variable = { ipl_review = 38 } } localization_key = ipl_l_unions }
+	text = { trigger = { check_variable = { ipl_review = 39 } } localization_key = ipl_l_workplace }
+	text = { trigger = { check_variable = { ipl_review = 40 } } localization_key = ipl_l_retire }
+	text = { trigger = { check_variable = { ipl_review = 41 } } localization_key = ipl_l_child }
+	text = { trigger = { check_variable = { ipl_review = 42 } } localization_key = ipl_l_speech }
+	text = { trigger = { check_variable = { ipl_review = 43 } } localization_key = ipl_l_press }
+	text = { trigger = { check_variable = { ipl_review = 44 } } localization_key = ipl_l_liberty }
+	text = { trigger = { check_variable = { ipl_review = 45 } } localization_key = ipl_l_association }
+	text = { trigger = { check_variable = { ipl_review = 46 } } localization_key = ipl_l_privacy }
+	text = { trigger = { check_variable = { ipl_review = 47 } } localization_key = ipl_l_home }
+	text = { trigger = { check_variable = { ipl_review = 48 } } localization_key = ipl_l_protest }
+	text = { trigger = { check_variable = { ipl_review = 49 } } localization_key = ipl_l_religion }
+	text = { trigger = { check_variable = { ipl_review = 50 } } localization_key = ipl_l_travel }
+	text = { trigger = { check_variable = { ipl_review = 51 } } localization_key = ipl_l_citizen }
+	text = { trigger = { check_variable = { ipl_review = 52 } } localization_key = ipl_l_immigration }
+	text = { trigger = { check_variable = { ipl_review = 53 } } localization_key = ipl_l_natural }
+	text = { trigger = { check_variable = { ipl_review = 54 } } localization_key = ipl_l_experts }
+	text = { trigger = { check_variable = { ipl_review = 55 } } localization_key = ipl_l_births }
+	text = { trigger = { check_variable = { ipl_review = 56 } } localization_key = ipl_l_pension }
+	text = { trigger = { check_variable = { ipl_review = 57 } } localization_key = ipl_l_families }
+	text = { trigger = { check_variable = { ipl_review = 58 } } localization_key = ipl_l_labour }
+	text = { trigger = { check_variable = { ipl_review = 59 } } localization_key = ipl_l_integration }
+	text = { trigger = { check_variable = { ipl_review = 60 } } localization_key = ipl_l_returnees }
+	text = { localization_key = ipl_none }
+}
