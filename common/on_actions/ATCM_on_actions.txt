@@ -89,6 +89,10 @@ on_actions = {
 				ATCM_close_debt = yes
 				ATCM_ai_investments = yes
 				ATCM_close_prices = yes
+				if = {
+					limit = { NOT = { tag = WAL } }
+					country_event = { id = economy_event.2 }
+				}
 			}
 		}
 	}

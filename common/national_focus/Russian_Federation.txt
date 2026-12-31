@@ -4219,7 +4219,7 @@ focus_tree = {
 	focus = {
 		id = RAS_vdv_operation
 		icon = GFX_RAS_vdv_operation
-		prerequisite = { focus = RAS_support_chechen_opposition }
+		prerequisite = { focus = RAS_additional_aviation }
 		mutually_exclusive = { focus = RAS_ground_operation }
 		relative_position_id = RAS_support_chechen_opposition
 		x = 1

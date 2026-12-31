@@ -2,6 +2,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "countrypoliticsview"
+		clipping = no
 		position = { x=-606 y=78}	
 		show_position = { x=-6 y =78 }
 		show_animation_type = decelerated
@@ -1857,5 +1858,258 @@ guiTypes = {
 			alwaystransparent = yes
 		}		
 		
+	}
+
+	containerWindowType = {
+		name = "ATCM_ip_entry"
+		position = { x = 244 y = 8 }
+		size = { width = 203 height = 32 }
+		buttonType = { name = "ip_toggle" position = { x = 0 y = 0 } spriteType = "GFX_rp_vote" buttonText = "ip_title" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+	}
+
+	containerWindowType = {
+		name = "ATCM_ip_view_1"
+		position = { x = 550 y = 10 }
+		size = { width = 384 height = 378 }
+		background = { name = "Background" spriteType = "GFX_ip_board" }
+		buttonType = { name = "ip_p1_tab_1" position = { x = 4 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		iconType = { name = "ip_p1_tab_1_edge" position = { x = 4 y = 8 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
+		buttonType = { name = "ip_p1_tab_2" position = { x = 90 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p1_tab_3" position = { x = 176 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p1_tab_4" position = { x = 262 y = 8 } spriteType = "GFX_ip_switch" buttonText = "ip_sec_3" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		instantTextBoxType = { name = "ip_row_courts_name" position = { x = 13 y = 39 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_courts" pdx_tooltip = "ip_row_courts_tt" }
+		instantTextBoxType = { name = "ip_row_courts_num" position = { x = 158 y = 39 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_courts_val" pdx_tooltip = "ip_row_courts_tt" }
+		iconType = { name = "ip_meter_courts" position = { x = 231 y = 45 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_courts_delta" position = { x = 290 y = 39 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_courts|2+]" pdx_tooltip = "ip_row_courts_tt" }
+		buttonType = { name = "ip_set_courts_0" position = { x = 10 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_courts_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_courts_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_courts_0_on" position = { x = 10 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_courts_1" position = { x = 132 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_courts_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_courts_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_courts_1_on" position = { x = 132 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_courts_2" position = { x = 254 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_courts_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_courts_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_courts_2_on" position = { x = 254 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_justice_name" position = { x = 13 y = 87 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_justice" pdx_tooltip = "ip_row_justice_tt" }
+		instantTextBoxType = { name = "ip_row_justice_num" position = { x = 158 y = 87 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_justice_val" pdx_tooltip = "ip_row_justice_tt" }
+		iconType = { name = "ip_meter_justice" position = { x = 231 y = 93 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_justice_delta" position = { x = 290 y = 87 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_justice|2+]" pdx_tooltip = "ip_row_justice_tt" }
+		buttonType = { name = "ip_set_justice_0" position = { x = 10 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_justice_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_justice_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_justice_0_on" position = { x = 10 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_justice_1" position = { x = 132 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_justice_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_justice_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_justice_1_on" position = { x = 132 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_justice_2" position = { x = 254 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_justice_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_justice_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_justice_2_on" position = { x = 254 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_corruption_name" position = { x = 13 y = 135 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_corruption" pdx_tooltip = "ip_row_corruption_tt" }
+		instantTextBoxType = { name = "ip_row_corruption_num" position = { x = 158 y = 135 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_corruption_val" pdx_tooltip = "ip_row_corruption_tt" }
+		iconType = { name = "ip_meter_corruption" position = { x = 231 y = 141 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_corruption_delta" position = { x = 290 y = 135 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_corruption|2-]" pdx_tooltip = "ip_row_corruption_tt" }
+		buttonType = { name = "ip_set_corruption_0" position = { x = 10 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_corruption_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_corruption_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_corruption_0_on" position = { x = 10 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_corruption_1" position = { x = 132 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_corruption_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_corruption_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_corruption_1_on" position = { x = 132 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_corruption_2" position = { x = 254 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_corruption_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_corruption_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_corruption_2_on" position = { x = 254 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_admin_name" position = { x = 13 y = 183 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_admin" pdx_tooltip = "ip_row_admin_tt" }
+		instantTextBoxType = { name = "ip_row_admin_num" position = { x = 158 y = 183 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_admin_val" pdx_tooltip = "ip_row_admin_tt" }
+		iconType = { name = "ip_meter_admin" position = { x = 231 y = 189 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_admin_delta" position = { x = 290 y = 183 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_admin|2+]" pdx_tooltip = "ip_row_admin_tt" }
+		buttonType = { name = "ip_set_admin_0" position = { x = 10 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_admin_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_admin_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_admin_0_on" position = { x = 10 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_admin_1" position = { x = 132 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_admin_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_admin_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_admin_1_on" position = { x = 132 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_admin_2" position = { x = 254 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_admin_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_admin_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_admin_2_on" position = { x = 254 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_trust_name" position = { x = 13 y = 231 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_trust" pdx_tooltip = "ip_row_trust_tt" }
+		instantTextBoxType = { name = "ip_row_trust_num" position = { x = 158 y = 231 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_trust_val" pdx_tooltip = "ip_row_trust_tt" }
+		iconType = { name = "ip_meter_trust" position = { x = 231 y = 237 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_trust_delta" position = { x = 290 y = 231 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_trust|2+]" pdx_tooltip = "ip_row_trust_tt" }
+		buttonType = { name = "ip_set_trust_0" position = { x = 10 y = 250 } spriteType = "GFX_ip_switch" buttonText = "ip_set_trust_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_trust_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_trust_0_on" position = { x = 10 y = 250 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_trust_1" position = { x = 132 y = 250 } spriteType = "GFX_ip_switch" buttonText = "ip_set_trust_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_trust_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_trust_1_on" position = { x = 132 y = 250 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_trust_2" position = { x = 254 y = 250 } spriteType = "GFX_ip_switch" buttonText = "ip_set_trust_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_trust_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_trust_2_on" position = { x = 254 y = 250 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_p1_invest" position = { x = 13 y = 281 } font = "hoi_16mbs" maxWidth = 360 maxHeight = 21 format = left text = "ip_i" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p1_build" position = { x = 13 y = 303 } font = "hoi_16mbs" maxWidth = 360 maxHeight = 21 format = left text = "ip_b" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p1_cost" position = { x = 12 y = 334 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_summary" pdx_tooltip = "ip_budget_tt" }
+		instantTextBoxType = { name = "ip_p1_hint" position = { x = 12 y = 353 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_tail" pdx_tooltip = "ip_impact_tt" }
+		buttonType = { name = "ip_p1_back" position = { x = 346 y = 336 } spriteType = "GFX_closebutton" pdx_tooltip = "CLOSE" clicksound = click_ok }
+	}
+
+	containerWindowType = {
+		name = "ATCM_ip_view_2"
+		position = { x = 550 y = 10 }
+		size = { width = 384 height = 378 }
+		background = { name = "Background" spriteType = "GFX_ip_board" }
+		buttonType = { name = "ip_p2_tab_1" position = { x = 4 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p2_tab_2" position = { x = 90 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		iconType = { name = "ip_p2_tab_2_edge" position = { x = 90 y = 8 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
+		buttonType = { name = "ip_p2_tab_3" position = { x = 176 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p2_tab_4" position = { x = 262 y = 8 } spriteType = "GFX_ip_switch" buttonText = "ip_sec_3" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		instantTextBoxType = { name = "ip_row_poverty_name" position = { x = 13 y = 39 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_poverty" pdx_tooltip = "ip_row_poverty_tt" }
+		instantTextBoxType = { name = "ip_row_poverty_num" position = { x = 158 y = 39 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_poverty_val" pdx_tooltip = "ip_row_poverty_tt" }
+		iconType = { name = "ip_meter_poverty" position = { x = 231 y = 45 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_poverty_delta" position = { x = 290 y = 39 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_poverty|2-]" pdx_tooltip = "ip_row_poverty_tt" }
+		buttonType = { name = "ip_set_poverty_0" position = { x = 10 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_poverty_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_poverty_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_poverty_0_on" position = { x = 10 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_poverty_1" position = { x = 132 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_poverty_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_poverty_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_poverty_1_on" position = { x = 132 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_poverty_2" position = { x = 254 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_poverty_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_poverty_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_poverty_2_on" position = { x = 254 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_jobs_name" position = { x = 13 y = 87 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_jobs" pdx_tooltip = "ip_row_jobs_tt" }
+		instantTextBoxType = { name = "ip_row_jobs_num" position = { x = 158 y = 87 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_jobs_val" pdx_tooltip = "ip_row_jobs_tt" }
+		iconType = { name = "ip_meter_jobs" position = { x = 231 y = 93 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_jobs_delta" position = { x = 290 y = 87 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_jobs|2-]" pdx_tooltip = "ip_row_jobs_tt" }
+		buttonType = { name = "ip_set_jobs_0" position = { x = 10 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_jobs_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_jobs_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_jobs_0_on" position = { x = 10 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_jobs_1" position = { x = 132 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_jobs_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_jobs_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_jobs_1_on" position = { x = 132 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_jobs_2" position = { x = 254 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_jobs_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_jobs_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_jobs_2_on" position = { x = 254 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_living_name" position = { x = 13 y = 135 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_living" pdx_tooltip = "ip_row_living_tt" }
+		instantTextBoxType = { name = "ip_row_living_num" position = { x = 158 y = 135 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_living_val" pdx_tooltip = "ip_row_living_tt" }
+		iconType = { name = "ip_meter_living" position = { x = 231 y = 141 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_living_delta" position = { x = 290 y = 135 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_living|2+]" pdx_tooltip = "ip_row_living_tt" }
+		buttonType = { name = "ip_set_living_0" position = { x = 10 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_living_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_living_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_living_0_on" position = { x = 10 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_living_1" position = { x = 132 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_living_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_living_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_living_1_on" position = { x = 132 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_living_2" position = { x = 254 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_living_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_living_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_living_2_on" position = { x = 254 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_inequality_name" position = { x = 13 y = 183 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_inequality" pdx_tooltip = "ip_row_inequality_tt" }
+		instantTextBoxType = { name = "ip_row_inequality_num" position = { x = 158 y = 183 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_inequality_val" pdx_tooltip = "ip_row_inequality_tt" }
+		iconType = { name = "ip_meter_inequality" position = { x = 231 y = 189 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_inequality_delta" position = { x = 290 y = 183 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_inequality|2-]" pdx_tooltip = "ip_row_inequality_tt" }
+		buttonType = { name = "ip_set_inequality_0" position = { x = 10 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_inequality_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_inequality_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_inequality_0_on" position = { x = 10 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_inequality_1" position = { x = 132 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_inequality_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_inequality_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_inequality_1_on" position = { x = 132 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_inequality_2" position = { x = 254 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_inequality_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_inequality_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_inequality_2_on" position = { x = 254 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_roads_name" position = { x = 13 y = 231 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_roads" pdx_tooltip = "ip_row_roads_tt" }
+		instantTextBoxType = { name = "ip_row_roads_num" position = { x = 158 y = 231 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_roads_val" pdx_tooltip = "ip_row_roads_tt" }
+		iconType = { name = "ip_meter_roads" position = { x = 231 y = 237 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_roads_delta" position = { x = 290 y = 231 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_roads|2+]" pdx_tooltip = "ip_row_roads_tt" }
+		buttonType = { name = "ip_set_roads_0" position = { x = 10 y = 250 } spriteType = "GFX_ip_switch" buttonText = "ip_set_roads_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_roads_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_roads_0_on" position = { x = 10 y = 250 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_roads_1" position = { x = 132 y = 250 } spriteType = "GFX_ip_switch" buttonText = "ip_set_roads_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_roads_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_roads_1_on" position = { x = 132 y = 250 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_roads_2" position = { x = 254 y = 250 } spriteType = "GFX_ip_switch" buttonText = "ip_set_roads_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_roads_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_roads_2_on" position = { x = 254 y = 250 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_education_name" position = { x = 13 y = 279 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_education" pdx_tooltip = "ip_row_education_tt" }
+		instantTextBoxType = { name = "ip_row_education_num" position = { x = 158 y = 279 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_education_val" pdx_tooltip = "ip_row_education_tt" }
+		iconType = { name = "ip_meter_education" position = { x = 231 y = 285 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_education_delta" position = { x = 290 y = 279 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_education|2+]" pdx_tooltip = "ip_row_education_tt" }
+		instantTextBoxType = { name = "ip_row_medicine_name" position = { x = 13 y = 303 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_medicine" pdx_tooltip = "ip_row_medicine_tt" }
+		instantTextBoxType = { name = "ip_row_medicine_num" position = { x = 158 y = 303 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_medicine_val" pdx_tooltip = "ip_row_medicine_tt" }
+		iconType = { name = "ip_meter_medicine" position = { x = 231 y = 309 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_medicine_delta" position = { x = 290 y = 303 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_medicine|2+]" pdx_tooltip = "ip_row_medicine_tt" }
+		instantTextBoxType = { name = "ip_p2_cost" position = { x = 12 y = 334 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_summary" pdx_tooltip = "ip_budget_tt" }
+		instantTextBoxType = { name = "ip_p2_hint" position = { x = 12 y = 353 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_tail" pdx_tooltip = "ip_impact_tt" }
+		buttonType = { name = "ip_p2_back" position = { x = 346 y = 336 } spriteType = "GFX_closebutton" pdx_tooltip = "CLOSE" clicksound = click_ok }
+	}
+
+	containerWindowType = {
+		name = "ATCM_ip_view_3"
+		position = { x = 550 y = 10 }
+		size = { width = 384 height = 378 }
+		background = { name = "Background" spriteType = "GFX_ip_board" }
+		buttonType = { name = "ip_p3_tab_1" position = { x = 4 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p3_tab_2" position = { x = 90 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p3_tab_3" position = { x = 176 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		iconType = { name = "ip_p3_tab_3_edge" position = { x = 176 y = 8 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
+		buttonType = { name = "ip_p3_tab_4" position = { x = 262 y = 8 } spriteType = "GFX_ip_switch" buttonText = "ip_sec_3" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		instantTextBoxType = { name = "ip_row_speech_name" position = { x = 13 y = 39 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_speech" pdx_tooltip = "ip_row_speech_tt" }
+		instantTextBoxType = { name = "ip_row_speech_num" position = { x = 158 y = 39 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_speech_val" pdx_tooltip = "ip_row_speech_tt" }
+		iconType = { name = "ip_meter_speech" position = { x = 231 y = 45 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_speech_delta" position = { x = 290 y = 39 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_speech|2+]" pdx_tooltip = "ip_row_speech_tt" }
+		buttonType = { name = "ip_set_speech_0" position = { x = 10 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_speech_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_speech_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_speech_0_on" position = { x = 10 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_speech_1" position = { x = 132 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_speech_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_speech_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_speech_1_on" position = { x = 132 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_speech_2" position = { x = 254 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_speech_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_speech_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_speech_2_on" position = { x = 254 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_liberty_name" position = { x = 13 y = 87 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_liberty" pdx_tooltip = "ip_row_liberty_tt" }
+		instantTextBoxType = { name = "ip_row_liberty_num" position = { x = 158 y = 87 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_liberty_val" pdx_tooltip = "ip_row_liberty_tt" }
+		iconType = { name = "ip_meter_liberty" position = { x = 231 y = 93 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_liberty_delta" position = { x = 290 y = 87 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_liberty|2+]" pdx_tooltip = "ip_row_liberty_tt" }
+		buttonType = { name = "ip_set_liberty_0" position = { x = 10 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_liberty_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_liberty_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_liberty_0_on" position = { x = 10 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_liberty_1" position = { x = 132 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_liberty_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_liberty_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_liberty_1_on" position = { x = 132 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_liberty_2" position = { x = 254 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_liberty_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_liberty_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_liberty_2_on" position = { x = 254 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_democracy_name" position = { x = 13 y = 135 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_democracy" pdx_tooltip = "ip_row_democracy_tt" }
+		instantTextBoxType = { name = "ip_row_democracy_num" position = { x = 158 y = 135 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_democracy_val" pdx_tooltip = "ip_row_democracy_tt" }
+		iconType = { name = "ip_meter_democracy" position = { x = 231 y = 141 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_democracy_delta" position = { x = 290 y = 135 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_democracy|2+]" pdx_tooltip = "ip_row_democracy_tt" }
+		buttonType = { name = "ip_set_democracy_0" position = { x = 10 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_democracy_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_democracy_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_democracy_0_on" position = { x = 10 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_democracy_1" position = { x = 132 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_democracy_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_democracy_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_democracy_1_on" position = { x = 132 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_democracy_2" position = { x = 254 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_democracy_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_democracy_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_democracy_2_on" position = { x = 254 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_p3_rights" position = { x = 13 y = 188 } font = "hoi_16mbs" maxWidth = 359 maxHeight = 42 format = left text = "ip_rights_note" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p3_limits" position = { x = 13 y = 236 } font = "hoi_16mbs" maxWidth = 359 maxHeight = 42 format = left text = "ip_limits_note" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p3_research" position = { x = 13 y = 281 } font = "hoi_16mbs" maxWidth = 360 maxHeight = 21 format = left text = "ip_r" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p3_power" position = { x = 13 y = 303 } font = "hoi_16mbs" maxWidth = 360 maxHeight = 21 format = left text = "ip_p" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p3_cost" position = { x = 12 y = 334 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_summary" pdx_tooltip = "ip_budget_tt" }
+		instantTextBoxType = { name = "ip_p3_hint" position = { x = 12 y = 353 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_tail" pdx_tooltip = "ip_impact_tt" }
+		buttonType = { name = "ip_p3_back" position = { x = 346 y = 336 } spriteType = "GFX_closebutton" pdx_tooltip = "CLOSE" clicksound = click_ok }
+	}
+
+	containerWindowType = {
+		name = "ATCM_ip_view_4"
+		position = { x = 550 y = 10 }
+		size = { width = 384 height = 378 }
+		background = { name = "Background" spriteType = "GFX_ip_board" }
+		buttonType = { name = "ip_p4_tab_1" position = { x = 4 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p4_tab_2" position = { x = 90 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p4_tab_3" position = { x = 176 y = 8 } spriteType = "GFX_ip_row" buttonText = "ip_sec_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		buttonType = { name = "ip_p4_tab_4" position = { x = 262 y = 8 } spriteType = "GFX_ip_switch" buttonText = "ip_sec_3" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_help" clicksound = click_ok }
+		iconType = { name = "ip_p4_tab_4_edge" position = { x = 262 y = 8 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_police_name" position = { x = 13 y = 39 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_police" pdx_tooltip = "ip_row_police_tt" }
+		instantTextBoxType = { name = "ip_row_police_num" position = { x = 158 y = 39 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_police_val" pdx_tooltip = "ip_row_police_tt" }
+		iconType = { name = "ip_meter_police" position = { x = 231 y = 45 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_police_delta" position = { x = 290 y = 39 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_police|2+]" pdx_tooltip = "ip_row_police_tt" }
+		buttonType = { name = "ip_set_police_0" position = { x = 10 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_police_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_police_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_police_0_on" position = { x = 10 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_police_1" position = { x = 132 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_police_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_police_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_police_1_on" position = { x = 132 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_police_2" position = { x = 254 y = 58 } spriteType = "GFX_ip_switch" buttonText = "ip_set_police_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_police_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_police_2_on" position = { x = 254 y = 58 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_safety_name" position = { x = 13 y = 87 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_safety" pdx_tooltip = "ip_row_safety_tt" }
+		instantTextBoxType = { name = "ip_row_safety_num" position = { x = 158 y = 87 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_safety_val" pdx_tooltip = "ip_row_safety_tt" }
+		iconType = { name = "ip_meter_safety" position = { x = 231 y = 93 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_safety_delta" position = { x = 290 y = 87 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_safety|2+]" pdx_tooltip = "ip_row_safety_tt" }
+		buttonType = { name = "ip_set_safety_0" position = { x = 10 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_safety_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_safety_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_safety_0_on" position = { x = 10 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_safety_1" position = { x = 132 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_safety_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_safety_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_safety_1_on" position = { x = 132 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_safety_2" position = { x = 254 y = 106 } spriteType = "GFX_ip_switch" buttonText = "ip_set_safety_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_safety_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_safety_2_on" position = { x = 254 y = 106 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_crime_name" position = { x = 13 y = 135 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_crime" pdx_tooltip = "ip_row_crime_tt" }
+		instantTextBoxType = { name = "ip_row_crime_num" position = { x = 158 y = 135 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_crime_val" pdx_tooltip = "ip_row_crime_tt" }
+		iconType = { name = "ip_meter_crime" position = { x = 231 y = 141 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_crime_delta" position = { x = 290 y = 135 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_crime|2-]" pdx_tooltip = "ip_row_crime_tt" }
+		buttonType = { name = "ip_set_crime_0" position = { x = 10 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_crime_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_crime_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_crime_0_on" position = { x = 10 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_crime_1" position = { x = 132 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_crime_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_crime_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_crime_1_on" position = { x = 132 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_crime_2" position = { x = 254 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_crime_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_crime_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_crime_2_on" position = { x = 254 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_control_name" position = { x = 13 y = 183 } font = "hoi_16mbs" maxWidth = 144 maxHeight = 21 format = left text = "ip_row_control" pdx_tooltip = "ip_row_control_tt" }
+		instantTextBoxType = { name = "ip_row_control_num" position = { x = 158 y = 183 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_control_val" pdx_tooltip = "ip_row_control_tt" }
+		iconType = { name = "ip_meter_control" position = { x = 231 y = 189 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_row_control_delta" position = { x = 290 y = 183 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_control|2+]" pdx_tooltip = "ip_row_control_tt" }
+		buttonType = { name = "ip_set_control_0" position = { x = 10 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_control_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_control_0_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_control_0_on" position = { x = 10 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_control_1" position = { x = 132 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_control_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_control_1_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_control_1_on" position = { x = 132 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		buttonType = { name = "ip_set_control_2" position = { x = 254 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_control_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_control_2_tt" clicksound = click_ok }
+		iconType = { name = "ip_set_control_2_on" position = { x = 254 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_p4_pressure" position = { x = 13 y = 236 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ip_pressure" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p4_security" position = { x = 13 y = 282 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 44 format = left text = "ip_security_note" pdx_tooltip = "ip_impact_tt" }
+		instantTextBoxType = { name = "ip_p4_cost" position = { x = 12 y = 334 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_summary" pdx_tooltip = "ip_budget_tt" }
+		instantTextBoxType = { name = "ip_p4_hint" position = { x = 12 y = 353 } font = "hoi_16mbs" maxWidth = 330 maxHeight = 21 format = left text = "ip_tail" pdx_tooltip = "ip_impact_tt" }
+		buttonType = { name = "ip_p4_back" position = { x = 346 y = 336 } spriteType = "GFX_closebutton" pdx_tooltip = "CLOSE" clicksound = click_ok }
 	}
 }

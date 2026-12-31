@@ -73,7 +73,7 @@ scripted_gui = {
 					subtract_from_variable = { ATCM_crime = 1 }
 					add_political_power = -30
 					set_variable = { ATCM_crime_days_left = 30 }
-					ATCM_order_update = yes
+					ATCM_update_budget = yes
 				}
 			}
 		}

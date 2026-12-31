@@ -117,6 +117,7 @@ ATCM_order_update = {
 # Apply the rate after scaling down to keep the arithmetic within the game limit.
 ATCM_update_budget = {
 	ATCM_order_update = yes
+	ATCM_ip_quote = yes
 	set_variable = { ATCM_wages = var:ATCM_population_k }
 	divide_variable = { ATCM_wages = 20 }
 	set_variable = { ATCM_consumption = var:ATCM_wages }
@@ -166,6 +167,7 @@ ATCM_update_budget = {
 	add_to_variable = { expense = var:ATCM_indexation }
 	ATCM_macro_budget = yes
 	add_to_variable = { expense = var:ATCM_interest }
+	add_to_variable = { expense = var:ip_programs }
 	set_variable = { ATCM_monthly_balance = var:income }
 	subtract_from_variable = { ATCM_monthly_balance = var:expense }
 	ATCM_finance_quote = yes
@@ -430,16 +432,26 @@ ATCM_economy_setup = {
 	multiply_variable = { civ_factories_income = 25 }
 	add_to_variable = { income = var:civ_factories_income }
 	# Keep industrial receipts separate so changing a tax never taxes itself.
+	set_variable = { ip_network = 0 }
+	set_variable = { ip_state_count = 0 }
 	set_variable = { ATCM_population_k = 0 }
 	set_variable = { refineries_income = 0 }
 	for_each_scope_loop = {
 		array = controlled_states
 		PREV = {
 			add_to_variable = { ATCM_population_k = PREV.state_population_k }
+			add_to_variable = { ip_state_count = 1 }
+			add_to_variable = { ip_network = PREV.building_level@infrastructure }
 			add_to_variable = {
 				refineries_income = PREV.building_level@synthetic_refinery
 			}
 		}
+	}
+	if = {
+		limit = { check_variable = { ip_state_count > 0 } }
+		divide_variable = { ip_network = var:ip_state_count }
+		multiply_variable = { ip_network = 20 }
+		clamp_variable = { var = ip_network min = 0 max = 100 }
 	}
 	multiply_variable = { refineries_income = 25 }
 	add_to_variable = { income = var:refineries_income }

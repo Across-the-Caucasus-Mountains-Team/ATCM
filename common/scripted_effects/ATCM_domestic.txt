@@ -1,0 +1,1060 @@
+# Country development. A quote never advances the monthly simulation.
+ATCM_ip_init = {
+	if = {
+		limit = { NOT = { has_variable = ip_months } }
+		set_variable = { ip_months = 0 }
+		set_variable = { ip_page = 1 }
+		set_variable = { ip_stress = 0 }
+		set_variable = { ip_ai_clock = 0 }
+		ATCM_order_init = yes
+		set_variable = { ip_wealth = 2 }
+		if = {
+			limit = { has_variable = ATCM_output_pc }
+			set_variable = { ip_wealth = var:ATCM_output_pc }
+		}
+		subtract_from_variable = { ip_wealth = 2 }
+		multiply_variable = { ip_wealth = 12 }
+		set_variable = { ip_term = var:ATCM_corruption }
+		subtract_from_variable = { ip_term = 30 }
+		multiply_variable = { ip_term = -0.25 }
+		add_to_variable = { ip_wealth = var:ip_term }
+		clamp_variable = { var = ip_wealth min = -22 max = 25 }
+		set_variable = { ip_policy_courts = 1 }
+		set_variable = { ip_change_courts = 0 }
+		set_variable = { ip_courts = 50 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.25 }
+		add_to_variable = { ip_courts = var:ip_term }
+		clamp_variable = { var = ip_courts min = 0 max = 100 }
+		set_variable = { ip_policy_justice = 1 }
+		set_variable = { ip_change_justice = 0 }
+		set_variable = { ip_justice = 48 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.2 }
+		add_to_variable = { ip_justice = var:ip_term }
+		clamp_variable = { var = ip_justice min = 0 max = 100 }
+		set_variable = { ip_policy_corruption = 1 }
+		set_variable = { ip_change_corruption = 0 }
+		set_variable = { ip_policy_admin = 1 }
+		set_variable = { ip_change_admin = 0 }
+		set_variable = { ip_admin = 52 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.4 }
+		add_to_variable = { ip_admin = var:ip_term }
+		clamp_variable = { var = ip_admin min = 0 max = 100 }
+		set_variable = { ip_policy_trust = 1 }
+		set_variable = { ip_change_trust = 0 }
+		set_variable = { ip_trust = 50 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.25 }
+		add_to_variable = { ip_trust = var:ip_term }
+		set_variable = { ip_term = var:ATCM_corruption }
+		subtract_from_variable = { ip_term = 30 }
+		multiply_variable = { ip_term = -0.35 }
+		add_to_variable = { ip_trust = var:ip_term }
+		clamp_variable = { var = ip_trust min = 0 max = 100 }
+		set_variable = { ip_policy_poverty = 1 }
+		set_variable = { ip_change_poverty = 0 }
+		set_variable = { ip_poverty = 24 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = -0.48 }
+		add_to_variable = { ip_poverty = var:ip_term }
+		clamp_variable = { var = ip_poverty min = 0 max = 100 }
+		set_variable = { ip_policy_jobs = 1 }
+		set_variable = { ip_change_jobs = 0 }
+		if = {
+			limit = { NOT = { has_variable = rp_jobs } }
+			set_variable = { rp_jobs = 8 }
+			set_variable = { ip_term = var:ip_wealth }
+			multiply_variable = { ip_term = -0.13 }
+			add_to_variable = { rp_jobs = var:ip_term }
+			clamp_variable = { var = rp_jobs min = 0 max = 100 }
+		}
+		set_variable = { ip_policy_living = 1 }
+		set_variable = { ip_change_living = 0 }
+		set_variable = { ip_living = 52 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.6 }
+		add_to_variable = { ip_living = var:ip_term }
+		clamp_variable = { var = ip_living min = 0 max = 100 }
+		set_variable = { ip_policy_inequality = 1 }
+		set_variable = { ip_change_inequality = 0 }
+		set_variable = { ip_inequality = 40 }
+		clamp_variable = { var = ip_inequality min = 0 max = 100 }
+		set_variable = { ip_policy_roads = 1 }
+		set_variable = { ip_change_roads = 0 }
+		set_variable = { ip_roads = 50 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.2 }
+		add_to_variable = { ip_roads = var:ip_term }
+		set_variable = { ip_term = var:ip_network }
+		subtract_from_variable = { ip_term = 50 }
+		multiply_variable = { ip_term = 0.48 }
+		add_to_variable = { ip_roads = var:ip_term }
+		clamp_variable = { var = ip_roads min = 0 max = 100 }
+		set_variable = { ip_change_education = 0 }
+		set_variable = { ip_education = 60 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.35 }
+		add_to_variable = { ip_education = var:ip_term }
+		clamp_variable = { var = ip_education min = 0 max = 100 }
+		set_variable = { ip_change_medicine = 0 }
+		set_variable = { ip_medicine = 55 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.42 }
+		add_to_variable = { ip_medicine = var:ip_term }
+		clamp_variable = { var = ip_medicine min = 0 max = 100 }
+		set_variable = { ip_policy_speech = 1 }
+		set_variable = { ip_change_speech = 0 }
+		set_variable = { ip_speech = 49 }
+		clamp_variable = { var = ip_speech min = 0 max = 100 }
+		set_variable = { ip_policy_liberty = 1 }
+		set_variable = { ip_change_liberty = 0 }
+		set_variable = { ip_liberty = 48 }
+		clamp_variable = { var = ip_liberty min = 0 max = 100 }
+		set_variable = { ip_policy_democracy = 1 }
+		set_variable = { ip_change_democracy = 0 }
+		set_variable = { ip_democracy = 48 }
+		clamp_variable = { var = ip_democracy min = 0 max = 100 }
+		set_variable = { ip_policy_police = 1 }
+		set_variable = { ip_change_police = 0 }
+		set_variable = { ip_police = 52 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.25 }
+		add_to_variable = { ip_police = var:ip_term }
+		clamp_variable = { var = ip_police min = 0 max = 100 }
+		set_variable = { ip_policy_safety = 1 }
+		set_variable = { ip_change_safety = 0 }
+		set_variable = { ip_safety = 55 }
+		set_variable = { ip_term = var:ip_wealth }
+		multiply_variable = { ip_term = 0.2 }
+		add_to_variable = { ip_safety = var:ip_term }
+		clamp_variable = { var = ip_safety min = 0 max = 100 }
+		set_variable = { ip_policy_crime = 1 }
+		set_variable = { ip_change_crime = 0 }
+		set_variable = { ip_policy_control = 1 }
+		set_variable = { ip_change_control = 0 }
+		set_variable = { ip_control = 55 }
+		clamp_variable = { var = ip_control min = 0 max = 100 }
+		# Social guarantees in the standard law slots remain the baseline.
+		set_variable = { ip_anchor_corruption = var:ATCM_corruption }
+		set_variable = { ip_anchor_crime = var:ATCM_crime }
+	}
+}
+
+ATCM_ip_quote = {
+	set_variable = { ip_programs = 0 }
+	if = {
+		limit = { NOT = { tag = WAL } NOT = { tag = BFR } }
+		ATCM_ip_init = yes
+		set_variable = { ip_unit = var:ATCM_population_k }
+		divide_variable = { ip_unit = 10000 }
+		set_variable = { ip_term = var:ATCM_industry }
+		divide_variable = { ip_term = 1500 }
+		add_to_variable = { ip_unit = var:ip_term }
+		clamp_variable = { var = ip_unit min = 0.02 max = 6 }
+		set_variable = { ip_rate_1 = var:ip_unit }
+		multiply_variable = { ip_rate_1 = 1 }
+		set_variable = { ip_rate_1_full = var:ip_rate_1 }
+		multiply_variable = { ip_rate_1_full = 2 }
+		set_variable = { ip_rate_2 = var:ip_unit }
+		multiply_variable = { ip_rate_2 = 2 }
+		set_variable = { ip_rate_2_full = var:ip_rate_2 }
+		multiply_variable = { ip_rate_2_full = 2 }
+		set_variable = { ip_rate_3 = var:ip_unit }
+		multiply_variable = { ip_rate_3 = 3 }
+		set_variable = { ip_rate_3_full = var:ip_rate_3 }
+		multiply_variable = { ip_rate_3_full = 2 }
+		set_variable = { ip_rate_4 = var:ip_unit }
+		multiply_variable = { ip_rate_4 = 4 }
+		set_variable = { ip_rate_4_full = var:ip_rate_4 }
+		multiply_variable = { ip_rate_4_full = 2 }
+		set_variable = { ip_term = var:ip_policy_courts }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_justice }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_corruption }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_admin }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_trust }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_poverty }
+		multiply_variable = { ip_term = var:ip_rate_4 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_jobs }
+		multiply_variable = { ip_term = var:ip_rate_3 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_living }
+		multiply_variable = { ip_term = var:ip_rate_3 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_inequality }
+		multiply_variable = { ip_term = var:ip_rate_2 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_roads }
+		multiply_variable = { ip_term = var:ip_rate_4 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_speech }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_liberty }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_democracy }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_police }
+		multiply_variable = { ip_term = var:ip_rate_2 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_safety }
+		multiply_variable = { ip_term = var:ip_rate_2 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_crime }
+		multiply_variable = { ip_term = var:ip_rate_2 }
+		add_to_variable = { ip_programs = var:ip_term }
+		set_variable = { ip_term = var:ip_policy_control }
+		multiply_variable = { ip_term = var:ip_rate_1 }
+		add_to_variable = { ip_programs = var:ip_term }
+		multiply_variable = { ip_programs = 100 }
+		round_variable = ip_programs
+		divide_variable = { ip_programs = 100 }
+		ATCM_ip_effects = yes
+	}
+}
+
+ATCM_ip_effects = {
+	set_variable = { ip_investment = 50 }
+	set_variable = { ip_term = var:ip_courts }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.34 }
+	add_to_variable = { ip_investment = var:ip_term }
+	set_variable = { ip_term = var:ip_safety }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.25 }
+	add_to_variable = { ip_investment = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_investment = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.25 }
+	add_to_variable = { ip_investment = var:ip_term }
+	set_variable = { ip_term = var:ip_roads }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.16 }
+	add_to_variable = { ip_investment = var:ip_term }
+	clamp_variable = { var = ip_investment min = 0 max = 100 }
+	set_variable = { ip_build_pct = -2 }
+	set_variable = { ip_term = var:ip_roads }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.11 }
+	add_to_variable = { ip_build_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.09 }
+	add_to_variable = { ip_build_pct = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.15 }
+	add_to_variable = { ip_build_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_investment }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.08 }
+	add_to_variable = { ip_build_pct = var:ip_term }
+	clamp_variable = { var = ip_build_pct min = -20 max = 14 }
+	set_variable = { ip_mod_build = var:ip_build_pct }
+	divide_variable = { ip_mod_build = 100 }
+	set_variable = { ip_output_pct = -2 }
+	set_variable = { ip_term = var:ip_education }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.14 }
+	add_to_variable = { ip_output_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_living }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.07 }
+	add_to_variable = { ip_output_pct = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.12 }
+	add_to_variable = { ip_output_pct = var:ip_term }
+	set_variable = { ip_term = var:rp_jobs }
+	subtract_from_variable = { ip_term = 8 }
+	multiply_variable = { ip_term = -0.2 }
+	add_to_variable = { ip_output_pct = var:ip_term }
+	clamp_variable = { var = ip_output_pct min = -18 max = 12 }
+	set_variable = { ip_mod_output = var:ip_output_pct }
+	divide_variable = { ip_mod_output = 100 }
+	set_variable = { ip_research_pct = 0 }
+	set_variable = { ip_term = var:ip_education }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.1 }
+	add_to_variable = { ip_research_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_liberty }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.03 }
+	add_to_variable = { ip_research_pct = var:ip_term }
+	clamp_variable = { var = ip_research_pct min = -6 max = 6 }
+	set_variable = { ip_mod_research = var:ip_research_pct }
+	divide_variable = { ip_mod_research = 100 }
+	set_variable = { ip_stability_pct = 0 }
+	set_variable = { ip_term = var:ip_trust }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.09 }
+	add_to_variable = { ip_stability_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_poverty }
+	subtract_from_variable = { ip_term = 24 }
+	multiply_variable = { ip_term = -0.09 }
+	add_to_variable = { ip_stability_pct = var:ip_term }
+	set_variable = { ip_term = var:rp_jobs }
+	subtract_from_variable = { ip_term = 8 }
+	multiply_variable = { ip_term = -0.2 }
+	add_to_variable = { ip_stability_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_inequality }
+	subtract_from_variable = { ip_term = 40 }
+	multiply_variable = { ip_term = -0.04 }
+	add_to_variable = { ip_stability_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = -0.055 }
+	add_to_variable = { ip_stability_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_safety }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.05 }
+	add_to_variable = { ip_stability_pct = var:ip_term }
+	clamp_variable = { var = ip_stability_pct min = -20 max = 13 }
+	set_variable = { ip_mod_stability = var:ip_stability_pct }
+	divide_variable = { ip_mod_stability = 100 }
+	set_variable = { ip_power_pct = 0 }
+	set_variable = { ip_term = var:ip_control }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.13 }
+	add_to_variable = { ip_power_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_trust }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.08 }
+	add_to_variable = { ip_power_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_democracy }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.04 }
+	add_to_variable = { ip_power_pct = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.04 }
+	add_to_variable = { ip_power_pct = var:ip_term }
+	clamp_variable = { var = ip_power_pct min = -12 max = 12 }
+	set_variable = { ip_mod_power = var:ip_power_pct }
+	divide_variable = { ip_mod_power = 100 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ATCM_domestic_policy } } }
+		add_dynamic_modifier = { modifier = ATCM_domestic_policy }
+	}
+	set_variable = { ip_bar_courts = var:ip_courts }
+	divide_variable = { ip_bar_courts = 5 }
+	round_variable = ip_bar_courts
+	add_to_variable = { ip_bar_courts = 1 }
+	clamp_variable = { var = ip_bar_courts min = 1 max = 21 }
+	set_variable = { ip_bar_justice = var:ip_justice }
+	divide_variable = { ip_bar_justice = 5 }
+	round_variable = ip_bar_justice
+	add_to_variable = { ip_bar_justice = 1 }
+	clamp_variable = { var = ip_bar_justice min = 1 max = 21 }
+	set_variable = { ip_bar_corruption = var:ATCM_corruption }
+	divide_variable = { ip_bar_corruption = 5 }
+	round_variable = ip_bar_corruption
+	add_to_variable = { ip_bar_corruption = 1 }
+	clamp_variable = { var = ip_bar_corruption min = 1 max = 21 }
+	set_variable = { ip_bar_admin = var:ip_admin }
+	divide_variable = { ip_bar_admin = 5 }
+	round_variable = ip_bar_admin
+	add_to_variable = { ip_bar_admin = 1 }
+	clamp_variable = { var = ip_bar_admin min = 1 max = 21 }
+	set_variable = { ip_bar_trust = var:ip_trust }
+	divide_variable = { ip_bar_trust = 5 }
+	round_variable = ip_bar_trust
+	add_to_variable = { ip_bar_trust = 1 }
+	clamp_variable = { var = ip_bar_trust min = 1 max = 21 }
+	set_variable = { ip_bar_poverty = var:ip_poverty }
+	divide_variable = { ip_bar_poverty = 5 }
+	round_variable = ip_bar_poverty
+	add_to_variable = { ip_bar_poverty = 1 }
+	clamp_variable = { var = ip_bar_poverty min = 1 max = 21 }
+	set_variable = { ip_bar_jobs = var:rp_jobs }
+	divide_variable = { ip_bar_jobs = 5 }
+	round_variable = ip_bar_jobs
+	add_to_variable = { ip_bar_jobs = 1 }
+	clamp_variable = { var = ip_bar_jobs min = 1 max = 21 }
+	set_variable = { ip_bar_living = var:ip_living }
+	divide_variable = { ip_bar_living = 5 }
+	round_variable = ip_bar_living
+	add_to_variable = { ip_bar_living = 1 }
+	clamp_variable = { var = ip_bar_living min = 1 max = 21 }
+	set_variable = { ip_bar_inequality = var:ip_inequality }
+	divide_variable = { ip_bar_inequality = 5 }
+	round_variable = ip_bar_inequality
+	add_to_variable = { ip_bar_inequality = 1 }
+	clamp_variable = { var = ip_bar_inequality min = 1 max = 21 }
+	set_variable = { ip_bar_roads = var:ip_roads }
+	divide_variable = { ip_bar_roads = 5 }
+	round_variable = ip_bar_roads
+	add_to_variable = { ip_bar_roads = 1 }
+	clamp_variable = { var = ip_bar_roads min = 1 max = 21 }
+	set_variable = { ip_bar_education = var:ip_education }
+	divide_variable = { ip_bar_education = 5 }
+	round_variable = ip_bar_education
+	add_to_variable = { ip_bar_education = 1 }
+	clamp_variable = { var = ip_bar_education min = 1 max = 21 }
+	set_variable = { ip_bar_medicine = var:ip_medicine }
+	divide_variable = { ip_bar_medicine = 5 }
+	round_variable = ip_bar_medicine
+	add_to_variable = { ip_bar_medicine = 1 }
+	clamp_variable = { var = ip_bar_medicine min = 1 max = 21 }
+	set_variable = { ip_bar_speech = var:ip_speech }
+	divide_variable = { ip_bar_speech = 5 }
+	round_variable = ip_bar_speech
+	add_to_variable = { ip_bar_speech = 1 }
+	clamp_variable = { var = ip_bar_speech min = 1 max = 21 }
+	set_variable = { ip_bar_liberty = var:ip_liberty }
+	divide_variable = { ip_bar_liberty = 5 }
+	round_variable = ip_bar_liberty
+	add_to_variable = { ip_bar_liberty = 1 }
+	clamp_variable = { var = ip_bar_liberty min = 1 max = 21 }
+	set_variable = { ip_bar_democracy = var:ip_democracy }
+	divide_variable = { ip_bar_democracy = 5 }
+	round_variable = ip_bar_democracy
+	add_to_variable = { ip_bar_democracy = 1 }
+	clamp_variable = { var = ip_bar_democracy min = 1 max = 21 }
+	set_variable = { ip_bar_police = var:ip_police }
+	divide_variable = { ip_bar_police = 5 }
+	round_variable = ip_bar_police
+	add_to_variable = { ip_bar_police = 1 }
+	clamp_variable = { var = ip_bar_police min = 1 max = 21 }
+	set_variable = { ip_bar_safety = var:ip_safety }
+	divide_variable = { ip_bar_safety = 5 }
+	round_variable = ip_bar_safety
+	add_to_variable = { ip_bar_safety = 1 }
+	clamp_variable = { var = ip_bar_safety min = 1 max = 21 }
+	set_variable = { ip_bar_crime = var:ATCM_crime }
+	divide_variable = { ip_bar_crime = 5 }
+	round_variable = ip_bar_crime
+	add_to_variable = { ip_bar_crime = 1 }
+	clamp_variable = { var = ip_bar_crime min = 1 max = 21 }
+	set_variable = { ip_bar_control = var:ip_control }
+	divide_variable = { ip_bar_control = 5 }
+	round_variable = ip_bar_control
+	add_to_variable = { ip_bar_control = 1 }
+	clamp_variable = { var = ip_bar_control min = 1 max = 21 }
+}
+
+ATCM_ip_targets = {
+	# Use a single snapshot. War, liquidity, monthly price shock and a structural deficit stack.
+	set_variable = { ip_stress = var:ATCM_cpi_1 }
+	multiply_variable = { ip_stress = 1.5 }
+	clamp_variable = { var = ip_stress min = 0 max = 24 }
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { ip_stress = 24 }
+	}
+	if = {
+		limit = { check_variable = { cash < 0 } }
+		add_to_variable = { ip_stress = 12 }
+	}
+	if = {
+		limit = { check_variable = { ATCM_monthly_balance < 0 } check_variable = { expense > 0 } }
+		set_variable = { ip_term = var:ATCM_monthly_balance }
+		divide_variable = { ip_term = var:expense }
+		multiply_variable = { ip_term = -20 }
+		clamp_variable = { var = ip_term min = 0 max = 16 }
+		add_to_variable = { ip_stress = var:ip_term }
+	}
+	# courts
+	set_variable = { ip_goal_courts = 50 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.25 }
+	add_to_variable = { ip_goal_courts = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_courts }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 25 }
+	add_to_variable = { ip_goal_courts = var:ip_term }
+	set_variable = { ip_term = var:ip_justice }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_courts = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.15 }
+	add_to_variable = { ip_goal_courts = var:ip_term }
+	clamp_variable = { var = ip_goal_courts min = 0 max = 100 }
+	set_variable = { ip_change_courts = var:ip_goal_courts }
+	subtract_from_variable = { ip_change_courts = var:ip_courts }
+	multiply_variable = { ip_change_courts = 0.055 }
+	clamp_variable = { var = ip_change_courts min = -1.6 max = 1.6 }
+	# justice
+	set_variable = { ip_goal_justice = 48 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_justice = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_justice }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 24 }
+	add_to_variable = { ip_goal_justice = var:ip_term }
+	set_variable = { ip_term = var:ip_liberty }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.15 }
+	add_to_variable = { ip_goal_justice = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.15 }
+	add_to_variable = { ip_goal_justice = var:ip_term }
+	clamp_variable = { var = ip_goal_justice min = 0 max = 100 }
+	set_variable = { ip_change_justice = var:ip_goal_justice }
+	subtract_from_variable = { ip_change_justice = var:ip_justice }
+	multiply_variable = { ip_change_justice = 0.055 }
+	clamp_variable = { var = ip_change_justice min = -1.6 max = 1.6 }
+	# corruption
+	set_variable = { ip_goal_corruption = var:ip_anchor_corruption }
+	set_variable = { ip_term = var:ip_policy_corruption }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = -19 }
+	add_to_variable = { ip_goal_corruption = var:ip_term }
+	set_variable = { ip_term = var:ip_justice }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.22 }
+	add_to_variable = { ip_goal_corruption = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.12 }
+	add_to_variable = { ip_goal_corruption = var:ip_term }
+	clamp_variable = { var = ip_goal_corruption min = 0 max = 100 }
+	set_variable = { ip_change_corruption = var:ip_goal_corruption }
+	subtract_from_variable = { ip_change_corruption = var:ATCM_corruption }
+	multiply_variable = { ip_change_corruption = 0.035 }
+	clamp_variable = { var = ip_change_corruption min = -1.6 max = 1.6 }
+	# admin
+	set_variable = { ip_goal_admin = 52 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.4 }
+	add_to_variable = { ip_goal_admin = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_admin }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 20 }
+	add_to_variable = { ip_goal_admin = var:ip_term }
+	set_variable = { ip_term = var:ip_education }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.22 }
+	add_to_variable = { ip_goal_admin = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.23 }
+	add_to_variable = { ip_goal_admin = var:ip_term }
+	clamp_variable = { var = ip_goal_admin min = 0 max = 100 }
+	set_variable = { ip_change_admin = var:ip_goal_admin }
+	subtract_from_variable = { ip_change_admin = var:ip_admin }
+	multiply_variable = { ip_change_admin = 0.055 }
+	clamp_variable = { var = ip_change_admin min = -1.6 max = 1.6 }
+	# trust
+	set_variable = { ip_goal_trust = 50 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.25 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_trust }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 16 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	set_variable = { ip_term = var:ip_courts }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.19 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	set_variable = { ip_term = var:ip_speech }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.17 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	set_variable = { ip_term = var:ip_living }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.15 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.17 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	set_variable = { ip_term = var:ip_control }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.1 }
+	add_to_variable = { ip_goal_trust = var:ip_term }
+	clamp_variable = { var = ip_goal_trust min = 0 max = 100 }
+	set_variable = { ip_change_trust = var:ip_goal_trust }
+	subtract_from_variable = { ip_change_trust = var:ip_trust }
+	multiply_variable = { ip_change_trust = 0.055 }
+	clamp_variable = { var = ip_change_trust min = -1.6 max = 1.6 }
+	# poverty
+	set_variable = { ip_goal_poverty = 24 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = -0.48 }
+	add_to_variable = { ip_goal_poverty = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_poverty }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = -14 }
+	add_to_variable = { ip_goal_poverty = var:ip_term }
+	set_variable = { ip_term = var:rp_jobs }
+	subtract_from_variable = { ip_term = 8 }
+	multiply_variable = { ip_term = 0.65 }
+	add_to_variable = { ip_goal_poverty = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_poverty = var:ip_term }
+	set_variable = { ip_term = var:ip_inequality }
+	subtract_from_variable = { ip_term = 40 }
+	multiply_variable = { ip_term = 0.14 }
+	add_to_variable = { ip_goal_poverty = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = 0.42 }
+	add_to_variable = { ip_goal_poverty = var:ip_term }
+	if = {
+		limit = { has_idea = no_social_security }
+		add_to_variable = { ip_goal_poverty = 6 }
+	}
+	if = {
+		limit = { has_idea = welfare_state }
+		add_to_variable = { ip_goal_poverty = -6 }
+	}
+	clamp_variable = { var = ip_goal_poverty min = 0 max = 100 }
+	set_variable = { ip_change_poverty = var:ip_goal_poverty }
+	subtract_from_variable = { ip_change_poverty = var:ip_poverty }
+	multiply_variable = { ip_change_poverty = 0.055 }
+	clamp_variable = { var = ip_change_poverty min = -1.6 max = 1.6 }
+	# jobs
+	set_variable = { ip_goal_jobs = 8 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = -0.13 }
+	add_to_variable = { ip_goal_jobs = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_jobs }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = -5 }
+	add_to_variable = { ip_goal_jobs = var:ip_term }
+	set_variable = { ip_term = var:ip_education }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.055 }
+	add_to_variable = { ip_goal_jobs = var:ip_term }
+	set_variable = { ip_term = var:ip_roads }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.05 }
+	add_to_variable = { ip_goal_jobs = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = 0.15 }
+	add_to_variable = { ip_goal_jobs = var:ip_term }
+	clamp_variable = { var = ip_goal_jobs min = 1 max = 30 }
+	set_variable = { ip_change_jobs = var:ip_goal_jobs }
+	subtract_from_variable = { ip_change_jobs = var:rp_jobs }
+	multiply_variable = { ip_change_jobs = 0.055 }
+	clamp_variable = { var = ip_change_jobs min = -0.55 max = 0.55 }
+	# living
+	set_variable = { ip_goal_living = 52 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.6 }
+	add_to_variable = { ip_goal_living = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_living }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 14 }
+	add_to_variable = { ip_goal_living = var:ip_term }
+	set_variable = { ip_term = var:ip_education }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.17 }
+	add_to_variable = { ip_goal_living = var:ip_term }
+	set_variable = { ip_term = var:ip_medicine }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_living = var:ip_term }
+	set_variable = { ip_term = var:ip_poverty }
+	subtract_from_variable = { ip_term = 24 }
+	multiply_variable = { ip_term = -0.27 }
+	add_to_variable = { ip_goal_living = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = -0.25 }
+	add_to_variable = { ip_goal_living = var:ip_term }
+	clamp_variable = { var = ip_goal_living min = 0 max = 100 }
+	set_variable = { ip_change_living = var:ip_goal_living }
+	subtract_from_variable = { ip_change_living = var:ip_living }
+	multiply_variable = { ip_change_living = 0.055 }
+	clamp_variable = { var = ip_change_living min = -1.6 max = 1.6 }
+	# inequality
+	set_variable = { ip_goal_inequality = 40 }
+	set_variable = { ip_term = var:ip_policy_inequality }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = -18 }
+	add_to_variable = { ip_goal_inequality = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = 0.22 }
+	add_to_variable = { ip_goal_inequality = var:ip_term }
+	set_variable = { ip_term = var:ip_education }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.14 }
+	add_to_variable = { ip_goal_inequality = var:ip_term }
+	set_variable = { ip_term = var:rp_jobs }
+	subtract_from_variable = { ip_term = 8 }
+	multiply_variable = { ip_term = 0.25 }
+	add_to_variable = { ip_goal_inequality = var:ip_term }
+	clamp_variable = { var = ip_goal_inequality min = 0 max = 100 }
+	set_variable = { ip_change_inequality = var:ip_goal_inequality }
+	subtract_from_variable = { ip_change_inequality = var:ip_inequality }
+	multiply_variable = { ip_change_inequality = 0.055 }
+	clamp_variable = { var = ip_change_inequality min = -1.6 max = 1.6 }
+	# roads
+	set_variable = { ip_goal_roads = 50 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_roads = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_roads }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 18 }
+	add_to_variable = { ip_goal_roads = var:ip_term }
+	set_variable = { ip_term = var:ip_network }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.48 }
+	add_to_variable = { ip_goal_roads = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.15 }
+	add_to_variable = { ip_goal_roads = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = -0.16 }
+	add_to_variable = { ip_goal_roads = var:ip_term }
+	clamp_variable = { var = ip_goal_roads min = 0 max = 100 }
+	set_variable = { ip_change_roads = var:ip_goal_roads }
+	subtract_from_variable = { ip_change_roads = var:ip_roads }
+	multiply_variable = { ip_change_roads = 0.055 }
+	clamp_variable = { var = ip_change_roads min = -1.6 max = 1.6 }
+	# education
+	set_variable = { ip_goal_education = 60 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.35 }
+	add_to_variable = { ip_goal_education = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.15 }
+	add_to_variable = { ip_goal_education = var:ip_term }
+	set_variable = { ip_term = var:ip_poverty }
+	subtract_from_variable = { ip_term = 24 }
+	multiply_variable = { ip_term = -0.18 }
+	add_to_variable = { ip_goal_education = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = -0.12 }
+	add_to_variable = { ip_goal_education = var:ip_term }
+	# The existing law determines coverage. Costs are already in the public budget.
+	if = {
+		limit = { has_idea = private_education }
+		add_to_variable = { ip_goal_education = -12 }
+	}
+	else_if = {
+		limit = { has_idea = free_elementary_and_middle_schools }
+		add_to_variable = { ip_goal_education = 2 }
+	}
+	else_if = {
+		limit = { has_idea = free_high_schools }
+		add_to_variable = { ip_goal_education = 11 }
+	}
+	else_if = {
+		limit = { has_idea = free_universities }
+		add_to_variable = { ip_goal_education = 21 }
+	}
+	clamp_variable = { var = ip_goal_education min = 0 max = 100 }
+	set_variable = { ip_change_education = var:ip_goal_education }
+	subtract_from_variable = { ip_change_education = var:ip_education }
+	multiply_variable = { ip_change_education = 0.055 }
+	clamp_variable = { var = ip_change_education min = -1.6 max = 1.6 }
+	# medicine
+	set_variable = { ip_goal_medicine = 55 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.42 }
+	add_to_variable = { ip_goal_medicine = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.18 }
+	add_to_variable = { ip_goal_medicine = var:ip_term }
+	set_variable = { ip_term = var:ip_poverty }
+	subtract_from_variable = { ip_term = 24 }
+	multiply_variable = { ip_term = -0.19 }
+	add_to_variable = { ip_goal_medicine = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = -0.15 }
+	add_to_variable = { ip_goal_medicine = var:ip_term }
+	# The existing law determines coverage. Costs are already in the public budget.
+	if = {
+		limit = { has_idea = private_healthcare }
+		add_to_variable = { ip_goal_medicine = -12 }
+	}
+	else_if = {
+		limit = { has_idea = free_emergencies_only }
+		add_to_variable = { ip_goal_medicine = 2 }
+	}
+	else_if = {
+		limit = { has_idea = free_checkups }
+		add_to_variable = { ip_goal_medicine = 12 }
+	}
+	else_if = {
+		limit = { has_idea = universal_health_care }
+		add_to_variable = { ip_goal_medicine = 23 }
+	}
+	clamp_variable = { var = ip_goal_medicine min = 0 max = 100 }
+	set_variable = { ip_change_medicine = var:ip_goal_medicine }
+	subtract_from_variable = { ip_change_medicine = var:ip_medicine }
+	multiply_variable = { ip_change_medicine = 0.055 }
+	clamp_variable = { var = ip_change_medicine min = -1.6 max = 1.6 }
+	# speech
+	set_variable = { ip_goal_speech = 49 }
+	set_variable = { ip_term = var:ip_policy_speech }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 30 }
+	add_to_variable = { ip_goal_speech = var:ip_term }
+	set_variable = { ip_term = var:ip_control }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.2 }
+	add_to_variable = { ip_goal_speech = var:ip_term }
+	set_variable = { ip_term = var:ip_liberty }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.1 }
+	add_to_variable = { ip_goal_speech = var:ip_term }
+	clamp_variable = { var = ip_goal_speech min = 0 max = 100 }
+	set_variable = { ip_change_speech = var:ip_goal_speech }
+	subtract_from_variable = { ip_change_speech = var:ip_speech }
+	multiply_variable = { ip_change_speech = 0.055 }
+	clamp_variable = { var = ip_change_speech min = -1.6 max = 1.6 }
+	# liberty
+	set_variable = { ip_goal_liberty = 48 }
+	set_variable = { ip_term = var:ip_policy_liberty }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 22 }
+	add_to_variable = { ip_goal_liberty = var:ip_term }
+	set_variable = { ip_term = var:ip_speech }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.27 }
+	add_to_variable = { ip_goal_liberty = var:ip_term }
+	set_variable = { ip_term = var:ip_control }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.15 }
+	add_to_variable = { ip_goal_liberty = var:ip_term }
+	clamp_variable = { var = ip_goal_liberty min = 0 max = 100 }
+	set_variable = { ip_change_liberty = var:ip_goal_liberty }
+	subtract_from_variable = { ip_change_liberty = var:ip_liberty }
+	multiply_variable = { ip_change_liberty = 0.055 }
+	clamp_variable = { var = ip_change_liberty min = -1.6 max = 1.6 }
+	# democracy
+	set_variable = { ip_goal_democracy = 48 }
+	set_variable = { ip_term = var:ip_policy_democracy }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 25 }
+	add_to_variable = { ip_goal_democracy = var:ip_term }
+	set_variable = { ip_term = var:ip_liberty }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.22 }
+	add_to_variable = { ip_goal_democracy = var:ip_term }
+	set_variable = { ip_term = var:ip_courts }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.18 }
+	add_to_variable = { ip_goal_democracy = var:ip_term }
+	clamp_variable = { var = ip_goal_democracy min = 0 max = 100 }
+	set_variable = { ip_change_democracy = var:ip_goal_democracy }
+	subtract_from_variable = { ip_change_democracy = var:ip_democracy }
+	multiply_variable = { ip_change_democracy = 0.055 }
+	clamp_variable = { var = ip_change_democracy min = -1.6 max = 1.6 }
+	# police
+	set_variable = { ip_goal_police = 52 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.25 }
+	add_to_variable = { ip_goal_police = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_police }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 22 }
+	add_to_variable = { ip_goal_police = var:ip_term }
+	set_variable = { ip_term = var:ip_admin }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.23 }
+	add_to_variable = { ip_goal_police = var:ip_term }
+	set_variable = { ip_term = var:ATCM_corruption }
+	subtract_from_variable = { ip_term = 30 }
+	multiply_variable = { ip_term = -0.22 }
+	add_to_variable = { ip_goal_police = var:ip_term }
+	if = {
+		limit = { has_idea = fuck_tha_police }
+		add_to_variable = { ip_goal_police = -6 }
+	}
+	if = {
+		limit = { has_idea = police_state }
+		add_to_variable = { ip_goal_police = 6 }
+	}
+	clamp_variable = { var = ip_goal_police min = 0 max = 100 }
+	set_variable = { ip_change_police = var:ip_goal_police }
+	subtract_from_variable = { ip_change_police = var:ip_police }
+	multiply_variable = { ip_change_police = 0.055 }
+	clamp_variable = { var = ip_change_police min = -1.6 max = 1.6 }
+	# safety
+	set_variable = { ip_goal_safety = 55 }
+	set_variable = { ip_term = var:ip_wealth }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_safety = var:ip_term }
+	set_variable = { ip_term = var:ip_policy_safety }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 17 }
+	add_to_variable = { ip_goal_safety = var:ip_term }
+	set_variable = { ip_term = var:ip_police }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.22 }
+	add_to_variable = { ip_goal_safety = var:ip_term }
+	set_variable = { ip_term = var:ATCM_crime }
+	subtract_from_variable = { ip_term = 28 }
+	multiply_variable = { ip_term = -0.28 }
+	add_to_variable = { ip_goal_safety = var:ip_term }
+	set_variable = { ip_term = var:ip_poverty }
+	subtract_from_variable = { ip_term = 24 }
+	multiply_variable = { ip_term = -0.16 }
+	add_to_variable = { ip_goal_safety = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = -0.32 }
+	add_to_variable = { ip_goal_safety = var:ip_term }
+	clamp_variable = { var = ip_goal_safety min = 0 max = 100 }
+	set_variable = { ip_change_safety = var:ip_goal_safety }
+	subtract_from_variable = { ip_change_safety = var:ip_safety }
+	multiply_variable = { ip_change_safety = 0.055 }
+	clamp_variable = { var = ip_change_safety min = -1.6 max = 1.6 }
+	# crime
+	set_variable = { ip_goal_crime = var:ip_anchor_crime }
+	set_variable = { ip_term = var:ip_policy_crime }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = -18 }
+	add_to_variable = { ip_goal_crime = var:ip_term }
+	set_variable = { ip_term = var:ip_police }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.3 }
+	add_to_variable = { ip_goal_crime = var:ip_term }
+	set_variable = { ip_term = var:ip_poverty }
+	subtract_from_variable = { ip_term = 24 }
+	multiply_variable = { ip_term = 0.22 }
+	add_to_variable = { ip_goal_crime = var:ip_term }
+	set_variable = { ip_term = var:ip_stress }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_crime = var:ip_term }
+	clamp_variable = { var = ip_goal_crime min = 0 max = 100 }
+	set_variable = { ip_change_crime = var:ip_goal_crime }
+	subtract_from_variable = { ip_change_crime = var:ATCM_crime }
+	multiply_variable = { ip_change_crime = 0.035 }
+	clamp_variable = { var = ip_change_crime min = -1.6 max = 1.6 }
+	# control
+	set_variable = { ip_goal_control = 55 }
+	set_variable = { ip_term = var:ip_policy_control }
+	subtract_from_variable = { ip_term = 1 }
+	multiply_variable = { ip_term = 24 }
+	add_to_variable = { ip_goal_control = var:ip_term }
+	set_variable = { ip_term = var:ip_speech }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.22 }
+	add_to_variable = { ip_goal_control = var:ip_term }
+	set_variable = { ip_term = var:ip_democracy }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = -0.15 }
+	add_to_variable = { ip_goal_control = var:ip_term }
+	set_variable = { ip_term = var:ip_police }
+	subtract_from_variable = { ip_term = 50 }
+	multiply_variable = { ip_term = 0.2 }
+	add_to_variable = { ip_goal_control = var:ip_term }
+	clamp_variable = { var = ip_goal_control min = 0 max = 100 }
+	set_variable = { ip_change_control = var:ip_goal_control }
+	subtract_from_variable = { ip_change_control = var:ip_control }
+	multiply_variable = { ip_change_control = 0.055 }
+	clamp_variable = { var = ip_change_control min = -1.6 max = 1.6 }
+}
+
+ATCM_ip_month = {
+	ATCM_ip_targets = yes
+	add_to_variable = { ip_months = 1 }
+	add_to_variable = { ip_courts = var:ip_change_courts }
+	clamp_variable = { var = ip_courts min = 0 max = 100 }
+	add_to_variable = { ip_justice = var:ip_change_justice }
+	clamp_variable = { var = ip_justice min = 0 max = 100 }
+	add_to_variable = { ATCM_corruption = var:ip_change_corruption }
+	clamp_variable = { var = ATCM_corruption min = 0 max = 100 }
+	add_to_variable = { ip_admin = var:ip_change_admin }
+	clamp_variable = { var = ip_admin min = 0 max = 100 }
+	add_to_variable = { ip_trust = var:ip_change_trust }
+	clamp_variable = { var = ip_trust min = 0 max = 100 }
+	add_to_variable = { ip_poverty = var:ip_change_poverty }
+	clamp_variable = { var = ip_poverty min = 0 max = 100 }
+	add_to_variable = { rp_jobs = var:ip_change_jobs }
+	clamp_variable = { var = rp_jobs min = 1 max = 30 }
+	add_to_variable = { ip_living = var:ip_change_living }
+	clamp_variable = { var = ip_living min = 0 max = 100 }
+	add_to_variable = { ip_inequality = var:ip_change_inequality }
+	clamp_variable = { var = ip_inequality min = 0 max = 100 }
+	add_to_variable = { ip_roads = var:ip_change_roads }
+	clamp_variable = { var = ip_roads min = 0 max = 100 }
+	add_to_variable = { ip_education = var:ip_change_education }
+	clamp_variable = { var = ip_education min = 0 max = 100 }
+	add_to_variable = { ip_medicine = var:ip_change_medicine }
+	clamp_variable = { var = ip_medicine min = 0 max = 100 }
+	add_to_variable = { ip_speech = var:ip_change_speech }
+	clamp_variable = { var = ip_speech min = 0 max = 100 }
+	add_to_variable = { ip_liberty = var:ip_change_liberty }
+	clamp_variable = { var = ip_liberty min = 0 max = 100 }
+	add_to_variable = { ip_democracy = var:ip_change_democracy }
+	clamp_variable = { var = ip_democracy min = 0 max = 100 }
+	add_to_variable = { ip_police = var:ip_change_police }
+	clamp_variable = { var = ip_police min = 0 max = 100 }
+	add_to_variable = { ip_safety = var:ip_change_safety }
+	clamp_variable = { var = ip_safety min = 0 max = 100 }
+	add_to_variable = { ATCM_crime = var:ip_change_crime }
+	clamp_variable = { var = ATCM_crime min = 0 max = 100 }
+	add_to_variable = { ip_control = var:ip_change_control }
+	clamp_variable = { var = ip_control min = 0 max = 100 }
+	# AI reviews one funded programme per six months, paying the same price.
+	if = {
+		limit = { is_ai = yes }
+		add_to_variable = { ip_ai_clock = 1 }
+		if = {
+			limit = { check_variable = { ip_ai_clock > 5 } }
+			set_variable = { ip_ai_clock = 0 }
+			if = {
+				limit = { has_political_power > 100 }
+				if = {
+					limit = { check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_poverty < 2 } check_variable = { ip_poverty > 28 } }
+					set_variable = { ip_policy_poverty = 2 }
+					add_political_power = -25
+				}
+				else_if = {
+					limit = { check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_crime < 2 } check_variable = { ATCM_crime > 35 } }
+					set_variable = { ip_policy_crime = 2 }
+					add_political_power = -25
+				}
+				else_if = {
+					limit = { check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_corruption < 2 } check_variable = { ATCM_corruption > 38 } }
+					set_variable = { ip_policy_corruption = 2 }
+					add_political_power = -25
+				}
+				else_if = {
+					limit = { check_variable = { ATCM_monthly_balance > 10 } check_variable = { ip_policy_jobs < 2 } check_variable = { rp_jobs > 10 } }
+					set_variable = { ip_policy_jobs = 2 }
+					add_political_power = -25
+				}
+				else_if = {
+					limit = { check_variable = { ATCM_monthly_balance < -10 } check_variable = { ip_policy_jobs > 1 } }
+					set_variable = { ip_policy_jobs = 1 }
+					add_political_power = -25
+				}
+				else_if = {
+					limit = { check_variable = { ATCM_monthly_balance < -10 } check_variable = { ip_policy_crime > 1 } }
+					set_variable = { ip_policy_crime = 1 }
+					add_political_power = -25
+				}
+				else_if = {
+					limit = { check_variable = { ATCM_monthly_balance < -10 } check_variable = { ip_policy_poverty > 1 } }
+					set_variable = { ip_policy_poverty = 1 }
+					add_political_power = -25
+				}
+			}
+		}
+	}
+	ATCM_update_budget = yes
+}

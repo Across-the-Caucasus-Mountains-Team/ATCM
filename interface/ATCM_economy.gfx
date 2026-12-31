@@ -104,4 +104,10 @@ spriteTypes = {
 		name = "GFX_ATCM_crime_small"
 		textureFile = "gfx/interface/scripted_guis/criminality_small.dds"
 	}
+
+	spriteType = { name = "GFX_ip_board" texturefile = "gfx/interface/scripted_guis/economy/ip_board.tga" noOfFrames = 1 }
+	spriteType = { name = "GFX_ip_row" texturefile = "gfx/interface/scripted_guis/economy/ip_row.tga" noOfFrames = 2 effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_ip_switch" texturefile = "gfx/interface/scripted_guis/economy/ip_switch.tga" noOfFrames = 1 effectFile = "gfx/FX/buttonstate.lua" }
+	spriteType = { name = "GFX_ip_mark" texturefile = "gfx/interface/scripted_guis/economy/ip_mark.tga" noOfFrames = 1 }
+	spriteType = { name = "GFX_ip_meter" texturefile = "gfx/interface/scripted_guis/economy/ip_meter.tga" noOfFrames = 21 }
 }

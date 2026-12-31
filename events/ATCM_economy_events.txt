@@ -41,3 +41,15 @@ country_event = {
 		add_political_power = -25
 	}
 }
+
+country_event = {
+	id = economy_event.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { tag = WAL } NOT = { tag = BFR } }
+			ATCM_ip_month = yes
+		}
+	}
+}

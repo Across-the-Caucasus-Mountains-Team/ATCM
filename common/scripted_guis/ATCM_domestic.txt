@@ -1,0 +1,626 @@
+scripted_gui = {
+	ATCM_ip_anchor = {
+		window_name = "ATCM_ip_entry"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } }
+		effects = {
+			ip_toggle_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open }
+					clr_country_flag = ip_panel_open
+				}
+				else = {
+					ATCM_economy_setup = yes
+					if = {
+						limit = { OR = { NOT = { has_variable = ip_page } check_variable = { ip_page < 1 } check_variable = { ip_page > 4 } } }
+						set_variable = { ip_page = 1 }
+					}
+					set_country_flag = ip_panel_open
+				}
+			}
+		}
+	}
+
+	# Only the selected root window exists on screen. Each page owns its controls.
+	ATCM_ip_panel_1 = {
+		window_name = "ATCM_ip_view_1"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ip_panel_open check_variable = { ip_page = 1 } }
+		properties = {
+			ip_meter_courts = { frame = ip_bar_courts }
+			ip_meter_justice = { frame = ip_bar_justice }
+			ip_meter_corruption = { frame = ip_bar_corruption }
+			ip_meter_admin = { frame = ip_bar_admin }
+			ip_meter_trust = { frame = ip_bar_trust }
+		}
+		triggers = {
+			ip_set_courts_0_on_visible = { check_variable = { ip_policy_courts = 0 } }
+			ip_set_courts_0_click_enabled = { NOT = { check_variable = { ip_policy_courts = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_courts_1_on_visible = { check_variable = { ip_policy_courts = 1 } }
+			ip_set_courts_1_click_enabled = { NOT = { check_variable = { ip_policy_courts = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_courts_2_on_visible = { check_variable = { ip_policy_courts = 2 } }
+			ip_set_courts_2_click_enabled = { NOT = { check_variable = { ip_policy_courts = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_justice_0_on_visible = { check_variable = { ip_policy_justice = 0 } }
+			ip_set_justice_0_click_enabled = { NOT = { check_variable = { ip_policy_justice = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_justice_1_on_visible = { check_variable = { ip_policy_justice = 1 } }
+			ip_set_justice_1_click_enabled = { NOT = { check_variable = { ip_policy_justice = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_justice_2_on_visible = { check_variable = { ip_policy_justice = 2 } }
+			ip_set_justice_2_click_enabled = { NOT = { check_variable = { ip_policy_justice = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_corruption_0_on_visible = { check_variable = { ip_policy_corruption = 0 } }
+			ip_set_corruption_0_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_corruption_1_on_visible = { check_variable = { ip_policy_corruption = 1 } }
+			ip_set_corruption_1_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_corruption_2_on_visible = { check_variable = { ip_policy_corruption = 2 } }
+			ip_set_corruption_2_click_enabled = { NOT = { check_variable = { ip_policy_corruption = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_admin_0_on_visible = { check_variable = { ip_policy_admin = 0 } }
+			ip_set_admin_0_click_enabled = { NOT = { check_variable = { ip_policy_admin = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_admin_1_on_visible = { check_variable = { ip_policy_admin = 1 } }
+			ip_set_admin_1_click_enabled = { NOT = { check_variable = { ip_policy_admin = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_admin_2_on_visible = { check_variable = { ip_policy_admin = 2 } }
+			ip_set_admin_2_click_enabled = { NOT = { check_variable = { ip_policy_admin = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_trust_0_on_visible = { check_variable = { ip_policy_trust = 0 } }
+			ip_set_trust_0_click_enabled = { NOT = { check_variable = { ip_policy_trust = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_trust_1_on_visible = { check_variable = { ip_policy_trust = 1 } }
+			ip_set_trust_1_click_enabled = { NOT = { check_variable = { ip_policy_trust = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_trust_2_on_visible = { check_variable = { ip_policy_trust = 2 } }
+			ip_set_trust_2_click_enabled = { NOT = { check_variable = { ip_policy_trust = 2 } } NOT = { has_political_power < 25 } }
+		}
+		effects = {
+			ip_p1_tab_1_click = { set_variable = { ip_page = 1 } }
+			ip_p1_tab_2_click = { set_variable = { ip_page = 2 } }
+			ip_p1_tab_3_click = { set_variable = { ip_page = 3 } }
+			ip_p1_tab_4_click = { set_variable = { ip_page = 4 } }
+			ip_set_courts_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_courts = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_courts_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_courts = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_courts_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_courts = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_courts = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_justice_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_justice = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_justice_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_justice = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_justice_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_justice = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_justice = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_corruption_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_corruption = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_corruption_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_corruption = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_corruption_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_corruption = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_corruption = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_admin_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_admin = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_admin_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_admin = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_admin_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_admin = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_admin = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_trust_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_trust = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_trust = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_trust_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_trust = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_trust = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_trust_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 1 } NOT = { check_variable = { ip_policy_trust = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_trust = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_p1_back_click = { clr_country_flag = ip_panel_open }
+		}
+	}
+
+	ATCM_ip_panel_2 = {
+		window_name = "ATCM_ip_view_2"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ip_panel_open check_variable = { ip_page = 2 } }
+		properties = {
+			ip_meter_poverty = { frame = ip_bar_poverty }
+			ip_meter_jobs = { frame = ip_bar_jobs }
+			ip_meter_living = { frame = ip_bar_living }
+			ip_meter_inequality = { frame = ip_bar_inequality }
+			ip_meter_roads = { frame = ip_bar_roads }
+			ip_meter_education = { frame = ip_bar_education }
+			ip_meter_medicine = { frame = ip_bar_medicine }
+		}
+		triggers = {
+			ip_set_poverty_0_on_visible = { check_variable = { ip_policy_poverty = 0 } }
+			ip_set_poverty_0_click_enabled = { NOT = { check_variable = { ip_policy_poverty = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_poverty_1_on_visible = { check_variable = { ip_policy_poverty = 1 } }
+			ip_set_poverty_1_click_enabled = { NOT = { check_variable = { ip_policy_poverty = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_poverty_2_on_visible = { check_variable = { ip_policy_poverty = 2 } }
+			ip_set_poverty_2_click_enabled = { NOT = { check_variable = { ip_policy_poverty = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_jobs_0_on_visible = { check_variable = { ip_policy_jobs = 0 } }
+			ip_set_jobs_0_click_enabled = { NOT = { check_variable = { ip_policy_jobs = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_jobs_1_on_visible = { check_variable = { ip_policy_jobs = 1 } }
+			ip_set_jobs_1_click_enabled = { NOT = { check_variable = { ip_policy_jobs = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_jobs_2_on_visible = { check_variable = { ip_policy_jobs = 2 } }
+			ip_set_jobs_2_click_enabled = { NOT = { check_variable = { ip_policy_jobs = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_living_0_on_visible = { check_variable = { ip_policy_living = 0 } }
+			ip_set_living_0_click_enabled = { NOT = { check_variable = { ip_policy_living = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_living_1_on_visible = { check_variable = { ip_policy_living = 1 } }
+			ip_set_living_1_click_enabled = { NOT = { check_variable = { ip_policy_living = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_living_2_on_visible = { check_variable = { ip_policy_living = 2 } }
+			ip_set_living_2_click_enabled = { NOT = { check_variable = { ip_policy_living = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_inequality_0_on_visible = { check_variable = { ip_policy_inequality = 0 } }
+			ip_set_inequality_0_click_enabled = { NOT = { check_variable = { ip_policy_inequality = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_inequality_1_on_visible = { check_variable = { ip_policy_inequality = 1 } }
+			ip_set_inequality_1_click_enabled = { NOT = { check_variable = { ip_policy_inequality = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_inequality_2_on_visible = { check_variable = { ip_policy_inequality = 2 } }
+			ip_set_inequality_2_click_enabled = { NOT = { check_variable = { ip_policy_inequality = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_roads_0_on_visible = { check_variable = { ip_policy_roads = 0 } }
+			ip_set_roads_0_click_enabled = { NOT = { check_variable = { ip_policy_roads = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_roads_1_on_visible = { check_variable = { ip_policy_roads = 1 } }
+			ip_set_roads_1_click_enabled = { NOT = { check_variable = { ip_policy_roads = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_roads_2_on_visible = { check_variable = { ip_policy_roads = 2 } }
+			ip_set_roads_2_click_enabled = { NOT = { check_variable = { ip_policy_roads = 2 } } NOT = { has_political_power < 25 } }
+		}
+		effects = {
+			ip_p2_tab_1_click = { set_variable = { ip_page = 1 } }
+			ip_p2_tab_2_click = { set_variable = { ip_page = 2 } }
+			ip_p2_tab_3_click = { set_variable = { ip_page = 3 } }
+			ip_p2_tab_4_click = { set_variable = { ip_page = 4 } }
+			ip_set_poverty_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_poverty = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_poverty = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_poverty_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_poverty = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_poverty = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_poverty_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_poverty = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_poverty = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_jobs_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_jobs = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_jobs = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_jobs_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_jobs = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_jobs = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_jobs_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_jobs = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_jobs = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_living_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_living = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_living = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_living_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_living = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_living = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_living_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_living = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_living = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_inequality_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_inequality = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_inequality = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_inequality_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_inequality = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_inequality = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_inequality_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_inequality = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_inequality = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_roads_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_roads = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_roads = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_roads_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_roads = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_roads = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_roads_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 2 } NOT = { check_variable = { ip_policy_roads = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_roads = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_p2_back_click = { clr_country_flag = ip_panel_open }
+		}
+	}
+
+	ATCM_ip_panel_3 = {
+		window_name = "ATCM_ip_view_3"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ip_panel_open check_variable = { ip_page = 3 } }
+		properties = {
+			ip_meter_speech = { frame = ip_bar_speech }
+			ip_meter_liberty = { frame = ip_bar_liberty }
+			ip_meter_democracy = { frame = ip_bar_democracy }
+		}
+		triggers = {
+			ip_set_speech_0_on_visible = { check_variable = { ip_policy_speech = 0 } }
+			ip_set_speech_0_click_enabled = { NOT = { check_variable = { ip_policy_speech = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_speech_1_on_visible = { check_variable = { ip_policy_speech = 1 } }
+			ip_set_speech_1_click_enabled = { NOT = { check_variable = { ip_policy_speech = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_speech_2_on_visible = { check_variable = { ip_policy_speech = 2 } }
+			ip_set_speech_2_click_enabled = { NOT = { check_variable = { ip_policy_speech = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_liberty_0_on_visible = { check_variable = { ip_policy_liberty = 0 } }
+			ip_set_liberty_0_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_liberty_1_on_visible = { check_variable = { ip_policy_liberty = 1 } }
+			ip_set_liberty_1_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_liberty_2_on_visible = { check_variable = { ip_policy_liberty = 2 } }
+			ip_set_liberty_2_click_enabled = { NOT = { check_variable = { ip_policy_liberty = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_democracy_0_on_visible = { check_variable = { ip_policy_democracy = 0 } }
+			ip_set_democracy_0_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_democracy_1_on_visible = { check_variable = { ip_policy_democracy = 1 } }
+			ip_set_democracy_1_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_democracy_2_on_visible = { check_variable = { ip_policy_democracy = 2 } }
+			ip_set_democracy_2_click_enabled = { NOT = { check_variable = { ip_policy_democracy = 2 } } NOT = { has_political_power < 25 } }
+		}
+		effects = {
+			ip_p3_tab_1_click = { set_variable = { ip_page = 1 } }
+			ip_p3_tab_2_click = { set_variable = { ip_page = 2 } }
+			ip_p3_tab_3_click = { set_variable = { ip_page = 3 } }
+			ip_p3_tab_4_click = { set_variable = { ip_page = 4 } }
+			ip_set_speech_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_speech = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_speech_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_speech = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_speech_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_speech = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_speech = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_liberty_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_liberty = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_liberty_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_liberty = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_liberty_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_liberty = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_liberty = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_democracy_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_democracy = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_democracy_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_democracy = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_democracy_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 3 } NOT = { check_variable = { ip_policy_democracy = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_democracy = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_p3_back_click = { clr_country_flag = ip_panel_open }
+		}
+	}
+
+	ATCM_ip_panel_4 = {
+		window_name = "ATCM_ip_view_4"
+		context_type = player_context
+		parent_window_token = politics_tab
+		visible = { NOT = { tag = WAL } NOT = { tag = BFR } has_country_flag = ip_panel_open check_variable = { ip_page = 4 } }
+		properties = {
+			ip_meter_police = { frame = ip_bar_police }
+			ip_meter_safety = { frame = ip_bar_safety }
+			ip_meter_crime = { frame = ip_bar_crime }
+			ip_meter_control = { frame = ip_bar_control }
+		}
+		triggers = {
+			ip_set_police_0_on_visible = { check_variable = { ip_policy_police = 0 } }
+			ip_set_police_0_click_enabled = { NOT = { check_variable = { ip_policy_police = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_police_1_on_visible = { check_variable = { ip_policy_police = 1 } }
+			ip_set_police_1_click_enabled = { NOT = { check_variable = { ip_policy_police = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_police_2_on_visible = { check_variable = { ip_policy_police = 2 } }
+			ip_set_police_2_click_enabled = { NOT = { check_variable = { ip_policy_police = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_safety_0_on_visible = { check_variable = { ip_policy_safety = 0 } }
+			ip_set_safety_0_click_enabled = { NOT = { check_variable = { ip_policy_safety = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_safety_1_on_visible = { check_variable = { ip_policy_safety = 1 } }
+			ip_set_safety_1_click_enabled = { NOT = { check_variable = { ip_policy_safety = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_safety_2_on_visible = { check_variable = { ip_policy_safety = 2 } }
+			ip_set_safety_2_click_enabled = { NOT = { check_variable = { ip_policy_safety = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_crime_0_on_visible = { check_variable = { ip_policy_crime = 0 } }
+			ip_set_crime_0_click_enabled = { NOT = { check_variable = { ip_policy_crime = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_crime_1_on_visible = { check_variable = { ip_policy_crime = 1 } }
+			ip_set_crime_1_click_enabled = { NOT = { check_variable = { ip_policy_crime = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_crime_2_on_visible = { check_variable = { ip_policy_crime = 2 } }
+			ip_set_crime_2_click_enabled = { NOT = { check_variable = { ip_policy_crime = 2 } } NOT = { has_political_power < 25 } }
+			ip_set_control_0_on_visible = { check_variable = { ip_policy_control = 0 } }
+			ip_set_control_0_click_enabled = { NOT = { check_variable = { ip_policy_control = 0 } } NOT = { has_political_power < 25 } }
+			ip_set_control_1_on_visible = { check_variable = { ip_policy_control = 1 } }
+			ip_set_control_1_click_enabled = { NOT = { check_variable = { ip_policy_control = 1 } } NOT = { has_political_power < 25 } }
+			ip_set_control_2_on_visible = { check_variable = { ip_policy_control = 2 } }
+			ip_set_control_2_click_enabled = { NOT = { check_variable = { ip_policy_control = 2 } } NOT = { has_political_power < 25 } }
+		}
+		effects = {
+			ip_p4_tab_1_click = { set_variable = { ip_page = 1 } }
+			ip_p4_tab_2_click = { set_variable = { ip_page = 2 } }
+			ip_p4_tab_3_click = { set_variable = { ip_page = 3 } }
+			ip_p4_tab_4_click = { set_variable = { ip_page = 4 } }
+			ip_set_police_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_police = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_police = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_police_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_police = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_police = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_police_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_police = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_police = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_safety_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_safety = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_safety_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_safety = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_safety_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_safety = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_safety = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_crime_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_crime = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_crime = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_crime_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_crime = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_crime = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_crime_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_crime = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_crime = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_control_0_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 0 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_control = 0 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_control_1_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 1 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_control = 1 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_set_control_2_click = {
+				if = {
+					limit = { has_country_flag = ip_panel_open check_variable = { ip_page = 4 } NOT = { check_variable = { ip_policy_control = 2 } } NOT = { has_political_power < 25 } }
+					add_political_power = -25
+					set_variable = { ip_policy_control = 2 }
+					ATCM_update_budget = yes
+				}
+			}
+			ip_p4_back_click = { clr_country_flag = ip_panel_open }
+		}
+	}
+}

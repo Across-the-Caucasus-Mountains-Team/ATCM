@@ -96,3 +96,21 @@ defined_text = {
 	}
 	text = { localization_key = ATCM_order_ready }
 }
+
+defined_text = {
+	name = ATCMIPSchoolLaw
+	text = { trigger = { has_idea = private_education } localization_key = private_education }
+	text = { trigger = { has_idea = free_elementary_and_middle_schools } localization_key = free_elementary_and_middle_schools }
+	text = { trigger = { has_idea = free_high_schools } localization_key = free_high_schools }
+	text = { trigger = { has_idea = free_universities } localization_key = free_universities }
+	text = { localization_key = ip_no_service_law }
+}
+
+defined_text = {
+	name = ATCMIPHealthLaw
+	text = { trigger = { has_idea = private_healthcare } localization_key = private_healthcare }
+	text = { trigger = { has_idea = free_emergencies_only } localization_key = free_emergencies_only }
+	text = { trigger = { has_idea = free_checkups } localization_key = free_checkups }
+	text = { trigger = { has_idea = universal_health_care } localization_key = universal_health_care }
+	text = { localization_key = ip_no_service_law }
+}

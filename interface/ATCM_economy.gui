@@ -195,7 +195,7 @@ guiTypes = {
 			maxHeight = 21
 			format = centre
 			text = "ATCM_fin_outlays"
-			pdx_tooltip = "ATCM_fin_outlays_tt"
+			pdx_tooltip = "ip_outlays"
 		}
 
 		instantTextBoxType = {
@@ -206,7 +206,7 @@ guiTypes = {
 			maxHeight = 29
 			format = centre
 			text = "[?expense|1]"
-			pdx_tooltip = "ATCM_fin_outlays_tt"
+			pdx_tooltip = "ip_outlays"
 		}
 
 		instantTextBoxType = {
@@ -359,7 +359,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "health"
-			position = { x = 276 y = 134 }
+			position = { x = 276 y = 133 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -369,7 +369,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "health_value"
-			position = { x = 423 y = 134 }
+			position = { x = 423 y = 133 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -379,7 +379,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "social"
-			position = { x = 276 y = 156 }
+			position = { x = 276 y = 152 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -389,7 +389,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "social_value"
-			position = { x = 423 y = 156 }
+			position = { x = 423 y = 152 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -399,7 +399,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "schools"
-			position = { x = 276 y = 178 }
+			position = { x = 276 y = 171 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -409,7 +409,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "schools_value"
-			position = { x = 423 y = 178 }
+			position = { x = 423 y = 171 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -419,7 +419,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "police"
-			position = { x = 276 y = 200 }
+			position = { x = 276 y = 190 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -429,7 +429,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "police_value"
-			position = { x = 423 y = 200 }
+			position = { x = 423 y = 190 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -439,7 +439,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "military_pay"
-			position = { x = 276 y = 222 }
+			position = { x = 276 y = 209 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -450,7 +450,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "military_pay_value"
-			position = { x = 423 y = 222 }
+			position = { x = 423 y = 209 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -461,7 +461,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "indexation"
-			position = { x = 276 y = 244 }
+			position = { x = 276 y = 228 }
 			font = "hoi_16mbs"
 			maxWidth = 148
 			maxHeight = 21
@@ -472,7 +472,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "indexation_value"
-			position = { x = 423 y = 244 }
+			position = { x = 423 y = 228 }
 			font = "hoi_16mbs"
 			maxWidth = 69
 			maxHeight = 21
@@ -483,7 +483,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "debt_cost"
-			position = { x = 276 y = 266 }
+			position = { x = 276 y = 247 }
 			font = "hoi_16mbs"
 			maxWidth = 145
 			maxHeight = 21
@@ -493,7 +493,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "debt_cost_v"
-			position = { x = 416 y = 266 }
+			position = { x = 416 y = 247 }
 			font = "hoi_16mbs"
 			maxWidth = 76
 			maxHeight = 21
@@ -501,6 +501,8 @@ guiTypes = {
 			text = "[?ATCM_interest|1]"
 			pdx_tooltip = "ATCM_macro_fee_tt"
 		}
+		instantTextBoxType = { name = "ip_spending" position = { x = 276 y = 266 } font = "hoi_16mbs" maxWidth = 145 maxHeight = 21 format = left text = "ip_spending" pdx_tooltip = "ip_budget_tt" }
+		instantTextBoxType = { name = "ip_spending_value" position = { x = 416 y = 266 } font = "hoi_16mbs" maxWidth = 76 maxHeight = 21 format = right text = "[?ip_programs|1]" pdx_tooltip = "ip_budget_tt" }
 		instantTextBoxType = {
 			name = "tax_hint"
 			position = { x = 32 y = 264 }
