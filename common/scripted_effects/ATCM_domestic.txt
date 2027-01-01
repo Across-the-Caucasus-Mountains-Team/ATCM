@@ -2100,29 +2100,31 @@ ATCM_ipl_quote = {
 }
 
 ATCM_ipl_elections = {
+	# set_politics requires a party even when only changing the election calendar.
+	set_temp_variable = { ipl_ruling_party = THIS.current_party_ideology_group }
 	if = {
 		limit = { check_variable = { ip_policy_democracy = 0 } }
-		set_politics = { elections_allowed = no }
+		set_politics = { ruling_party = var:ipl_ruling_party elections_allowed = no }
 	}
 	else_if = {
 		limit = { check_variable = { ipl_term = 0 } }
-		set_politics = { elections_allowed = yes election_frequency = 24 }
+		set_politics = { ruling_party = var:ipl_ruling_party elections_allowed = yes election_frequency = 24 }
 	}
 	else_if = {
 		limit = { check_variable = { ipl_term = 1 } }
-		set_politics = { elections_allowed = yes election_frequency = 48 }
+		set_politics = { ruling_party = var:ipl_ruling_party elections_allowed = yes election_frequency = 48 }
 	}
 	else_if = {
 		limit = { check_variable = { ipl_term = 2 } }
-		set_politics = { elections_allowed = yes election_frequency = 60 }
+		set_politics = { ruling_party = var:ipl_ruling_party elections_allowed = yes election_frequency = 60 }
 	}
 	else_if = {
 		limit = { check_variable = { ipl_term = 3 } }
-		set_politics = { elections_allowed = yes election_frequency = 72 }
+		set_politics = { ruling_party = var:ipl_ruling_party elections_allowed = yes election_frequency = 72 }
 	}
 	else_if = {
 		limit = { check_variable = { ipl_term = 4 } }
-		set_politics = { elections_allowed = yes election_frequency = 84 }
+		set_politics = { ruling_party = var:ipl_ruling_party elections_allowed = yes election_frequency = 84 }
 	}
 }
 
@@ -2396,9 +2398,142 @@ ATCM_ipl_write = {
 	ATCM_ipl_refresh = yes
 }
 
+# rp_acts and rp_dates share their index, newest first. 1..11 are legacy Russian
+# laws, 100 + 10 * statute + choice identifies a specific version of a domestic law.
+# Both arrays are persistent country data. Zero means that the date was not saved.
+rp_preexisting_act = {
+	add_to_array = { array = rp_acts value = var:rp_act_code index = 0 }
+	add_to_array = { array = rp_dates value = 0 index = 0 }
+}
+rp_seed_journal = {
+	if = {
+		limit = { NOT = { has_country_flag = rp_journal_ready } }
+		set_country_flag = rp_journal_ready
+		if = { limit = { has_country_flag = rp_law1 } set_variable = { rp_act_code = 1 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law2 } set_variable = { rp_act_code = 2 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law3 } set_variable = { rp_act_code = 3 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law4 } set_variable = { rp_act_code = 4 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law5 } set_variable = { rp_act_code = 5 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law6 } set_variable = { rp_act_code = 6 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law7 } set_variable = { rp_act_code = 7 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law8 } set_variable = { rp_act_code = 8 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law9 } set_variable = { rp_act_code = 9 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law10 } set_variable = { rp_act_code = 10 } rp_preexisting_act = yes }
+		if = { limit = { has_country_flag = rp_law11 } set_variable = { rp_act_code = 11 } rp_preexisting_act = yes }
+		# Only a matching completed roll call has an unambiguous choice in old saves.
+		if = {
+			limit = {
+				has_variable = ipl_recorded
+				has_variable = ipl_choice
+				check_variable = { rp_last = 12 }
+				check_variable = { rp_result = 1 }
+				check_variable = { ipl_outcome = 1 }
+				check_variable = { ipl_bill = var:ipl_recorded }
+				NOT = { has_country_flag = ipl_pending }
+			}
+			set_variable = { rp_act_code = var:ipl_recorded }
+			multiply_variable = { rp_act_code = 10 }
+			add_to_variable = { rp_act_code = 100 }
+			add_to_variable = { rp_act_code = var:ipl_choice }
+			rp_preexisting_act = yes
+		}
+	}
+}
+rp_append_act = {
+	add_to_array = { array = rp_acts value = var:rp_act_code index = 0 }
+	add_to_array = { array = rp_dates value = var:global.date index = 0 }
+}
+rp_log_statute = {
+	if = {
+		limit = { tag = RAS }
+		set_variable = { rp_act_code = var:ipl_review }
+		multiply_variable = { rp_act_code = 10 }
+		add_to_variable = { rp_act_code = 100 }
+		add_to_variable = { rp_act_code = var:ipl_write_value }
+		rp_append_act = yes
+	}
+}
+
+# Country scope, e.g. completion_reward = { hidden_effect = { ATCM_law_direct_elections = yes } }
+# In the general API ipl_focus_id is the law number used in ATCM_ipl_write.
+# ipl_focus_choice is zero based. Never use ipl_bill or ipl_choice as scratch variables:
+# they belong to the live parliamentary vote, which may be on a different law.
+ATCM_ipl_focus_law = {
+	if = { limit = { NOT = { has_variable = ipl_group } } ATCM_economy_setup = yes }
+	if = {
+		limit = { ipl_focus_changes_law = yes }
+		if = { limit = { tag = RAS NOT = { has_country_flag = rp_journal_ready } } rp_init = yes }
+		set_variable = { ipl_saved_review = var:ipl_review }
+		set_variable = { ipl_review = var:ipl_focus_id }
+		set_variable = { ipl_write_value = var:ipl_focus_choice }
+		ATCM_ipl_write = yes
+		rp_log_statute = yes
+		# A focus is final. Preserve judicial review for an unrelated parliamentary act.
+		if = {
+			limit = { check_variable = { ipl_saved_review > 12 } NOT = { check_variable = { ipl_saved_review = var:ipl_focus_id } } }
+			set_variable = { ipl_review = var:ipl_saved_review }
+		}
+		else = { set_variable = { ipl_review = 0 } }
+	}
+	set_variable = { ipl_focus_id = 0 }
+	set_variable = { ipl_focus_choice = -1 }
+}
+
+# Government rules for national focuses and events (country scope).
+# form
+ATCM_law_presidential_republic = { set_variable = { ipl_focus_id = 1 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_parliamentary_republic = { set_variable = { ipl_focus_id = 1 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_constitutional_monarchy = { set_variable = { ipl_focus_id = 1 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+ATCM_law_absolute_monarchy = { set_variable = { ipl_focus_id = 1 } set_variable = { ipl_focus_choice = 3 } ATCM_ipl_focus_law = yes }
+# democracy
+ATCM_law_appointed_head = { set_variable = { ipl_focus_id = 2 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_indirect_elections = { set_variable = { ipl_focus_id = 2 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_direct_elections = { set_variable = { ipl_focus_id = 2 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# house
+ATCM_law_no_parliament = { set_variable = { ipl_focus_id = 3 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_unicameral_parliament = { set_variable = { ipl_focus_id = 3 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_bicameral_parliament = { set_variable = { ipl_focus_id = 3 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# parties
+ATCM_law_one_party = { set_variable = { ipl_focus_id = 4 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_two_parties = { set_variable = { ipl_focus_id = 4 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_multiparty = { set_variable = { ipl_focus_id = 4 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# contest
+ATCM_law_no_competition = { set_variable = { ipl_focus_id = 5 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_limited_competition = { set_variable = { ipl_focus_id = 5 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_free_competition = { set_variable = { ipl_focus_id = 5 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# term
+ATCM_law_term_2_years = { set_variable = { ipl_focus_id = 6 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_term_4_years = { set_variable = { ipl_focus_id = 6 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_term_5_years = { set_variable = { ipl_focus_id = 6 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+ATCM_law_term_6_years = { set_variable = { ipl_focus_id = 6 } set_variable = { ipl_focus_choice = 3 } ATCM_ipl_focus_law = yes }
+ATCM_law_term_7_years = { set_variable = { ipl_focus_id = 6 } set_variable = { ipl_focus_choice = 4 } ATCM_ipl_focus_law = yes }
+# president
+ATCM_law_ceremonial_president = { set_variable = { ipl_focus_id = 7 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_limited_president = { set_variable = { ipl_focus_id = 7 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_strong_president = { set_variable = { ipl_focus_id = 7 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# mandate
+ATCM_law_limited_parliament = { set_variable = { ipl_focus_id = 8 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_ordinary_parliament = { set_variable = { ipl_focus_id = 8 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_strong_parliament = { set_variable = { ipl_focus_id = 8 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# cabinet
+ATCM_law_coalition_cabinet = { set_variable = { ipl_focus_id = 9 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_single_party_cabinet = { set_variable = { ipl_focus_id = 9 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_technocratic_cabinet = { set_variable = { ipl_focus_id = 9 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# control
+ATCM_law_local_autonomy = { set_variable = { ipl_focus_id = 10 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_shared_local_government = { set_variable = { ipl_focus_id = 10 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_centralised_government = { set_variable = { ipl_focus_id = 10 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+# constitution
+ATCM_law_constitutional_rule = { set_variable = { ipl_focus_id = 11 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_emergency_rule = { set_variable = { ipl_focus_id = 11 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+# referendum
+ATCM_law_no_referendums = { set_variable = { ipl_focus_id = 12 } set_variable = { ipl_focus_choice = 0 } ATCM_ipl_focus_law = yes }
+ATCM_law_limited_referendums = { set_variable = { ipl_focus_id = 12 } set_variable = { ipl_focus_choice = 1 } ATCM_ipl_focus_law = yes }
+ATCM_law_regular_referendums = { set_variable = { ipl_focus_id = 12 } set_variable = { ipl_focus_choice = 2 } ATCM_ipl_focus_law = yes }
+
 ATCM_ipl_repeal = {
 	if = {
-		limit = { NOT = { has_country_flag = ipl_pending } check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 0 } }
+		limit = { NOT = { has_country_flag = ipl_pending } check_variable = { ipl_annul = 1 } check_variable = { ipl_review > 12 } }
 		set_variable = { ipl_write_value = var:ipl_old }
 		ATCM_ipl_write = yes
 		set_variable = { ipl_review = 0 }
@@ -2536,6 +2671,8 @@ ATCM_ipl_floor = {
 }
 
 ATCM_ipl_roll_call = {
+	set_variable = { ipl_second = 0 }
+	if = { limit = { ipl_two_chambers = yes } set_variable = { ipl_second = 1 } }
 	set_variable = { ipl_yes = var:rp_yes }
 	set_variable = { ipl_no = var:rp_no }
 	set_variable = { ipl_threshold = var:rp_threshold }
@@ -2552,6 +2689,8 @@ ATCM_ipl_forecast = {
 	}
 	else = {
 		set_variable = { ipl_total = 100 }
+		set_variable = { ipl_second = 0 }
+		if = { limit = { check_variable = { ipl_body = 3 } check_variable = { ipl_house = 2 } } set_variable = { ipl_second = 1 } }
 		set_variable = { ipl_threshold = 51 }
 		set_variable = { ipl_absent = 0 }
 		set_variable = { ipl_abstain = 0 }
@@ -2625,17 +2764,13 @@ ATCM_ipl_forecast = {
 
 ATCM_ipl_submit = {
 	if = {
-		limit = { ipl_free_docket = yes OR = { ipl_has_chamber = yes check_variable = { ipl_bill = 3 } } }
+		limit = { ipl_can_file = yes check_variable = { ipl_bill > 12 } check_variable = { ipl_bill < 61 } }
 		add_political_power = -25
 		set_variable = { ipl_days = 14 }
 		set_variable = { ipl_outcome = 0 }
 		set_variable = { ipl_lobby = 0 }
 		set_variable = { ipl_body = 3 }
 		if = {
-			limit = { ipl_has_chamber = no }
-			set_variable = { ipl_body = 4 }
-		}
-		else_if = {
 			limit = { tag = RAS }
 			rp_init = yes
 			rp_reset = yes
@@ -2657,6 +2792,7 @@ ATCM_ipl_submit = {
 }
 
 ATCM_ipl_decide = {
+	if = { limit = { tag = RAS NOT = { has_country_flag = rp_journal_ready } } rp_seed_journal = yes }
 	ATCM_ipl_forecast = yes
 	set_variable = { ipl_outcome = 1 }
 	if = {
@@ -2707,6 +2843,7 @@ ATCM_ipl_decide = {
 		set_variable = { ipl_review = var:ipl_bill }
 		set_variable = { ipl_write_value = var:ipl_choice }
 		ATCM_ipl_write = yes
+		rp_log_statute = yes
 	}
 	else_if = {
 		limit = { check_variable = { ipl_body = 1 } }

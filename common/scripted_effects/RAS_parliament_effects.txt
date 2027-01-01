@@ -960,7 +960,22 @@ rp_reset = {
 	clr_country_flag = rp_amended
 	clr_country_flag = rp_appeal
 }
-rp_count = {
+rp_session_turnout = {
+	set_variable = { rp_turn = var:RAS_parliament_turnout }
+	if = {
+		limit = { has_variable = ipl_efficiency ipl_has_chamber = yes }
+		set_variable = { rp_x = var:ipl_efficiency }
+		subtract_from_variable = { rp_x = 50 }
+		multiply_variable = { rp_x = 0.1 }
+		add_to_variable = { rp_turn = var:rp_x }
+		if = { limit = { check_variable = { ipl_mandate = 2 } } add_to_variable = { rp_turn = 3 } }
+		if = { limit = { check_variable = { ipl_mandate = 0 } } add_to_variable = { rp_turn = -3 } }
+		clamp_variable = { var = rp_turn min = 0 max = 100 }
+	}
+	multiply_variable = { rp_turn = 0.01 }
+}
+
+rp_count_session = {
 	# Reserve the floor for one domestic bill until the automatic vote.
 	if = {
 		limit = { ipl_ras_hearing = yes }
@@ -1175,25 +1190,16 @@ rp_count = {
 	set_variable = { rp_bias = var:rp_public }
 	add_to_variable = { rp_bias = -50 }
 	multiply_variable = { rp_bias = 0.2 }
-	add_to_variable = { rp_bias = var:rp_adj }
 	set_variable = { rp_x = var:RAS_president_support }
 	add_to_variable = { rp_x = -50 }
 	multiply_variable = { rp_x = 0.32 }
 	multiply_variable = { rp_x = var:rp_att }
+	add_to_variable = { rp_x = var:rp_adj }
+	# Non-party votes on individual laws are less tied to presidential approval.
+	if = { limit = { ipl_ras_hearing = yes } multiply_variable = { rp_x = 0.55 } }
 	add_to_variable = { rp_bias = var:rp_x }
 	round_variable = rp_bias
-	set_variable = { rp_turn = var:RAS_parliament_turnout }
-	if = {
-		limit = { has_variable = ipl_efficiency ipl_has_chamber = yes }
-		set_variable = { rp_x = var:ipl_efficiency }
-		subtract_from_variable = { rp_x = 50 }
-		multiply_variable = { rp_x = 0.1 }
-		add_to_variable = { rp_turn = var:rp_x }
-		if = { limit = { check_variable = { ipl_mandate = 2 } } add_to_variable = { rp_turn = 3 } }
-		if = { limit = { check_variable = { ipl_mandate = 0 } } add_to_variable = { rp_turn = -3 } }
-		clamp_variable = { var = rp_turn min = 0 max = 100 }
-	}
-	multiply_variable = { rp_turn = 0.01 }
+	rp_session_turnout = yes
 	add_to_variable = { rp_f0 = var:rp_bias }
 	add_to_variable = { rp_f0 = var:rp_bonus0 }
 	if = {
@@ -1411,10 +1417,42 @@ rp_count = {
 		multiply_variable = { rp_x = 0.4 }
 		add_to_variable = { rp_council = var:rp_x }
 	}
+	if = {
+		limit = { ipl_ras_hearing = yes }
+		# Half of the upper house forecast comes from support for this proposal.
+		# Amendments and speeches already contribute to rp_public.
+		add_to_variable = { rp_council = var:rp_public }
+		multiply_variable = { rp_council = 0.5 }
+		set_variable = { ipl_negotiated = 0 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus0 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus1 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus2 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus3 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus4 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus5 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus6 }
+		add_to_variable = { ipl_negotiated = var:rp_bonus7 }
+		multiply_variable = { ipl_negotiated = 0.2 }
+		clamp_variable = { var = ipl_negotiated min = 0 max = 8 }
+		add_to_variable = { rp_council = var:ipl_negotiated }
+	}
 	round_variable = rp_council
 	clamp_variable = { var = rp_council min = 0 max = 100 }
 	if = { limit = { ipl_ras_hearing = yes } ATCM_ipl_roll_call = yes }
 }
+rp_count = {
+	if = {
+		limit = { is_ai = no ipl_ras_hearing = no }
+		# No preselected bill in the player chamber. Seat and attendance data still update.
+		set_variable = { rp_bill = 0 }
+		rp_bounds = yes
+		rp_session_turnout = yes
+		set_variable = { rp_threshold = 226 }
+		if = { limit = { NOT = { has_country_flag = rp_duma } } set_variable = { rp_threshold = 535 } }
+	}
+	else = { rp_count_session = yes }
+}
+
 rp_institutions = {
 	if = {
 		limit = { has_country_flag = rp_republic }
@@ -1653,7 +1691,9 @@ rp_init = {
 		}
 		rp_count = yes
 	}
+	rp_seed_journal = yes
 }
+
 rp_remove_president = {
 	set_country_flag = rp_removed
 	set_variable = { RAS_president_support = 38 }
@@ -1670,6 +1710,9 @@ rp_remove_president = {
 	country_event = raschamber.9
 }
 rp_pass = {
+	rp_seed_journal = yes
+	set_variable = { rp_act_code = var:rp_bill }
+	rp_append_act = yes
 	set_variable = { rp_result = 1 }
 	add_to_variable = { cash = var:rp_money }
 	add_to_variable = { RAS_parliament_support = 3 }
@@ -2407,19 +2450,15 @@ rp_early = {
 	}
 }
 rp_settle = {
-	# Keep the constitution chosen in the October settlement and the law book in sync.
+	# Record a constitutional change through the same path as a national focus.
 	if = {
 		limit = { has_variable = ipl_form }
 		if = {
 			limit = { has_country_flag = rp_republic }
-			set_variable = { ipl_form = 1 }
-			if = { limit = { check_variable = { ipl_house = 0 } } set_variable = { ipl_house = 1 } }
+			if = { limit = { check_variable = { ipl_house = 0 } } ATCM_law_unicameral_parliament = yes }
+			ATCM_law_parliamentary_republic = yes
 		}
-		else_if = { limit = { check_variable = { ipl_form = 1 } } set_variable = { ipl_form = 0 } }
-		if = {
-			limit = { OR = { check_variable = { ipl_review = 1 } check_variable = { ipl_review = 3 } } }
-			set_variable = { ipl_review = 0 }
-		}
+		else_if = { limit = { check_variable = { ipl_form = 1 } } ATCM_law_presidential_republic = yes }
 		ATCM_update_budget = yes
 	}
 	set_country_flag = rp_settled

@@ -115,6 +115,7 @@ defined_text = {
 }
 defined_text = {
 	name = RpResult
+	text = { trigger = { check_variable = { rp_last = 12 } check_variable = { rp_result = 4 } } localization_key = ipl_withdrawn }
 	text = { trigger = { check_variable = { rp_result = 0 } } localization_key = RpResult_0 }
 	text = { trigger = { check_variable = { rp_result = 1 } } localization_key = RpResult_1 }
 	text = { trigger = { check_variable = { rp_result = 2 } } localization_key = RpResult_2 }
@@ -162,218 +163,6 @@ defined_text = {
 	text = { trigger = { check_variable = { rp_bill = 9 } } localization_key = RpSummary_8 }
 	text = { trigger = { check_variable = { rp_bill = 10 } } localization_key = RpSummary_9 }
 	text = { trigger = { check_variable = { rp_bill = 11 } } localization_key = RpSummary_10 }
-}
-defined_text = {
-	name = RpTitle1
-	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_motion_label }
-	text = { trigger = { check_variable = { rp_slot1 = 1 } } localization_key = RpTitle1_0 }
-	text = { trigger = { check_variable = { rp_slot1 = 2 } } localization_key = RpTitle1_1 }
-	text = { trigger = { check_variable = { rp_slot1 = 3 } } localization_key = RpTitle1_2 }
-	text = { trigger = { check_variable = { rp_slot1 = 4 } } localization_key = RpTitle1_3 }
-	text = { trigger = { check_variable = { rp_slot1 = 5 } } localization_key = RpTitle1_4 }
-	text = { trigger = { check_variable = { rp_slot1 = 6 } } localization_key = RpTitle1_5 }
-	text = { localization_key = RpTitle1_6 }
-}
-defined_text = {
-	name = RpTip1
-	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_consultation_tip }
-	text = { trigger = { check_variable = { rp_slot1 = 1 } } localization_key = RpTip1_0 }
-	text = { trigger = { check_variable = { rp_slot1 = 2 } } localization_key = RpTip1_1 }
-	text = { trigger = { check_variable = { rp_slot1 = 3 } } localization_key = RpTip1_2 }
-	text = { trigger = { check_variable = { rp_slot1 = 4 } } localization_key = RpTip1_3 }
-	text = { trigger = { check_variable = { rp_slot1 = 5 } } localization_key = RpTip1_4 }
-	text = { trigger = { check_variable = { rp_slot1 = 6 } } localization_key = RpTip1_5 }
-	text = { localization_key = RpTip1_6 }
-}
-defined_text = {
-	name = RpTitle2
-	text = { trigger = { check_variable = { rp_slot2 = 1 } } localization_key = RpTitle2_0 }
-	text = { trigger = { check_variable = { rp_slot2 = 2 } } localization_key = RpTitle2_1 }
-	text = { trigger = { check_variable = { rp_slot2 = 3 } } localization_key = RpTitle2_2 }
-	text = { trigger = { check_variable = { rp_slot2 = 4 } } localization_key = RpTitle2_3 }
-	text = { trigger = { check_variable = { rp_slot2 = 5 } } localization_key = RpTitle2_4 }
-	text = { trigger = { check_variable = { rp_slot2 = 6 } } localization_key = RpTitle2_5 }
-	text = { localization_key = RpTitle2_6 }
-}
-defined_text = {
-	name = RpTip2
-	text = { trigger = { check_variable = { rp_slot2 = 1 } } localization_key = RpTip2_0 }
-	text = { trigger = { check_variable = { rp_slot2 = 2 } } localization_key = RpTip2_1 }
-	text = { trigger = { check_variable = { rp_slot2 = 3 } } localization_key = RpTip2_2 }
-	text = { trigger = { check_variable = { rp_slot2 = 4 } } localization_key = RpTip2_3 }
-	text = { trigger = { check_variable = { rp_slot2 = 5 } } localization_key = RpTip2_4 }
-	text = { trigger = { check_variable = { rp_slot2 = 6 } } localization_key = RpTip2_5 }
-	text = { localization_key = RpTip2_6 }
-}
-defined_text = {
-	name = RpTitle3
-	text = { trigger = { check_variable = { rp_slot3 = 1 } } localization_key = RpTitle3_0 }
-	text = { trigger = { check_variable = { rp_slot3 = 2 } } localization_key = RpTitle3_1 }
-	text = { trigger = { check_variable = { rp_slot3 = 3 } } localization_key = RpTitle3_2 }
-	text = { trigger = { check_variable = { rp_slot3 = 4 } } localization_key = RpTitle3_3 }
-	text = { trigger = { check_variable = { rp_slot3 = 5 } } localization_key = RpTitle3_4 }
-	text = { trigger = { check_variable = { rp_slot3 = 6 } } localization_key = RpTitle3_5 }
-	text = { localization_key = RpTitle3_6 }
-}
-defined_text = {
-	name = RpTip3
-	text = { trigger = { check_variable = { rp_slot3 = 1 } } localization_key = RpTip3_0 }
-	text = { trigger = { check_variable = { rp_slot3 = 2 } } localization_key = RpTip3_1 }
-	text = { trigger = { check_variable = { rp_slot3 = 3 } } localization_key = RpTip3_2 }
-	text = { trigger = { check_variable = { rp_slot3 = 4 } } localization_key = RpTip3_3 }
-	text = { trigger = { check_variable = { rp_slot3 = 5 } } localization_key = RpTip3_4 }
-	text = { trigger = { check_variable = { rp_slot3 = 6 } } localization_key = RpTip3_5 }
-	text = { localization_key = RpTip3_6 }
-}
-defined_text = {
-	name = RpTitle4
-	text = { trigger = { check_variable = { rp_slot4 = 1 } } localization_key = RpTitle4_0 }
-	text = { trigger = { check_variable = { rp_slot4 = 2 } } localization_key = RpTitle4_1 }
-	text = { trigger = { check_variable = { rp_slot4 = 3 } } localization_key = RpTitle4_2 }
-	text = { trigger = { check_variable = { rp_slot4 = 4 } } localization_key = RpTitle4_3 }
-	text = { trigger = { check_variable = { rp_slot4 = 5 } } localization_key = RpTitle4_4 }
-	text = { trigger = { check_variable = { rp_slot4 = 6 } } localization_key = RpTitle4_5 }
-	text = { localization_key = RpTitle4_6 }
-}
-defined_text = {
-	name = RpTip4
-	text = { trigger = { check_variable = { rp_slot4 = 1 } } localization_key = RpTip4_0 }
-	text = { trigger = { check_variable = { rp_slot4 = 2 } } localization_key = RpTip4_1 }
-	text = { trigger = { check_variable = { rp_slot4 = 3 } } localization_key = RpTip4_2 }
-	text = { trigger = { check_variable = { rp_slot4 = 4 } } localization_key = RpTip4_3 }
-	text = { trigger = { check_variable = { rp_slot4 = 5 } } localization_key = RpTip4_4 }
-	text = { trigger = { check_variable = { rp_slot4 = 6 } } localization_key = RpTip4_5 }
-	text = { localization_key = RpTip4_6 }
-}
-defined_text = {
-	name = RpTitle5
-	text = { trigger = { check_variable = { rp_slot5 = 1 } } localization_key = RpTitle5_0 }
-	text = { trigger = { check_variable = { rp_slot5 = 2 } } localization_key = RpTitle5_1 }
-	text = { trigger = { check_variable = { rp_slot5 = 3 } } localization_key = RpTitle5_2 }
-	text = { trigger = { check_variable = { rp_slot5 = 4 } } localization_key = RpTitle5_3 }
-	text = { trigger = { check_variable = { rp_slot5 = 5 } } localization_key = RpTitle5_4 }
-	text = { trigger = { check_variable = { rp_slot5 = 6 } } localization_key = RpTitle5_5 }
-	text = { localization_key = RpTitle5_6 }
-}
-defined_text = {
-	name = RpTip5
-	text = { trigger = { check_variable = { rp_slot5 = 1 } } localization_key = RpTip5_0 }
-	text = { trigger = { check_variable = { rp_slot5 = 2 } } localization_key = RpTip5_1 }
-	text = { trigger = { check_variable = { rp_slot5 = 3 } } localization_key = RpTip5_2 }
-	text = { trigger = { check_variable = { rp_slot5 = 4 } } localization_key = RpTip5_3 }
-	text = { trigger = { check_variable = { rp_slot5 = 5 } } localization_key = RpTip5_4 }
-	text = { trigger = { check_variable = { rp_slot5 = 6 } } localization_key = RpTip5_5 }
-	text = { localization_key = RpTip5_6 }
-}
-defined_text = {
-	name = RpTitle6
-	text = { trigger = { check_variable = { rp_slot6 = 1 } } localization_key = RpTitle6_0 }
-	text = { trigger = { check_variable = { rp_slot6 = 2 } } localization_key = RpTitle6_1 }
-	text = { trigger = { check_variable = { rp_slot6 = 3 } } localization_key = RpTitle6_2 }
-	text = { trigger = { check_variable = { rp_slot6 = 4 } } localization_key = RpTitle6_3 }
-	text = { trigger = { check_variable = { rp_slot6 = 5 } } localization_key = RpTitle6_4 }
-	text = { trigger = { check_variable = { rp_slot6 = 6 } } localization_key = RpTitle6_5 }
-	text = { localization_key = RpTitle6_6 }
-}
-defined_text = {
-	name = RpTip6
-	text = { trigger = { check_variable = { rp_slot6 = 1 } } localization_key = RpTip6_0 }
-	text = { trigger = { check_variable = { rp_slot6 = 2 } } localization_key = RpTip6_1 }
-	text = { trigger = { check_variable = { rp_slot6 = 3 } } localization_key = RpTip6_2 }
-	text = { trigger = { check_variable = { rp_slot6 = 4 } } localization_key = RpTip6_3 }
-	text = { trigger = { check_variable = { rp_slot6 = 5 } } localization_key = RpTip6_4 }
-	text = { trigger = { check_variable = { rp_slot6 = 6 } } localization_key = RpTip6_5 }
-	text = { localization_key = RpTip6_6 }
-}
-defined_text = {
-	name = RpTitle7
-	text = { trigger = { check_variable = { rp_slot7 = 7 } } localization_key = RpTitle7_0 }
-	text = { trigger = { check_variable = { rp_slot7 = 8 } } localization_key = RpTitle7_1 }
-	text = { trigger = { check_variable = { rp_slot7 = 9 } } localization_key = RpTitle7_2 }
-	text = { trigger = { check_variable = { rp_slot7 = 10 } } localization_key = RpTitle7_3 }
-	text = { trigger = { check_variable = { rp_slot7 = 11 } } localization_key = RpTitle7_4 }
-	text = { localization_key = RpTitle7_5 }
-}
-defined_text = {
-	name = RpTip7
-	text = { trigger = { check_variable = { rp_slot7 = 7 } } localization_key = RpTip7_0 }
-	text = { trigger = { check_variable = { rp_slot7 = 8 } } localization_key = RpTip7_1 }
-	text = { trigger = { check_variable = { rp_slot7 = 9 } } localization_key = RpTip7_2 }
-	text = { trigger = { check_variable = { rp_slot7 = 10 } } localization_key = RpTip7_3 }
-	text = { trigger = { check_variable = { rp_slot7 = 11 } } localization_key = RpTip7_4 }
-	text = { localization_key = RpTip7_5 }
-}
-defined_text = {
-	name = RpTitle8
-	text = { trigger = { check_variable = { rp_slot8 = 7 } } localization_key = RpTitle8_0 }
-	text = { trigger = { check_variable = { rp_slot8 = 8 } } localization_key = RpTitle8_1 }
-	text = { trigger = { check_variable = { rp_slot8 = 9 } } localization_key = RpTitle8_2 }
-	text = { trigger = { check_variable = { rp_slot8 = 10 } } localization_key = RpTitle8_3 }
-	text = { trigger = { check_variable = { rp_slot8 = 11 } } localization_key = RpTitle8_4 }
-	text = { localization_key = RpTitle8_5 }
-}
-defined_text = {
-	name = RpTip8
-	text = { trigger = { check_variable = { rp_slot8 = 7 } } localization_key = RpTip8_0 }
-	text = { trigger = { check_variable = { rp_slot8 = 8 } } localization_key = RpTip8_1 }
-	text = { trigger = { check_variable = { rp_slot8 = 9 } } localization_key = RpTip8_2 }
-	text = { trigger = { check_variable = { rp_slot8 = 10 } } localization_key = RpTip8_3 }
-	text = { trigger = { check_variable = { rp_slot8 = 11 } } localization_key = RpTip8_4 }
-	text = { localization_key = RpTip8_5 }
-}
-defined_text = {
-	name = RpTitle9
-	text = { trigger = { check_variable = { rp_slot9 = 7 } } localization_key = RpTitle9_0 }
-	text = { trigger = { check_variable = { rp_slot9 = 8 } } localization_key = RpTitle9_1 }
-	text = { trigger = { check_variable = { rp_slot9 = 9 } } localization_key = RpTitle9_2 }
-	text = { trigger = { check_variable = { rp_slot9 = 10 } } localization_key = RpTitle9_3 }
-	text = { trigger = { check_variable = { rp_slot9 = 11 } } localization_key = RpTitle9_4 }
-	text = { localization_key = RpTitle9_5 }
-}
-defined_text = {
-	name = RpTip9
-	text = { trigger = { check_variable = { rp_slot9 = 7 } } localization_key = RpTip9_0 }
-	text = { trigger = { check_variable = { rp_slot9 = 8 } } localization_key = RpTip9_1 }
-	text = { trigger = { check_variable = { rp_slot9 = 9 } } localization_key = RpTip9_2 }
-	text = { trigger = { check_variable = { rp_slot9 = 10 } } localization_key = RpTip9_3 }
-	text = { trigger = { check_variable = { rp_slot9 = 11 } } localization_key = RpTip9_4 }
-	text = { localization_key = RpTip9_5 }
-}
-defined_text = {
-	name = RpTitle10
-	text = { trigger = { check_variable = { rp_slot10 = 7 } } localization_key = RpTitle10_0 }
-	text = { trigger = { check_variable = { rp_slot10 = 8 } } localization_key = RpTitle10_1 }
-	text = { trigger = { check_variable = { rp_slot10 = 9 } } localization_key = RpTitle10_2 }
-	text = { trigger = { check_variable = { rp_slot10 = 10 } } localization_key = RpTitle10_3 }
-	text = { trigger = { check_variable = { rp_slot10 = 11 } } localization_key = RpTitle10_4 }
-	text = { localization_key = RpTitle10_5 }
-}
-defined_text = {
-	name = RpTip10
-	text = { trigger = { check_variable = { rp_slot10 = 7 } } localization_key = RpTip10_0 }
-	text = { trigger = { check_variable = { rp_slot10 = 8 } } localization_key = RpTip10_1 }
-	text = { trigger = { check_variable = { rp_slot10 = 9 } } localization_key = RpTip10_2 }
-	text = { trigger = { check_variable = { rp_slot10 = 10 } } localization_key = RpTip10_3 }
-	text = { trigger = { check_variable = { rp_slot10 = 11 } } localization_key = RpTip10_4 }
-	text = { localization_key = RpTip10_5 }
-}
-defined_text = {
-	name = RpTitle11
-	text = { trigger = { check_variable = { rp_slot11 = 7 } } localization_key = RpTitle11_0 }
-	text = { trigger = { check_variable = { rp_slot11 = 8 } } localization_key = RpTitle11_1 }
-	text = { trigger = { check_variable = { rp_slot11 = 9 } } localization_key = RpTitle11_2 }
-	text = { trigger = { check_variable = { rp_slot11 = 10 } } localization_key = RpTitle11_3 }
-	text = { trigger = { check_variable = { rp_slot11 = 11 } } localization_key = RpTitle11_4 }
-	text = { localization_key = RpTitle11_5 }
-}
-defined_text = {
-	name = RpTip11
-	text = { trigger = { check_variable = { rp_slot11 = 7 } } localization_key = RpTip11_0 }
-	text = { trigger = { check_variable = { rp_slot11 = 8 } } localization_key = RpTip11_1 }
-	text = { trigger = { check_variable = { rp_slot11 = 9 } } localization_key = RpTip11_2 }
-	text = { trigger = { check_variable = { rp_slot11 = 10 } } localization_key = RpTip11_3 }
-	text = { trigger = { check_variable = { rp_slot11 = 11 } } localization_key = RpTip11_4 }
-	text = { localization_key = RpTip11_5 }
 }
 defined_text = {
 	name = RpProcedure
@@ -458,12 +247,6 @@ defined_text = {
 	text = { localization_key = RpCheLaw_1 }
 }
 
-defined_text = {
-	name = RpVoteButton
-	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_schedule_button }
-	text = { trigger = { check_variable = { rp_vote_days > 0 } } localization_key = rp_clock }
-	text = { localization_key = rp_vote_now }
-}
 
 # Domestic bills in the legislative chamber
 defined_text = {
@@ -855,15 +638,272 @@ defined_text = {
 	text = { localization_key = rp_price }
 }
 defined_text = {
-	name = IplRpVoteTip
-	text = { trigger = { ipl_ras_hearing = yes } localization_key = ipl_consultation_tip }
-	text = { localization_key = rp_adopt_tt }
-}
-defined_text = {
 	name = IplDetail
+	text = { trigger = { ipl_ras_hearing = yes ipl_can_veto = yes check_variable = { ipl_att = -1 } check_variable = { ipl_yes < var:rp_veto } } localization_key = ipl_veto_forecast }
+	text = { trigger = { check_variable = { ipl_body = 1 } check_variable = { ipl_second = 1 } } localization_key = ipl_upper_detail }
 	text = { trigger = { check_variable = { ipl_body = 1 } } localization_key = ipl_ras_detail }
 	text = { trigger = { check_variable = { ipl_body = 2 } } localization_key = ipl_che_detail }
 	text = { trigger = { check_variable = { ipl_body = 4 } } localization_key = ipl_constituent_detail }
-	text = { trigger = { check_variable = { ipl_house = 2 } } localization_key = ipl_senate_detail }
+	text = { trigger = { check_variable = { ipl_second = 1 } } localization_key = ipl_senate_detail }
 	text = { localization_key = ipl_generic_detail }
+}
+
+# Values come from the row, never from the current proposal or law in force.
+defined_text = {
+	name = RpActTitle
+	text = { trigger = { check_variable = { rp_code = 1 } } localization_key = RpBill_0 }
+	text = { trigger = { check_variable = { rp_code = 2 } } localization_key = RpBill_1 }
+	text = { trigger = { check_variable = { rp_code = 3 } } localization_key = RpBill_2 }
+	text = { trigger = { check_variable = { rp_code = 4 } } localization_key = RpBill_3 }
+	text = { trigger = { check_variable = { rp_code = 5 } } localization_key = RpBill_4 }
+	text = { trigger = { check_variable = { rp_code = 6 } } localization_key = RpBill_5 }
+	text = { trigger = { check_variable = { rp_code = 7 } } localization_key = RpBill_6 }
+	text = { trigger = { check_variable = { rp_code = 8 } } localization_key = RpBill_7 }
+	text = { trigger = { check_variable = { rp_code = 9 } } localization_key = RpBill_8 }
+	text = { trigger = { check_variable = { rp_code = 10 } } localization_key = RpBill_9 }
+	text = { trigger = { check_variable = { rp_code = 11 } } localization_key = RpBill_10 }
+	text = { trigger = { check_variable = { rp_code > 109 } check_variable = { rp_code < 114 } } localization_key = ipl_l_form }
+	text = { trigger = { check_variable = { rp_code > 119 } check_variable = { rp_code < 123 } } localization_key = ipl_l_democracy }
+	text = { trigger = { check_variable = { rp_code > 129 } check_variable = { rp_code < 133 } } localization_key = ipl_l_house }
+	text = { trigger = { check_variable = { rp_code > 139 } check_variable = { rp_code < 143 } } localization_key = ipl_l_parties }
+	text = { trigger = { check_variable = { rp_code > 149 } check_variable = { rp_code < 153 } } localization_key = ipl_l_contest }
+	text = { trigger = { check_variable = { rp_code > 159 } check_variable = { rp_code < 165 } } localization_key = ipl_l_term }
+	text = { trigger = { check_variable = { rp_code > 169 } check_variable = { rp_code < 173 } } localization_key = ipl_l_president }
+	text = { trigger = { check_variable = { rp_code > 179 } check_variable = { rp_code < 183 } } localization_key = ipl_l_mandate }
+	text = { trigger = { check_variable = { rp_code > 189 } check_variable = { rp_code < 193 } } localization_key = ipl_l_cabinet }
+	text = { trigger = { check_variable = { rp_code > 199 } check_variable = { rp_code < 203 } } localization_key = ipl_l_control }
+	text = { trigger = { check_variable = { rp_code > 209 } check_variable = { rp_code < 212 } } localization_key = ipl_l_constitution }
+	text = { trigger = { check_variable = { rp_code > 219 } check_variable = { rp_code < 223 } } localization_key = ipl_l_referendum }
+	text = { trigger = { check_variable = { rp_code > 229 } check_variable = { rp_code < 233 } } localization_key = ipl_l_courts }
+	text = { trigger = { check_variable = { rp_code > 239 } check_variable = { rp_code < 243 } } localization_key = ipl_l_justice }
+	text = { trigger = { check_variable = { rp_code > 249 } check_variable = { rp_code < 253 } } localization_key = ipl_l_reform }
+	text = { trigger = { check_variable = { rp_code > 259 } check_variable = { rp_code < 263 } } localization_key = ipl_l_court }
+	text = { trigger = { check_variable = { rp_code > 269 } check_variable = { rp_code < 272 } } localization_key = ipl_l_bench }
+	text = { trigger = { check_variable = { rp_code > 279 } check_variable = { rp_code < 282 } } localization_key = ipl_l_annul }
+	text = { trigger = { check_variable = { rp_code > 289 } check_variable = { rp_code < 292 } } localization_key = ipl_l_prosecutor }
+	text = { trigger = { check_variable = { rp_code > 299 } check_variable = { rp_code < 303 } } localization_key = ipl_l_safety }
+	text = { trigger = { check_variable = { rp_code > 309 } check_variable = { rp_code < 313 } } localization_key = ipl_l_admin }
+	text = { trigger = { check_variable = { rp_code > 319 } check_variable = { rp_code < 323 } } localization_key = ipl_l_corruption }
+	text = { trigger = { check_variable = { rp_code > 329 } check_variable = { rp_code < 332 } } localization_key = ipl_l_agency }
+	text = { trigger = { check_variable = { rp_code > 339 } check_variable = { rp_code < 343 } } localization_key = ipl_l_fund }
+	text = { trigger = { check_variable = { rp_code > 349 } check_variable = { rp_code < 353 } } localization_key = ipl_l_audit }
+	text = { trigger = { check_variable = { rp_code > 359 } check_variable = { rp_code < 362 } } localization_key = ipl_l_auditor }
+	text = { trigger = { check_variable = { rp_code > 369 } check_variable = { rp_code < 373 } } localization_key = ipl_l_bank }
+	text = { trigger = { check_variable = { rp_code > 379 } check_variable = { rp_code < 383 } } localization_key = ipl_l_commission }
+	text = { trigger = { check_variable = { rp_code > 389 } check_variable = { rp_code < 392 } } localization_key = ipl_l_security }
+	text = { trigger = { check_variable = { rp_code > 399 } check_variable = { rp_code < 403 } } localization_key = ipl_l_regions }
+	text = { trigger = { check_variable = { rp_code > 409 } check_variable = { rp_code < 414 } } localization_key = ipl_l_hours }
+	text = { trigger = { check_variable = { rp_code > 419 } check_variable = { rp_code < 422 } } localization_key = ipl_l_week }
+	text = { trigger = { check_variable = { rp_code > 429 } check_variable = { rp_code < 433 } } localization_key = ipl_l_minimum }
+	text = { trigger = { check_variable = { rp_code > 439 } check_variable = { rp_code < 443 } } localization_key = ipl_l_leave }
+	text = { trigger = { check_variable = { rp_code > 449 } check_variable = { rp_code < 453 } } localization_key = ipl_l_sick }
+	text = { trigger = { check_variable = { rp_code > 459 } check_variable = { rp_code < 463 } } localization_key = ipl_l_dismissal }
+	text = { trigger = { check_variable = { rp_code > 469 } check_variable = { rp_code < 473 } } localization_key = ipl_l_strike }
+	text = { trigger = { check_variable = { rp_code > 479 } check_variable = { rp_code < 483 } } localization_key = ipl_l_unions }
+	text = { trigger = { check_variable = { rp_code > 489 } check_variable = { rp_code < 493 } } localization_key = ipl_l_workplace }
+	text = { trigger = { check_variable = { rp_code > 499 } check_variable = { rp_code < 503 } } localization_key = ipl_l_retire }
+	text = { trigger = { check_variable = { rp_code > 509 } check_variable = { rp_code < 512 } } localization_key = ipl_l_child }
+	text = { trigger = { check_variable = { rp_code > 519 } check_variable = { rp_code < 523 } } localization_key = ipl_l_speech }
+	text = { trigger = { check_variable = { rp_code > 529 } check_variable = { rp_code < 533 } } localization_key = ipl_l_press }
+	text = { trigger = { check_variable = { rp_code > 539 } check_variable = { rp_code < 543 } } localization_key = ipl_l_liberty }
+	text = { trigger = { check_variable = { rp_code > 549 } check_variable = { rp_code < 553 } } localization_key = ipl_l_association }
+	text = { trigger = { check_variable = { rp_code > 559 } check_variable = { rp_code < 563 } } localization_key = ipl_l_privacy }
+	text = { trigger = { check_variable = { rp_code > 569 } check_variable = { rp_code < 572 } } localization_key = ipl_l_home }
+	text = { trigger = { check_variable = { rp_code > 579 } check_variable = { rp_code < 583 } } localization_key = ipl_l_protest }
+	text = { trigger = { check_variable = { rp_code > 589 } check_variable = { rp_code < 593 } } localization_key = ipl_l_religion }
+	text = { trigger = { check_variable = { rp_code > 599 } check_variable = { rp_code < 603 } } localization_key = ipl_l_travel }
+	text = { trigger = { check_variable = { rp_code > 609 } check_variable = { rp_code < 613 } } localization_key = ipl_l_citizen }
+	text = { trigger = { check_variable = { rp_code > 619 } check_variable = { rp_code < 623 } } localization_key = ipl_l_immigration }
+	text = { trigger = { check_variable = { rp_code > 629 } check_variable = { rp_code < 633 } } localization_key = ipl_l_natural }
+	text = { trigger = { check_variable = { rp_code > 639 } check_variable = { rp_code < 643 } } localization_key = ipl_l_experts }
+	text = { trigger = { check_variable = { rp_code > 649 } check_variable = { rp_code < 653 } } localization_key = ipl_l_births }
+	text = { trigger = { check_variable = { rp_code > 659 } check_variable = { rp_code < 663 } } localization_key = ipl_l_pension }
+	text = { trigger = { check_variable = { rp_code > 669 } check_variable = { rp_code < 673 } } localization_key = ipl_l_families }
+	text = { trigger = { check_variable = { rp_code > 679 } check_variable = { rp_code < 683 } } localization_key = ipl_l_labour }
+	text = { trigger = { check_variable = { rp_code > 689 } check_variable = { rp_code < 693 } } localization_key = ipl_l_integration }
+	text = { trigger = { check_variable = { rp_code > 699 } check_variable = { rp_code < 703 } } localization_key = ipl_l_returnees }
+	text = { localization_key = rp_act_passed }
+}
+defined_text = {
+	name = RpActVersion
+	text = { trigger = { check_variable = { rp_code = 110 } } localization_key = ipl_pick_form_0 }
+	text = { trigger = { check_variable = { rp_code = 111 } } localization_key = ipl_pick_form_1 }
+	text = { trigger = { check_variable = { rp_code = 112 } } localization_key = ipl_pick_form_2 }
+	text = { trigger = { check_variable = { rp_code = 113 } } localization_key = ipl_pick_form_3 }
+	text = { trigger = { check_variable = { rp_code = 120 } } localization_key = ipl_pick_democracy_0 }
+	text = { trigger = { check_variable = { rp_code = 121 } } localization_key = ipl_pick_democracy_1 }
+	text = { trigger = { check_variable = { rp_code = 122 } } localization_key = ipl_pick_democracy_2 }
+	text = { trigger = { check_variable = { rp_code = 130 } } localization_key = ipl_pick_house_0 }
+	text = { trigger = { check_variable = { rp_code = 131 } } localization_key = ipl_pick_house_1 }
+	text = { trigger = { check_variable = { rp_code = 132 } } localization_key = ipl_pick_house_2 }
+	text = { trigger = { check_variable = { rp_code = 140 } } localization_key = ipl_pick_parties_0 }
+	text = { trigger = { check_variable = { rp_code = 141 } } localization_key = ipl_pick_parties_1 }
+	text = { trigger = { check_variable = { rp_code = 142 } } localization_key = ipl_pick_parties_2 }
+	text = { trigger = { check_variable = { rp_code = 150 } } localization_key = ipl_pick_contest_0 }
+	text = { trigger = { check_variable = { rp_code = 151 } } localization_key = ipl_pick_contest_1 }
+	text = { trigger = { check_variable = { rp_code = 152 } } localization_key = ipl_pick_contest_2 }
+	text = { trigger = { check_variable = { rp_code = 160 } } localization_key = ipl_pick_term_0 }
+	text = { trigger = { check_variable = { rp_code = 161 } } localization_key = ipl_pick_term_1 }
+	text = { trigger = { check_variable = { rp_code = 162 } } localization_key = ipl_pick_term_2 }
+	text = { trigger = { check_variable = { rp_code = 163 } } localization_key = ipl_pick_term_3 }
+	text = { trigger = { check_variable = { rp_code = 164 } } localization_key = ipl_pick_term_4 }
+	text = { trigger = { check_variable = { rp_code = 170 } } localization_key = ipl_pick_president_0 }
+	text = { trigger = { check_variable = { rp_code = 171 } } localization_key = ipl_pick_president_1 }
+	text = { trigger = { check_variable = { rp_code = 172 } } localization_key = ipl_pick_president_2 }
+	text = { trigger = { check_variable = { rp_code = 180 } } localization_key = ipl_pick_mandate_0 }
+	text = { trigger = { check_variable = { rp_code = 181 } } localization_key = ipl_pick_mandate_1 }
+	text = { trigger = { check_variable = { rp_code = 182 } } localization_key = ipl_pick_mandate_2 }
+	text = { trigger = { check_variable = { rp_code = 190 } } localization_key = ipl_pick_cabinet_0 }
+	text = { trigger = { check_variable = { rp_code = 191 } } localization_key = ipl_pick_cabinet_1 }
+	text = { trigger = { check_variable = { rp_code = 192 } } localization_key = ipl_pick_cabinet_2 }
+	text = { trigger = { check_variable = { rp_code = 200 } } localization_key = ipl_pick_control_0 }
+	text = { trigger = { check_variable = { rp_code = 201 } } localization_key = ipl_pick_control_1 }
+	text = { trigger = { check_variable = { rp_code = 202 } } localization_key = ipl_pick_control_2 }
+	text = { trigger = { check_variable = { rp_code = 210 } } localization_key = ipl_pick_constitution_0 }
+	text = { trigger = { check_variable = { rp_code = 211 } } localization_key = ipl_pick_constitution_1 }
+	text = { trigger = { check_variable = { rp_code = 220 } } localization_key = ipl_pick_referendum_0 }
+	text = { trigger = { check_variable = { rp_code = 221 } } localization_key = ipl_pick_referendum_1 }
+	text = { trigger = { check_variable = { rp_code = 222 } } localization_key = ipl_pick_referendum_2 }
+	text = { trigger = { check_variable = { rp_code = 230 } } localization_key = ipl_pick_courts_0 }
+	text = { trigger = { check_variable = { rp_code = 231 } } localization_key = ipl_pick_courts_1 }
+	text = { trigger = { check_variable = { rp_code = 232 } } localization_key = ipl_pick_courts_2 }
+	text = { trigger = { check_variable = { rp_code = 240 } } localization_key = ipl_pick_justice_0 }
+	text = { trigger = { check_variable = { rp_code = 241 } } localization_key = ipl_pick_justice_1 }
+	text = { trigger = { check_variable = { rp_code = 242 } } localization_key = ipl_pick_justice_2 }
+	text = { trigger = { check_variable = { rp_code = 250 } } localization_key = ipl_pick_reform_0 }
+	text = { trigger = { check_variable = { rp_code = 251 } } localization_key = ipl_pick_reform_1 }
+	text = { trigger = { check_variable = { rp_code = 252 } } localization_key = ipl_pick_reform_2 }
+	text = { trigger = { check_variable = { rp_code = 260 } } localization_key = ipl_pick_court_0 }
+	text = { trigger = { check_variable = { rp_code = 261 } } localization_key = ipl_pick_court_1 }
+	text = { trigger = { check_variable = { rp_code = 262 } } localization_key = ipl_pick_court_2 }
+	text = { trigger = { check_variable = { rp_code = 270 } } localization_key = ipl_pick_bench_0 }
+	text = { trigger = { check_variable = { rp_code = 271 } } localization_key = ipl_pick_bench_1 }
+	text = { trigger = { check_variable = { rp_code = 280 } } localization_key = ipl_pick_annul_0 }
+	text = { trigger = { check_variable = { rp_code = 281 } } localization_key = ipl_pick_annul_1 }
+	text = { trigger = { check_variable = { rp_code = 290 } } localization_key = ipl_pick_prosecutor_0 }
+	text = { trigger = { check_variable = { rp_code = 291 } } localization_key = ipl_pick_prosecutor_1 }
+	text = { trigger = { check_variable = { rp_code = 300 } } localization_key = ipl_pick_safety_0 }
+	text = { trigger = { check_variable = { rp_code = 301 } } localization_key = ipl_pick_safety_1 }
+	text = { trigger = { check_variable = { rp_code = 302 } } localization_key = ipl_pick_safety_2 }
+	text = { trigger = { check_variable = { rp_code = 310 } } localization_key = ipl_pick_admin_0 }
+	text = { trigger = { check_variable = { rp_code = 311 } } localization_key = ipl_pick_admin_1 }
+	text = { trigger = { check_variable = { rp_code = 312 } } localization_key = ipl_pick_admin_2 }
+	text = { trigger = { check_variable = { rp_code = 320 } } localization_key = ipl_pick_corruption_0 }
+	text = { trigger = { check_variable = { rp_code = 321 } } localization_key = ipl_pick_corruption_1 }
+	text = { trigger = { check_variable = { rp_code = 322 } } localization_key = ipl_pick_corruption_2 }
+	text = { trigger = { check_variable = { rp_code = 330 } } localization_key = ipl_pick_agency_0 }
+	text = { trigger = { check_variable = { rp_code = 331 } } localization_key = ipl_pick_agency_1 }
+	text = { trigger = { check_variable = { rp_code = 340 } } localization_key = ipl_pick_fund_0 }
+	text = { trigger = { check_variable = { rp_code = 341 } } localization_key = ipl_pick_fund_1 }
+	text = { trigger = { check_variable = { rp_code = 342 } } localization_key = ipl_pick_fund_2 }
+	text = { trigger = { check_variable = { rp_code = 350 } } localization_key = ipl_pick_audit_0 }
+	text = { trigger = { check_variable = { rp_code = 351 } } localization_key = ipl_pick_audit_1 }
+	text = { trigger = { check_variable = { rp_code = 352 } } localization_key = ipl_pick_audit_2 }
+	text = { trigger = { check_variable = { rp_code = 360 } } localization_key = ipl_pick_auditor_0 }
+	text = { trigger = { check_variable = { rp_code = 361 } } localization_key = ipl_pick_auditor_1 }
+	text = { trigger = { check_variable = { rp_code = 370 } } localization_key = ipl_pick_bank_0 }
+	text = { trigger = { check_variable = { rp_code = 371 } } localization_key = ipl_pick_bank_1 }
+	text = { trigger = { check_variable = { rp_code = 372 } } localization_key = ipl_pick_bank_2 }
+	text = { trigger = { check_variable = { rp_code = 380 } } localization_key = ipl_pick_commission_0 }
+	text = { trigger = { check_variable = { rp_code = 381 } } localization_key = ipl_pick_commission_1 }
+	text = { trigger = { check_variable = { rp_code = 382 } } localization_key = ipl_pick_commission_2 }
+	text = { trigger = { check_variable = { rp_code = 390 } } localization_key = ipl_pick_security_0 }
+	text = { trigger = { check_variable = { rp_code = 391 } } localization_key = ipl_pick_security_1 }
+	text = { trigger = { check_variable = { rp_code = 400 } } localization_key = ipl_pick_regions_0 }
+	text = { trigger = { check_variable = { rp_code = 401 } } localization_key = ipl_pick_regions_1 }
+	text = { trigger = { check_variable = { rp_code = 402 } } localization_key = ipl_pick_regions_2 }
+	text = { trigger = { check_variable = { rp_code = 410 } } localization_key = ipl_pick_hours_0 }
+	text = { trigger = { check_variable = { rp_code = 411 } } localization_key = ipl_pick_hours_1 }
+	text = { trigger = { check_variable = { rp_code = 412 } } localization_key = ipl_pick_hours_2 }
+	text = { trigger = { check_variable = { rp_code = 413 } } localization_key = ipl_pick_hours_3 }
+	text = { trigger = { check_variable = { rp_code = 420 } } localization_key = ipl_pick_week_0 }
+	text = { trigger = { check_variable = { rp_code = 421 } } localization_key = ipl_pick_week_1 }
+	text = { trigger = { check_variable = { rp_code = 430 } } localization_key = ipl_pick_minimum_0 }
+	text = { trigger = { check_variable = { rp_code = 431 } } localization_key = ipl_pick_minimum_1 }
+	text = { trigger = { check_variable = { rp_code = 432 } } localization_key = ipl_pick_minimum_2 }
+	text = { trigger = { check_variable = { rp_code = 440 } } localization_key = ipl_pick_leave_0 }
+	text = { trigger = { check_variable = { rp_code = 441 } } localization_key = ipl_pick_leave_1 }
+	text = { trigger = { check_variable = { rp_code = 442 } } localization_key = ipl_pick_leave_2 }
+	text = { trigger = { check_variable = { rp_code = 450 } } localization_key = ipl_pick_sick_0 }
+	text = { trigger = { check_variable = { rp_code = 451 } } localization_key = ipl_pick_sick_1 }
+	text = { trigger = { check_variable = { rp_code = 452 } } localization_key = ipl_pick_sick_2 }
+	text = { trigger = { check_variable = { rp_code = 460 } } localization_key = ipl_pick_dismissal_0 }
+	text = { trigger = { check_variable = { rp_code = 461 } } localization_key = ipl_pick_dismissal_1 }
+	text = { trigger = { check_variable = { rp_code = 462 } } localization_key = ipl_pick_dismissal_2 }
+	text = { trigger = { check_variable = { rp_code = 470 } } localization_key = ipl_pick_strike_0 }
+	text = { trigger = { check_variable = { rp_code = 471 } } localization_key = ipl_pick_strike_1 }
+	text = { trigger = { check_variable = { rp_code = 472 } } localization_key = ipl_pick_strike_2 }
+	text = { trigger = { check_variable = { rp_code = 480 } } localization_key = ipl_pick_unions_0 }
+	text = { trigger = { check_variable = { rp_code = 481 } } localization_key = ipl_pick_unions_1 }
+	text = { trigger = { check_variable = { rp_code = 482 } } localization_key = ipl_pick_unions_2 }
+	text = { trigger = { check_variable = { rp_code = 490 } } localization_key = ipl_pick_workplace_0 }
+	text = { trigger = { check_variable = { rp_code = 491 } } localization_key = ipl_pick_workplace_1 }
+	text = { trigger = { check_variable = { rp_code = 492 } } localization_key = ipl_pick_workplace_2 }
+	text = { trigger = { check_variable = { rp_code = 500 } } localization_key = ipl_pick_retire_0 }
+	text = { trigger = { check_variable = { rp_code = 501 } } localization_key = ipl_pick_retire_1 }
+	text = { trigger = { check_variable = { rp_code = 502 } } localization_key = ipl_pick_retire_2 }
+	text = { trigger = { check_variable = { rp_code = 510 } } localization_key = ipl_pick_child_0 }
+	text = { trigger = { check_variable = { rp_code = 511 } } localization_key = ipl_pick_child_1 }
+	text = { trigger = { check_variable = { rp_code = 520 } } localization_key = ipl_pick_speech_0 }
+	text = { trigger = { check_variable = { rp_code = 521 } } localization_key = ipl_pick_speech_1 }
+	text = { trigger = { check_variable = { rp_code = 522 } } localization_key = ipl_pick_speech_2 }
+	text = { trigger = { check_variable = { rp_code = 530 } } localization_key = ipl_pick_press_0 }
+	text = { trigger = { check_variable = { rp_code = 531 } } localization_key = ipl_pick_press_1 }
+	text = { trigger = { check_variable = { rp_code = 532 } } localization_key = ipl_pick_press_2 }
+	text = { trigger = { check_variable = { rp_code = 540 } } localization_key = ipl_pick_liberty_0 }
+	text = { trigger = { check_variable = { rp_code = 541 } } localization_key = ipl_pick_liberty_1 }
+	text = { trigger = { check_variable = { rp_code = 542 } } localization_key = ipl_pick_liberty_2 }
+	text = { trigger = { check_variable = { rp_code = 550 } } localization_key = ipl_pick_association_0 }
+	text = { trigger = { check_variable = { rp_code = 551 } } localization_key = ipl_pick_association_1 }
+	text = { trigger = { check_variable = { rp_code = 552 } } localization_key = ipl_pick_association_2 }
+	text = { trigger = { check_variable = { rp_code = 560 } } localization_key = ipl_pick_privacy_0 }
+	text = { trigger = { check_variable = { rp_code = 561 } } localization_key = ipl_pick_privacy_1 }
+	text = { trigger = { check_variable = { rp_code = 562 } } localization_key = ipl_pick_privacy_2 }
+	text = { trigger = { check_variable = { rp_code = 570 } } localization_key = ipl_pick_home_0 }
+	text = { trigger = { check_variable = { rp_code = 571 } } localization_key = ipl_pick_home_1 }
+	text = { trigger = { check_variable = { rp_code = 580 } } localization_key = ipl_pick_protest_0 }
+	text = { trigger = { check_variable = { rp_code = 581 } } localization_key = ipl_pick_protest_1 }
+	text = { trigger = { check_variable = { rp_code = 582 } } localization_key = ipl_pick_protest_2 }
+	text = { trigger = { check_variable = { rp_code = 590 } } localization_key = ipl_pick_religion_0 }
+	text = { trigger = { check_variable = { rp_code = 591 } } localization_key = ipl_pick_religion_1 }
+	text = { trigger = { check_variable = { rp_code = 592 } } localization_key = ipl_pick_religion_2 }
+	text = { trigger = { check_variable = { rp_code = 600 } } localization_key = ipl_pick_travel_0 }
+	text = { trigger = { check_variable = { rp_code = 601 } } localization_key = ipl_pick_travel_1 }
+	text = { trigger = { check_variable = { rp_code = 602 } } localization_key = ipl_pick_travel_2 }
+	text = { trigger = { check_variable = { rp_code = 610 } } localization_key = ipl_pick_citizen_0 }
+	text = { trigger = { check_variable = { rp_code = 611 } } localization_key = ipl_pick_citizen_1 }
+	text = { trigger = { check_variable = { rp_code = 612 } } localization_key = ipl_pick_citizen_2 }
+	text = { trigger = { check_variable = { rp_code = 620 } } localization_key = ipl_pick_immigration_0 }
+	text = { trigger = { check_variable = { rp_code = 621 } } localization_key = ipl_pick_immigration_1 }
+	text = { trigger = { check_variable = { rp_code = 622 } } localization_key = ipl_pick_immigration_2 }
+	text = { trigger = { check_variable = { rp_code = 630 } } localization_key = ipl_pick_natural_0 }
+	text = { trigger = { check_variable = { rp_code = 631 } } localization_key = ipl_pick_natural_1 }
+	text = { trigger = { check_variable = { rp_code = 632 } } localization_key = ipl_pick_natural_2 }
+	text = { trigger = { check_variable = { rp_code = 640 } } localization_key = ipl_pick_experts_0 }
+	text = { trigger = { check_variable = { rp_code = 641 } } localization_key = ipl_pick_experts_1 }
+	text = { trigger = { check_variable = { rp_code = 642 } } localization_key = ipl_pick_experts_2 }
+	text = { trigger = { check_variable = { rp_code = 650 } } localization_key = ipl_pick_births_0 }
+	text = { trigger = { check_variable = { rp_code = 651 } } localization_key = ipl_pick_births_1 }
+	text = { trigger = { check_variable = { rp_code = 652 } } localization_key = ipl_pick_births_2 }
+	text = { trigger = { check_variable = { rp_code = 660 } } localization_key = ipl_pick_pension_0 }
+	text = { trigger = { check_variable = { rp_code = 661 } } localization_key = ipl_pick_pension_1 }
+	text = { trigger = { check_variable = { rp_code = 662 } } localization_key = ipl_pick_pension_2 }
+	text = { trigger = { check_variable = { rp_code = 670 } } localization_key = ipl_pick_families_0 }
+	text = { trigger = { check_variable = { rp_code = 671 } } localization_key = ipl_pick_families_1 }
+	text = { trigger = { check_variable = { rp_code = 672 } } localization_key = ipl_pick_families_2 }
+	text = { trigger = { check_variable = { rp_code = 680 } } localization_key = ipl_pick_labour_0 }
+	text = { trigger = { check_variable = { rp_code = 681 } } localization_key = ipl_pick_labour_1 }
+	text = { trigger = { check_variable = { rp_code = 682 } } localization_key = ipl_pick_labour_2 }
+	text = { trigger = { check_variable = { rp_code = 690 } } localization_key = ipl_pick_integration_0 }
+	text = { trigger = { check_variable = { rp_code = 691 } } localization_key = ipl_pick_integration_1 }
+	text = { trigger = { check_variable = { rp_code = 692 } } localization_key = ipl_pick_integration_2 }
+	text = { trigger = { check_variable = { rp_code = 700 } } localization_key = ipl_pick_returnees_0 }
+	text = { trigger = { check_variable = { rp_code = 701 } } localization_key = ipl_pick_returnees_1 }
+	text = { trigger = { check_variable = { rp_code = 702 } } localization_key = ipl_pick_returnees_2 }
+	text = { localization_key = rp_act_passed }
+}
+defined_text = {
+	name = RpActDate
+	text = { trigger = { check_variable = { rp_dates^rp_i > 0 } } localization_key = rp_act_date }
+	text = { localization_key = rp_act_undated }
 }

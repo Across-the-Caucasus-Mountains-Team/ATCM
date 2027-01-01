@@ -117,6 +117,7 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_stat4" position = { x = 25 y = 285 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat4" }
 		instantTextBoxType = { name = "rp_stat5" position = { x = 189 y = 285 } font = "hoi_16mbs" maxWidth = 161 maxHeight = 21 format = left text = "rp_stat5" }
 		instantTextBoxType = { name = "rp_ledger" position = { x = 25 y = 323 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = left text = "rp_ledger" }
+		instantTextBoxType = { name = "rp_seats_only" position = { x = 25 y = 323 } font = "hoi_16mbs" maxWidth = 320 maxHeight = 21 format = left text = "rp_seats_only" }
 		iconType = { name = "rp_seal0" position = { x = 24 y = 355 } spriteType = "GFX_rp_seal" frame = 1 }
 		instantTextBoxType = { name = "rp_group0" position = { x = 51 y = 357 } font = "hoi_16mbs" maxWidth = 166 maxHeight = 21 format = left text = "rp_group0" pdx_tooltip = "rp_group0_tt" }
 		instantTextBoxType = { name = "rp_seats0" position = { x = 216 y = 357 } font = "hoi_16mbs" maxWidth = 49 maxHeight = 21 format = center text = "rp_seats0" }
@@ -158,24 +159,25 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_for7" position = { x = 269 y = 560 } font = "hoi_16mbs" maxWidth = 50 maxHeight = 21 format = center text = "rp_for7" }
 		buttonType = { name = "rp_select7" position = { x = 325 y = 558 } spriteType = "GFX_rp_pick" buttonText = "rp_select7_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_select7_tt" clicksound = click_ok }
 		instantTextBoxType = { name = "rp_target" position = { x = 22 y = 590 } font = "hoi_16mbs" maxWidth = 326 maxHeight = 21 format = center text = "rp_target" }
-		instantTextBoxType = { name = "rp_agenda" position = { x = 370 y = 74 } font = "hoi_16mbs" maxWidth = 294 maxHeight = 21 format = center text = "rp_agenda" }
-		instantTextBoxType = { name = "rp_section1" position = { x = 378 y = 109 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_section1" }
-		buttonType = { name = "rp_bill1" position = { x = 378 y = 135 } spriteType = "GFX_rp_bill" buttonText = "rp_bill1_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill1_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill2" position = { x = 378 y = 169 } spriteType = "GFX_rp_bill" buttonText = "rp_bill2_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill2_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill3" position = { x = 378 y = 203 } spriteType = "GFX_rp_bill" buttonText = "rp_bill3_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill3_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill4" position = { x = 378 y = 237 } spriteType = "GFX_rp_bill" buttonText = "rp_bill4_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill4_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill5" position = { x = 378 y = 271 } spriteType = "GFX_rp_bill" buttonText = "rp_bill5_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill5_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill6" position = { x = 378 y = 305 } spriteType = "GFX_rp_bill" buttonText = "rp_bill6_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill6_tt" clicksound = click_ok }
-		instantTextBoxType = { name = "rp_empty1" position = { x = 378 y = 137 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_empty1" }
-		instantTextBoxType = { name = "rp_section7" position = { x = 378 y = 352 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_section7" }
-		buttonType = { name = "rp_bill7" position = { x = 378 y = 378 } spriteType = "GFX_rp_bill" buttonText = "rp_bill7_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill7_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill8" position = { x = 378 y = 412 } spriteType = "GFX_rp_bill" buttonText = "rp_bill8_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill8_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill9" position = { x = 378 y = 446 } spriteType = "GFX_rp_bill" buttonText = "rp_bill9_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill9_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill10" position = { x = 378 y = 480 } spriteType = "GFX_rp_bill" buttonText = "rp_bill10_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill10_tt" clicksound = click_ok }
-		buttonType = { name = "rp_bill11" position = { x = 378 y = 514 } spriteType = "GFX_rp_bill" buttonText = "rp_bill11_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_bill11_tt" clicksound = click_ok }
-		instantTextBoxType = { name = "rp_empty7" position = { x = 378 y = 380 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_empty7" }
-		instantTextBoxType = { name = "rp_hint1" position = { x = 376 y = 561 } font = "hoi_16mbs" maxWidth = 282 maxHeight = 21 format = center text = "rp_hint1" }
-		instantTextBoxType = { name = "rp_hint2" position = { x = 376 y = 584 } font = "hoi_16mbs" maxWidth = 282 maxHeight = 21 format = center text = "rp_hint2" }
+		instantTextBoxType = { name = "rp_journal_title" position = { x = 370 y = 74 } font = "hoi_16mbs" maxWidth = 294 maxHeight = 21 format = center text = "rp_journal_title" }
+		instantTextBoxType = { name = "rp_journal_empty" position = { x = 381 y = 133 } font = "hoi_16mbs" maxWidth = 272 maxHeight = 115 format = center text = "rp_journal_empty" }
+		containerWindowType = {
+			name = "rp_archive"
+			position = { x = 378 y = 108 }
+			size = { width = 278 height = 496 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			gridBoxType = {
+				name = "rp_journal"
+				position = { x = 0 y = 0 }
+				size = { width = 257 height = 490 }
+				slotsize = { width = 257 height = 49 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+		instantTextBoxType = { name = "rp_idle" position = { x = 692 y = 125 } font = "hoi_16mbs" maxWidth = 308 maxHeight = 67 format = center text = "rp_idle" }
+		instantTextBoxType = { name = "rp_idle_rules" position = { x = 692 y = 221 } font = "hoi_16mbs" maxWidth = 308 maxHeight = 72 format = center text = "rp_idle_rules" }
 		instantTextBoxType = { name = "rp_proposal" position = { x = 681 y = 74 } font = "hoi_18mbs" maxWidth = 331 maxHeight = 21 format = center text = "rp_proposal" }
 		instantTextBoxType = { name = "rp_line" position = { x = 690 y = 119 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_line" pdx_tooltip = "rp_line_tt" }
 		instantTextBoxType = { name = "rp_public" position = { x = 690 y = 140 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_public" }
@@ -183,8 +185,7 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_procedure" position = { x = 690 y = 182 } font = "hoi_16mbs" maxWidth = 311 maxHeight = 21 format = center text = "rp_procedure" pdx_tooltip = "rp_procedure_tt" }
 		instantTextBoxType = { name = "rp_forecast" position = { x = 684 y = 209 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_forecast" }
 		instantTextBoxType = { name = "rp_absent" position = { x = 684 y = 228 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_absent" }
-		instantTextBoxType = { name = "rp_status" position = { x = 684 y = 247 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_status" }
-		buttonType = { name = "rp_adopt" position = { x = 690 y = 269 } spriteType = "GFX_rp_vote" buttonText = "rp_adopt_label" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_rp_vote_tip" clicksound = click_ok }
+		instantTextBoxType = { name = "rp_status" position = { x = 684 y = 247 } font = "hoi_16mbs" maxWidth = 324 maxHeight = 21 format = center text = "rp_status" pdx_tooltip = "ipl_consultation_tip" }
 		buttonType = { name = "rp_undo" position = { x = 899 y = 269 } spriteType = "GFX_rp_reset" buttonText = "rp_undo_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_undo_tt" clicksound = click_ok }
 		instantTextBoxType = { name = "rp_dialog" position = { x = 685 y = 311 } font = "hoi_16mbs" maxWidth = 322 maxHeight = 21 format = center text = "rp_dialog" }
 		buttonType = { name = "rp_act_talk" position = { x = 690 y = 336 } spriteType = "GFX_rp_act" buttonText = "rp_act_talk_label" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_act_talk_tt" clicksound = click_ok }
@@ -274,5 +275,13 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_chelaw" position = { x = 316 y = 282 } font = "hoi_16mbs" maxWidth = 342 maxHeight = 21 format = center text = "rp_chelaw" }
 		instantTextBoxType = { name = "rp_chefoot" position = { x = 24 y = 337 } font = "hoi_16mbs" maxWidth = 489 maxHeight = 21 format = left text = "ipl_che_footer" pdx_tooltip = "ipl_che_tip" }
 		buttonType = { name = "rp_che_close" position = { x = 542 y = 331 } spriteType = "GFX_rp_reset" buttonText = "rp_btn_che_close" buttonFont = "hoi_16mbs" clicksound = click_ok }
+	}
+	containerWindowType = {
+		name = "rp_journal_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 257 height = 49 }
+		instantTextBoxType = { name = "rp_act_title" position = { x = 3 y = 3 } font = "hoi_16mbs" maxWidth = 251 maxHeight = 21 format = left text = "rp_act_title" }
+		instantTextBoxType = { name = "rp_act_version" position = { x = 3 y = 23 } font = "hoi_16mbs" maxWidth = 137 maxHeight = 21 format = left text = "rp_act_version" }
+		instantTextBoxType = { name = "rp_act_stamp" position = { x = 140 y = 23 } font = "hoi_16mbs" maxWidth = 114 maxHeight = 21 format = right text = "rp_act_stamp" }
 	}
 }

@@ -21,6 +21,15 @@ scripted_gui = {
 		window_name = "rp_house"
 		context_type = player_context
 		visible = { tag = RAS ipl_has_chamber = yes NOT = { has_country_flag = ipl_hearing } NOT = { has_country_flag = rp_popup } NOT = { has_country_flag = rp_focus_notice } has_country_flag = rp_open NOT = { has_country_flag = economy_tab_on } }
+		dynamic_lists = {
+			rp_journal = {
+				array = rp_acts
+				value = rp_code
+				index = rp_i
+				change_scope = no
+				entry_container = "rp_journal_entry"
+			}
+		}
 		properties = {
 			rp_d0 = { frame = rp_dot0 }
 			rp_d1 = { frame = rp_dot1 }
@@ -122,28 +131,27 @@ scripted_gui = {
 			rp_select5_click_enabled = { NOT = { check_variable = { rp_s5 < 1 } } }
 			rp_select6_click_enabled = { NOT = { check_variable = { rp_s6 < 1 } } }
 			rp_select7_click_enabled = { NOT = { check_variable = { rp_s7 < 1 } } }
-			rp_bill1_visible = { NOT = { check_variable = { rp_slot1 < 1 } } }
-			rp_bill2_visible = { NOT = { check_variable = { rp_slot2 < 1 } } }
-			rp_bill3_visible = { NOT = { check_variable = { rp_slot3 < 1 } } }
-			rp_bill4_visible = { NOT = { check_variable = { rp_slot4 < 1 } } }
-			rp_bill5_visible = { NOT = { check_variable = { rp_slot5 < 1 } } }
-			rp_bill6_visible = { NOT = { check_variable = { rp_slot6 < 1 } } }
-			rp_empty1_visible = { check_variable = { rp_slot1 = 0 } }
-			rp_bill7_visible = { NOT = { check_variable = { rp_slot7 < 1 } } }
-			rp_bill8_visible = { NOT = { check_variable = { rp_slot8 < 1 } } }
-			rp_bill9_visible = { NOT = { check_variable = { rp_slot9 < 1 } } }
-			rp_bill10_visible = { NOT = { check_variable = { rp_slot10 < 1 } } }
-			rp_bill11_visible = { NOT = { check_variable = { rp_slot11 < 1 } } }
-			rp_empty7_visible = { NOT = { ipl_ras_hearing = yes } check_variable = { rp_slot7 = 0 } }
-			rp_line_visible = { check_variable = { rp_bill > 0 } }
-			rp_public_visible = { check_variable = { rp_bill > 0 } }
-			rp_price_visible = { check_variable = { rp_bill > 0 } }
-			rp_procedure_visible = { check_variable = { rp_bill > 0 } }
-			rp_forecast_visible = { check_variable = { rp_bill > 0 } }
-			rp_absent_visible = { check_variable = { rp_bill > 0 } }
-			rp_adopt_visible = { check_variable = { rp_bill > 0 } }
-			rp_undo_visible = { check_variable = { rp_bill > 0 } }
-			rp_adopt_click_enabled = { rp_check_vote = yes }
+			rp_journal_empty_visible = { NOT = { check_variable = { rp_acts^num > 0 } } }
+			rp_seats_only_visible = { ipl_ras_hearing = no }
+			rp_idle_visible = { ipl_ras_hearing = no }
+			rp_idle_rules_visible = { ipl_ras_hearing = no }
+			rp_ledger_visible = { ipl_ras_hearing = yes }
+			rp_for0_visible = { ipl_ras_hearing = yes }
+			rp_for1_visible = { ipl_ras_hearing = yes }
+			rp_for2_visible = { ipl_ras_hearing = yes }
+			rp_for3_visible = { ipl_ras_hearing = yes }
+			rp_for4_visible = { ipl_ras_hearing = yes }
+			rp_for5_visible = { ipl_ras_hearing = yes }
+			rp_for6_visible = { ipl_ras_hearing = yes }
+			rp_for7_visible = { ipl_ras_hearing = yes }
+			rp_line_visible = { ipl_ras_hearing = yes }
+			rp_public_visible = { ipl_ras_hearing = yes }
+			rp_price_visible = { ipl_ras_hearing = yes }
+			rp_procedure_visible = { ipl_ras_hearing = yes }
+			rp_forecast_visible = { ipl_ras_hearing = yes }
+			rp_absent_visible = { ipl_ras_hearing = yes }
+			rp_status_visible = { ipl_ras_hearing = yes }
+			rp_undo_visible = { ipl_ras_hearing = yes }
 			rp_act_talk_click_enabled = { rp_check_talk = yes }
 			rp_act_office_click_enabled = { rp_check_office = yes }
 			rp_act_yield_click_enabled = { rp_check_yield = yes }
@@ -178,97 +186,6 @@ scripted_gui = {
 			}
 			rp_select7_click = {
 				set_variable = { rp_selected = 8 }
-			}
-			rp_bill1_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot1 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot1 } } }
-					set_variable = { rp_bill = var:rp_slot1 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill2_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot2 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot2 } } }
-					set_variable = { rp_bill = var:rp_slot2 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill3_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot3 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot3 } } }
-					set_variable = { rp_bill = var:rp_slot3 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill4_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot4 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot4 } } }
-					set_variable = { rp_bill = var:rp_slot4 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill5_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot5 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot5 } } }
-					set_variable = { rp_bill = var:rp_slot5 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill6_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot6 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot6 } } }
-					set_variable = { rp_bill = var:rp_slot6 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill7_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot7 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot7 } } }
-					set_variable = { rp_bill = var:rp_slot7 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill8_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot8 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot8 } } }
-					set_variable = { rp_bill = var:rp_slot8 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill9_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot9 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot9 } } }
-					set_variable = { rp_bill = var:rp_slot9 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill10_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot10 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot10 } } }
-					set_variable = { rp_bill = var:rp_slot10 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_bill11_click = {
-				if = {
-					limit = { NOT = { check_variable = { rp_slot11 < 1 } } NOT = { check_variable = { rp_bill = var:rp_slot11 } } }
-					set_variable = { rp_bill = var:rp_slot11 }
-					rp_reset = yes
-					rp_count = yes
-				}
-			}
-			rp_adopt_click = {
-				rp_vote = yes
 			}
 			rp_undo_click = {
 				rp_reset = yes

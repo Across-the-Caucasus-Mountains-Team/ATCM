@@ -2045,12 +2045,9 @@ guiTypes = {
 		instantTextBoxType = { name = "ip_row_democracy_num" position = { x = 158 y = 135 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_democracy_val" pdx_tooltip = "ip_row_democracy_tt" }
 		iconType = { name = "ip_meter_democracy" position = { x = 231 y = 141 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
 		instantTextBoxType = { name = "ip_row_democracy_delta" position = { x = 290 y = 135 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_democracy|2+]" pdx_tooltip = "ip_row_democracy_tt" }
-		buttonType = { name = "ip_set_democracy_0" position = { x = 10 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_democracy_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_democracy_0_tt" clicksound = click_ok }
-		iconType = { name = "ip_set_democracy_0_on" position = { x = 10 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ip_set_democracy_1" position = { x = 132 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_democracy_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_democracy_1_tt" clicksound = click_ok }
-		iconType = { name = "ip_set_democracy_1_on" position = { x = 132 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ip_set_democracy_2" position = { x = 254 y = 154 } spriteType = "GFX_ip_switch" buttonText = "ip_set_democracy_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_democracy_2_tt" clicksound = click_ok }
-		iconType = { name = "ip_set_democracy_2_on" position = { x = 254 y = 154 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_set_democracy_0_on" position = { x = 10 y = 157 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = center text = "ipl_pick_democracy_0_current" pdx_tooltip = "ipl_pick_democracy_0_tt" }
+		instantTextBoxType = { name = "ip_set_democracy_1_on" position = { x = 10 y = 157 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = center text = "ipl_pick_democracy_1_current" pdx_tooltip = "ipl_pick_democracy_1_tt" }
+		instantTextBoxType = { name = "ip_set_democracy_2_on" position = { x = 10 y = 157 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = center text = "ipl_pick_democracy_2_current" pdx_tooltip = "ipl_pick_democracy_2_tt" }
 		instantTextBoxType = { name = "ip_p3_rights" position = { x = 13 y = 188 } font = "hoi_16mbs" maxWidth = 359 maxHeight = 42 format = left text = "ip_rights_note" pdx_tooltip = "ip_impact_tt" }
 		instantTextBoxType = { name = "ip_p3_limits" position = { x = 13 y = 236 } font = "hoi_16mbs" maxWidth = 359 maxHeight = 42 format = left text = "ip_limits_note" pdx_tooltip = "ip_impact_tt" }
 		instantTextBoxType = { name = "ip_p3_research" position = { x = 13 y = 281 } font = "hoi_16mbs" maxWidth = 360 maxHeight = 21 format = left text = "ip_r" pdx_tooltip = "ip_impact_tt" }
@@ -2105,12 +2102,9 @@ guiTypes = {
 		instantTextBoxType = { name = "ip_row_control_num" position = { x = 158 y = 183 } font = "hoi_16mbs" maxWidth = 60 maxHeight = 21 format = right text = "ip_row_control_val" pdx_tooltip = "ip_row_control_tt" }
 		iconType = { name = "ip_meter_control" position = { x = 231 y = 189 } spriteType = "GFX_ip_meter" alwaystransparent = yes }
 		instantTextBoxType = { name = "ip_row_control_delta" position = { x = 290 y = 183 } font = "hoi_16mbs" maxWidth = 78 maxHeight = 21 format = right text = "[?ip_change_control|2+]" pdx_tooltip = "ip_row_control_tt" }
-		buttonType = { name = "ip_set_control_0" position = { x = 10 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_control_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_control_0_tt" clicksound = click_ok }
-		iconType = { name = "ip_set_control_0_on" position = { x = 10 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ip_set_control_1" position = { x = 132 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_control_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_control_1_tt" clicksound = click_ok }
-		iconType = { name = "ip_set_control_1_on" position = { x = 132 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ip_set_control_2" position = { x = 254 y = 202 } spriteType = "GFX_ip_switch" buttonText = "ip_set_control_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ip_set_control_2_tt" clicksound = click_ok }
-		iconType = { name = "ip_set_control_2_on" position = { x = 254 y = 202 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ip_set_control_0_on" position = { x = 10 y = 205 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = center text = "ipl_pick_control_0_current" pdx_tooltip = "ipl_pick_control_0_tt" }
+		instantTextBoxType = { name = "ip_set_control_1_on" position = { x = 10 y = 205 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = center text = "ipl_pick_control_1_current" pdx_tooltip = "ipl_pick_control_1_tt" }
+		instantTextBoxType = { name = "ip_set_control_2_on" position = { x = 10 y = 205 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = center text = "ipl_pick_control_2_current" pdx_tooltip = "ipl_pick_control_2_tt" }
 		instantTextBoxType = { name = "ip_p4_pressure" position = { x = 13 y = 236 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ip_pressure" pdx_tooltip = "ip_impact_tt" }
 		instantTextBoxType = { name = "ip_p4_security" position = { x = 13 y = 282 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 44 format = left text = "ip_security_note" pdx_tooltip = "ip_impact_tt" }
 		instantTextBoxType = { name = "ip_p4_cost" position = { x = 12 y = 334 } font = "hoi_16mbs" maxWidth = 229 maxHeight = 21 format = left text = "ip_summary" pdx_tooltip = "ip_budget_tt" }
@@ -2135,97 +2129,59 @@ guiTypes = {
 		buttonType = { name = "ipl_g1_page4" position = { x = 322 y = 45 } spriteType = "GFX_ip_switch" buttonText = "ipl_tab4" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_tab4_tt" clicksound = click_ok }
 		buttonType = { name = "ipl_g1_page5" position = { x = 449 y = 45 } spriteType = "GFX_ip_switch" buttonText = "ipl_tab5" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_tab5_tt" clicksound = click_ok }
 		instantTextBoxType = { name = "ipl_label_form" position = { x = 14 y = 82 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_form" pdx_tooltip = "ipl_l_form_tt" }
-		buttonType = { name = "ipl_pick_form_0" position = { x = 205 y = 79 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_form_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_form_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_form_0_on" position = { x = 205 y = 79 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_form_1" position = { x = 297 y = 79 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_form_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_form_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_form_1_on" position = { x = 297 y = 79 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_form_2" position = { x = 389 y = 79 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_form_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_form_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_form_2_on" position = { x = 389 y = 79 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_form_3" position = { x = 481 y = 79 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_form_3" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_form_3_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_form_3_on" position = { x = 481 y = 79 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_form_0_on" position = { x = 205 y = 82 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_form_0_current" pdx_tooltip = "ipl_pick_form_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_form_1_on" position = { x = 205 y = 82 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_form_1_current" pdx_tooltip = "ipl_pick_form_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_form_2_on" position = { x = 205 y = 82 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_form_2_current" pdx_tooltip = "ipl_pick_form_2_tt" }
+		instantTextBoxType = { name = "ipl_pick_form_3_on" position = { x = 205 y = 82 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_form_3_current" pdx_tooltip = "ipl_pick_form_3_tt" }
 		instantTextBoxType = { name = "ipl_label_democracy" position = { x = 14 y = 108 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_democracy" pdx_tooltip = "ipl_l_democracy_tt" }
-		buttonType = { name = "ipl_pick_democracy_0" position = { x = 203 y = 105 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_democracy_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_democracy_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_democracy_0_on" position = { x = 203 y = 105 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_democracy_1" position = { x = 325 y = 105 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_democracy_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_democracy_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_democracy_1_on" position = { x = 325 y = 105 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_democracy_2" position = { x = 447 y = 105 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_democracy_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_democracy_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_democracy_2_on" position = { x = 447 y = 105 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_democracy_0_on" position = { x = 205 y = 108 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_democracy_0_current" pdx_tooltip = "ipl_pick_democracy_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_democracy_1_on" position = { x = 205 y = 108 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_democracy_1_current" pdx_tooltip = "ipl_pick_democracy_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_democracy_2_on" position = { x = 205 y = 108 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_democracy_2_current" pdx_tooltip = "ipl_pick_democracy_2_tt" }
 		instantTextBoxType = { name = "ipl_label_house" position = { x = 14 y = 134 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_house" pdx_tooltip = "ipl_l_house_tt" }
-		buttonType = { name = "ipl_pick_house_0" position = { x = 203 y = 131 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_house_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_house_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_house_0_on" position = { x = 203 y = 131 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_house_1" position = { x = 325 y = 131 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_house_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_house_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_house_1_on" position = { x = 325 y = 131 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_house_2" position = { x = 447 y = 131 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_house_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_house_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_house_2_on" position = { x = 447 y = 131 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_house_0_on" position = { x = 205 y = 134 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_house_0_current" pdx_tooltip = "ipl_pick_house_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_house_1_on" position = { x = 205 y = 134 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_house_1_current" pdx_tooltip = "ipl_pick_house_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_house_2_on" position = { x = 205 y = 134 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_house_2_current" pdx_tooltip = "ipl_pick_house_2_tt" }
 		instantTextBoxType = { name = "ipl_label_parties" position = { x = 14 y = 160 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_parties" pdx_tooltip = "ipl_l_parties_tt" }
-		buttonType = { name = "ipl_pick_parties_0" position = { x = 203 y = 157 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_parties_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_parties_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_parties_0_on" position = { x = 203 y = 157 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_parties_1" position = { x = 325 y = 157 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_parties_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_parties_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_parties_1_on" position = { x = 325 y = 157 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_parties_2" position = { x = 447 y = 157 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_parties_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_parties_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_parties_2_on" position = { x = 447 y = 157 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_parties_0_on" position = { x = 205 y = 160 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_parties_0_current" pdx_tooltip = "ipl_pick_parties_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_parties_1_on" position = { x = 205 y = 160 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_parties_1_current" pdx_tooltip = "ipl_pick_parties_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_parties_2_on" position = { x = 205 y = 160 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_parties_2_current" pdx_tooltip = "ipl_pick_parties_2_tt" }
 		instantTextBoxType = { name = "ipl_label_contest" position = { x = 14 y = 186 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_contest" pdx_tooltip = "ipl_l_contest_tt" }
-		buttonType = { name = "ipl_pick_contest_0" position = { x = 203 y = 183 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_contest_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_contest_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_contest_0_on" position = { x = 203 y = 183 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_contest_1" position = { x = 325 y = 183 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_contest_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_contest_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_contest_1_on" position = { x = 325 y = 183 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_contest_2" position = { x = 447 y = 183 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_contest_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_contest_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_contest_2_on" position = { x = 447 y = 183 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_contest_0_on" position = { x = 205 y = 186 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_contest_0_current" pdx_tooltip = "ipl_pick_contest_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_contest_1_on" position = { x = 205 y = 186 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_contest_1_current" pdx_tooltip = "ipl_pick_contest_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_contest_2_on" position = { x = 205 y = 186 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_contest_2_current" pdx_tooltip = "ipl_pick_contest_2_tt" }
 		instantTextBoxType = { name = "ipl_label_term" position = { x = 14 y = 212 } font = "hoi_16mbs" maxWidth = 126 maxHeight = 21 format = left text = "ipl_l_term" pdx_tooltip = "ipl_l_term_tt" }
-		buttonType = { name = "ipl_pick_term_0" position = { x = 136 y = 209 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_term_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_term_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_term_0_on" position = { x = 136 y = 209 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_term_1" position = { x = 223 y = 209 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_term_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_term_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_term_1_on" position = { x = 223 y = 209 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_term_2" position = { x = 310 y = 209 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_term_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_term_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_term_2_on" position = { x = 310 y = 209 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_term_3" position = { x = 397 y = 209 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_term_3" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_term_3_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_term_3_on" position = { x = 397 y = 209 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_term_4" position = { x = 484 y = 209 } spriteType = "GFX_ip_row" buttonText = "ipl_pick_term_4" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_term_4_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_term_4_on" position = { x = 484 y = 209 } spriteType = "GFX_ip_row" frame = 2 alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_term_0_on" position = { x = 205 y = 212 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_term_0_current" pdx_tooltip = "ipl_pick_term_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_term_1_on" position = { x = 205 y = 212 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_term_1_current" pdx_tooltip = "ipl_pick_term_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_term_2_on" position = { x = 205 y = 212 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_term_2_current" pdx_tooltip = "ipl_pick_term_2_tt" }
+		instantTextBoxType = { name = "ipl_pick_term_3_on" position = { x = 205 y = 212 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_term_3_current" pdx_tooltip = "ipl_pick_term_3_tt" }
+		instantTextBoxType = { name = "ipl_pick_term_4_on" position = { x = 205 y = 212 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_term_4_current" pdx_tooltip = "ipl_pick_term_4_tt" }
 		instantTextBoxType = { name = "ipl_label_president" position = { x = 14 y = 238 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_president" pdx_tooltip = "ipl_l_president_tt" }
-		buttonType = { name = "ipl_pick_president_0" position = { x = 203 y = 235 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_president_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_president_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_president_0_on" position = { x = 203 y = 235 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_president_1" position = { x = 325 y = 235 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_president_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_president_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_president_1_on" position = { x = 325 y = 235 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_president_2" position = { x = 447 y = 235 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_president_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_president_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_president_2_on" position = { x = 447 y = 235 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_president_0_on" position = { x = 205 y = 238 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_president_0_current" pdx_tooltip = "ipl_pick_president_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_president_1_on" position = { x = 205 y = 238 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_president_1_current" pdx_tooltip = "ipl_pick_president_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_president_2_on" position = { x = 205 y = 238 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_president_2_current" pdx_tooltip = "ipl_pick_president_2_tt" }
 		instantTextBoxType = { name = "ipl_label_mandate" position = { x = 14 y = 264 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_mandate" pdx_tooltip = "ipl_l_mandate_tt" }
-		buttonType = { name = "ipl_pick_mandate_0" position = { x = 203 y = 261 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_mandate_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_mandate_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_mandate_0_on" position = { x = 203 y = 261 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_mandate_1" position = { x = 325 y = 261 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_mandate_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_mandate_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_mandate_1_on" position = { x = 325 y = 261 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_mandate_2" position = { x = 447 y = 261 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_mandate_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_mandate_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_mandate_2_on" position = { x = 447 y = 261 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_mandate_0_on" position = { x = 205 y = 264 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_mandate_0_current" pdx_tooltip = "ipl_pick_mandate_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_mandate_1_on" position = { x = 205 y = 264 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_mandate_1_current" pdx_tooltip = "ipl_pick_mandate_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_mandate_2_on" position = { x = 205 y = 264 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_mandate_2_current" pdx_tooltip = "ipl_pick_mandate_2_tt" }
 		instantTextBoxType = { name = "ipl_label_cabinet" position = { x = 14 y = 290 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_cabinet" pdx_tooltip = "ipl_l_cabinet_tt" }
-		buttonType = { name = "ipl_pick_cabinet_0" position = { x = 203 y = 287 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_cabinet_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_cabinet_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_cabinet_0_on" position = { x = 203 y = 287 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_cabinet_1" position = { x = 325 y = 287 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_cabinet_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_cabinet_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_cabinet_1_on" position = { x = 325 y = 287 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_cabinet_2" position = { x = 447 y = 287 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_cabinet_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_cabinet_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_cabinet_2_on" position = { x = 447 y = 287 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_cabinet_0_on" position = { x = 205 y = 290 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_cabinet_0_current" pdx_tooltip = "ipl_pick_cabinet_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_cabinet_1_on" position = { x = 205 y = 290 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_cabinet_1_current" pdx_tooltip = "ipl_pick_cabinet_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_cabinet_2_on" position = { x = 205 y = 290 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_cabinet_2_current" pdx_tooltip = "ipl_pick_cabinet_2_tt" }
 		instantTextBoxType = { name = "ipl_label_control" position = { x = 14 y = 316 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_control" pdx_tooltip = "ipl_l_control_tt" }
-		buttonType = { name = "ipl_pick_control_0" position = { x = 203 y = 313 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_control_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_control_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_control_0_on" position = { x = 203 y = 313 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_control_1" position = { x = 325 y = 313 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_control_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_control_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_control_1_on" position = { x = 325 y = 313 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_control_2" position = { x = 447 y = 313 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_control_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_control_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_control_2_on" position = { x = 447 y = 313 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_control_0_on" position = { x = 205 y = 316 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_control_0_current" pdx_tooltip = "ipl_pick_control_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_control_1_on" position = { x = 205 y = 316 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_control_1_current" pdx_tooltip = "ipl_pick_control_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_control_2_on" position = { x = 205 y = 316 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_control_2_current" pdx_tooltip = "ipl_pick_control_2_tt" }
 		instantTextBoxType = { name = "ipl_label_constitution" position = { x = 14 y = 342 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_constitution" pdx_tooltip = "ipl_l_constitution_tt" }
-		buttonType = { name = "ipl_pick_constitution_0" position = { x = 203 y = 339 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_constitution_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_constitution_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_constitution_0_on" position = { x = 203 y = 339 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_constitution_1" position = { x = 325 y = 339 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_constitution_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_constitution_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_constitution_1_on" position = { x = 325 y = 339 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_constitution_0_on" position = { x = 205 y = 342 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_constitution_0_current" pdx_tooltip = "ipl_pick_constitution_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_constitution_1_on" position = { x = 205 y = 342 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_constitution_1_current" pdx_tooltip = "ipl_pick_constitution_1_tt" }
 		instantTextBoxType = { name = "ipl_label_referendum" position = { x = 14 y = 368 } font = "hoi_16mbs" maxWidth = 186 maxHeight = 21 format = left text = "ipl_l_referendum" pdx_tooltip = "ipl_l_referendum_tt" }
-		buttonType = { name = "ipl_pick_referendum_0" position = { x = 203 y = 365 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_referendum_0" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_referendum_0_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_referendum_0_on" position = { x = 203 y = 365 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_referendum_1" position = { x = 325 y = 365 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_referendum_1" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_referendum_1_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_referendum_1_on" position = { x = 325 y = 365 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
-		buttonType = { name = "ipl_pick_referendum_2" position = { x = 447 y = 365 } spriteType = "GFX_ip_switch" buttonText = "ipl_pick_referendum_2" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_pick_referendum_2_tt" clicksound = click_ok }
-		iconType = { name = "ipl_pick_referendum_2_on" position = { x = 447 y = 365 } spriteType = "GFX_ip_mark" alwaystransparent = yes }
+		instantTextBoxType = { name = "ipl_pick_referendum_0_on" position = { x = 205 y = 368 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_referendum_0_current" pdx_tooltip = "ipl_pick_referendum_0_tt" }
+		instantTextBoxType = { name = "ipl_pick_referendum_1_on" position = { x = 205 y = 368 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_referendum_1_current" pdx_tooltip = "ipl_pick_referendum_1_tt" }
+		instantTextBoxType = { name = "ipl_pick_referendum_2_on" position = { x = 205 y = 368 } font = "hoi_16mbs" maxWidth = 358 maxHeight = 21 format = left text = "ipl_pick_referendum_2_current" pdx_tooltip = "ipl_pick_referendum_2_tt" }
 		instantTextBoxType = { name = "ipl_g1_section" position = { x = 16 y = 402 } font = "hoi_18mbs" maxWidth = 544 maxHeight = 22 format = left text = "ipl_report_1" pdx_tooltip = "ipl_report_tt" }
 		instantTextBoxType = { name = "ipl_g1_figures" position = { x = 16 y = 431 } font = "hoi_16mbs" maxWidth = 546 maxHeight = 58 format = left text = "ipl_values_1" pdx_tooltip = "ipl_report_tt" }
 		instantTextBoxType = { name = "ipl_g1_context" position = { x = 16 y = 495 } font = "hoi_16mbs" maxWidth = 544 maxHeight = 49 format = left text = "ipl_notes_1" pdx_tooltip = "ipl_report_tt" }
-		instantTextBoxType = { name = "ipl_g1_payment" position = { x = 14 y = 554 } font = "hoi_16mbs" maxWidth = 420 maxHeight = 21 format = left text = "ipl_price_line" pdx_tooltip = "ipl_help" }
+		instantTextBoxType = { name = "ipl_g1_payment" position = { x = 14 y = 554 } font = "hoi_16mbs" maxWidth = 420 maxHeight = 21 format = left text = "ipl_power_readonly" pdx_tooltip = "ipl_help" }
 		instantTextBoxType = { name = "ipl_g1_forecast" position = { x = 14 y = 574 } font = "hoi_16mbs" maxWidth = 425 maxHeight = 21 format = left text = "ipl_balance_line" pdx_tooltip = "ipl_report_tt" }
 		buttonType = { name = "ipl_g1_repeal" position = { x = 445 y = 561 } spriteType = "GFX_ip_switch" buttonText = "ipl_repeal" buttonFont = "hoi_16mbs" pdx_tooltip = "ipl_repeal_tt" clicksound = click_ok }
 	}
