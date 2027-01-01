@@ -975,6 +975,546 @@ rp_session_turnout = {
 	multiply_variable = { rp_turn = 0.01 }
 }
 
+# Party slots match RpParty0..7 and the Chechen seat list. Policy scores run from
+# -2 to +2: state to market, private provision to social guarantees, executive to civil checks.
+# Relations are symmetric. Only the upper triangle at 8 * lower slot + higher slot is used.
+rp_init_parties = {
+	set_temp_variable = { rp_new_lineup = 1 }
+	if = { limit = { tag = CHE } set_temp_variable = { rp_new_lineup = 4 } }
+	else_if = { limit = { has_country_flag = rp_duma check_variable = { rp_cycle = 1 } } set_temp_variable = { rp_new_lineup = 2 } }
+	else_if = { limit = { has_country_flag = rp_duma } set_temp_variable = { rp_new_lineup = 3 } }
+	if = {
+		limit = { OR = { NOT = { has_variable = rp_lineup } NOT = { check_variable = { rp_lineup = var:rp_new_lineup } } } }
+		set_variable = { rp_lineup = var:rp_new_lineup }
+		clear_array = rp_econ
+		clear_array = rp_social
+		clear_array = rp_civic
+		clear_array = rp_ties
+		for_loop_effect = { end = 64 value = rp_slot_index add_to_array = { rp_ties = 0 } }
+		if = {
+			limit = { check_variable = { rp_lineup = 1 } }
+			# Supreme Soviet and Congress
+			add_to_array = { rp_econ = -2 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = -1 }
+			add_to_array = { rp_econ = -1 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = -2 }
+			add_to_array = { rp_econ = 2 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = 1 }
+			add_to_array = { rp_econ = -2 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 1 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 0 }
+			set_variable = { rp_ties^1 = 42 }
+			set_variable = { rp_ties^2 = -82 }
+			set_variable = { rp_ties^3 = -8 }
+			set_variable = { rp_ties^4 = 76 }
+			set_variable = { rp_ties^5 = -62 }
+			set_variable = { rp_ties^6 = 0 }
+			set_variable = { rp_ties^7 = 10 }
+			set_variable = { rp_ties^10 = -68 }
+			set_variable = { rp_ties^11 = -24 }
+			set_variable = { rp_ties^12 = 36 }
+			set_variable = { rp_ties^13 = -55 }
+			set_variable = { rp_ties^14 = 0 }
+			set_variable = { rp_ties^15 = 15 }
+			set_variable = { rp_ties^19 = 22 }
+			set_variable = { rp_ties^20 = -60 }
+			set_variable = { rp_ties^21 = 72 }
+			set_variable = { rp_ties^22 = 8 }
+			set_variable = { rp_ties^23 = 2 }
+			set_variable = { rp_ties^28 = 34 }
+			set_variable = { rp_ties^29 = 41 }
+			set_variable = { rp_ties^30 = 20 }
+			set_variable = { rp_ties^31 = 16 }
+			set_variable = { rp_ties^37 = -44 }
+			set_variable = { rp_ties^38 = 9 }
+			set_variable = { rp_ties^39 = 21 }
+			set_variable = { rp_ties^46 = 14 }
+			set_variable = { rp_ties^47 = 7 }
+			set_variable = { rp_ties^55 = 20 }
+		}
+		else_if = {
+			limit = { check_variable = { rp_lineup = 2 } }
+			# State Duma, first convocation
+			add_to_array = { rp_econ = -2 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = -1 }
+			add_to_array = { rp_econ = -1 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = -2 }
+			add_to_array = { rp_econ = 2 } add_to_array = { rp_social = -1 } add_to_array = { rp_civic = 1 }
+			add_to_array = { rp_econ = 1 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = -2 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 0 }
+			set_variable = { rp_ties^1 = 10 }
+			set_variable = { rp_ties^2 = -88 }
+			set_variable = { rp_ties^3 = -36 }
+			set_variable = { rp_ties^4 = 84 }
+			set_variable = { rp_ties^5 = 0 }
+			set_variable = { rp_ties^6 = 6 }
+			set_variable = { rp_ties^7 = 2 }
+			set_variable = { rp_ties^10 = -61 }
+			set_variable = { rp_ties^11 = -70 }
+			set_variable = { rp_ties^12 = 8 }
+			set_variable = { rp_ties^13 = 0 }
+			set_variable = { rp_ties^14 = -6 }
+			set_variable = { rp_ties^15 = 9 }
+			set_variable = { rp_ties^19 = 26 }
+			set_variable = { rp_ties^20 = -57 }
+			set_variable = { rp_ties^21 = 0 }
+			set_variable = { rp_ties^22 = 15 }
+			set_variable = { rp_ties^23 = 12 }
+			set_variable = { rp_ties^28 = -12 }
+			set_variable = { rp_ties^29 = 0 }
+			set_variable = { rp_ties^30 = 19 }
+			set_variable = { rp_ties^31 = 15 }
+			set_variable = { rp_ties^37 = 0 }
+			set_variable = { rp_ties^38 = 11 }
+			set_variable = { rp_ties^39 = 22 }
+			set_variable = { rp_ties^46 = 0 }
+			set_variable = { rp_ties^47 = 0 }
+			set_variable = { rp_ties^55 = 23 }
+		}
+		else_if = {
+			limit = { check_variable = { rp_lineup = 3 } }
+			# State Duma from the 1995 election
+			add_to_array = { rp_econ = -2 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = -1 }
+			add_to_array = { rp_econ = -1 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = -2 }
+			add_to_array = { rp_econ = 2 } add_to_array = { rp_social = -1 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = 1 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = -2 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 1 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = -1 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = 0 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 0 }
+			set_variable = { rp_ties^1 = 14 }
+			set_variable = { rp_ties^2 = -85 }
+			set_variable = { rp_ties^3 = -30 }
+			set_variable = { rp_ties^4 = 86 }
+			set_variable = { rp_ties^5 = -66 }
+			set_variable = { rp_ties^6 = 10 }
+			set_variable = { rp_ties^7 = 6 }
+			set_variable = { rp_ties^10 = -59 }
+			set_variable = { rp_ties^11 = -72 }
+			set_variable = { rp_ties^12 = 8 }
+			set_variable = { rp_ties^13 = -12 }
+			set_variable = { rp_ties^14 = -6 }
+			set_variable = { rp_ties^15 = 9 }
+			set_variable = { rp_ties^19 = 34 }
+			set_variable = { rp_ties^20 = -55 }
+			set_variable = { rp_ties^21 = 47 }
+			set_variable = { rp_ties^22 = 10 }
+			set_variable = { rp_ties^23 = 6 }
+			set_variable = { rp_ties^28 = -12 }
+			set_variable = { rp_ties^29 = -18 }
+			set_variable = { rp_ties^30 = 16 }
+			set_variable = { rp_ties^31 = 14 }
+			set_variable = { rp_ties^37 = -44 }
+			set_variable = { rp_ties^38 = 10 }
+			set_variable = { rp_ties^39 = 24 }
+			set_variable = { rp_ties^46 = 27 }
+			set_variable = { rp_ties^47 = 21 }
+			set_variable = { rp_ties^55 = 20 }
+		}
+		else_if = {
+			limit = { check_variable = { rp_lineup = 4 } }
+			# Chechen parliament, first convocation
+			add_to_array = { rp_econ = 1 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = -1 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = -1 } add_to_array = { rp_social = 2 } add_to_array = { rp_civic = 1 }
+			add_to_array = { rp_econ = 2 } add_to_array = { rp_social = 0 } add_to_array = { rp_civic = 2 }
+			add_to_array = { rp_econ = 0 } add_to_array = { rp_social = 1 } add_to_array = { rp_civic = 0 }
+			set_variable = { rp_ties^1 = -32 }
+			set_variable = { rp_ties^2 = 14 }
+			set_variable = { rp_ties^3 = -21 }
+			set_variable = { rp_ties^4 = 25 }
+			set_variable = { rp_ties^10 = 40 }
+			set_variable = { rp_ties^11 = 68 }
+			set_variable = { rp_ties^12 = 16 }
+			set_variable = { rp_ties^19 = 18 }
+			set_variable = { rp_ties^20 = 26 }
+			set_variable = { rp_ties^28 = 4 }
+		}
+		# Scratch arrays indexed by party slot. A saved game only needs this once per lineup.
+		clear_array = rp_seats
+		clear_array = rp_position
+		clear_array = rp_connections
+		clear_array = rp_strength
+		clear_array = rp_vote_pct
+		clear_array = rp_view
+		for_loop_effect = {
+			end = 8
+			value = rp_slot_index
+			add_to_array = { rp_seats = 0 }
+			add_to_array = { rp_position = 0 }
+			add_to_array = { rp_connections = 0 }
+			add_to_array = { rp_strength = 0 }
+			add_to_array = { rp_vote_pct = 0 }
+			add_to_array = { rp_view = 0 }
+		}
+	}
+	if = {
+		limit = { tag = CHE }
+		set_variable = { rp_seats^0 = 8 }
+		set_variable = { rp_seats^1 = 6 }
+		set_variable = { rp_seats^2 = 2 }
+		set_variable = { rp_seats^3 = 1 }
+		set_variable = { rp_seats^4 = 16 }
+	}
+	else = {
+		set_variable = { rp_seats^0 = var:rp_s0 }
+		set_variable = { rp_seats^1 = var:rp_s1 }
+		set_variable = { rp_seats^2 = var:rp_s2 }
+		set_variable = { rp_seats^3 = var:rp_s3 }
+		set_variable = { rp_seats^4 = var:rp_s4 }
+		set_variable = { rp_seats^5 = var:rp_s5 }
+		set_variable = { rp_seats^6 = var:rp_s6 }
+		set_variable = { rp_seats^7 = var:rp_s7 }
+	}
+}
+
+# Evaluate a pair once, even though its opinion is shown from either side.
+# Learning happens only on the final roll call. A split costs 4, agreement earns 2.
+rp_party_pairs = {
+	for_each_loop = {
+		array = rp_econ
+		index = rp_row
+		value = rp_row_value
+		for_each_loop = {
+			array = rp_social
+			index = rp_col
+			value = rp_col_value
+			if = {
+				limit = {
+					check_variable = { rp_row < var:rp_col }
+					check_variable = { rp_seats^rp_row > 0 }
+					check_variable = { rp_seats^rp_col > 0 }
+				}
+				set_temp_variable = { rp_pair = var:rp_row }
+				multiply_temp_variable = { rp_pair = 8 }
+				add_to_temp_variable = { rp_pair = var:rp_col }
+				set_temp_variable = { rp_tie = var:rp_ties^rp_pair }
+				if = {
+					limit = { check_variable = { rp_concluded = 1 } }
+					if = {
+						limit = {
+							OR = {
+								AND = { check_variable = { rp_vote_pct^rp_row > 54 } check_variable = { rp_vote_pct^rp_col > 54 } }
+								AND = { check_variable = { rp_vote_pct^rp_row < 46 } check_variable = { rp_vote_pct^rp_col < 46 } }
+							}
+						}
+						add_to_temp_variable = { rp_tie = 2 }
+					}
+					else_if = {
+						limit = {
+							OR = {
+								AND = { check_variable = { rp_vote_pct^rp_row > 54 } check_variable = { rp_vote_pct^rp_col < 46 } }
+								AND = { check_variable = { rp_vote_pct^rp_row < 46 } check_variable = { rp_vote_pct^rp_col > 54 } }
+							}
+						}
+						add_to_temp_variable = { rp_tie = -4 }
+					}
+					clamp_temp_variable = { var = rp_tie min = -100 max = 100 }
+					set_variable = { rp_ties^rp_pair = var:rp_tie }
+				}
+				else = {
+					set_temp_variable = { rp_push = var:rp_tie }
+					multiply_temp_variable = { rp_push = var:rp_strength^rp_col }
+					add_to_variable = { rp_connections^rp_row = var:rp_push }
+					multiply_temp_variable = { rp_tie = var:rp_strength^rp_row }
+					add_to_variable = { rp_connections^rp_col = var:rp_tie }
+				}
+			}
+		}
+	}
+}
+
+rp_record_positions = {
+	if = {
+		limit = { tag = RAS }
+		set_variable = { rp_vote_pct^0 = var:rp_f0 }
+		set_variable = { rp_vote_pct^1 = var:rp_f1 }
+		set_variable = { rp_vote_pct^2 = var:rp_f2 }
+		set_variable = { rp_vote_pct^3 = var:rp_f3 }
+		set_variable = { rp_vote_pct^4 = var:rp_f4 }
+		set_variable = { rp_vote_pct^5 = var:rp_f5 }
+		set_variable = { rp_vote_pct^6 = var:rp_f6 }
+		set_variable = { rp_vote_pct^7 = var:rp_f7 }
+	}
+	set_temp_variable = { rp_concluded = 1 }
+	rp_party_pairs = yes
+}
+
+# Selecting a party changes the displayed row, never the vote.
+rp_show_party = {
+	set_variable = { rp_pick = var:rp_selected }
+	subtract_from_variable = { rp_pick = 1 }
+	clamp_variable = { var = rp_pick min = 0 max = 7 }
+	if = {
+		limit = { check_variable = { rp_seats^rp_pick < 1 } }
+		set_variable = { rp_pick = 0 }
+		for_each_loop = {
+			array = rp_econ
+			index = rp_other
+			value = rp_other_value
+			if = { limit = { check_variable = { rp_seats^rp_other > 0 } } set_variable = { rp_pick = var:rp_other } }
+		}
+		set_variable = { rp_selected = var:rp_pick }
+		add_to_variable = { rp_selected = 1 }
+	}
+	set_variable = { rp_view_econ = var:rp_econ^rp_pick }
+	set_variable = { rp_view_social = var:rp_social^rp_pick }
+	set_variable = { rp_view_civic = var:rp_civic^rp_pick }
+	set_variable = { rp_view_position = var:rp_position^rp_pick }
+	set_variable = { rp_view_connections = var:rp_connections^rp_pick }
+	for_each_loop = {
+		array = rp_econ
+		index = rp_other
+		value = rp_other_value
+		if = {
+			limit = { check_variable = { rp_other < var:rp_pick } }
+			set_temp_variable = { rp_pair = var:rp_other }
+			multiply_temp_variable = { rp_pair = 8 }
+			add_to_temp_variable = { rp_pair = var:rp_pick }
+		}
+		else = {
+			set_temp_variable = { rp_pair = var:rp_pick }
+			multiply_temp_variable = { rp_pair = 8 }
+			add_to_temp_variable = { rp_pair = var:rp_other }
+		}
+		set_variable = { rp_view^rp_other = var:rp_ties^rp_pair }
+	}
+}
+
+# Each change is evaluated relative to the law still in force, including shared policy buttons.
+# A positive sign favours markets, social protection or civil liberties, respectively.
+rp_bill_direction = {
+	set_temp_variable = { rp_e = 0 }
+	set_temp_variable = { rp_s = 0 }
+	set_temp_variable = { rp_c = 0 }
+	set_temp_variable = { rp_step = 1 }
+	if = { limit = { check_variable = { ipl_choice < var:ipl_before } } set_temp_variable = { rp_step = -1 } }
+	if = {
+		limit = { OR = { check_variable = { ipl_bill = 13 } check_variable = { ipl_bill = 14 } check_variable = { ipl_bill = 15 } check_variable = { ipl_bill = 16 } check_variable = { ipl_bill = 17 } check_variable = { ipl_bill = 18 } check_variable = { ipl_bill = 19 } check_variable = { ipl_bill = 21 } check_variable = { ipl_bill = 23 } check_variable = { ipl_bill = 26 } check_variable = { ipl_bill = 28 } check_variable = { ipl_bill = 29 } check_variable = { ipl_bill = 30 } } }
+		set_temp_variable = { rp_c = 8 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 20 } }
+		set_temp_variable = { rp_c = -8 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 22 } check_variable = { ipl_bill = 24 } check_variable = { ipl_bill = 25 } } }
+		set_temp_variable = { rp_s = 1 }
+		set_temp_variable = { rp_c = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 27 } }
+		set_temp_variable = { rp_e = 7 }
+		set_temp_variable = { rp_c = 2 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 31 } check_variable = { ipl_bill = 32 } } }
+		set_temp_variable = { rp_e = 3 }
+		set_temp_variable = { rp_s = -6 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 33 } check_variable = { ipl_bill = 34 } check_variable = { ipl_bill = 35 } check_variable = { ipl_bill = 36 } check_variable = { ipl_bill = 39 } check_variable = { ipl_bill = 41 } } }
+		set_temp_variable = { rp_e = -3 }
+		set_temp_variable = { rp_s = 6 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 37 } check_variable = { ipl_bill = 38 } } }
+		set_temp_variable = { rp_e = -2 }
+		set_temp_variable = { rp_s = 4 }
+		set_temp_variable = { rp_c = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 40 } }
+		set_temp_variable = { rp_e = 3 }
+		set_temp_variable = { rp_s = -5 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 42 } check_variable = { ipl_bill = 43 } check_variable = { ipl_bill = 44 } check_variable = { ipl_bill = 45 } check_variable = { ipl_bill = 46 } check_variable = { ipl_bill = 47 } check_variable = { ipl_bill = 48 } check_variable = { ipl_bill = 50 } } }
+		set_temp_variable = { rp_c = 8 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 49 } }
+		set_temp_variable = { rp_c = -6 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 51 } }
+		set_temp_variable = { rp_c = 5 }
+		# Descent < mixed < birthright. Switching in either direction must reverse the score.
+		if = { limit = { OR = { check_variable = { ipl_choice = 1 } check_variable = { ipl_before = 0 } } } set_temp_variable = { rp_step = -1 } }
+		else = { set_temp_variable = { rp_step = 1 } }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 52 } check_variable = { ipl_bill = 53 } check_variable = { ipl_bill = 58 } } }
+		set_temp_variable = { rp_e = 3 }
+		set_temp_variable = { rp_c = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 54 } }
+		set_temp_variable = { rp_e = 4 }
+		set_temp_variable = { rp_s = 2 }
+	}
+	else_if = {
+		limit = { OR = { check_variable = { ipl_bill = 55 } check_variable = { ipl_bill = 57 } check_variable = { ipl_bill = 59 } check_variable = { ipl_bill = 60 } } }
+		set_temp_variable = { rp_s = 7 }
+	}
+	else_if = {
+		limit = { check_variable = { ipl_bill = 56 } }
+		set_temp_variable = { rp_e = 6 }
+		set_temp_variable = { rp_s = -3 }
+	}
+	multiply_temp_variable = { rp_e = var:rp_step }
+	multiply_temp_variable = { rp_s = var:rp_step }
+	multiply_temp_variable = { rp_c = var:rp_step }
+}
+
+# The AI agenda already has a base vote per bloc. Give it smaller programme weights.
+rp_agenda_direction = {
+	set_temp_variable = { rp_e = 0 }
+	set_temp_variable = { rp_s = 0 }
+	set_temp_variable = { rp_c = 0 }
+	if = {
+		limit = { check_variable = { rp_bill = 1 } }
+		set_temp_variable = { rp_e = 4 }
+		set_temp_variable = { rp_s = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 2 } }
+		set_temp_variable = { rp_e = 4 }
+		set_temp_variable = { rp_s = -2 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 3 } }
+		set_temp_variable = { rp_s = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 4 } }
+		set_temp_variable = { rp_e = -3 }
+		set_temp_variable = { rp_s = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 5 } }
+		set_temp_variable = { rp_e = 2 }
+		set_temp_variable = { rp_s = -3 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 6 } }
+		set_temp_variable = { rp_e = -2 }
+		set_temp_variable = { rp_s = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 7 } }
+		set_temp_variable = { rp_s = -1 }
+		set_temp_variable = { rp_c = -3 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 8 } }
+		set_temp_variable = { rp_e = 1 }
+		set_temp_variable = { rp_c = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 9 } }
+		set_temp_variable = { rp_s = 1 }
+		set_temp_variable = { rp_c = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 10 } }
+		set_temp_variable = { rp_c = -3 }
+	}
+	else_if = {
+		limit = { check_variable = { rp_bill = 11 } }
+		set_temp_variable = { rp_c = -4 }
+	}
+}
+
+# Public sponsorship, or a strong position on the issue, influences other parties.
+# Each slot is visited once. No political points or relations change during a preview.
+rp_rate_bill = {
+	if = { limit = { tag = RAS ipl_ras_hearing = no } rp_agenda_direction = yes }
+	else = { rp_bill_direction = yes }
+	for_each_loop = {
+		array = rp_econ
+		index = rp_row
+		value = rp_e_value
+		set_variable = { rp_position^rp_row = var:rp_e_value }
+		multiply_variable = { rp_position^rp_row = var:rp_e }
+		set_temp_variable = { rp_term_social = var:rp_social^rp_row }
+		multiply_temp_variable = { rp_term_social = var:rp_s }
+		add_to_variable = { rp_position^rp_row = var:rp_term_social }
+		set_temp_variable = { rp_term_civic = var:rp_civic^rp_row }
+		multiply_temp_variable = { rp_term_civic = var:rp_c }
+		add_to_variable = { rp_position^rp_row = var:rp_term_civic }
+		set_variable = { rp_connections^rp_row = 0 }
+		set_variable = { rp_strength^rp_row = 0 }
+		if = { limit = { check_variable = { rp_position^rp_row > 7 } } set_variable = { rp_strength^rp_row = 0.5 } }
+		else_if = { limit = { check_variable = { rp_position^rp_row < -7 } } set_variable = { rp_strength^rp_row = -0.5 } }
+	}
+	if = {
+		limit = { tag = RAS }
+		if = { limit = { OR = { has_country_flag = rp_coal0 check_variable = { rp_bonus0 > 0 } } } set_variable = { rp_strength^0 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal1 check_variable = { rp_bonus1 > 0 } } } set_variable = { rp_strength^1 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal2 check_variable = { rp_bonus2 > 0 } } } set_variable = { rp_strength^2 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal3 check_variable = { rp_bonus3 > 0 } } } set_variable = { rp_strength^3 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal4 check_variable = { rp_bonus4 > 0 } } } set_variable = { rp_strength^4 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal5 check_variable = { rp_bonus5 > 0 } } } set_variable = { rp_strength^5 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal6 check_variable = { rp_bonus6 > 0 } } } set_variable = { rp_strength^6 = 1 } }
+		if = { limit = { OR = { has_country_flag = rp_coal7 check_variable = { rp_bonus7 > 0 } } } set_variable = { rp_strength^7 = 1 } }
+	}
+	set_temp_variable = { rp_concluded = 0 }
+	rp_party_pairs = yes
+	for_each_loop = {
+		array = rp_econ
+		index = rp_row
+		value = rp_e_value
+		multiply_variable = { rp_connections^rp_row = 0.06 }
+		set_temp_variable = { rp_extra = var:rp_connections^rp_row }
+		round_temp_variable = rp_extra
+		clamp_temp_variable = { var = rp_extra min = -10 max = 10 }
+		set_variable = { rp_connections^rp_row = var:rp_extra }
+	}
+}
+
+# The five groups of the 33-seat chamber vote separately, including the unaffiliated.
+rp_che_vote = {
+	rp_init_parties = yes
+	rp_rate_bill = yes
+	set_variable = { ipl_yes = 0 }
+	for_each_loop = {
+		array = rp_econ
+		index = rp_row
+		value = rp_e_value
+		set_temp_variable = { rp_pct = var:ipl_score_vote }
+		add_to_temp_variable = { rp_pct = var:rp_position^rp_row }
+		add_to_temp_variable = { rp_pct = var:rp_connections^rp_row }
+		clamp_temp_variable = { var = rp_pct min = 0 max = 100 }
+		round_temp_variable = rp_pct
+		set_variable = { rp_vote_pct^rp_row = var:rp_pct }
+		multiply_temp_variable = { rp_pct = var:rp_seats^rp_row }
+		multiply_temp_variable = { rp_pct = 0.01 }
+		round_temp_variable = rp_pct
+		add_to_variable = { ipl_yes = var:rp_pct }
+	}
+}
+
+rp_apply_party_ratings = {
+	rp_rate_bill = yes
+	add_to_variable = { rp_f0 = var:rp_position^0 }
+	add_to_variable = { rp_f0 = var:rp_connections^0 }
+	add_to_variable = { rp_f1 = var:rp_position^1 }
+	add_to_variable = { rp_f1 = var:rp_connections^1 }
+	add_to_variable = { rp_f2 = var:rp_position^2 }
+	add_to_variable = { rp_f2 = var:rp_connections^2 }
+	add_to_variable = { rp_f3 = var:rp_position^3 }
+	add_to_variable = { rp_f3 = var:rp_connections^3 }
+	add_to_variable = { rp_f4 = var:rp_position^4 }
+	add_to_variable = { rp_f4 = var:rp_connections^4 }
+	add_to_variable = { rp_f5 = var:rp_position^5 }
+	add_to_variable = { rp_f5 = var:rp_connections^5 }
+	add_to_variable = { rp_f6 = var:rp_position^6 }
+	add_to_variable = { rp_f6 = var:rp_connections^6 }
+	add_to_variable = { rp_f7 = var:rp_position^7 }
+	add_to_variable = { rp_f7 = var:rp_connections^7 }
+}
+
 rp_count_session = {
 	# Reserve the floor for one domestic bill until the automatic vote.
 	if = {
@@ -1178,6 +1718,7 @@ rp_count_session = {
 		set_variable = { rp_f7 = 42 }
 	}
 	if = { limit = { ipl_ras_hearing = yes } ATCM_ipl_floor = yes }
+	if = { limit = { check_variable = { rp_bill > 0 } check_variable = { rp_bill < 13 } } rp_apply_party_ratings = yes }
 	if = {
 		limit = { has_country_flag = rp_amended }
 		add_to_variable = { rp_money = -350 }
