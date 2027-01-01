@@ -1441,6 +1441,7 @@ rp_count_session = {
 	if = { limit = { ipl_ras_hearing = yes } ATCM_ipl_roll_call = yes }
 }
 rp_count = {
+	rp_init_parties = yes
 	if = {
 		limit = { is_ai = no ipl_ras_hearing = no }
 		# No preselected bill in the player chamber. Seat and attendance data still update.
@@ -1451,6 +1452,10 @@ rp_count = {
 		if = { limit = { NOT = { has_country_flag = rp_duma } } set_variable = { rp_threshold = 535 } }
 	}
 	else = { rp_count_session = yes }
+	if = {
+		limit = { is_ai = no has_country_flag = rp_open }
+		rp_show_party = yes
+	}
 }
 
 rp_institutions = {
@@ -1833,6 +1838,7 @@ rp_vote = {
 		limit = { rp_check_vote = yes }
 		set_variable = { rp_vote_days = 14 }
 		rp_record_ballot = yes
+		rp_record_positions = yes
 		if = {
 			limit = { check_variable = { rp_bill = 1 } }
 			add_political_power = -45
@@ -2323,11 +2329,11 @@ rp_election = {
 	set_variable = { RAS_coalition_stability = 37 }
 	add_to_variable = { RAS_constitutional_crisis = -18 }
 	clr_country_flag = rp_scandal
+	set_variable = { rp_selected = 1 }
 	rp_reset = yes
 	rp_count = yes
 	rp_institutions = yes
 	country_event = raschamber.6
-	set_variable = { rp_selected = 1 }
 }
 rp_calendar = {
 	if = {

@@ -907,3 +907,139 @@ defined_text = {
 	text = { trigger = { check_variable = { rp_dates^rp_i > 0 } } localization_key = rp_act_date }
 	text = { localization_key = rp_act_undated }
 }
+
+# Party profiles and inter-party relations
+defined_text = {
+	name = RpProfileButton
+	text = { trigger = { has_country_flag = rp_profile_open } localization_key = rp_to_history }
+	text = { localization_key = rp_to_party }
+}
+defined_text = {
+	name = RpViewEcon
+	text = { trigger = { check_variable = { rp_view_econ = -2 } } localization_key = rp_econ_0 }
+	text = { trigger = { check_variable = { rp_view_econ = -1 } } localization_key = rp_econ_1 }
+	text = { trigger = { check_variable = { rp_view_econ = 1 } } localization_key = rp_econ_3 }
+	text = { trigger = { check_variable = { rp_view_econ = 2 } } localization_key = rp_econ_4 }
+	text = { localization_key = rp_econ_2 }
+}
+defined_text = {
+	name = RpViewSocial
+	text = { trigger = { check_variable = { rp_view_social = -2 } } localization_key = rp_social_0 }
+	text = { trigger = { check_variable = { rp_view_social = -1 } } localization_key = rp_social_1 }
+	text = { trigger = { check_variable = { rp_view_social = 1 } } localization_key = rp_social_3 }
+	text = { trigger = { check_variable = { rp_view_social = 2 } } localization_key = rp_social_4 }
+	text = { localization_key = rp_social_2 }
+}
+defined_text = {
+	name = RpViewCivic
+	text = { trigger = { check_variable = { rp_view_civic = -2 } } localization_key = rp_civic_0 }
+	text = { trigger = { check_variable = { rp_view_civic = -1 } } localization_key = rp_civic_1 }
+	text = { trigger = { check_variable = { rp_view_civic = 1 } } localization_key = rp_civic_3 }
+	text = { trigger = { check_variable = { rp_view_civic = 2 } } localization_key = rp_civic_4 }
+	text = { localization_key = rp_civic_2 }
+}
+defined_text = {
+	name = RpTie0
+	text = { trigger = { check_variable = { rp_s0 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 1 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^0 > 59 } } localization_key = rp_link_high0 }
+	text = { trigger = { check_variable = { rp_view^0 > 19 } } localization_key = rp_link_warm0 }
+	text = { trigger = { check_variable = { rp_view^0 < -59 } } localization_key = rp_link_low0 }
+	text = { trigger = { check_variable = { rp_view^0 < -19 } } localization_key = rp_link_cold0 }
+	text = { localization_key = rp_link_mid0 }
+}
+defined_text = {
+	name = RpTie1
+	text = { trigger = { check_variable = { rp_s1 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 2 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^1 > 59 } } localization_key = rp_link_high1 }
+	text = { trigger = { check_variable = { rp_view^1 > 19 } } localization_key = rp_link_warm1 }
+	text = { trigger = { check_variable = { rp_view^1 < -59 } } localization_key = rp_link_low1 }
+	text = { trigger = { check_variable = { rp_view^1 < -19 } } localization_key = rp_link_cold1 }
+	text = { localization_key = rp_link_mid1 }
+}
+defined_text = {
+	name = RpTie2
+	text = { trigger = { check_variable = { rp_s2 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 3 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^2 > 59 } } localization_key = rp_link_high2 }
+	text = { trigger = { check_variable = { rp_view^2 > 19 } } localization_key = rp_link_warm2 }
+	text = { trigger = { check_variable = { rp_view^2 < -59 } } localization_key = rp_link_low2 }
+	text = { trigger = { check_variable = { rp_view^2 < -19 } } localization_key = rp_link_cold2 }
+	text = { localization_key = rp_link_mid2 }
+}
+defined_text = {
+	name = RpTie3
+	text = { trigger = { check_variable = { rp_s3 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 4 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^3 > 59 } } localization_key = rp_link_high3 }
+	text = { trigger = { check_variable = { rp_view^3 > 19 } } localization_key = rp_link_warm3 }
+	text = { trigger = { check_variable = { rp_view^3 < -59 } } localization_key = rp_link_low3 }
+	text = { trigger = { check_variable = { rp_view^3 < -19 } } localization_key = rp_link_cold3 }
+	text = { localization_key = rp_link_mid3 }
+}
+defined_text = {
+	name = RpTie4
+	text = { trigger = { check_variable = { rp_s4 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 5 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^4 > 59 } } localization_key = rp_link_high4 }
+	text = { trigger = { check_variable = { rp_view^4 > 19 } } localization_key = rp_link_warm4 }
+	text = { trigger = { check_variable = { rp_view^4 < -59 } } localization_key = rp_link_low4 }
+	text = { trigger = { check_variable = { rp_view^4 < -19 } } localization_key = rp_link_cold4 }
+	text = { localization_key = rp_link_mid4 }
+}
+defined_text = {
+	name = RpTie5
+	text = { trigger = { check_variable = { rp_s5 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 6 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^5 > 59 } } localization_key = rp_link_high5 }
+	text = { trigger = { check_variable = { rp_view^5 > 19 } } localization_key = rp_link_warm5 }
+	text = { trigger = { check_variable = { rp_view^5 < -59 } } localization_key = rp_link_low5 }
+	text = { trigger = { check_variable = { rp_view^5 < -19 } } localization_key = rp_link_cold5 }
+	text = { localization_key = rp_link_mid5 }
+}
+defined_text = {
+	name = RpTie6
+	text = { trigger = { check_variable = { rp_s6 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 7 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^6 > 59 } } localization_key = rp_link_high6 }
+	text = { trigger = { check_variable = { rp_view^6 > 19 } } localization_key = rp_link_warm6 }
+	text = { trigger = { check_variable = { rp_view^6 < -59 } } localization_key = rp_link_low6 }
+	text = { trigger = { check_variable = { rp_view^6 < -19 } } localization_key = rp_link_cold6 }
+	text = { localization_key = rp_link_mid6 }
+}
+defined_text = {
+	name = RpTie7
+	text = { trigger = { check_variable = { rp_s7 < 1 } } localization_key = rp_link_empty }
+	text = { trigger = { check_variable = { rp_selected = 8 } } localization_key = rp_link_self }
+	text = { trigger = { check_variable = { rp_view^7 > 59 } } localization_key = rp_link_high7 }
+	text = { trigger = { check_variable = { rp_view^7 > 19 } } localization_key = rp_link_warm7 }
+	text = { trigger = { check_variable = { rp_view^7 < -59 } } localization_key = rp_link_low7 }
+	text = { trigger = { check_variable = { rp_view^7 < -19 } } localization_key = rp_link_cold7 }
+	text = { localization_key = rp_link_mid7 }
+}
+defined_text = {
+	name = RpCheVote0
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = rp_che_vote_line0 }
+	text = { localization_key = rp_che_no_vote }
+}
+defined_text = {
+	name = RpCheVote1
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = rp_che_vote_line1 }
+	text = { localization_key = rp_che_no_vote }
+}
+defined_text = {
+	name = RpCheVote2
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = rp_che_vote_line2 }
+	text = { localization_key = rp_che_no_vote }
+}
+defined_text = {
+	name = RpCheVote3
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = rp_che_vote_line3 }
+	text = { localization_key = rp_che_no_vote }
+}
+defined_text = {
+	name = RpCheVote4
+	text = { trigger = { has_country_flag = ipl_pending check_variable = { ipl_body = 2 } } localization_key = rp_che_vote_line4 }
+	text = { localization_key = rp_che_no_vote }
+}

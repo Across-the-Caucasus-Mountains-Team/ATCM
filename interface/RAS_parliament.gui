@@ -164,18 +164,55 @@ guiTypes = {
 		containerWindowType = {
 			name = "rp_archive"
 			position = { x = 378 y = 108 }
-			size = { width = 278 height = 496 }
+			size = { width = 278 height = 450 }
 			clipping = yes
 			verticalScrollbar = "right_vertical_slider"
 			gridBoxType = {
 				name = "rp_journal"
 				position = { x = 0 y = 0 }
-				size = { width = 257 height = 490 }
+				size = { width = 257 height = 441 }
 				slotsize = { width = 257 height = 49 }
 				max_slots_horizontal = 1
 				format = "UPPER_LEFT"
 			}
 		}
+		instantTextBoxType = { name = "rp_profile_title" position = { x = 378 y = 74 } font = "hoi_18mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_profile_title" pdx_tooltip = "rp_platform_tt" }
+		instantTextBoxType = { name = "rp_head_econ" position = { x = 378 y = 105 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_head_econ" pdx_tooltip = "rp_econ_tt" }
+		instantTextBoxType = { name = "rp_line_econ" position = { x = 378 y = 125 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_line_econ" pdx_tooltip = "rp_econ_tt" }
+		instantTextBoxType = { name = "rp_head_social" position = { x = 378 y = 151 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_head_social" pdx_tooltip = "rp_social_tt" }
+		instantTextBoxType = { name = "rp_line_social" position = { x = 378 y = 171 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_line_social" pdx_tooltip = "rp_social_tt" }
+		instantTextBoxType = { name = "rp_head_civic" position = { x = 378 y = 197 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_head_civic" pdx_tooltip = "rp_civic_tt" }
+		instantTextBoxType = { name = "rp_line_civic" position = { x = 378 y = 217 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_line_civic" pdx_tooltip = "rp_civic_tt" }
+		instantTextBoxType = { name = "rp_relations" position = { x = 378 y = 248 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_relations" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal0" position = { x = 380 y = 275 } spriteType = "GFX_rp_seal" frame = 1 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name0" position = { x = 407 y = 277 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group0" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score0" position = { x = 566 y = 277 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score0" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal1" position = { x = 380 y = 303 } spriteType = "GFX_rp_seal" frame = 2 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name1" position = { x = 407 y = 305 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group1" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score1" position = { x = 566 y = 305 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score1" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal2" position = { x = 380 y = 331 } spriteType = "GFX_rp_seal" frame = 3 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name2" position = { x = 407 y = 333 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group2" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score2" position = { x = 566 y = 333 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score2" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal3" position = { x = 380 y = 359 } spriteType = "GFX_rp_seal" frame = 4 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name3" position = { x = 407 y = 361 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group3" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score3" position = { x = 566 y = 361 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score3" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal4" position = { x = 380 y = 387 } spriteType = "GFX_rp_seal" frame = 5 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name4" position = { x = 407 y = 389 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group4" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score4" position = { x = 566 y = 389 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score4" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal5" position = { x = 380 y = 415 } spriteType = "GFX_rp_seal" frame = 6 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name5" position = { x = 407 y = 417 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group5" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score5" position = { x = 566 y = 417 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score5" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal6" position = { x = 380 y = 443 } spriteType = "GFX_rp_seal" frame = 7 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name6" position = { x = 407 y = 445 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group6" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score6" position = { x = 566 y = 445 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score6" pdx_tooltip = "rp_relations_tt" }
+		iconType = { name = "rp_link_seal7" position = { x = 380 y = 471 } spriteType = "GFX_rp_seal" frame = 8 alwaystransparent = yes }
+		instantTextBoxType = { name = "rp_link_name7" position = { x = 407 y = 473 } font = "hoi_16mbs" maxWidth = 158 maxHeight = 21 format = left text = "rp_group7" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_link_score7" position = { x = 566 y = 473 } font = "hoi_16mbs" maxWidth = 88 maxHeight = 21 format = right text = "rp_link_score7" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_programme_delta" position = { x = 378 y = 516 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_programme_delta" pdx_tooltip = "rp_programme_tt" }
+		instantTextBoxType = { name = "rp_programme_unit" position = { x = 378 y = 539 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_programme_unit" pdx_tooltip = "rp_programme_tt" }
+		instantTextBoxType = { name = "rp_relation_rule" position = { x = 378 y = 516 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_relation_rule" pdx_tooltip = "rp_relations_tt" }
+		instantTextBoxType = { name = "rp_relation_split" position = { x = 378 y = 539 } font = "hoi_16mbs" maxWidth = 278 maxHeight = 21 format = center text = "rp_relation_split" pdx_tooltip = "rp_relations_tt" }
+		buttonType = { name = "rp_switch_profile" position = { x = 378 y = 576 } spriteType = "GFX_rp_bill" buttonText = "rp_switch_profile" buttonFont = "hoi_16mbs" pdx_tooltip = "rp_switch_profile_tt" clicksound = click_ok }
 		instantTextBoxType = { name = "rp_idle" position = { x = 692 y = 125 } font = "hoi_16mbs" maxWidth = 308 maxHeight = 67 format = center text = "rp_idle" }
 		instantTextBoxType = { name = "rp_idle_rules" position = { x = 692 y = 221 } font = "hoi_16mbs" maxWidth = 308 maxHeight = 72 format = center text = "rp_idle_rules" }
 		instantTextBoxType = { name = "rp_proposal" position = { x = 681 y = 74 } font = "hoi_18mbs" maxWidth = 331 maxHeight = 21 format = center text = "rp_proposal" }
@@ -222,19 +259,19 @@ guiTypes = {
 		instantTextBoxType = { name = "rp_chedate" position = { x = 23 y = 68 } font = "hoi_16mbs" maxWidth = 263 maxHeight = 21 format = center text = "rp_chedate" }
 		instantTextBoxType = { name = "rp_chegroups" position = { x = 319 y = 68 } font = "hoi_18mbs" maxWidth = 337 maxHeight = 21 format = center text = "rp_chegroups" }
 		iconType = { name = "che_seal0" spriteType = "GFX_rp_seal" frame = 3 position = { x = 323 y = 107 } }
-		instantTextBoxType = { name = "rp_che_group0" position = { x = 349 y = 110 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group0" }
+		instantTextBoxType = { name = "rp_che_group0" position = { x = 349 y = 110 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group0" pdx_tooltip = "rp_che_party_0_tt" }
 		instantTextBoxType = { name = "rp_che_num0" position = { x = 625 y = 110 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num0" }
 		iconType = { name = "che_seal1" spriteType = "GFX_rp_seal" frame = 6 position = { x = 323 y = 141 } }
-		instantTextBoxType = { name = "rp_che_group1" position = { x = 349 y = 144 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group1" }
+		instantTextBoxType = { name = "rp_che_group1" position = { x = 349 y = 144 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group1" pdx_tooltip = "rp_che_party_1_tt" }
 		instantTextBoxType = { name = "rp_che_num1" position = { x = 625 y = 144 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num1" }
 		iconType = { name = "che_seal2" spriteType = "GFX_rp_seal" frame = 4 position = { x = 323 y = 175 } }
-		instantTextBoxType = { name = "rp_che_group2" position = { x = 349 y = 178 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group2" }
+		instantTextBoxType = { name = "rp_che_group2" position = { x = 349 y = 178 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group2" pdx_tooltip = "rp_che_party_2_tt" }
 		instantTextBoxType = { name = "rp_che_num2" position = { x = 625 y = 178 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num2" }
 		iconType = { name = "che_seal3" spriteType = "GFX_rp_seal" frame = 2 position = { x = 323 y = 209 } }
-		instantTextBoxType = { name = "rp_che_group3" position = { x = 349 y = 212 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group3" }
+		instantTextBoxType = { name = "rp_che_group3" position = { x = 349 y = 212 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group3" pdx_tooltip = "rp_che_party_3_tt" }
 		instantTextBoxType = { name = "rp_che_num3" position = { x = 625 y = 212 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num3" }
 		iconType = { name = "che_seal4" spriteType = "GFX_rp_seal" frame = 7 position = { x = 323 y = 243 } }
-		instantTextBoxType = { name = "rp_che_group4" position = { x = 349 y = 246 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group4" }
+		instantTextBoxType = { name = "rp_che_group4" position = { x = 349 y = 246 } font = "hoi_16mbs" maxWidth = 280 maxHeight = 21 format = left text = "rp_che_group4" pdx_tooltip = "rp_che_party_4_tt" }
 		instantTextBoxType = { name = "rp_che_num4" position = { x = 625 y = 246 } font = "hoi_16mbs" maxWidth = 29 maxHeight = 21 format = center text = "rp_che_num4" }
 		iconType = { name = "che_dot0" spriteType = "GFX_rp_dot" frame = 3 position = { x = 30 y = 227 } }
 		iconType = { name = "che_dot1" spriteType = "GFX_rp_dot" frame = 3 position = { x = 61 y = 227 } }

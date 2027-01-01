@@ -12,6 +12,7 @@ scripted_gui = {
 				}
 				else = {
 					clr_country_flag = economy_tab_on
+					clr_country_flag = rp_profile_open
 					set_country_flag = rp_open
 					rp_count = yes
 				}
@@ -131,7 +132,45 @@ scripted_gui = {
 			rp_select5_click_enabled = { NOT = { check_variable = { rp_s5 < 1 } } }
 			rp_select6_click_enabled = { NOT = { check_variable = { rp_s6 < 1 } } }
 			rp_select7_click_enabled = { NOT = { check_variable = { rp_s7 < 1 } } }
-			rp_journal_empty_visible = { NOT = { check_variable = { rp_acts^num > 0 } } }
+			rp_profile_title_visible = { has_country_flag = rp_profile_open }
+			rp_head_econ_visible = { has_country_flag = rp_profile_open }
+			rp_line_econ_visible = { has_country_flag = rp_profile_open }
+			rp_head_social_visible = { has_country_flag = rp_profile_open }
+			rp_line_social_visible = { has_country_flag = rp_profile_open }
+			rp_head_civic_visible = { has_country_flag = rp_profile_open }
+			rp_line_civic_visible = { has_country_flag = rp_profile_open }
+			rp_relations_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal0_visible = { has_country_flag = rp_profile_open }
+			rp_link_name0_visible = { has_country_flag = rp_profile_open }
+			rp_link_score0_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal1_visible = { has_country_flag = rp_profile_open }
+			rp_link_name1_visible = { has_country_flag = rp_profile_open }
+			rp_link_score1_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal2_visible = { has_country_flag = rp_profile_open }
+			rp_link_name2_visible = { has_country_flag = rp_profile_open }
+			rp_link_score2_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal3_visible = { has_country_flag = rp_profile_open }
+			rp_link_name3_visible = { has_country_flag = rp_profile_open }
+			rp_link_score3_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal4_visible = { has_country_flag = rp_profile_open }
+			rp_link_name4_visible = { has_country_flag = rp_profile_open }
+			rp_link_score4_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal5_visible = { has_country_flag = rp_profile_open }
+			rp_link_name5_visible = { has_country_flag = rp_profile_open }
+			rp_link_score5_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal6_visible = { has_country_flag = rp_profile_open }
+			rp_link_name6_visible = { has_country_flag = rp_profile_open }
+			rp_link_score6_visible = { has_country_flag = rp_profile_open }
+			rp_link_seal7_visible = { has_country_flag = rp_profile_open }
+			rp_link_name7_visible = { has_country_flag = rp_profile_open }
+			rp_link_score7_visible = { has_country_flag = rp_profile_open }
+			rp_programme_delta_visible = { has_country_flag = rp_profile_open ipl_ras_hearing = yes }
+			rp_programme_unit_visible = { has_country_flag = rp_profile_open ipl_ras_hearing = yes }
+			rp_relation_rule_visible = { has_country_flag = rp_profile_open ipl_ras_hearing = no }
+			rp_relation_split_visible = { has_country_flag = rp_profile_open ipl_ras_hearing = no }
+			rp_archive_visible = { NOT = { has_country_flag = rp_profile_open } }
+			rp_journal_title_visible = { NOT = { has_country_flag = rp_profile_open } }
+			rp_journal_empty_visible = { NOT = { has_country_flag = rp_profile_open } NOT = { check_variable = { rp_acts^num > 0 } } }
 			rp_seats_only_visible = { ipl_ras_hearing = no }
 			rp_idle_visible = { ipl_ras_hearing = no }
 			rp_idle_rules_visible = { ipl_ras_hearing = no }
@@ -163,29 +202,64 @@ scripted_gui = {
 		}
 		effects = {
 			rp_close_click = { clr_country_flag = rp_open }
+			rp_switch_profile_click = {
+				if = {
+					limit = { has_country_flag = rp_profile_open }
+					clr_country_flag = rp_profile_open
+				}
+				else = {
+					set_country_flag = rp_profile_open
+					rp_init_parties = yes
+					rp_show_party = yes
+				}
+			}
 			rp_select0_click = {
 				set_variable = { rp_selected = 1 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select1_click = {
 				set_variable = { rp_selected = 2 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select2_click = {
 				set_variable = { rp_selected = 3 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select3_click = {
 				set_variable = { rp_selected = 4 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select4_click = {
 				set_variable = { rp_selected = 5 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select5_click = {
 				set_variable = { rp_selected = 6 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select6_click = {
 				set_variable = { rp_selected = 7 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_select7_click = {
 				set_variable = { rp_selected = 8 }
+				set_country_flag = rp_profile_open
+				rp_init_parties = yes
+				rp_show_party = yes
 			}
 			rp_undo_click = {
 				rp_reset = yes
@@ -286,6 +360,7 @@ scripted_gui = {
 					clr_country_flag = rp_che_open
 				}
 				else = {
+					rp_init_parties = yes
 					set_country_flag = rp_che_open
 					clr_country_flag = CHE_market_open
 					clr_country_flag = economy_tab_on
