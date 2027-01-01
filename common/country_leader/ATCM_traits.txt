@@ -113,11 +113,8 @@ leader_traits = {
 
 	liberation_movement_leader = {
 		random = no
-		political_power_factor = 0.10
-		war_support_factor = 0.05
-		army_core_defence_factor = 0.05
-		democratic_drift = 0.03
-		stability_factor = -0.05
+		political_power_factor = 0.20
+		stability_factor = -0.10
 		
 		ai_will_do = {
 			factor = 1
@@ -134,4 +131,14 @@ king_of_the_mountain = {
         factor = 1
     }
 }
+
+architect_of_defense = {
+		random = no
+		production_speed_bunker_factor = 0.15
+		max_dig_in = 1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 
