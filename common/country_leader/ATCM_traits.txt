@@ -125,3 +125,13 @@ leader_traits = {
 	}
 }
 
+king_of_the_mountain = {
+    random = no
+    autonomy_gain = 0.1
+    war_support_factor = 0.20
+
+    ai_will_do = {
+        factor = 1
+    }
+}
+
