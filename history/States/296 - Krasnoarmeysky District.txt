@@ -1,0 +1,28 @@
+state = {
+	id = 296
+	name = "STATE_296"
+	provinces = {
+		546 1255 1555 1563 1613 1973 2088 2312 2830 2971 3241 4052 4646 4722 4805 5166 5547 5876
+		5949 6035 6039 6464 6625 6981 7686 8353 8468 8634 9547 9548 9549 9550 9551 9576 9577 9600
+		9620 9639 9646 9655 9660 9666 9683 9697 9730
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+		}
+		victory_points = { 2088 10 }
+		victory_points = { 5876 8 }
+		victory_points = { 6464 8 }
+		victory_points = { 9577 8 }
+		victory_points = { 9547 4 }
+		victory_points = { 2830 3 }
+	}
+
+	manpower = 150000
+	buildings_max_level_factor = 0.500
+	state_category = rural
+	local_supplies = 0.000
+}

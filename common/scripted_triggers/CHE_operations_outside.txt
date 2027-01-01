@@ -84,6 +84,51 @@ ATCM_is_dagestan = {
 	}
 }
 
+ATCM_is_krasnodar_krai = {
+	OR = {
+		state = 1
+		state = 7
+		state = 15
+		state = 122
+		state = 294
+		state = 295
+		state = 296
+		state = 297
+		state = 298
+		state = 299
+		state = 300
+		state = 301
+		state = 302
+		state = 303
+		state = 304
+		state = 305
+		state = 306
+		state = 307
+		state = 308
+		state = 309
+		state = 310
+		state = 311
+		state = 312
+		state = 313
+		state = 314
+		state = 315
+	}
+}
+
+ATCM_is_adygea = {
+	OR = {
+		state = 6
+		state = 123
+		state = 316
+		state = 317
+		state = 318
+		state = 319
+		state = 320
+		state = 321
+		state = 322
+	}
+}
+
 # State scope. Use the same filter for eligibility and for the actual modifier.
 CHE_ops_target_state = {
 	OR = {
@@ -120,11 +165,11 @@ CHE_ops_target_state = {
 			CHE = { check_variable = { CHE_ops_region = 6 } }
 		}
 		AND = { # krasnodar
-			OR = { state = 1 state = 7 }
+			ATCM_is_krasnodar_krai = yes
 			CHE = { check_variable = { CHE_ops_region = 7 } }
 		}
 		AND = { # adygea
-			OR = { state = 6 state = 123 }
+			ATCM_is_adygea = yes
 			CHE = { check_variable = { CHE_ops_region = 8 } }
 		}
 	}

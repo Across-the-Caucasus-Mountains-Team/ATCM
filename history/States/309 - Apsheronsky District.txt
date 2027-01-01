@@ -1,0 +1,33 @@
+state = {
+	id = 309
+	name = "STATE_309"
+	provinces = {
+		299 467 1168 1433 1488 1731 1952 2089 2123 2177 2912 2939 3069 3131 3369 3399 3421 3988
+		4079 4289 4364 4419 4615 4643 4910 4981 5090 5216 5291 5355 5387 5663 5931 5941 5952 6090
+		6155 6285 6519 6927 7468 7712 7782 7812 7839 8516 8833 9060 9117 9155 9220 9383 9428 9946
+		9962 9972 9978 9979 9984 9986 9991 10008 10036 10049 10052 10055 10073 10086 10099 10103 10107 10109
+		10118 10126 10146 10152 10162 10173 10175 10191 10198 10202 10213 10221 10240 10254
+	}
+	resources = { oil = 9 }
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+		}
+		victory_points = { 7712 15 }
+		victory_points = { 1731 10 }
+		victory_points = { 9220 6 }
+		victory_points = { 6519 3 }
+		victory_points = { 9978 3 }
+		victory_points = { 2912 2 }
+		victory_points = { 9991 2 }
+		victory_points = { 10118 2 }
+	}
+
+	manpower = 140000
+	buildings_max_level_factor = 0.500
+	state_category = rural
+	local_supplies = 0.000
+}

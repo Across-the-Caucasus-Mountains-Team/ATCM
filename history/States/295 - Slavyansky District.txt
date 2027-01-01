@@ -1,0 +1,24 @@
+state = {
+	id = 295
+	name = "STATE_295"
+	provinces = {
+		102 340 396 1659 2855 3114 3528 4004 4140 5690 5897 5995 6307 6339 7970 8175 8204 8744
+		9545 9546 9592 9598 9606 9609 9643 9645 9648
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+		}
+		victory_points = { 340 20 }
+		victory_points = { 4004 10 }
+		victory_points = { 8204 4 }
+	}
+
+	manpower = 195000
+	buildings_max_level_factor = 0.500
+	state_category = town
+	local_supplies = 0.000
+}

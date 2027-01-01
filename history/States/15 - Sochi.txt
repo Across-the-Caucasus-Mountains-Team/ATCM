@@ -1,35 +1,42 @@
-state={
-	id=15
-	name="STATE_15"
-	provinces = { 15712 5826 15713 1010 15714 1966 8702 15715 3929 15716 4203 6109 15717 15718 15719 5379 15720 5580 7593 5585 6370 15721 15722 7308 7410 15723 15724 7567 15725 15726 15727 6941 6329 15728 4716 9287 15729 9387 10395 15730 5730 10424 15731 10436 15732 10452 15733 10458 15734 15735 10478 10495 6135 8639 15736 15780 }
+state = {
+	id = 15
+	name = "STATE_15"
+	provinces = {
+		431 855 864 1010 1090 1348 1756 1902 1966 2508 2878 2904 2974 3130 3465 3541 3750 3929
+		4155 4203 4679 4716 5057 5379 5459 5580 5585 5730 5735 5738 5826 6109 6135 6152 6293 6329
+		6370 6410 6941 7088 7228 7308 7371 7410 7465 7543 7567 7593 7919 7942 8089 8104 8177 8217
+		8228 8479 8486 8639 8702 8754 8923 9084 9287 9387 10226 10262 10270 10272 10276 10283 10287 10289
+		10293 10294 10296 10298 10302 10310 10311 10318 10320 10322 10330 10331 10332 10333 10339 10352 10353 10360
+		10364 10365 10366 10369 10375 10385 10395 10408 10424 10436 10452 10458 10478 10495 15712 15713 15714 15715
+		15716 15717 15718 15719 15720 15721 15722 15723 15724 15725 15726 15727 15728 15729 15730 15731 15732 15733
+		15734 15735 15736 15780
+	}
 
-
-	history={
-	owner = RAS
-	add_core_of = RAS
-	victory_points = { 7410 40 }
-				buildings = {
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
 			infrastructure = 4
 			industrial_complex = 2
-			air_base = 2
 			arms_factory = 2
-			7410 = {
-				naval_base = 2
-				}
+			air_base = 2
+			7410 = { naval_base = 2 }
 			8702 = { dam_mountain = 1 } # Krasnaya Polyana Dam
 		}
+		victory_points = { 7410 40 }
+		victory_points = { 6941 5 }
+		victory_points = { 15726 5 }
+		victory_points = { 15780 4 }
 		victory_points = { 4716 3 }
 		victory_points = { 5730 3 }
 		victory_points = { 5826 3 }
-		victory_points = { 6941 5 }
-		victory_points = { 7593 2 }
 		victory_points = { 8639 3 }
 		victory_points = { 8702 3 }
-		victory_points = { 15726 5 }
-		victory_points = { 15780 4 }
+		victory_points = { 7593 2 }
 	}
-	manpower=350000
-	buildings_max_level_factor=1.000
-	state_category=large_town
-	local_supplies=0.000
+
+	manpower = 350000
+	buildings_max_level_factor = 1.000
+	state_category = large_town
+	local_supplies = 0.000
 }

@@ -1,0 +1,29 @@
+state = {
+	id = 317
+	name = "STATE_317"
+	provinces = {
+		270 764 2805 3339 4242 4318 4449 5597 6514 6589 7892 9224 9724 9766 9773 9793 9799 9817
+		15834
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		add_core_of = ADY
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+			6589 = { dam = 1 } # Shapsug Dam
+		}
+		victory_points = { 764 15 }
+		victory_points = { 9793 10 }
+		victory_points = { 6589 5 }
+		victory_points = { 3339 2 }
+		victory_points = { 7892 2 }
+	}
+
+	manpower = 74000
+	buildings_max_level_factor = 0.500
+	state_category = town
+	local_supplies = 0.000
+}

@@ -1,0 +1,24 @@
+state = {
+	id = 316
+	name = "STATE_316"
+	provinces = {
+		2218 3864 8853 9777 9785 15792
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		add_core_of = ADY
+		buildings = {
+			infrastructure = 3
+			3864 = { dam = 1 } # Krasnodar Dam
+		}
+		victory_points = { 2218 10 }
+		victory_points = { 15792 4 }
+	}
+
+	manpower = 15000
+	buildings_max_level_factor = 0.500
+	state_category = pastoral
+	local_supplies = 0.000
+}

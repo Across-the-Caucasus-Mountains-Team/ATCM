@@ -1532,8 +1532,12 @@ CHE_islamic_republic_stability_decision = {
 				}
 				custom_trigger_tooltip = {
 					tooltip = CHE_caliphate_control_ADY_tt
-					has_full_control_of_state = 6
-					has_full_control_of_state = 123
+					NOT = {
+						any_state = {
+							ATCM_is_adygea = yes
+							NOT = { is_fully_controlled_by = ROOT }
+						}
+					}
 				}
 				custom_trigger_tooltip = {
 					tooltip = CHE_caliphate_control_AZR_tt
@@ -1886,20 +1890,28 @@ CHE_islamic_republic_stability_decision = {
 		allowed = { original_tag = CHE }
 		visible = {
 			has_country_flag = CHE_caucasian_caliphate_proclaimed
-			OR = {
-				6 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
-				123 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+			any_state = {
+				ATCM_is_adygea = yes
+				is_owned_by = ROOT
+				NOT = { is_core_of = ROOT }
 			}
 		}
 		available = {
-			owns_state = 6
-			has_full_control_of_state = 6
-			owns_state = 123
-			has_full_control_of_state = 123
+			NOT = {
+				any_state = {
+					ATCM_is_adygea = yes
+					OR = {
+						NOT = { is_owned_by = ROOT }
+						NOT = { is_fully_controlled_by = ROOT }
+					}
+				}
+			}
 		}
 		complete_effect = {
-			6 = { add_core_of = ROOT }
-			123 = { add_core_of = ROOT }
+			every_state = {
+				limit = { ATCM_is_adygea = yes }
+				add_core_of = ROOT
+			}
 		}
 		ai_will_do = { factor = 2 }
 	}

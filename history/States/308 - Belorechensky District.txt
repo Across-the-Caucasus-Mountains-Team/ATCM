@@ -1,0 +1,32 @@
+state = {
+	id = 308
+	name = "STATE_308"
+	provinces = {
+		588 1294 1394 1487 1936 2148 2236 2961 3613 3687 3793 4714 5162 5282 5911 6621 6745 6796
+		7458 7632 7635 7701 8462 8469 8473 9112 9537 9764 9805 9818 9825 9841 9845 9857 9858 9864
+		9883 9895 9901 9910 9915 9923 9938 9958 15744
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+			9858 = { dam = 1 } # Belorechensk Dam
+			9958 = { dam = 1 } # GDW 15856 Dam
+		}
+		victory_points = { 1487 25 }
+		victory_points = { 2961 6 }
+		victory_points = { 6621 5 }
+		victory_points = { 9112 5 }
+		victory_points = { 3613 3 }
+		victory_points = { 6745 3 }
+		victory_points = { 1394 2 }
+		victory_points = { 15744 2 }
+	}
+
+	manpower = 166000
+	buildings_max_level_factor = 0.500
+	state_category = town
+	local_supplies = 0.000
+}

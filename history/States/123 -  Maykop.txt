@@ -1,26 +1,29 @@
-state={
-	id=123
-	name="STATE_123"
-	provinces={
-		2114 2767 4148 6587 7157 8326 15784 }
-	history={
-	    owner = RAS
-	    add_core_of = RAS
+state = {
+	id = 123
+	name = "STATE_123"
+	provinces = {
+		117 2114 4148 4585 4946 6587 7450 8130 8215 8326 9902 9927 9947 9974 9981 15784
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
 		add_core_of = ADY
-				buildings = {
+		buildings = {
 			infrastructure = 4
 			industrial_complex = 2
+			arms_factory = 2
 			air_base = 1
-					arms_factory = 2
 			4148 = { dam = 1 } # Maykop Dam
-}
+		}
 		victory_points = { 8326 15 }
-		victory_points = { 2114 3 }
-		victory_points = { 7157 8 }
+		victory_points = { 8215 10 }
 		victory_points = { 15784 5 }
-	}	
-	manpower=150000
-	buildings_max_level_factor=1.000
-	state_category=town
-	local_supplies=0.000
+		victory_points = { 2114 3 }
+	}
+
+	manpower = 150000
+	buildings_max_level_factor = 1.000
+	state_category = town
+	local_supplies = 0.000
 }

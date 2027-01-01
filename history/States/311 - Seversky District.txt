@@ -1,0 +1,33 @@
+state = {
+	id = 311
+	name = "STATE_311"
+	provinces = {
+		139 219 373 860 1084 1298 1831 1964 2496 2914 2943 3056 3187 3385 3829 3965 4112 4151
+		4273 4780 4788 4823 5004 5323 5486 5496 6088 6398 6723 6791 6908 7201 7356 7439 7651 7658
+		7757 7890 7900 8274 8531 8586 8765 8813 8997 9174 9748 9763 9797 9823 9840 9853 9854 9856
+		9867 9877 9881 9888 9905 9912 9916 9919 9922 9936 9950 9961 9966 9973 9989 10019 15869
+	}
+	resources = { oil = 6 }
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+			7900 = { dam = 1 } # Kryukovo Dam
+		}
+		victory_points = { 1298 10 }
+		victory_points = { 9797 10 }
+		victory_points = { 9840 10 }
+		victory_points = { 3187 8 }
+		victory_points = { 9877 8 }
+		victory_points = { 139 5 }
+		victory_points = { 9748 5 }
+		victory_points = { 8274 4 }
+	}
+
+	manpower = 173000
+	buildings_max_level_factor = 0.500
+	state_category = rural
+	local_supplies = 0.000
+}

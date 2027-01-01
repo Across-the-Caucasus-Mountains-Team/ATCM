@@ -1,0 +1,28 @@
+state = {
+	id = 322
+	name = "STATE_322"
+	provinces = {
+		151 407 868 1112 1151 3646 3975 4609 5794 5832 5903 7736 9305 9741 9780 9791 9806 9837
+		9848 9878 9941 9998
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		add_core_of = ADY
+		buildings = {
+			infrastructure = 3
+		}
+		victory_points = { 5903 7 }
+		victory_points = { 9305 4 }
+		victory_points = { 151 3 }
+		victory_points = { 3975 3 }
+		victory_points = { 4609 3 }
+		victory_points = { 9878 3 }
+	}
+
+	manpower = 33000
+	buildings_max_level_factor = 0.500
+	state_category = pastoral
+	local_supplies = 0.000
+}

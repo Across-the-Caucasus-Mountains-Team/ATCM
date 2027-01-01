@@ -1,0 +1,27 @@
+state = {
+	id = 302
+	name = "STATE_302"
+	provinces = {
+		782 1593 2052 2238 3888 4032 5322 5628 6632 7860 9451 9738 9770 9796 9807
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+			industrial_complex = 1
+			arms_factory = 1
+		}
+		victory_points = { 9451 30 }
+		victory_points = { 7860 7 }
+		victory_points = { 9796 4 }
+		victory_points = { 782 3 }
+		victory_points = { 2052 3 }
+	}
+
+	manpower = 326000
+	buildings_max_level_factor = 0.750
+	state_category = large_town
+	local_supplies = 0.000
+}

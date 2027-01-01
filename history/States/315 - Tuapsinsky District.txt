@@ -1,0 +1,34 @@
+state = {
+	id = 315
+	name = "STATE_315"
+	provinces = {
+		558 916 953 994 1115 1410 1471 1500 1557 2010 2069 2339 2557 2706 2802 2948 3143 3332
+		3845 3863 3963 3985 4016 4218 4636 4651 4862 4895 5405 5840 6020 6119 6275 6318 6363 6369
+		6427 6692 6942 6948 6967 6976 7195 7508 7784 7813 7857 8313 8340 8453 8613 8632 8748 9000
+		9016 9136 9500 9518 10024 10041 10051 10061 10062 10064 10076 10078 10087 10093 10104 10122 10134 10150
+		10154 10156 10160 10167 10169 10181 10182 10186 10195 10197 10214 10218 10222 10239 10247
+	}
+
+	history = {
+		owner = RAS
+		add_core_of = RAS
+		buildings = {
+			infrastructure = 4
+			industrial_complex = 1
+		}
+		victory_points = { 9518 25 }
+		victory_points = { 10150 10 }
+		victory_points = { 2706 5 }
+		victory_points = { 5840 3 }
+		victory_points = { 6948 3 }
+		victory_points = { 9500 3 }
+		victory_points = { 10181 3 }
+		victory_points = { 3863 2 }
+		victory_points = { 9136 2 }
+	}
+
+	manpower = 204000
+	buildings_max_level_factor = 0.500
+	state_category = town
+	local_supplies = 0.000
+}
